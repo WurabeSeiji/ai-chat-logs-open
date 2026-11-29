@@ -1,0 +1,614 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌（m/n ロック窓）、および RG 走行の中間検証（Part IX）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌（\(m/n\)
+ロック窓）、および RG 走行の中間検証（Part IX）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― \(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj}) f\) による
+\(3:2:0\) 反遮蔽比の導出、10D 厳密閉包での Farey 悪魔の階段、フル 64D
+鋭い共鳴窓と離散整数ラダー量子化、および二重拘束境界 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年11月29日　Version DOI 10.5281/zenodo.24639627}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年11月29日\\
+\textbf{Version DOI：} 10.5281/zenodo.24639627\\
+\textbf{Concept DOI：} 10.5281/zenodo.24639626\\
+\textbf{位置づけ：} 三角形ループ積シリーズ Part I--VIII（Concept DOIs:
+\texttt{24622200}, \texttt{24622565}, \texttt{24625962},
+\texttt{24626592}, \texttt{24627519}, \texttt{24628297},
+\texttt{24628776},
+\texttt{24638935}）の続編となる\textbf{中間発見論文（Part IX）}。Part
+VII
+の素のゲージ統一比（\(\alpha_3:\alpha_2:\alpha_1 = 1:1:1,\; \sin^2\theta_W = 3/8\)）および
+Part VIII の 2 作用結合定数
+\(\kappa\)・局所ファイバーロック（\texttt{SITE}）を受け、高エネルギー統一値から低エネルギー実測値（\(M_Z\)
+スケール）への繰り込み群（RG）走行と有理ロック窓（アーノルドの舌）を乱数なしで検証する。本論文は現時点で確定した
+4 つの中間発見（\texttt{Tri(f)} 厳密結晶定理、\(\kappa\)
+による可換／非可換の動的分離、純粋 \(\mathrm{Tri}(T)+\kappa\) 内部での
+Farey 列アーノルドの舌の初発見、フル 64D
+鋭い共鳴窓と離散整数ラダー量子化）を速報として記録するとともに、1 世代
+64D 単体での反証境界と「3 世代 \(J_3(\mathbb{O})\)／\(E_8\)
+との二重拘束」の必要性を明示的に切り分ける。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+背景時空を仮定せず実 3 階配列の三角形ループ積
+\(\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}\)
+のみから物理構造を構築する本シリーズにおいて、Part VIII では 2
+作用結合定数 \(\kappa\)
+とサイト別局所ファイバーロック（\texttt{SITE}）により純粋 \(SU(3)_C\)
+の厳密有理相図と \(q\bar{q}\) 引力／斥力符号反転を確立した。本 Part IX
+では、この枠組みを標準模型 3
+ゲージ群（\(SU(3)_C \times SU(2)_L \times U(1)_Y\)）の RG
+走行および長時間 \(m/n\) ロック窓探索へ拡張し、以下の 4 つの中間成果と 1
+つの未解決境界を確定した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{標準模型ゲージ構造定数の \(\mathrm{Tri}(f)\) 厳密結晶定理
+  {[}RG-4{]}}：Part IV で
+  \(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\) から抽出した 3
+  ゲージ群のリー代数構造定数テンソル \(f_{abc}\) 自体に
+  \(\mathrm{Tri}(f)\) を作用させると、調整ゼロで
+  \textbf{\(\mathrm{Tri}(f_{SU(3)_C}) = -\frac{3}{2} f_{SU(3)_C}\)}（相対誤差
+  \texttt{3.77e-16}）、\textbf{\(\mathrm{Tri}(f_{SU(2)_L}) = -1 f_{SU(2)_L}\)}（誤差
+  \texttt{0.00e+00}）、\textbf{\(\mathrm{Tri}(f_{U(1)_Y}) = 0\)}
+  を満たす厳密固有結晶となる。すなわち \(\mathrm{Tri}(f)\)
+  はヤン・ミルズ 1 ループ反遮蔽比（随伴カシミール比
+  \(3:2:0\)）を直接抽出する演算子である。
+\item
+  \textbf{2 作用結合 \(\kappa\) による可換 \(U(1)\) vs 非可換
+  \(SU(3)_C, SU(2)_L\) の動的分離 {[}RG-1{]}}：純粋 \(O_8^*(\kappa)\)
+  上でゲージボソン生成子プローブを走らせると、可換
+  \(U(1)_{\mathrm{int}}, U(1)_{\mathrm{ext}}\)
+  は静止不動点相全域（\(\kappa < 5/6\)）で厳密マージナル
+  \(\mu_1 = 1.00000\) にロックする一方、非可換 \(SU(3)_C, SU(2)_L\)
+  のみが \(\kappa \in [0.40, 0.75]\) で分裂し、臨界窓
+  \(\kappa \in [0.763, 5/6)\) で \(\mu_{3,2} = 1.32000 > 1\)（IR
+  成長）へ跳躍する。
+\item
+  \textbf{純粋 \(\mathrm{Tri}(T)+\kappa\)
+  内部での「アーノルドの舌（Farey 悪魔の階段）」初発見 {[}SWEEP-2,
+  3{]}}：外部から蔵本モデルを持ち込まず、10D
+  厳密閉包（\texttt{8\_gluon\_T3} および \texttt{SU(2)\_L}）を
+  \(\kappa \in [0.6000, 0.9000]\)（\(\Delta\kappa = 0.0005\)・601 点 ×
+  \(\tau = 2{,}000\) ステップ）で超微細掃引した結果、広大な準周期海（510
+  / 601 点）の中に、\textbf{Farey 中間項を伴う有理 \(m/n\) ロック窓
+  \(p = 23 \to 24\;(\kappa=5/8) \to 49 \to 25 \to 51 \to 26\;(52) \to 27 \to 28 \to 29 \to 31\)}
+  および \(\kappa \in [0.760, 0.770]\) の周期 2
+  カラー転移窓が自発創発することを発見した。
+\item
+  \textbf{フル 64D 鋭い共鳴窓・離散整数ラダー量子化ロックと非線形 RG
+  境界 {[}64D-1〜3, SWEEP-1{]}}：第 1 段階で見つけた \texttt{p=25}
+  窓（\(\kappa = 0.6395\)）をフル 64D 密配列（\texttt{SITE}
+  ロック・\(\tau=800\)）で検証した結果、窓の左右（\texttt{0.6340},
+  \texttt{0.6440}）に対して窓内でのみ \(\|\mathrm{Tri}\|\) が
+  \textbf{2.08
+  倍}（\texttt{0.0395\ \$\textbackslash{}to\$\ 0.0824}）へ鋭く跳躍し、結合比が離散整数ラダー
+  \textbf{\(n = \alpha_3/\alpha_2 \in \{2, 3, 6\}\)}（\(\sin^2\theta_W = \frac{3n}{6n+2} \in \{3/7, 9/20, 9/19\}\)）および有理カシミール
+  \(\langle C_2\rangle \in \{2/3, 1, 8/3\}\)
+  へ量子化ロックした。一方、\(\mathrm{Tri}(f)\) 反遮蔽（\(3:2:0\)）×
+  物質遮蔽（\(1:1:1\)）の非線形自己帰還 RG は
+  \(\tau \approx 1{,}150\text{–}1{,}700\) で実測 \(M_Z\)（\(B=0.716\),
+  \(\sin^2\theta_W=0.2312\),
+  \(\alpha_{\mathrm{em}}/\alpha_s=0.0663\)）へ到達するが、1 世代 64D
+  単体テンソルは上向きラダーへロックする反証境界を示しており、一意決定には
+  \textbf{3 世代 \(J_3(\mathbb{O})\) や \(E_8\)
+  側のロック窓との二重拘束} が必要である【仮説・未検証】。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1.
+導入：中間発見論文としての位置づけと課題設定}\label{ux5c0eux5165ux4e2dux9593ux767aux898bux8ad6ux6587ux3068ux3057ux3066ux306eux4f4dux7f6eux3065ux3051ux3068ux8ab2ux984cux8a2dux5b9a}
+
+Part VII {[}P7{]} で 64D 表現
+\(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\)
+から無パラメータの素のゲージ統一比（\(\alpha_3:\alpha_2:\alpha_1 = 1:1:1,\; \sin^2\theta_W = 3/8 = 0.375\)）を導出し、Part
+VIII {[}P8{]}
+で単一斉次作用（\(\kappa=1\)）のロック不足を克服する最小機構（2
+作用結合定数 \(\kappa\) ＋ サイト別局所ファイバーロック
+\texttt{SITE}）を特定した。
+
+本 Part IX は、この枠組みで \textbf{RG 走行と有理ロック窓（\(m/n\)
+引き込み）}
+を検証する中間発見報告である。先行性の記録と厳密な反証境界の峻別のため、\textbf{【既知】・【Part
+I--VIII 確立】・【Part IX 検証】・【仮説・未検証】} の 4
+区分を明示し、反復ステップは \(\tau\) で統一する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. \(\mathrm{Tri}(f)\) 厳密結晶定理と
+\(\kappa\) による可換／非可換分離【Part IX 検証 RG-0, 1,
+4】}{2. \textbackslash mathrm\{Tri\}(f) 厳密結晶定理と \textbackslash kappa による可換／非可換分離【Part IX 検証 RG-0, 1, 4】}}\label{mathrmtrif-ux53b3ux5bc6ux7d50ux6676ux5b9aux7406ux3068-kappa-ux306bux3088ux308bux53efux63dbux975eux53efux63dbux5206ux96e2part-ix-ux691cux8a3c-rg-0-1-4}
+
+\subsubsection{\texorpdfstring{2.1 標準模型 3 ゲージ群構造定数の
+\(\mathrm{Tri}(f)\)
+厳密固有結晶（RG-4）}{2.1 標準模型 3 ゲージ群構造定数の \textbackslash mathrm\{Tri\}(f) 厳密固有結晶（RG-4）}}\label{ux6a19ux6e96ux6a21ux578b-3-ux30b2ux30fcux30b8ux7fa4ux69cbux9020ux5b9aux6570ux306e-mathrmtrif-ux53b3ux5bc6ux56faux6709ux7d50ux6676rg-4}
+
+Part IV {[}P4{]} と同一の 64D 標準模型 12
+生成子から、各ゲージ群の正規直交基底（\(\mathrm{Tr}(G_a^T G_b) = \delta_{ab}\)）の構造定数テンソル
+\(f_{abc} = \mathrm{Tr}([G_a, G_b] G_c^T)\) を構成し、三角形ループ積
+\(\mathrm{Tri}(f)\) を直接計算した結果を表 1 に示す：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1379}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ゲージ群
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+生成子数 \(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+随伴カシミール \(\|f\|_F^2 / d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+固有値 \(\lambda_{\mathrm{Tri}}\)（\(\mathrm{Tri}(f)=\lambda f\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+相対固有誤差
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\|\mathrm{Tri}(\hat{f})\|_F\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(SU(3)_C\)} & 8 & \texttt{3.000000} &
+\textbf{\texttt{-1.500000} (\(-3/2\))} & \textbf{\texttt{3.77e-16}} &
+\texttt{0.062500} (\(1/16\)) \\
+\textbf{\(SU(2)_L\)} & 3 & \texttt{2.000000} &
+\textbf{\texttt{-1.000000} (\(-1\))} & \textbf{\texttt{0.00e+00}} &
+\texttt{0.166667} (\(1/6\)) \\
+\textbf{\(U(1)_Y\)} & 1 & \texttt{0.000000} & \textbf{\texttt{0.000000}
+(\(0\))} & --- & \texttt{0.000000} \\
+\end{longtable}
+}
+
+ヤコビ恒等式により
+\(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj})\, f\)
+が厳密成立し、\textbf{3 ボソン三角形ループ積 \(\mathrm{Tri}(f)\)
+自体がヤン・ミルズ 1
+ループ反遮蔽係数（\(3 : 2 : 0\)）を無パラメータで抽出する}ことが確認された。
+
+\subsubsection{\texorpdfstring{2.2 2 作用結合 \(\kappa\)
+による可換／非可換の動的分離（RG-1）}{2.2 2 作用結合 \textbackslash kappa による可換／非可換の動的分離（RG-1）}}\label{ux4f5cux7528ux7d50ux5408-kappa-ux306bux3088ux308bux53efux63dbux975eux53efux63dbux306eux52d5ux7684ux5206ux96e2rg-1}
+
+純粋 \(O_8^*(\kappa)\) 上で 3 ゲージ群の生成子プローブの 1
+ステップ成長率 \(\mu_i(\kappa)\)
+を計測した（\texttt{tri\_loop\_part9\_rg\_running\_v0.py}）： -
+\textbf{可換
+\(U(1)_{\mathrm{int}}, U(1)_{\mathrm{ext}}\)}：静止不動点相全域（\(\kappa < 5/6\)）で
+\textbf{\(\mu_1 = 1.00000\)（厳密マージナル／自己結合ゼロ）}。 -
+\textbf{非可換 \(SU(3)_C, SU(2)_L\)}：\(\kappa \le 0.30\) で
+\(\mu_3 = \mu_2 = 1 - \frac{8}{5}\kappa\)、\(\kappa \in [0.40, 0.75]\)
+で分裂（\(\kappa=0.75\) で
+\(\mu_3=0.5516, \mu_2=0.7770, \mu_1=1.0000\)）、臨界窓 \(\kappa = 0.80\)
+で \textbf{\(\mu_3 = \mu_2 = 1.32000 > 1\)（IR 成長）} へ跳躍する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. 純粋 \(\mathrm{Tri}(T)+\kappa\)
+内部での「アーノルドの舌」初発見と非線形 RG【Part IX 検証
+SWEEP-1〜3】}{3. 純粋 \textbackslash mathrm\{Tri\}(T)+\textbackslash kappa 内部での「アーノルドの舌」初発見と非線形 RG【Part IX 検証 SWEEP-1〜3】}}\label{ux7d14ux7c8b-mathrmtritkappa-ux5185ux90e8ux3067ux306eux30a2ux30fcux30ceux30ebux30c9ux306eux820cux521dux767aux898bux3068ux975eux7ddaux5f62-rgpart-ix-ux691cux8a3c-sweep-13}
+
+\subsubsection{\texorpdfstring{3.1 10D 厳密閉包の超微細 \(\kappa\)
+掃引による Farey 悪魔の階段（SWEEP-2,
+3）}{3.1 10D 厳密閉包の超微細 \textbackslash kappa 掃引による Farey 悪魔の階段（SWEEP-2, 3）}}\label{d-ux53b3ux5bc6ux9589ux5305ux306eux8d85ux5faeux7d30-kappa-ux6383ux5f15ux306bux3088ux308b-farey-ux60aaux9b54ux306eux968eux6bb5sweep-2-3}
+
+\texttt{8\_gluon\_T3}（\(SU(3)_C\)）および \texttt{SU(2)\_L} の 10D
+厳密閉包（打ち切りゼロ）に対し、\(\kappa \in [0.6000, 0.9000]\) を
+\(\Delta\kappa = 0.0005\)（601 点）× \(\tau = 2{,}000\)
+ステップで一括ベクトル掃引した（\texttt{tri\_loop\_part9\_lock\_window\_sweep\_v0.py}、実行時間
+2.77 秒）。その結果、510 / 601
+点の広大な準周期海の中に、\textbf{外部から蔵本モデルを一切持ち込んでいないにもかかわらず、Farey
+列そのままの有理 \(m/n\)
+ロック窓（アーノルドの舌）が自発創発する}ことを初めて確認した（表 2、図
+1(a)）：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\kappa\) ロック窓
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+点数（幅）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+厳密周期 \(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+構造（Farey 位置）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+平均 \(\|\mathrm{Tri}\|\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+平均 \(\langle C_2\rangle\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}0.6030,\ 0.6045{]}} & 4 点 & \textbf{\(p = 23\)} & \(1/23\)
+ロック & \texttt{0.077165} & \texttt{0.1310} \\
+\texttt{{[}0.6220,\ 0.6250{]}} & 7 点 & \textbf{\(p = 24\)} & \(1/24\)
+ロック（\(\kappa = 5/8\)） & \texttt{0.078067} & \texttt{0.0331} \\
+\texttt{{[}0.6315,\ 0.6320{]}} & 2 点 & \textbf{\(p = 49\)} & Farey
+中間項 \(24 + 25\) & \texttt{0.078269} & \texttt{0.8364} \\
+\texttt{{[}0.6370,\ 0.6415{]}} & 10 点 & \textbf{\(p = 25\)} & \(1/25\)
+ロック（64D 検証対象） & \texttt{0.078155} & \texttt{0.0028} \\
+\texttt{{[}0.6450,\ 0.6465{]}} & 2 点 & \textbf{\(p = 51\)} & Farey
+中間項 \(25 + 26\) & \texttt{0.078585} & \texttt{0.1427} \\
+\texttt{{[}0.6490,\ 0.6555{]}} & 11 点 & \textbf{\(p = 26\)} &
+\(1/26\)（中央で周期倍加 \(p=52\)） & \texttt{0.078590} &
+\texttt{0.0037} \\
+\texttt{{[}0.6585,\ 0.7040{]}} & 複数窓 &
+\textbf{\(27 \to 28 \to 29 \to 31\)} & 悪魔の階段が連続 &
+\texttt{0.079〜0.080} & --- \\
+\texttt{{[}0.7600,\ 0.7700{]}} & 5 点 & \textbf{\(p = 2\)} & 周期 2
+転移＆カラー荷急増 & \textbf{\texttt{0.1199}} &
+\textbf{\texttt{1.9691}} \\
+\end{longtable}
+}
+
+\subsubsection{\texorpdfstring{3.2 \(\mathrm{Tri}(f)\) 反遮蔽 ×
+物質遮蔽の線形境界（\(B=1/2\)）と非線形自己帰還
+RG（SWEEP-1）}{3.2 \textbackslash mathrm\{Tri\}(f) 反遮蔽 × 物質遮蔽の線形境界（B=1/2）と非線形自己帰還 RG（SWEEP-1）}}\label{mathrmtrif-ux53cdux906eux853d-ux7269ux8ceaux906eux853dux306eux7ddaux5f62ux5883ux754cb12ux3068ux975eux7ddaux5f62ux81eaux5df1ux5e30ux9084-rgsweep-1}
+
+\(\mathrm{Tri}(f)\) 固有値
+\(|\lambda_{\mathrm{Tri}}| = (\frac{3}{2}, 1, 0)\) と 64D 物質遮蔽
+\((1,1,1)\) の 2 作用 RG 写像
+\[x_i(\tau+1) = x_i(\tau) + \delta\Big(1 - R|\lambda_i| - \kappa_{\mathrm{nl}}\frac{(2|\lambda_i|)^2}{x_i(\tau)}\Big) \qquad (x_i = \alpha_i^{-1},\; x_i(0)=40)\]
+を \(\tau = 5{,}000\) まで 1,001 点同時走行させた（図 1(b)）： -
+\textbf{線形 1 ループ（\(\kappa_{\mathrm{nl}} = 0\)）}：2 作用比 \(R\)
+に依らず逆結合差の比が
+\(B = \frac{x_3 - x_2}{x_2 - x_1} = \frac{3/2 - 1}{1 - 0} = \mathbf{1/2 = 0.500}\)
+に厳密固定され、\(\sin^2\theta_W = 0.2312\) で
+\(\alpha_{\mathrm{em}}/\alpha_s = 0.1162\)（1 ヒッグス込み
+\texttt{0.1099}）と標準模型 1 ループの非統一境界をそのまま再現する。 -
+\textbf{非線形 \(\mathrm{Tri}(f)\)
+自己帰還（\(\kappa_{\mathrm{nl}} > 0\)）}：\(R = 3/2\) に対し
+\(\kappa_{\mathrm{nl}} = 1.500 = 3/2\)（\(\tau = 1{,}694\)）で
+\textbf{\(B = 0.7158\)（実測
+\(0.718\)）、\(\sin^2\theta_W = 0.23123\)、\(\alpha_{\mathrm{em}}/\alpha_s = 0.06657\)（実測
+\(0.0663\)）、\(\alpha_3:\alpha_2:\alpha_1 = 6.93:1.99:1.00\)（実測
+\(6.95:1.99:1.00\)）} へ同時到達する（※ \(\kappa_{\mathrm{nl}}\)
+は現時点で外部パラメータであり、無調整導出は未解決【仮説・未検証】）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part IX 中間検証 (1)：(a) 10D 厳密閉包（\textbackslash Delta\textbackslash kappa=0.0005, \textbackslash tau=2\{,\}000）に自発創発したアーノルドの舌（Farey 列 p=23 \textbackslash to 24 \textbackslash to 49 \textbackslash to 25 \textbackslash to 51 \textbackslash to 26 \textbackslash to \textbackslash dots \textbackslash to 31 と \textbackslash kappa\textbackslash in{[}0.760,0.770{]} の周期 2 転移窓）、(b) \textbackslash mathrm\{Tri\}(f) 反遮蔽（3:2:0）× 物質遮蔽の線形 1 ループ境界（B=1/2）と非線形自己帰還軌道による M\_Z 到達。}]{figs_ja/fig_p9_arnold_tongues_and_trif_rg_ja.png}
+\caption{Part IX 中間検証 (1)：(a) 10D
+厳密閉包（\(\Delta\kappa=0.0005, \tau=2{,}000\)）に自発創発したアーノルドの舌（Farey
+列 \(p=23 \to 24 \to 49 \to 25 \to 51 \to 26 \to \dots \to 31\) と
+\(\kappa\in[0.760,0.770]\) の周期 2 転移窓）、(b) \(\mathrm{Tri}(f)\)
+反遮蔽（\(3:2:0\)）× 物質遮蔽の線形 1
+ループ境界（\(B=1/2\)）と非線形自己帰還軌道による \(M_Z\) 到達。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. フル 64D 鋭い共鳴窓と離散整数ラダー量子化ロック【Part IX
+検証 64D-1〜3, RG-2,
+3】}\label{ux30d5ux30eb-64d-ux92edux3044ux5171ux9cf4ux7a93ux3068ux96e2ux6563ux6574ux6570ux30e9ux30c0ux30fcux91cfux5b50ux5316ux30edux30c3ux30afpart-ix-ux691cux8a3c-64d-13-rg-2-3}
+
+第 1 段階で特定した \texttt{p=25} 窓を中心に、フル 64D
+密配列（\(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\)、\texttt{SITE}
+局所ファイバーロック・\(\tau = 800\)）で狙い撃ち長時間検証を行った（\texttt{tri\_loop\_part9\_64d\_lock\_verify\_v0.py}、表
+3、図 2(a)）：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+検証条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\kappa\)（位置）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+平均 \(\|\mathrm{Tri}\|\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\langle C_2\rangle\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\sin^2\theta_W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\alpha_3:\alpha_2:\alpha_1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+離散ラダー \(n\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}64D-1{]}} 非局在 & \texttt{0.6340}（\(p=25\) 窓外左） &
+\texttt{3.953e-02} & \texttt{1.1980} & \texttt{0.4169} &
+\texttt{1.40\ :\ 0.84\ :\ 1.00} & --- \\
+\textbf{\texttt{{[}64D-1{]}} 非局在} & \textbf{\texttt{0.6395}（\(p=25\)
+窓内）} & \textbf{\texttt{8.240e-02}（2.08 倍）} &
+\textbf{\texttt{0.3771}} & \textbf{\texttt{0.4737} (\(9/19\))} &
+\textbf{\texttt{4.00\ :\ 0.67\ :\ 1.00}} & \textbf{\(n = 6\)} \\
+\texttt{{[}64D-1{]}} 非局在 & \texttt{0.6440}（\(p=25\) 窓外右） &
+\texttt{4.387e-02} & \texttt{0.6249} & \texttt{0.4500} (\(9/20\)) &
+\texttt{2.20\ :\ 0.73\ :\ 1.00} & \(n = 3\) \\
+\texttt{{[}64D-2{]}} 局在 & \texttt{0.6240}（\(p=24\) 候補） &
+\texttt{6.235e-02} & \textbf{\texttt{1.0000} (\(1\))} &
+\textbf{\texttt{0.4286} (\(3/7\))} &
+\textbf{\texttt{1.60\ :\ 0.80\ :\ 1.00}} & \textbf{\(n = 2\)} \\
+\texttt{{[}64D-2{]}} 局在 & \texttt{0.6395,\ 0.8000} & \texttt{7.63e-02}
+& \textbf{\texttt{0.6667} (\(2/3\))} & \textbf{\texttt{0.4500}
+(\(9/20\))} & \textbf{\texttt{2.20\ :\ 0.73\ :\ 1.00}} &
+\textbf{\(n = 3\)} \\
+\texttt{{[}64D-2{]}} 局在 & \texttt{0.7605}（\(p=2\) 候補） &
+\texttt{6.206e-02} & \textbf{\texttt{2.6667} (\(8/3\))} &
+\textbf{\texttt{0.4091} (\(9/22\))} & \texttt{1.30\ :\ 0.87\ :\ 1.00} &
+--- \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{フル 64D での鋭い共鳴窓の直接確認}：\texttt{p=25}
+  窓内（\(\kappa = 0.6395\)）でのみ \(\|\mathrm{Tri}\|\) が窓外の
+  \textbf{2.08 倍} へ鋭く跳躍し、厳密整数比
+  \(\alpha_3:\alpha_2:\alpha_1 = 4 : 2/3 : 1 = 12:2:3\) へロックした。
+\item
+  \textbf{離散整数ラダー \(n \in \{2, 3, 6\}\)
+  への完全量子化ロック}：フル 64D
+  の局在・非局在アトラクタは、多殻解像度ゲージ \texttt{{[}RG-3{]}}
+  の解析式 \(\alpha_3/\alpha_2 = n,\; \sin^2\theta_W = \frac{3n}{6n+2}\)
+  の整数点 \(n = 2, 3, 6\) に 4
+  桁一致で量子化ロックし、結晶化流（\texttt{{[}64D-3{]}}）も
+  \(\|\mathrm{Tri}\| = \frac{1}{16\sqrt{2}}\) と \(\frac{1}{16}\)
+  へ収束した（図 2(b)）。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part IX 中間検証 (2)：(a) フル 64D（SITE ロック・\textbackslash tau=800）での p=25 鋭い共鳴窓断面（\textbackslash kappa=0.6395 で \textbackslash\textbar\textbackslash mathrm\{Tri\}\textbackslash\textbar{} が 2.08 倍跳躍し \textbackslash langle C\_2\textbackslash rangle が急落）、(b) フル 64D の離散整数ラダー量子化（n=2,3,6）と下向き M\_Z 実測値（0.2312）との未解決境界。}]{figs_ja/fig_p9_64d_resonance_and_ladder_ja.png}
+\caption{Part IX 中間検証 (2)：(a) フル 64D（\protect\texttt{SITE}
+ロック・\(\tau=800\)）での \protect\texttt{p=25}
+鋭い共鳴窓断面（\(\kappa=0.6395\) で \(\|\mathrm{Tri}\|\) が 2.08
+倍跳躍し \(\langle C_2\rangle\) が急落）、(b) フル 64D
+の離散整数ラダー量子化（\(n=2,3,6\)）と下向き \(M_Z\)
+実測値（\(0.2312\)）との未解決境界。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5.
+正直な反証境界・二重拘束仮説・再現手順}\label{ux6b63ux76f4ux306aux53cdux8a3cux5883ux754cux4e8cux91cdux62d8ux675fux4eeeux8aacux518dux73feux624bux9806}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{正直な反証境界}：1 世代 64D 単体テンソルの 1
+  指標密度行列から読んだ離散ラダー（\(n=2,3,6\)）は、強結合比
+  \(\alpha_3/\alpha_2 = n\)
+  が増大する一方、\(\sin^2\theta_W = \frac{3n}{6n+2}\) は \(3/8\)
+  より上側へロックする（単純 \(K\) 殻加法剛性 \texttt{{[}RG-3{]}}
+  も同様）。また 10D アーノルドの舌は \(p=23\dots 31\)
+  と多数の窓が並び、1 世代 64D 単体では一意な窓を選べない。
+\item
+  \textbf{二重拘束仮説（Part X 以降への指針）}：\(\sin^2\theta_W\)
+  の下向き走行と、無数に並ぶ \(m/n\)
+  ロック窓からの一意選別（さらには微細構造定数
+  \(\alpha \approx 1/137.036\) の固定）には、\textbf{① 3 世代結晶
+  \(J_3(\mathbb{O})\)（Part VII）と外部電弱・複素時間結晶 \(M_8\)
+  の連成（第 3 手：CKM/PMNS・CP 破れ＆世代ロック窓）}、および \textbf{②
+  ゲージ自己結合 \(\mathrm{Tri}(f)\) と物質場を単一の器へ統合する
+  \(E_8\)（248D）構造定数テンソル}
+  の導入による\textbf{「複数ロック窓の二重拘束」}が必要である【仮説・未検証】。
+\item
+  \textbf{再現手順（乱数なし・\texttt{/usr/bin/python3}）}：
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \texttt{tri\_loop\_part9\_rg\_running\_v0.py}（\texttt{{[}RG-0{]}}〜\texttt{{[}RG-3{]}}、ログ：\texttt{results/tri\_loop\_part9\_rg\_running\_v0.txt}）
+  \item
+    \texttt{tri\_loop\_part9\_lock\_window\_sweep\_v0.py}（\texttt{{[}SWEEP-1{]}}〜\texttt{{[}SWEEP-3{]}}、ログ：\texttt{results/tri\_loop\_part9\_lock\_window\_sweep\_v0.txt}）
+  \item
+    \texttt{tri\_loop\_part9\_64d\_lock\_verify\_v0.py}（\texttt{{[}64D-1{]}}〜\texttt{{[}64D-3{]}}、ログ：\texttt{results/tri\_loop\_part9\_64d\_lock\_verify\_v0.txt}）
+  \item
+    \texttt{plot\_part9\_figures\_v0.py}（日英図 4
+    枚：\texttt{results/fig\_p9\_*\_\{ja,en\}.png}）
+  \end{enumerate}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積からの量子・ゲージ・重力・フェルミオン構造の自発創発（統合完成論文
+  Part I）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622200}.
+\item
+  \textbf{{[}P2{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における重力・電磁気・QCD・ディラックの統一接続仮説（Part
+  II）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622565}.
+\item
+  \textbf{{[}P3{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における時空・内部空間読出し接続仮説（Part
+  III）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24625962}.
+\item
+  \textbf{{[}P4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における電弱対称性破れとパリティ最大破れ（Part
+  IV）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24626592}.
+\item
+  \textbf{{[}P5{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における多殻大格子重力、因果伝播、およびスピン
+  2 による \(g_{00}(d)\) 解禁（Part V）}, Zenodo (2026-11-28), Concept
+  DOI: \texttt{10.5281/zenodo.24627519}.
+\item
+  \textbf{{[}P6{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 2
+  粒子動的散乱、ゲージ媒介相互作用、および空間分離 CHSH
+  ベル不等式の動的破れ（Part VI）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24628297}.
+\item
+  \textbf{{[}P7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における例外ジョルダン代数
+  \(J_3(\mathbb{O})\) 結晶、3
+  世代トライアリティ、および素の結合定数幾何統一（Part VII）}, Zenodo
+  (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24628776}.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/zenodo.24638935}.
+\end{itemize}
+
+\subsubsection{B.
+外部一次文献}\label{b.-ux5916ux90e8ux4e00ux6b21ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} D. J. Gross and F. Wilczek, \emph{Ultraviolet
+  Behavior of Non-Abelian Gauge Theories}, Phys. Rev.~Lett. \textbf{30},
+  1343--1346 (1973); H. D. Politzer, \emph{Reliable Perturbative Results
+  for Strong Interactions?}, Phys. Rev.~Lett. \textbf{30}, 1346--1349
+  (1973).
+\item
+  \textbf{{[}E2{]}} H. Georgi, H. R. Quinn, and S. Weinberg,
+  \emph{Hierarchy of Interactions in Unified Gauge Theories}, Phys.
+  Rev.~Lett. \textbf{33}, 451--454 (1974).
+\item
+  \textbf{{[}E3{]}} V. I. Arnold, \emph{Small Denominators I: Mapping
+  the Circle onto Itself}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25},
+  21--86 (1961).
+\item
+  \textbf{{[}E4{]}} Y. Kuramoto, \emph{Chemical Oscillations, Waves, and
+  Turbulence}, Springer-Verlag (1984).
+\end{itemize}
+
+\end{document}

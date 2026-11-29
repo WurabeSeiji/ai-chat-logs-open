@@ -1,0 +1,601 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{luatexja}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Exact Gauge Structure-Constant Crystallinity{,} Emergent Arnold Tongues (m/n Locking Windows){,} and Interim RG-Running Audit in the 3D Triangle-Loop Product (Part IX)},
+  pdfauthor={Noriaki Kihara (WF System Co., Ltd.) ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Exact Gauge Structure-Constant Crystallinity, Emergent Arnold
+Tongues (\(m/n\) Locking Windows), and Interim RG-Running Audit in the
+3D Triangle-Loop Product (Part IX)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― Parameter-Free \(3:2:0\) Anti-Screening via
+\(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj}) f\), Farey Devil's
+Staircase in 10D Exact Closure, Full 64D Sharp Resonance Window \&
+Discrete Integer Ladder, and the Double-Constraint Boundary ―}
+\author{Noriaki Kihara (WF System Co., Ltd.) ORCID 0009-0004-6753-4020}
+\date{November 29, 2026 Version DOI 10.5281/zenodo.24639627}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{Author:} Noriaki Kihara (WF System Co., Ltd.)\\
+\textbf{ORCID:} 0009-0004-6753-4020\\
+\textbf{Date:} November 29, 2026\\
+\textbf{Version DOI:} 10.5281/zenodo.24639627\\
+\textbf{Concept DOI:} 10.5281/zenodo.24639626\\
+\textbf{Positioning:} Interim discovery paper (\textbf{Part IX}) of the
+3D triangle-loop product series, following Parts I--VIII (Concept DOIs:
+\texttt{24622200}, \texttt{24622565}, \texttt{24625962},
+\texttt{24626592}, \texttt{24627519}, \texttt{24628297},
+\texttt{24628776}, \texttt{24638935}). Building on the parameter-free
+bare unification
+(\(\alpha_3:\alpha_2:\alpha_1 = 1:1:1,\; \sin^2\theta_W = 3/8\)) of Part
+VII and the two-action coupling \(\kappa\) + site-wise local fiber lock
+(\texttt{SITE}) of Part VIII, we deterministically investigate
+renormalization-group (RG) running and rational \(m/n\) locking windows
+without random numbers. We report four concrete interim discoveries
+(\texttt{Tri(f)} exact crystal theorem, dynamic Abelian vs.~non-Abelian
+separation under \(\kappa\), first discovery of a Farey Arnold-tongue
+staircase inside pure \(\mathrm{Tri}(T)+\kappa\), and full 64D sharp
+resonance window + discrete integer ladder quantization) while
+explicitly delineating the remaining open boundary requiring
+double-constraint locking with 3-generation \(J_3(\mathbb{O})\) /
+\(E_8\) sectors.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Abstract}\label{abstract}
+
+In this background-free, algebraic-state approach based on the 3D
+triangle-loop product
+\(\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}\), Part
+VIII introduced a single two-action coupling constant \(\kappa\) and
+site-wise local fiber normalization (\texttt{SITE} lock). Here in Part
+IX, we extend that framework to Standard Model gauge running
+(\(SU(3)_C \times SU(2)_L \times U(1)_Y\)) and fine-grained \(m/n\)
+locking-window sweeps, establishing four interim results and one
+explicit open boundary:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Exact eigen-crystal theorem for Standard Model gauge structure
+  constants {[}RG-4{]}}: Acting directly with \(\mathrm{Tri}(f)\) on the
+  Lie-algebra structure-constant tensors \(f_{abc}\) extracted from
+  \(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\) yields
+  \textbf{\(\mathrm{Tri}(f_{SU(3)_C}) = -\frac{3}{2} f_{SU(3)_C}\)}
+  (rel. error \texttt{3.77e-16}),
+  \textbf{\(\mathrm{Tri}(f_{SU(2)_L}) = -1 f_{SU(2)_L}\)} (error
+  \texttt{0.00e+00}), and \textbf{\(\mathrm{Tri}(f_{U(1)_Y}) = 0\)},
+  proving that \(\mathrm{Tri}(f)\) directly extracts the Yang--Mills
+  1-loop anti-screening ratio \(3:2:0\).
+\item
+  \textbf{Dynamic Abelian vs.~non-Abelian separation under \(\kappa\)
+  {[}RG-1{]}}: On the stationary vacuum \(O_8^*(\kappa)\), Abelian
+  \(U(1)_{\mathrm{int}}, U(1)_{\mathrm{ext}}\) probes remain strictly
+  marginal (\(\mu_1 = 1.00000\)) throughout the stationary phase
+  (\(\kappa < 5/6\)), whereas non-Abelian \(SU(3)_C\) and \(SU(2)_L\)
+  split for \(\kappa \in [0.40, 0.75]\) and jump to
+  \(\mu_{3,2} = 1.32000 > 1\) (IR growth) inside the critical window
+  \(\kappa \in [0.763, 5/6)\).
+\item
+  \textbf{First discovery of emergent Arnold tongues (Farey devil's
+  staircase) inside pure \(\mathrm{Tri}(T)+\kappa\) {[}SWEEP-2, 3{]}}:
+  Without importing any external Kuramoto model, a fine vectorized sweep
+  of the zero-truncation 10D closure (\texttt{8\_gluon\_T3} and
+  \texttt{SU(2)\_L}) across \(\kappa \in [0.6000, 0.9000]\)
+  (\(\Delta\kappa=0.0005\), 601 points × \(\tau=2{,}000\)) reveals a
+  vast quasi-periodic sea (510/601 points) punctuated by
+  \textbf{rational \(m/n\) locking windows with exact Farey mediants:
+  \(p = 23 \to 24\;(\kappa=5/8) \to 49 \to 25 \to 51 \to 26\;(52) \to 27 \to 28 \to 29 \to 31\)},
+  followed by a period-2 color-lock transition at
+  \(\kappa \in [0.760, 0.770]\).
+\item
+  \textbf{Full 64D sharp resonance window, discrete integer ladder
+  quantization, and open boundary {[}64D-1--3, SWEEP-1{]}}: Testing the
+  \texttt{p=25} window (\(\kappa=0.6395\)) on the full 64D dense array
+  (\texttt{SITE} lock, \(\tau=800\)) confirms a \textbf{2.08× resonance
+  jump} in \(\|\mathrm{Tri}\|\)
+  (\texttt{0.0395\ \$\textbackslash{}to\$\ 0.0824}) relative to outside
+  points (\texttt{0.6340}, \texttt{0.6440}), locking onto the discrete
+  integer ladder \textbf{\(n = \alpha_3/\alpha_2 \in \{2, 3, 6\}\)}
+  (\(\sin^2\theta_W = \frac{3n}{6n+2} \in \{3/7, 9/20, 9/19\}\)) and
+  rational Casimirs \(\langle C_2\rangle \in \{2/3, 1, 8/3\}\). While
+  nonlinear \(\mathrm{Tri}(f)\) self-feedback RG reaches the \(M_Z\)
+  values (\(B=0.716\), \(\sin^2\theta_W=0.2312\),
+  \(\alpha_{\mathrm{em}}/\alpha_s=0.0663\)) after
+  \(\tau \approx 1{,}150\text{–}1{,}700\), one-generation 64D alone
+  locks upward in \(\sin^2\theta_W\), demonstrating that unique
+  selection requires \textbf{double-constraint locking with 3-generation
+  \(J_3(\mathbb{O})\) / \(E_8\) sectors} \textbf{{[}Hypothesis /
+  Unverified{]}}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Introduction: Scope of This Interim Discovery
+Report}\label{introduction-scope-of-this-interim-discovery-report}
+
+Part VII {[}P7{]} derived bare gauge unification
+(\(\alpha_3:\alpha_2:\alpha_1 = 1:1:1,\; \sin^2\theta_W = 3/8\)) on 64D
+\(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\), and Part VIII {[}P8{]}
+identified the minimal locking mechanism (two-action coupling \(\kappa\)
++ site-wise local fiber normalization \texttt{SITE}). Here we report our
+interim verification of RG running and fine-grained \(m/n\) locking
+windows, tagging every claim as \textbf{{[}Known{]}}, \textbf{{[}Part
+I--VIII Established{]}}, \textbf{{[}Part IX Verified{]}}, or
+\textbf{{[}Hypothesis / Unverified{]}}. The iteration step is denoted
+\(\tau\) throughout.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. Exact \(\mathrm{Tri}(f)\) Crystal Theorem
+and Abelian/Non-Abelian Separation {[}Part IX Verified RG-0, 1,
+4{]}}{2. Exact \textbackslash mathrm\{Tri\}(f) Crystal Theorem and Abelian/Non-Abelian Separation {[}Part IX Verified RG-0, 1, 4{]}}}\label{exact-mathrmtrif-crystal-theorem-and-abeliannon-abelian-separation-part-ix-verified-rg-0-1-4}
+
+\subsubsection{2.1 Exact Eigen-Crystal Theorem for SM Gauge Structure
+Constants
+(RG-4)}\label{exact-eigen-crystal-theorem-for-sm-gauge-structure-constants-rg-4}
+
+From the orthonormalized 64D Standard Model generators
+(\(\mathrm{Tr}(G_a^T G_b) = \delta_{ab}\)) of Part IV {[}P4{]}, applying
+\(\mathrm{Tri}(f)\) directly to
+\(f_{abc} = \mathrm{Tr}([G_a, G_b]G_c^T)\) yields Table 1:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1379}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gauge group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Generators \(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Adjoint Casimir \(\|f\|_F^2/d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Eigenvalue \(\lambda_{\mathrm{Tri}}\) (\(\mathrm{Tri}(f)=\lambda f\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Rel. eigen-error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\|\mathrm{Tri}(\hat{f})\|_F\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(SU(3)_C\)} & 8 & \texttt{3.000000} &
+\textbf{\texttt{-1.500000} (\(-3/2\))} & \textbf{\texttt{3.77e-16}} &
+\texttt{0.062500} (\(1/16\)) \\
+\textbf{\(SU(2)_L\)} & 3 & \texttt{2.000000} &
+\textbf{\texttt{-1.000000} (\(-1\))} & \textbf{\texttt{0.00e+00}} &
+\texttt{0.166667} (\(1/6\)) \\
+\textbf{\(U(1)_Y\)} & 1 & \texttt{0.000000} & \textbf{\texttt{0.000000}
+(\(0\))} & --- & \texttt{0.000000} \\
+\end{longtable}
+}
+
+By the Jacobi identity,
+\(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj})\, f\) holds
+identically, showing that \(\mathrm{Tri}(f)\) directly extracts the
+Yang--Mills 1-loop anti-screening ratio \(3:2:0\) {[}E1{]}.
+
+\subsubsection{\texorpdfstring{2.2 Dynamic Abelian vs.~Non-Abelian
+Separation under \(\kappa\)
+(RG-1)}{2.2 Dynamic Abelian vs.~Non-Abelian Separation under \textbackslash kappa (RG-1)}}\label{dynamic-abelian-vs.-non-abelian-separation-under-kappa-rg-1}
+
+Measuring 1-step growth rates \(\mu_i(\kappa)\) of gauge-boson probes on
+pure \(O_8^*(\kappa)\) (\texttt{tri\_loop\_part9\_rg\_running\_v0.py}):
+- \textbf{Abelian \(U(1)_{\mathrm{int}}, U(1)_{\mathrm{ext}}\)}:
+strictly marginal \textbf{\(\mu_1 = 1.00000\)} across \(\kappa < 5/6\)
+(zero self-coupling). - \textbf{Non-Abelian \(SU(3)_C, SU(2)_L\)}:
+unified at \(\mu = 1 - \frac{8}{5}\kappa\) for \(\kappa \le 0.30\),
+split for \(\kappa \in [0.40, 0.75]\)
+(\(\mu_3=0.5516, \mu_2=0.7770, \mu_1=1.0000\) at \(\kappa=0.75\)), and
+jump to \textbf{\(\mu_{3,2} = 1.32000 > 1\) (IR growth)} at
+\(\kappa = 0.80\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. Emergent Arnold Tongues in Pure
+\(\mathrm{Tri}(T)+\kappa\) and Nonlinear RG {[}Part IX Verified
+SWEEP-1--3{]}}{3. Emergent Arnold Tongues in Pure \textbackslash mathrm\{Tri\}(T)+\textbackslash kappa and Nonlinear RG {[}Part IX Verified SWEEP-1--3{]}}}\label{emergent-arnold-tongues-in-pure-mathrmtritkappa-and-nonlinear-rg-part-ix-verified-sweep-13}
+
+\subsubsection{3.1 Farey Devil's Staircase in the 10D Exact Closure
+(SWEEP-2,
+3)}\label{farey-devils-staircase-in-the-10d-exact-closure-sweep-2-3}
+
+A vectorized sweep of the zero-truncation 10D closure
+(\texttt{8\_gluon\_T3} and \texttt{SU(2)\_L}) across
+\(\kappa \in [0.6000, 0.9000]\) (\(\Delta\kappa=0.0005\), 601 points ×
+\(\tau=2{,}000\); \texttt{tri\_loop\_part9\_lock\_window\_sweep\_v0.py},
+2.77 s) uncovers rational \(m/n\) Arnold tongues {[}E3{]} with exact
+Farey mediants embedded in a 510/601-point quasi-periodic sea, without
+importing any external Kuramoto model {[}E4{]} (Table 2, Fig. 1(a)):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\kappa\) locking window
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Points (width)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Exact period \(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Farey structure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mean \(\|\mathrm{Tri}\|\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mean \(\langle C_2\rangle\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}0.6030,\ 0.6045{]}} & 4 & \textbf{\(p = 23\)} & \(1/23\) lock
+& \texttt{0.077165} & \texttt{0.1310} \\
+\texttt{{[}0.6220,\ 0.6250{]}} & 7 & \textbf{\(p = 24\)} & \(1/24\) lock
+(\(\kappa = 5/8\)) & \texttt{0.078067} & \texttt{0.0331} \\
+\texttt{{[}0.6315,\ 0.6320{]}} & 2 & \textbf{\(p = 49\)} & Farey mediant
+\(24 + 25\) & \texttt{0.078269} & \texttt{0.8364} \\
+\texttt{{[}0.6370,\ 0.6415{]}} & 10 & \textbf{\(p = 25\)} & \(1/25\)
+lock (64D target) & \texttt{0.078155} & \texttt{0.0028} \\
+\texttt{{[}0.6450,\ 0.6465{]}} & 2 & \textbf{\(p = 51\)} & Farey mediant
+\(25 + 26\) & \texttt{0.078585} & \texttt{0.1427} \\
+\texttt{{[}0.6490,\ 0.6555{]}} & 11 & \textbf{\(p = 26\)} & \(1/26\)
+(doubling \(p=52\)) & \texttt{0.078590} & \texttt{0.0037} \\
+\texttt{{[}0.6585,\ 0.7040{]}} & multiple &
+\textbf{\(27 \to 28 \to 29 \to 31\)} & Continuing staircase &
+\texttt{0.079–0.080} & --- \\
+\texttt{{[}0.7600,\ 0.7700{]}} & 5 & \textbf{\(p = 2\)} & Period-2 color
+transition & \textbf{\texttt{0.1199}} & \textbf{\texttt{1.9691}} \\
+\end{longtable}
+}
+
+\subsubsection{\texorpdfstring{3.2 Linear 1-Loop Boundary (\(B=1/2\))
+vs.~Nonlinear \(\mathrm{Tri}(f)\) Self-Feedback RG
+(SWEEP-1)}{3.2 Linear 1-Loop Boundary (B=1/2) vs.~Nonlinear \textbackslash mathrm\{Tri\}(f) Self-Feedback RG (SWEEP-1)}}\label{linear-1-loop-boundary-b12-vs.-nonlinear-mathrmtrif-self-feedback-rg-sweep-1}
+
+Running the two-action RG map
+\(x_i(\tau+1) = x_i(\tau) + \delta(1 - R|\lambda_i| - \kappa_{\mathrm{nl}}(2|\lambda_i|)^2/x_i(\tau))\)
+(\(x_i=\alpha_i^{-1}\), \(x_i(0)=40\), \(|\lambda|=(3/2, 1, 0)\)) for
+\(\tau = 5{,}000\) across 1,001 points (Fig. 1(b)): - \textbf{Linear
+1-loop (\(\kappa_{\mathrm{nl}}=0\))}: locks the inverse-coupling
+difference ratio rigidly to
+\(B = \frac{x_3-x_2}{x_2-x_1} = \mathbf{1/2}\) independent of \(R\),
+giving \(\alpha_{\mathrm{em}}/\alpha_s = 0.1162\) at
+\(\sin^2\theta_W=0.2312\) (matching the known non-SUSY SM 1-loop
+non-unification wall {[}E2{]}). - \textbf{Nonlinear \(\mathrm{Tri}(f)\)
+self-feedback}: at \(R = \kappa_{\mathrm{nl}} = 3/2\)
+(\(\tau=1{,}694\)), the trajectory reaches \textbf{\(B=0.7158\) (exp.
+\texttt{0.718}), \(\sin^2\theta_W=0.23123\),
+\(\alpha_{\mathrm{em}}/\alpha_s=0.06657\) (exp. \texttt{0.0663}),
+\(\alpha_3:\alpha_2:\alpha_1 = 6.93:1.99:1.00\) (exp.
+\texttt{6.95:1.99:1.00})} (\(\kappa_{\mathrm{nl}}\) remains an external
+parameter \textbf{{[}Hypothesis / Unverified{]}}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part IX Interim Verification (1): (a) Emergent Arnold tongues (Farey staircase p=23 \textbackslash to 24 \textbackslash to 49 \textbackslash to 25 \textbackslash to 51 \textbackslash to 26 \textbackslash to \textbackslash dots \textbackslash to 31 and period-2 transition at \textbackslash kappa\textbackslash in{[}0.760,0.770{]}) in the 10D exact closure; (b) \textbackslash mathrm\{Tri\}(f) anti-screening (3:2:0) vs.~matter screening RG trajectory contrasting linear 1-loop (B=1/2) with nonlinear self-feedback reaching M\_Z.}]{figs_en/fig_p9_arnold_tongues_and_trif_rg_en.png}
+\caption{Part IX Interim Verification (1): (a) Emergent Arnold tongues
+(Farey staircase
+\(p=23 \to 24 \to 49 \to 25 \to 51 \to 26 \to \dots \to 31\) and
+period-2 transition at \(\kappa\in[0.760,0.770]\)) in the 10D exact
+closure; (b) \(\mathrm{Tri}(f)\) anti-screening (\(3:2:0\)) vs.~matter
+screening RG trajectory contrasting linear 1-loop (\(B=1/2\)) with
+nonlinear self-feedback reaching \(M_Z\).}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Full 64D Sharp Resonance Window and Discrete Integer
+Ladder {[}Part IX Verified 64D-1--3, RG-2,
+3{]}}\label{full-64d-sharp-resonance-window-and-discrete-integer-ladder-part-ix-verified-64d-13-rg-2-3}
+
+Targeted long-horizon verification on the full 64D dense array
+(\texttt{SITE} lock, \(\tau=800\);
+\texttt{tri\_loop\_part9\_64d\_lock\_verify\_v0.py}, Table 3, Fig. 2(a))
+confirms both the sharp \texttt{p=25} resonance window and exact
+quantization onto the discrete integer ladder
+\(n = \alpha_3/\alpha_2 \in \{2, 3, 6\}\),
+\(\sin^2\theta_W = \frac{3n}{6n+2}\) derived in \texttt{{[}RG-3{]}}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Setup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\kappa\) (position)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Mean \(\|\mathrm{Tri}\|\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\langle C_2\rangle\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\sin^2\theta_W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\alpha_3:\alpha_2:\alpha_1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Ladder \(n\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}64D-1{]}} Deloc & \texttt{0.6340} (\(p=25\) left out) &
+\texttt{3.953e-02} & \texttt{1.1980} & \texttt{0.4169} &
+\texttt{1.40\ :\ 0.84\ :\ 1.00} & --- \\
+\textbf{\texttt{{[}64D-1{]}} Deloc} & \textbf{\texttt{0.6395} (\(p=25\)
+IN)} & \textbf{\texttt{8.240e-02} (2.08×)} & \textbf{\texttt{0.3771}} &
+\textbf{\texttt{0.4737} (\(9/19\))} &
+\textbf{\texttt{4.00\ :\ 0.67\ :\ 1.00}} & \textbf{\(n = 6\)} \\
+\texttt{{[}64D-1{]}} Deloc & \texttt{0.6440} (\(p=25\) right out) &
+\texttt{4.387e-02} & \texttt{0.6249} & \texttt{0.4500} (\(9/20\)) &
+\texttt{2.20\ :\ 0.73\ :\ 1.00} & \(n = 3\) \\
+\texttt{{[}64D-2{]}} Local & \texttt{0.6240} (\(p=24\) cand.) &
+\texttt{6.235e-02} & \textbf{\texttt{1.0000} (\(1\))} &
+\textbf{\texttt{0.4286} (\(3/7\))} &
+\textbf{\texttt{1.60\ :\ 0.80\ :\ 1.00}} & \textbf{\(n = 2\)} \\
+\texttt{{[}64D-2{]}} Local & \texttt{0.6395,\ 0.8000} &
+\texttt{7.63e-02} & \textbf{\texttt{0.6667} (\(2/3\))} &
+\textbf{\texttt{0.4500} (\(9/20\))} &
+\textbf{\texttt{2.20\ :\ 0.73\ :\ 1.00}} & \textbf{\(n = 3\)} \\
+\texttt{{[}64D-2{]}} Local & \texttt{0.7605} (\(p=2\) cand.) &
+\texttt{6.206e-02} & \textbf{\texttt{2.6667} (\(8/3\))} &
+\textbf{\texttt{0.4091} (\(9/22\))} & \texttt{1.30\ :\ 0.87\ :\ 1.00} &
+--- \\
+\end{longtable}
+}
+
+Crystallization flows (\texttt{{[}64D-3{]}}) similarly lock onto exact
+crystals \(\|\mathrm{Tri}\| = \frac{1}{16\sqrt{2}}\)
+(\texttt{0.0441942}) and \(\frac{1}{16}\) (\texttt{0.0625001}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part IX Interim Verification (2): (a) Sharp p=25 resonance window cross-section in full 64D (SITE lock, \textbackslash tau=800, 2.08× jump at \textbackslash kappa=0.6395); (b) Full 64D discrete integer ladder quantization (n=2,3,6) contrasted with the downward M\_Z boundary (0.2312).}]{figs_en/fig_p9_64d_resonance_and_ladder_en.png}
+\caption{Part IX Interim Verification (2): (a) Sharp
+\protect\texttt{p=25} resonance window cross-section in full 64D
+(\protect\texttt{SITE} lock, \(\tau=800\), 2.08× jump at
+\(\kappa=0.6395\)); (b) Full 64D discrete integer ladder quantization
+(\(n=2,3,6\)) contrasted with the downward \(M_Z\) boundary
+(\(0.2312\)).}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Honest Open Boundary, Double-Constraint Hypothesis, and
+Reproducibility}\label{honest-open-boundary-double-constraint-hypothesis-and-reproducibility}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Explicit falsification boundary}: While full 64D
+  \texttt{SITE}-locked states quantize cleanly onto \(n \in \{2,3,6\}\),
+  their single-index effective \(\sin^2\theta_W = \frac{3n}{6n+2}\) runs
+  upward above \(3/8\) rather than downward to \(0.2312\), and the 10D
+  Farey staircase presents many candidate \(m/n\) windows without unique
+  selection.
+\item
+  \textbf{Double-constraint hypothesis (Part X+)}: Achieving unique
+  window selection (including downward \(\sin^2\theta_W\) running and
+  ultimately \(\alpha \approx 1/137.036\)) requires
+  \textbf{double-constraint intersection} between the gauge-sector
+  locking windows established here and a second coupled locking
+  sector---specifically (i) 3-generation
+  \(J_3(\mathbb{O})\otimes O_8^{\mathrm{ext}}\) coupling (CKM/PMNS
+  mixing and CP phase) and (ii) unified \(E_8\) (248D)
+  structure-constant dynamics combining gauge \(\mathrm{Tri}(f)\) and
+  matter sectors \textbf{{[}Hypothesis / Unverified{]}}.
+\item
+  \textbf{Reproducibility (no random numbers,
+  \texttt{/usr/bin/python3})}:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \texttt{tri\_loop\_part9\_rg\_running\_v0.py}
+    (\texttt{{[}RG-0{]}}--\texttt{{[}RG-3{]}}, log:
+    \texttt{results/tri\_loop\_part9\_rg\_running\_v0.txt})
+  \item
+    \texttt{tri\_loop\_part9\_lock\_window\_sweep\_v0.py}
+    (\texttt{{[}SWEEP-1{]}}--\texttt{{[}SWEEP-3{]}}, log:
+    \texttt{results/tri\_loop\_part9\_lock\_window\_sweep\_v0.txt})
+  \item
+    \texttt{tri\_loop\_part9\_64d\_lock\_verify\_v0.py}
+    (\texttt{{[}64D-1{]}}--\texttt{{[}64D-3{]}}, log:
+    \texttt{results/tri\_loop\_part9\_64d\_lock\_verify\_v0.txt})
+  \item
+    \texttt{plot\_part9\_figures\_v0.py} (4 ja/en figures:
+    \texttt{results/fig\_p9\_*\_\{ja,en\}.png})
+  \end{enumerate}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{References}\label{references}
+
+\subsubsection{A. Self-Citations}\label{a.-self-citations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P1{]}} N. Kihara, \emph{Spontaneous Emergence of Quantum,
+  Gauge, Gravitational, and Fermionic Structures from the 3D
+  Triangle-Loop Product (Integrated Paper Part I)}, Zenodo (2026-11-28),
+  Concept DOI: \texttt{10.5281/zenodo.24622200}.
+\item
+  \textbf{{[}P2{]}} N. Kihara, \emph{Unified Connection Hypothesis for
+  Gravity, Electromagnetism, QCD, and Dirac Sectors in the 3D
+  Triangle-Loop Product (Part II)}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622565}.
+\item
+  \textbf{{[}P3{]}} N. Kihara, \emph{Spacetime and Internal-Space
+  Readout Connection Hypothesis in the 3D Triangle-Loop Product (Part
+  III)}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24625962}.
+\item
+  \textbf{{[}P4{]}} N. Kihara, \emph{Electroweak Symmetry Breaking and
+  Maximal Parity Violation in the 3D Triangle-Loop Product (Part IV)},
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24626592}.
+\item
+  \textbf{{[}P5{]}} N. Kihara, \emph{Multi-Shell Large-Lattice Gravity,
+  Causal Propagation, and Spin-2 Unlocking of \(g_{00}(d)\) in the 3D
+  Triangle-Loop Product (Part V)}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24627519}.
+\item
+  \textbf{{[}P6{]}} N. Kihara, \emph{Two-Particle Dynamical Scattering,
+  Gauge-Mediated Separation, and Dynamical CHSH Bell-Inequality
+  Violation in the 3D Triangle-Loop Product (Part VI)}, Zenodo
+  (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24628297}.
+\item
+  \textbf{{[}P7{]}} N. Kihara, \emph{Exceptional Jordan Algebra
+  \(J_3(\mathbb{O})\) Crystal, Three-Generation Triality, and Bare Gauge
+  Unification in the 3D Triangle-Loop Product (Part VII)}, Zenodo
+  (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24628776}.
+\item
+  \textbf{{[}P8{]}} N. Kihara, \emph{Pure \(SU(3)_C\) Multi-Shell Color
+  Confinement, Two-Action Coupling \(\kappa\) Phase Diagram, and
+  Local-Fiber-Lock \(q\bar{q}\) Attraction--Repulsion Reversal in the 3D
+  Triangle-Loop Product (Part VIII)}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/zenodo.24638935}.
+\end{itemize}
+
+\subsubsection{B. External Primary
+Literature}\label{b.-external-primary-literature}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} D. J. Gross and F. Wilczek, \emph{Ultraviolet
+  Behavior of Non-Abelian Gauge Theories}, Phys. Rev.~Lett. \textbf{30},
+  1343--1346 (1973); H. D. Politzer, \emph{Reliable Perturbative Results
+  for Strong Interactions?}, Phys. Rev.~Lett. \textbf{30}, 1346--1349
+  (1973).
+\item
+  \textbf{{[}E2{]}} H. Georgi, H. R. Quinn, and S. Weinberg,
+  \emph{Hierarchy of Interactions in Unified Gauge Theories}, Phys.
+  Rev.~Lett. \textbf{33}, 451--454 (1974).
+\item
+  \textbf{{[}E3{]}} V. I. Arnold, \emph{Small Denominators I: Mapping
+  the Circle onto Itself}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25},
+  21--86 (1961).
+\item
+  \textbf{{[}E4{]}} Y. Kuramoto, \emph{Chemical Oscillations, Waves, and
+  Turbulence}, Springer-Verlag (1984).
+\end{itemize}
+
+\end{document}
