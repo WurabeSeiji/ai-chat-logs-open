@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 179**
+**Papers: 180**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -633,6 +633,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    三次元正方配列の三角形ループ積における J_3(O) 3 世代連成からの自発的 CP 破れ、PMNS/CKM 2 相分離、第 2 結合定数 κ_2 の概略値、および第 3 ロック機構の必要性（Part X）  
    DOI [10.5281/zenodo.24640132](https://doi.org/10.5281/zenodo.24640132) · Concept [10.5281/zenodo.24640131](https://doi.org/10.5281/zenodo.24640131) · 2026-11-29 · v1.0 · [PDF en](https://zenodo.org/records/24640132/files/triangle_loop_j3o_cp_kappa2_part10_en.pdf) [PDF ja](https://zenodo.org/records/24640132/files/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8BJ3O%E4%B8%89%E4%B8%96%E4%BB%A3CP%E7%A0%B4%E3%82%8C%E3%81%A8%E7%AC%AC2%E7%B5%90%E5%90%88%E5%AE%9A%E6%95%B0_Part10.pdf)  
    folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_part10_j3o_cp_kappa2_v1.md)
+64. **248D E_8 Tri(f) Exact Crystal Theorem, Selective Spontaneous Symmetry Breaking via Universal Eigenvalue 7/5, Parameter-Free SECTOR-LOCK Triple-Constraint Intersection, and G_2 x F_4 Lepton-Window Audit (Part XI)**  
+   三次元正方配列の三角形ループ積における 248 次元 E_8 の Tri(f) 厳密結晶定理、普遍固有値 7/5 による選択的自発対称性破れ、無パラメータ SECTOR-LOCK 三重拘束交差窓、および G_2 × F_4 レプトン窓監査（Part XI）  
+   DOI [10.5281/zenodo.24640679](https://doi.org/10.5281/zenodo.24640679) · Concept [10.5281/zenodo.24640678](https://doi.org/10.5281/zenodo.24640678) · 2026-11-29 · v1.0 · [PDF en](https://zenodo.org/records/24640679/files/triangle_loop_e8_crystal_triple_lock_part11_en.pdf) [PDF ja](https://zenodo.org/records/24640679/files/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8BE8%E5%8E%B3%E5%AF%86%E7%B5%90%E6%99%B6%E5%AE%9A%E7%90%86%E3%81%A8%E4%B8%89%E9%87%8D%E6%8B%98%E6%9D%9F%E3%83%AD%E3%83%83%E3%82%AF%E7%AA%93_Part11.pdf)  
+   folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_part11_e8_triple_lock_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 
