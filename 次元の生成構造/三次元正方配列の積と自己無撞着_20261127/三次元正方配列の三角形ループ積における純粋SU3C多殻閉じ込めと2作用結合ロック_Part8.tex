@@ -1,0 +1,748 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積における純粋 SU(3)\_C 多殻カラー閉じ込めと 2 作用結合 \textbackslash kappa・局所ファイバーロック（Part VIII）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+VIII）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― 単一斉次作用（\(\kappa=1\)）の反証境界の特定、2 作用結合定数
+\(\kappa\) の厳密有理相図（\(1-\frac{4}{5}\kappa\) vs
+\(1-\frac{8}{5}\kappa\)、\(\kappa_{c,2}=5/6\)）、およびサイト別ファイバーロックによる
+\(q\bar{q}\) 引力／斥力符号反転の創発 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年11月29日　Version DOI 10.5281/zenodo.24638936}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年11月29日\\
+\textbf{Version DOI：} 10.5281/zenodo.24638936\\
+\textbf{Concept DOI：} 10.5281/zenodo.24638935\\
+\textbf{位置づけ：} 三角形ループ積シリーズ第 1 期 Part I--VII（Concept
+DOIs: \texttt{24622200}, \texttt{24622565}, \texttt{24625962},
+\texttt{24626592}, \texttt{24627519}, \texttt{24628297},
+\texttt{24628776}）に続く第 2 期の第 1 論文（\textbf{Part
+VIII}）。ヒッグス凝縮を導入しない純粋 \(G_2 \supset SU(3)_C\)
+不変多殻真空
+\(O_8^{\otimes K} \otimes O_8^{\mathrm{int}}\)（\(K=1,2,3\)、最大
+\(N=4{,}096\)）において、カラー 1 重項・3 重項・8
+重項の多殻ダイナミクスを打ち切りゼロの厳密閉包で検証する。本論文は、(1)
+純粋単一作用
+\(\mathrm{Tri}(T)\)（\(\kappa=1\)）での厳密有理ヤコビアン選別と \(K=3\)
+指数コア捕捉（\(\sim 10^{-3d}\)）に加え、\textbf{静的線形閉じ込め
+\(V(r)=\sigma r\)
+と単純カシミール線形則が成立しない明確な反証境界}を初めて特定し、(2)
+その原因が「単一斉次作用におけるロック機構の欠如」であることを診断した上で、(3)
+\textbf{2 作用結合定数 \(\kappa\)（1
+本の無次元比）とサイト別局所ファイバー正規化}を導入すると、厳密有理相図・グルーオン単独不安定窓・多殻カラーフラックス展開・および
+\textbf{\(q\bar{q}\) 対の 1 重項引力（2.79 倍）vs 8 重項斥力（2.43
+倍）の符号反転}が一挙に創発することを、決定論的検証コード（乱数なし）で実証する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+第 1 期（Part I--VII）では、単一の無パラメータ・3 次斉次写像
+\(\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}\)
+と大域正規化のみから、ゲージ群
+\(SU(3)_C \times SU(2)_L \times U(1)_Y\)・パリティ最大破れ・多殻重力・CHSH
+破れ・例外ジョルダン代数 \(J_3(\mathbb{O})\) の 3 世代構造を導出した。本
+Part VIII では第 2 期の第 1 課題として、\textbf{ヒッグスなしの純粋
+\(SU(3)_C\) 多殻ダイナミクスとカラー閉じ込め}を機械精度で検証し、以下の
+4 点を確立した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{純粋 \(SU(3)_C\) 不変真空と打ち切りゼロ閉包
+  {[}QCD-0{]}}：純粋八元数真空 \(O_8^{\mathrm{int}}\) は
+  \(G_2 \supset SU(3)_C\)
+  厳密不変（\(\max\|SU(3)_C(O_8)\| = 1.348 \times 10^{-16}\)）であり、カラー
+  1 重項（\texttt{1\_lep}: 5D、\texttt{1\_meson}: 7D）・カラー 3
+  重項（\texttt{3\_quark}: 22D）・カラー 8 重項（\texttt{8\_gluon\_T3}:
+  10D、\texttt{8\_sym\_T3}/\texttt{T8}: 13D）がいずれも二次カシミール
+  \(C_2 \in \{0, 4/3, 3\}\) の厳密固有状態（誤差
+  \(\le 7.6 \times 10^{-16}\)）かつ打ち切りゼロ閉包を形成する（\(K=1\)
+  密配列対照誤差 \(10^{-16}\) 台）。
+\item
+  \textbf{単一作用（\(\kappa=1\)）の到達点と明確な反証境界
+  {[}QCD-1〜QCD-4{]}}：純粋 \(O_8\)（\(K=0\)）の 2
+  ステップ線形化ヤコビアン \(L_2\) では、カラー 1 重項と対称 8
+  重項が安定（\(\sqrt{\|L_2\|} < 1\)：\(\langle P, L_2(P)\rangle = 19/27, 7/9\)）である一方、\textbf{孤立クォーク（\texttt{3\_quark}:
+  \(5/6\),
+  \(\sqrt{\|L_2\|}=1.089\)）と反対称グルーオン（\texttt{8\_gluon\_T3}:
+  \(5/9\),
+  \(\sqrt{\|L_2\|}=1.067\)）のみが線形不安定}となる。\(K=3\)（\(N=4{,}096\)）の非線形相では
+  \texttt{8\_gluon\_T3} の局所カシミール密度が
+  \(\langle C_2\rangle(d) = [2.891,\; 1.96\times 10^{-4},\; 2.56\times 10^{-7},\; 1.85\times 10^{-10}] \sim 10^{-3d}\)
+  と指数的にコア捕捉される。一方、純粋真空
+  \(O_8^{\otimes K}\otimes O_8^{\mathrm{int}}\)
+  自体が線形不安定（\(\lambda_R > 1\)）かつ大域正規化が遠方殻振幅をゼロへ潰すため、\textbf{静的線形閉じ込めポテンシャル
+  \(V(r)=\sigma r\) および単純カシミール線形則
+  \(C_2(\mathbf{8})/C_2(\mathbf{3})=9/4\) は単一作用 \(\kappa=1\)
+  では成立しない}という反証境界が確定した。
+\item
+  \textbf{2 作用結合定数 \(\kappa\)
+  の厳密有理相図とグルーオン単独不安定窓 {[}LOCK-0{]}}：自己保持（作用
+  1：\(T\)）と三角形ループ積（作用 2：\(\widehat{\mathrm{Tri}}(T)\)）を
+  1 本の無次元結合定数 \(\kappa\) で結ぶ最小写像
+  \(T(\tau+1) = \mathrm{Norm}((1-\kappa)T + \kappa\widehat{\mathrm{Tri}}(T))\)
+  を導入すると、\(\kappa < 5/6\) で純粋 \(O_8\) は誤差
+  \texttt{0.000e+00} の静止不動点 \(O_8^*(\kappa)\)
+  にロックする。その減衰率は調整なしで厳密線形則に従い、\(\kappa \le 5/8\)
+  で \textbf{\texttt{1\_lep}/\texttt{1\_meson}/\texttt{8\_sym} は
+  \(\mu = 1 - \frac{4}{5}\kappa\)、\texttt{8\_gluon\_T3} は
+  \(\mu = 1 - \frac{8}{5}\kappa\)（厳密 \(2:1\)
+  のギャップ比）}、\(5/8 \le \kappa < 5/6\) で
+  \(\mu = \frac{12}{5}\kappa - 1\) となる。さらに
+  \(\kappa \in [0.763,\; 5/6)\) には、\textbf{カラー 1 重項が安定のまま
+  \texttt{8\_gluon\_T3}
+  のみが単独不安定化（\(\mu \approx 1.32 > 1\)）する臨界窓}が出現する。
+\item
+  \textbf{サイト別局所ファイバーロックによる \(q\bar{q}\)
+  引力／斥力反転と多殻フラックス展開
+  {[}LOCK-1〜LOCK-3{]}}：大域正規化を外側サイトごとの局所ファイバーノルム固定（\texttt{SITE}
+  ロック）へ置き換え \(\kappa=0.20\) で空間分離 \(q\bar{q}\)
+  対（\(d=0 \leftrightarrow d=1\)）を計測すると、\textbf{カラー 1 重項は
+  \(d=0 \to 1\) で 2.79 倍低下（引力・束縛）}、\textbf{カラー 8 重項は
+  \(d=0 \to 1\) で 2.43
+  倍上昇（斥力・反発）}へと符号が厳密に反転した。また
+  \(K=2\)（\(N=512\)）の \(\kappa=0.50\) では、\texttt{8\_gluon\_T3} の
+  1 点崩壊が止まり、カラーカシミール密度が全殻 \(d=0,1,2\) にわたり
+  \([0.734,\; 0.510,\; 0.511]\) として空間展開した。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{1. 導入：純粋 \(SU(3)_C\)
+多殻検証の動機と「反証境界」の位置づけ}{1. 導入：純粋 SU(3)\_C 多殻検証の動機と「反証境界」の位置づけ}}\label{ux5c0eux5165ux7d14ux7c8b-su3_c-ux591aux6bbbux691cux8a3cux306eux52d5ux6a5fux3068ux53cdux8a3cux5883ux754cux306eux4f4dux7f6eux3065ux3051}
+
+Part I--VII {[}P1--P7{]} において、単一の 3 次斉次写像
+\(\mathrm{Tri}(T)\)
+は、外部時空と内部空間の対称骨格（\(G_2 \supset SU(3)_C \times SU(2)_L \times U(1)_Y\)、パリティ最大破れ、3
+世代 \(J_3(\mathbb{O})\)、素の統一比 \(1:1:1\) および
+\(3/8\)）を一切の調整パラメータなしに選別した。一方、Part VII {[}P7{]}
+で小出比 \(Q\)
+が初期値依存で普遍ロックしなかったように、\textbf{「対称骨格を超えて、有限の結合比や閉じ込めスケールを動的にロックする機構が純粋
+\(\mathrm{Tri}(T)\) 単体に含まれるか」}は未検証のまま残されていた。
+
+本 Part VIII は、ヒッグス凝縮を一切入れない純粋 \(SU(3)_C\) 多殻系
+\(O_8^{\otimes K} \otimes O_8^{\mathrm{int}}\)
+を最初の厳密検証場とし、\textbf{【既知】・【Part I--VII 確立】・【Part
+VIII 検証】・【仮説・未検証】}の 4
+区分を厳守して、単一作用の反証境界と最小ロック機構の双方を定量化する。なお、反復ステップ記号はシリーズ一貫して
+\(\tau\) を用いる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. 純粋 \(SU(3)_C\)
+不変真空と厳密カシミール固有閉包【Part VIII 検証
+QCD-0】}{2. 純粋 SU(3)\_C 不変真空と厳密カシミール固有閉包【Part VIII 検証 QCD-0】}}\label{ux7d14ux7c8b-su3_c-ux4e0dux5909ux771fux7a7aux3068ux53b3ux5bc6ux30abux30b7ux30dfux30fcux30ebux56faux6709ux9589ux5305part-viii-ux691cux8a3c-qcd-0}
+
+八元数乗積表 \(O_8\)（規格化 \(O_{8n} = O_8 / \|O_8\|_F\)）の導分代数
+\(\mathfrak{g}_2\)（14D）から、虚数軸 \(e_7\) を固定する部分代数
+\(SU(3)_C = \mathrm{Stab}_{G_2}(e_7)\)（8D、正規化
+\(\mathrm{Tr}(T_a^T T_a) = 1\)）を SVD で抽出した。\(e_7\) の左積
+\(J_7\) は 6 次元カラー空間 \(\{e_1,\dots,e_6\}\) を 3 組の複素カラー対
+\texttt{{[}(1,6,-1),\ (2,5,+1),\ (3,4,+1){]}} に分解し、純粋真空
+\(O_{8n}\) は以下を満たす：
+\[\max_{G \in \mathfrak{g}_2} \|G(O_{8n})\|_F = 2.482 \times 10^{-16}, \qquad \max_{T \in \mathfrak{su}(3)_C} \|T(O_{8n})\|_F = 1.348 \times 10^{-16}.\]
+
+\(O_{8n}\) 上の 3 階プローブテンソル \(P\) に対し、二次カシミール演算子
+\(C_2 = -\sum_{a=1}^8 \mathcal{D}_{T_a}^2\) の厳密固有状態 7
+種を構成し、Part V {[}P5{]} の厳密閉包エンジン
+\texttt{build\_closure({[}O8n,\ P{]})} と
+\(K=1\)（\(64^3\)）密配列との対照テスト（\(\varepsilon=0.10, \tau=20\)）を実行した結果を表
+1 に示す（\texttt{tri\_loop\_part8\_su3\_confinement\_v0.py}）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+表現名
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+構造（\(b\) 固定・カラー対基底）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2\) 固有値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+固有誤差
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+内側閉包次元
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=1\) 密配列対照誤差
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{1\_lep} & レプトン型 1 重項 \(\delta_{000}\) & \texttt{0.000000}
+& \texttt{0.00e+00} & \textbf{5D} & \texttt{6.661e-16} \\
+\texttt{1\_meson} & メソン型 1 重項 \(\frac{1}{\sqrt{6}}(P_1+P_2+P_3)\)
+at \(b=0\) & \texttt{0.000000} & \texttt{6.21e-17} & \textbf{7D} &
+\texttt{2.498e-16} \\
+\texttt{8\_gluon\_T3} & 反対称グルーオン \(\frac{1}{2}(J_1-J_2)\) at
+\(b=0\) & \texttt{3.000000} & \texttt{5.04e-16} & \textbf{10D} &
+\texttt{1.527e-16} \\
+\texttt{8\_sym\_T3} & 対称 8 重項 \(\frac{1}{2}(P_1-P_2)\) at \(b=0\) &
+\texttt{3.000000} & \texttt{6.53e-16} & \textbf{13D} &
+\texttt{1.110e-16} \\
+\texttt{8\_sym\_T8} & 対称 8 重項 \(\frac{1}{\sqrt{12}}(P_1+P_2-2P_3)\)
+at \(b=0\) & \texttt{3.000000} & \texttt{7.01e-16} & \textbf{13D} &
+\texttt{8.327e-16} \\
+\texttt{8\_gluon\_T8\_7} & 反対称 8 重項
+\(\frac{1}{\sqrt{12}}(J_1+J_2-2J_3)\) at \(b=7\) & \texttt{3.000000} &
+\texttt{7.60e-16} & \textbf{13D} & \texttt{1.110e-16} \\
+\texttt{3\_quark} & 孤立クォーク 3 重項 \(\delta_{100}\) &
+\texttt{1.333333} (\(4/3\)) & \texttt{9.57e-17} & \textbf{22D} &
+\texttt{1.253e-12} \\
+\end{longtable}
+}
+
+外側 1 殻閉包 \(\{O_{8n}, \delta_{000}\}\) は厳密 \textbf{5D}
+であるため、これらの有限閉包のテンソル積により
+\(K=3\)（\(N = 8^4 = 4{,}096\)、密配列では \(6.87 \times 10^{10}\)
+成分）まで打ち切り誤差ゼロの厳密計算が可能となる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3.
+単一作用（\(\kappa=1\)）の到達点と明確な反証境界【Part VIII 検証
+QCD-1〜4】}{3. 単一作用（\textbackslash kappa=1）の到達点と明確な反証境界【Part VIII 検証 QCD-1〜4】}}\label{ux5358ux4e00ux4f5cux7528kappa1ux306eux5230ux9054ux70b9ux3068ux660eux78baux306aux53cdux8a3cux5883ux754cpart-viii-ux691cux8a3c-qcd-14}
+
+\subsubsection{3.1
+厳密有理ヤコビアンスペクトルと孤立カラー選択不安定性（QCD-1,
+QCD-4）}\label{ux53b3ux5bc6ux6709ux7406ux30e4ux30b3ux30d3ux30a2ux30f3ux30b9ux30daux30afux30c8ux30ebux3068ux5b64ux7acbux30abux30e9ux30fcux9078ux629eux4e0dux5b89ux5b9aux6027qcd-1-qcd-4}
+
+純粋 \(O_{8n}\) は \(\mathrm{Tri}(T)\) の下で周期 2 の厳密 \(G_2\)
+不変結晶（\(\|\mathrm{Tri}(O_{8n})\| = 3/32 = 0.09375\)）をなす。2
+ステップ線形化ヤコビアン \(L_2\) のスペクトル（図 1(b)）および多殻
+\(K=1,2,3\) での漸近成長率 \(\lambda_R\)・1 ステップ生存比 \(d_1/d_0\)
+を表 2 にまとめる。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1026}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+表現名
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\langle P, L_2(P)\rangle\)（厳密有理数）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=0\) 安定性 \(\sqrt{\|L_2\|}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=1\) \(d_1/d_0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=1\) \(\lambda_R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=2\) \(\lambda_R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(K=3\) \(\lambda_R\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{1\_meson} & \(0\) & \texttt{0.295019} &
+\textbf{\texttt{0.6823\ \textless{}\ 1}（安定）} & \texttt{0.5057} &
+\texttt{1.2203} & \texttt{1.2200} & \texttt{1.1453} \\
+\texttt{1\_lep} & \(0\) & \textbf{\texttt{19/27}} (\texttt{0.703704}) &
+\textbf{\texttt{0.9050\ \textless{}\ 1}（安定）} & \texttt{0.3882} &
+\texttt{1.2208} & \texttt{1.2194} & \texttt{1.1353} \\
+\texttt{8\_sym\_T3\ /\ T8} & \(3\) & \textbf{\texttt{7/9}}
+(\texttt{0.777778}) & \textbf{\texttt{0.9316\ \textless{}\ 1}（安定）} &
+\texttt{0.3600} & \texttt{1.2209} & \texttt{1.2186} & --- \\
+\textbf{\texttt{8\_gluon\_T3}} & \(3\) & \textbf{\texttt{5/9}}
+(\texttt{0.555556}) &
+\textbf{\texttt{1.0670\ \textgreater{}\ 1}（不安定）} & \texttt{0.3514}
+& \textbf{\texttt{1.6657}} & \textbf{\texttt{1.6619}} &
+\textbf{\texttt{1.4463}} \\
+\textbf{\texttt{3\_quark}} & \(4/3\) & \textbf{\texttt{5/6}}
+(\texttt{0.833333}) &
+\textbf{\texttt{1.0892\ \textgreater{}\ 1}（最大不安定）} &
+\texttt{0.3909} & \textbf{\texttt{1.6606}} & --- & --- \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{確立されたカラー選別則}：\(K=0\) において、カラー 1
+  重項（\texttt{1\_meson}, \texttt{1\_lep}）および対称 8
+  重項は減衰安定であるのに対し、\textbf{孤立クォーク（\texttt{3\_quark}）と反対称グルーオン（\texttt{8\_gluon\_T3}）のみが
+  \(\sqrt{\|L_2\|} > 1\) で線形不安定}になる。多殻 \(K=1,2,3\) でもこの
+  2 表現だけが \(\lambda_R \approx 1.66\)（\(K=3\) で
+  \(1.45\)）の激しい真空再編不安定性を駆動する。
+\item
+  \textbf{非線形アトラクタの有理分離}：\(K=1, 3\) の非線形収束値
+  \(\|\mathrm{Tri}\|\)
+  も表現ごとに厳密有理数へ分離する（\texttt{1\_meson}
+  \(= 1/6 \approx 0.1665\)、\texttt{8\_gluon\_T3}
+  \(= 1/4 = 0.2500\)、\texttt{8\_sym\_T3} \(= 1/2 = 0.4997\)）。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{3.2 \(K=3\) 指数コア捕捉と 2 サイト
+\(q\bar{q}\) 分裂（QCD-2,
+QCD-3）}{3.2 K=3 指数コア捕捉と 2 サイト q\textbackslash bar\{q\} 分裂（QCD-2, QCD-3）}}\label{k3-ux6307ux6570ux30b3ux30a2ux6355ux6349ux3068-2-ux30b5ux30a4ux30c8-qbarq-ux5206ux88c2qcd-2-qcd-3}
+
+\begin{itemize}
+\tightlist
+\item
+  \(K=3\)（\(N=4{,}096\),
+  \(\varepsilon=0.05, \tau=10\)）において、\texttt{8\_gluon\_T3}
+  の局所カシミール密度 \(\langle C_2\rangle(d)\) は殻深さ \(d=0,1,2,3\)
+  に対し
+  \textbf{\texttt{{[}2.891,\ 1.962e-4,\ 2.561e-7,\ 1.847e-10{]}}}（\(\sim 10^{-3d}\)）と
+  1 殻あたり 3 桁ずつ急減し、カラー荷が中心 \(d=0\) に指数捕捉される（図
+  2(a) 赤線）。
+\item
+  \(K=1\)（64D 密配列）の \(q\bar{q}\) 対では、\(d=0 \to d=1\) で 1
+  重項の \(\|\mathrm{Tri}\|(\tau=30)\) は
+  \texttt{0.1666\ \$\textbackslash{}to\$\ 0.0849}（2.0
+  倍減）であるのに対し、8 重項は
+  \texttt{0.4997\ \$\textbackslash{}to\$\ 0.0221}（\textbf{22.6
+  倍急落}）し、2
+  サイト局在対でも同色対（\texttt{0.01289}）と異色対（\texttt{0.38320}）で
+  30 倍の結合差が生じる。
+\end{itemize}
+
+\subsubsection{3.3 正直な反証境界（標準 QCD
+との決定的差異）}\label{ux6b63ux76f4ux306aux53cdux8a3cux5883ux754cux6a19ux6e96-qcd-ux3068ux306eux6c7aux5b9aux7684ux5deeux7570}
+
+以上の検証により、単一斉次作用
+\(\mathrm{Tri}(T)\)（\(\kappa=1\)）には\textbf{2
+つの明確な反証境界}が存在することが確定した： 1.
+\textbf{静的線形閉じ込めポテンシャル \(V(r) = \sigma r\)
+は出ない}：純粋真空 \(O_8^{\otimes K} \otimes O_8^{\mathrm{int}}\)
+自体が Part I の自発結晶化（\(O_8 \otimes M_8\)
+遷移）に対して不安定（\(\lambda_R > 1\)）であり、大域正規化
+\(T/\|T\|_F\) が遠方殻振幅を \(10^{-3d}\) へ潰すため、有限距離 \(d\)
+にわたりフラックスチューブを維持して線形弦張力 \(\sigma d\)
+を生む相が存在しない。 2. \textbf{単純カシミール線形則
+\(C_2(\mathbf{8})/C_2(\mathbf{3}) = 9/4 = 2.25\) には従わない}：同じ
+\(C_2 = 3\) でも対称 8 重項（\(7/9\) 安定）と反対称グルーオン（\(5/9\)
+不安定）が逆の安定性を示し、\(\mathrm{Tri}(T)\) の 3
+重積が交換子側（反対称）のみを選択的に不安定化する構造を持つ。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4. 2 作用結合定数 \(\kappa\)
+による厳密有理相図とグルーオン単独不安定窓【Part VIII 検証
+LOCK-0】}{4. 2 作用結合定数 \textbackslash kappa による厳密有理相図とグルーオン単独不安定窓【Part VIII 検証 LOCK-0】}}\label{ux4f5cux7528ux7d50ux5408ux5b9aux6570-kappa-ux306bux3088ux308bux53b3ux5bc6ux6709ux7406ux76f8ux56f3ux3068ux30b0ux30ebux30fcux30aaux30f3ux5358ux72ecux4e0dux5b89ux5b9aux7a93part-viii-ux691cux8a3c-lock-0}
+
+単一斉次作用（\(\kappa=1\)）の限界は、\textbf{「競合する第 2
+の作用がないため、有限のロック点や振幅の逃げ止めを持たない」}ことに帰着する。そこで外部理論を持ち込まず、系自身の
+2 つの作用------\textbf{作用 1（線形自己保持 \(T\)）}と\textbf{作用 2（3
+次三角形ループ積
+\(\widehat{\mathrm{Tri}}(T) = \mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|_F\)）}------を
+1 本の無次元結合定数 \(\kappa \in (0, 1]\) で結ぶ最小写像を導入した：
+\[T(\tau + 1) = \mathrm{Norm}\!\Big((1 - \kappa)\, T(\tau) \;+\; \kappa\, \widehat{\mathrm{Tri}}(T(\tau))\Big).\]
+
+純粋 \(O_8\)（\(K=0\)）上で \(\kappa \in [0.02, 1.00]\) を 0.02
+刻み＋二分探索で精密掃引した結果（\texttt{tri\_loop\_part8\_kappa\_lock\_test\_v0.py},
+\texttt{tri\_loop\_part8\_kappa\_phase\_sweep\_v0.py}、図
+1(a)）は、調整パラメータなしの\textbf{厳密有理数則}を露呈した：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{静止不動点相（\(0 < \kappa < \kappa_{c,1}\)）}：純粋 \(O_8\)
+  の周期 2 振動が完全に止まり、誤差 \texttt{0.000e+00} の真の静止不動点
+  \(O_8^*(\kappa)\)
+  にロックする（\(\max\|SU(3)_C(O_8^*)\| = 1.481 \times 10^{-16}\)）。この領域の漸近減衰率
+  \(\mu(R; \kappa)\) は厳密な線形公式に従う：
+  \[\mu_{\text{1\_lep, 1\_meson, 8\_sym}}(\kappa) = \begin{cases} 1 - \dfrac{4}{5}\kappa & \left(0 < \kappa \le \dfrac{5}{8}\right), \\[6pt] \dfrac{12}{5}\kappa - 1 & \left(\dfrac{5}{8} \le \kappa < \dfrac{5}{6}\right), \end{cases} \qquad \mu_{\text{8\_gluon\_T3}}(\kappa) = 1 - \dfrac{8}{5}\kappa \quad (\kappa \le 0.30).\]
+
+  \begin{itemize}
+  \tightlist
+  \item
+    低結合域で\textbf{グルーオンの減衰ギャップはメソン・レプトンの厳密
+    \(2:1\)} となる。
+  \item
+    折返し点は厳密
+    \(\kappa = 5/8 = 0.625\)（\(\mu_{\min} = 1/2\)）、真空の周期 2
+    分岐点は
+    \(\frac{12}{5}\kappa_{c,2} - 1 = 1 \iff \mathbf{\kappa_{c,2} = 5/6 = 0.8333\dots}\)（400
+    ステップ有限時間掃引値 \texttt{0.828347}）である。
+  \item
+    一方、孤立クォーク \texttt{3\_quark} は静止不動点相全域で
+    \textbf{\(\mu = 1.00000\)（厳密マージナル／臨界境界）} に張り付く。
+  \end{itemize}
+\item
+  \textbf{グルーオン単独不安定化窓（\(\kappa_{c,1} \approx 0.763 < \kappa < 5/6\)）}：\texttt{1\_lep},
+  \texttt{1\_meson}, \texttt{8\_sym\_T3}
+  はすべて安定（\(\mu = \frac{12}{5}\kappa - 1 < 1\)）、\texttt{3\_quark}
+  は臨界（\(1.000\)）のまま、\textbf{\texttt{8\_gluon\_T3}
+  だけが単独で不安定枝（\(\mu \approx 1.320 > 1\)）へ跳躍する臨界窓}が出現する。
+\item
+  \textbf{強結合・周期 2 転移相（\(\kappa > 5/6\)）}：真空が周期 2
+  結晶へ分岐し、\texttt{3\_quark} と \texttt{8\_gluon\_T3}
+  の双方が不安定成長する。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part VIII 検証 (1)：(a) 純粋 O\_8 (K=0) における 2 作用結合定数 \textbackslash kappa の厳密相図（1-\textbackslash frac\{4\}\{5\}\textbackslash kappa vs 1-\textbackslash frac\{8\}\{5\}\textbackslash kappa、グルーオン単独不安定窓 \textbackslash kappa \textbackslash in {[}0.763, 5/6)、周期 2 分岐 \textbackslash kappa\_\{c,2\}=5/6）、(b) 純粋 \textbackslash mathrm\{Tri\}(T) (\textbackslash kappa=1) の厳密有理ヤコビアンスペクトルと孤立カラー選択不安定性。}]{figs_ja/fig_p8_kappa_phase_and_rational_gaps_ja.png}
+\caption{Part VIII 検証 (1)：(a) 純粋 \(O_8\) (\(K=0\)) における 2
+作用結合定数 \(\kappa\) の厳密相図（\(1-\frac{4}{5}\kappa\) vs
+\(1-\frac{8}{5}\kappa\)、グルーオン単独不安定窓
+\(\kappa \in [0.763, 5/6)\)、周期 2 分岐 \(\kappa_{c,2}=5/6\)）、(b)
+純粋 \(\mathrm{Tri}(T)\) (\(\kappa=1\))
+の厳密有理ヤコビアンスペクトルと孤立カラー選択不安定性。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. 局所ファイバーロックによる \(q\bar{q}\)
+引力／斥力反転と多殻フラックス展開【Part VIII 検証
+LOCK-1〜3】}{5. 局所ファイバーロックによる q\textbackslash bar\{q\} 引力／斥力反転と多殻フラックス展開【Part VIII 検証 LOCK-1〜3】}}\label{ux5c40ux6240ux30d5ux30a1ux30a4ux30d0ux30fcux30edux30c3ux30afux306bux3088ux308b-qbarq-ux5f15ux529bux65a5ux529bux53cdux8ee2ux3068ux591aux6bbbux30d5ux30e9ux30c3ux30afux30b9ux5c55ux958bpart-viii-ux691cux8a3c-lock-13}
+
+大域正規化（\texttt{GLOBAL}）が遠方殻振幅をゼロへ逃がしてしまう機構を塞ぐため、格子ゲージ理論の局所ユニタリ拘束・蔵本モデルの
+\(|z_i|=1\) 拘束に対応する、\textbf{外側サイト \(A=0,\dots,7\)
+ごとの内側ファイバーノルム均等固定（\texttt{SITE}
+ロック：\(\|T_A\|_F = 1/\sqrt{8}\)、純粋真空は不変・パラメータゼロ）}を導入した。
+
+\subsubsection{\texorpdfstring{5.1 \(K=1\)（64D）2 サイト \(q\bar{q}\)
+分離：引力（1 重項）vs 斥力（8
+重項）の厳密符号反転（LOCK-2）}{5.1 K=1（64D）2 サイト q\textbackslash bar\{q\} 分離：引力（1 重項）vs 斥力（8 重項）の厳密符号反転（LOCK-2）}}\label{k164d2-ux30b5ux30a4ux30c8-qbarq-ux5206ux96e2ux5f15ux529b1-ux91cdux9805vs-ux65a5ux529b8-ux91cdux9805ux306eux53b3ux5bc6ux7b26ux53f7ux53cdux8ee2lock-2}
+
+\(\kappa = 0.20, \varepsilon = 0.10, \tau = 40\)
+における同一サイト（\(d=0: A=B=0\)）vs
+分離サイト（\(d=1: A=0, B=1\)）の比較結果を表 3 および図 2(b) に示す。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1481}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1481}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1852}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1852}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1852}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+正規化方式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(q\bar{q}\) 配置
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\|\mathrm{Tri}\|(\tau=40)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+距離 \(d=0 \to 1\) の比
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\langle C_2\rangle(40)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+相互作用の符号
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GLOBAL} & \(d=0\) カラー 1 重項 (\(\mathbf{1}\)) &
+\texttt{1.66577e-01} & --- & \texttt{2.77e-23} & --- \\
+\texttt{GLOBAL} & \(d=1\) カラー 1 重項 (\(\mathbf{1}\)) &
+\texttt{1.17529e-02} & \texttt{0.071×}（低下） & \texttt{1.67e-27} &
+引力的 \\
+\texttt{GLOBAL} & \(d=0\) カラー 8 重項 (\(\mathbf{8}\)) &
+\texttt{4.99711e-01} & --- & \texttt{1.9994} & --- \\
+\texttt{GLOBAL} & \(d=1\) カラー 8 重項 (\(\mathbf{8}\)) &
+\texttt{3.45346e-01} & \texttt{0.691×}（低下） & \texttt{1.9989} &
+（符号反転なし） \\
+\textbf{\texttt{SITE} ロック} & \(d=0\) カラー 1 重項 (\(\mathbf{1}\)) &
+\textbf{\texttt{5.84033e-02}} & --- & \texttt{9.66e-27} & --- \\
+\textbf{\texttt{SITE} ロック} & \(d=1\) カラー 1 重項 (\(\mathbf{1}\)) &
+\textbf{\texttt{2.09255e-02}} & \textbf{\texttt{0.358×}（2.79 倍低下）}
+& \texttt{8.31e-28} & \textbf{引力（束縛）} \\
+\textbf{\texttt{SITE} ロック} & \(d=0\) カラー 8 重項 (\(\mathbf{8}\)) &
+\textbf{\texttt{2.32403e-02}} & --- & \texttt{1.9476} & --- \\
+\textbf{\texttt{SITE} ロック} & \(d=1\) カラー 8 重項 (\(\mathbf{8}\)) &
+\textbf{\texttt{5.65558e-02}} & \textbf{\texttt{2.434×}（2.43 倍上昇）}
+& \texttt{1.6329} & \textbf{斥力（反発）} \\
+\end{longtable}
+}
+
+\texttt{GLOBAL} 正規化では 1 重項・8
+重項とも分離で低下していたが、\textbf{\texttt{SITE}
+局所ファイバーロックを入れた瞬間に、カラー 1 重項は近距離 \(d=0\) が
+2.79 倍有利（引力）、カラー 8 重項は分離 \(d=1\) が 2.43
+倍有利（斥力）へと符号が厳密反転}した。これは QCD の 1
+グルーオン交換・閉じ込めチャネルの基本符号則（\(V_{\mathbf{1}} < 0\)
+引力 vs \(V_{\mathbf{8}} > 0\) 斥力）{[}E1, E2{]} が、外部の QCD
+方程式なしに局所ファイバーロック＋\(\kappa\)
+から創発したことを示す。またリンク別ロック（\texttt{LINK}、\texttt{{[}LOCK-1{]}}）でも、\texttt{1\_meson}
+だけが真空近傍（\(d(40) \approx 0.23\text{–}0.34\)）に留まり、\texttt{3\_quark}・\texttt{8\_gluon\_T3}
+のみが大きく真空を歪めて \(\langle C_2\rangle\) を約 1000
+倍に増幅する明確な分離が確認された。
+
+\subsubsection{\texorpdfstring{5.2 \(K=2\)（\(N=512\)）多殻での 1
+点崩壊回避と全殻カラーフラックス展開（LOCK-3）}{5.2 K=2（N=512）多殻での 1 点崩壊回避と全殻カラーフラックス展開（LOCK-3）}}\label{k2n512ux591aux6bbbux3067ux306e-1-ux70b9ux5d29ux58caux56deux907fux3068ux5168ux6bbbux30abux30e9ux30fcux30d5ux30e9ux30c3ux30afux30b9ux5c55ux958block-3}
+
+\(K=2\) 厳密閉包において \(\kappa = 0.50, \varepsilon = 0.05\) で
+\(\tau = 30\) まで発展させると（図 2(a) 青線）： - \texttt{1\_meson} は
+\(d=0\) へ 1
+点崩壊（\(\delta E = [+818.2,\; -1.000,\; -1.000]\)）する一方、 -
+\textbf{\texttt{8\_gluon\_T3} は 1
+点崩壊を起こさず、\(\delta E = [-0.815,\; +16.82,\; +4.960]\)
+および局所カシミール密度
+\(\langle C_2\rangle(d) = [0.734,\; 0.510,\; 0.511]\) として \(d=0,1,2\)
+の全殻へカラー荷を空間展開}した。\(\kappa = 1\)（\(K=3\)）で見られた
+\(10^{-3d}\) の 1 点崩壊が、2 作用結合 \(\kappa\)
+により回避されたことが実証された。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Part VIII 検証 (2)：(a) 多殻における 8\_gluon\_T3 の局所カシミール密度 \textbackslash langle C\_2\textbackslash rangle(d)（\textbackslash kappa=1 の 10\^{}\{-3d\} 指数コア捕捉 vs \textbackslash kappa=0.5 の全殻フラックス展開）、(b) K=1 2 サイト q\textbackslash bar\{q\} 分離における SITE 局所ファイバーロックによる 1 重項引力（2.79 倍）vs 8 重項斥力（2.43 倍）の厳密符号反転。}]{figs_ja/fig_p8_confinement_and_qqbar_reversal_ja.png}
+\caption{Part VIII 検証 (2)：(a) 多殻における
+\protect\texttt{8\_gluon\_T3} の局所カシミール密度
+\(\langle C_2\rangle(d)\)（\(\kappa=1\) の \(10^{-3d}\) 指数コア捕捉 vs
+\(\kappa=0.5\) の全殻フラックス展開）、(b) \(K=1\) 2 サイト \(q\bar{q}\)
+分離における \protect\texttt{SITE} 局所ファイバーロックによる 1
+重項引力（2.79 倍）vs 8 重項斥力（2.43 倍）の厳密符号反転。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 考察と第 2
+期後続課題への接続・再現手順}\label{ux8003ux5bdfux3068ux7b2c-2-ux671fux5f8cux7d9aux8ab2ux984cux3078ux306eux63a5ux7d9aux518dux73feux624bux9806}
+
+\subsubsection{\texorpdfstring{6.1 単一斉次作用の限界と「最低 1
+本の結合定数 \(\kappa\) ＋
+最低分解能」の意味}{6.1 単一斉次作用の限界と「最低 1 本の結合定数 \textbackslash kappa ＋ 最低分解能」の意味}}\label{ux5358ux4e00ux6589ux6b21ux4f5cux7528ux306eux9650ux754cux3068ux6700ux4f4e-1-ux672cux306eux7d50ux5408ux5b9aux6570-kappa-ux6700ux4f4eux5206ux89e3ux80fdux306eux610fux5473}
+
+本 Part VIII
+の最大の理論的収穫は、反証を通じて\textbf{「単一の無次元・斉次作用（\(\kappa=1\)）だけでは有限のロック機構（閉じ込めスケールや
+RG
+走行）を自己説明できない」}という原理的境界を突き止め、同時に\textbf{「系自身の
+2 作用を結ぶ 1 本の結合定数 \(\kappa\) ＋
+局所ファイバーロック（および有限殻数
+\(K\)＝最低分解能）」}を入れるだけで、 -
+単純な有理数・整数比（\(19/27, 7/9, 5/9, 5/6\)、\(1-\frac{4}{5}\kappa\)
+vs \(1-\frac{8}{5}\kappa\)、\(\kappa = 5/8, 5/6\)）、 -
+グルーオン単独不安定窓、 - \(q\bar{q}\) の 1 重項引力 vs 8
+重項斥力の厳密符号反転、 - 多殻カラーフラックスの空間展開
+が連鎖的に立ち上がることを実証した点にある。これらの係数が都合のよい任意小数ではなく単純な有理数（\(4/5, 8/5, 12/5, 5/8, 5/6\)）として現れる事実は、将来的に上位対称性（\(E_8\)
+等）や蔵本型引き込み理論 {[}E4{]} から \(\kappa\)
+自体が選別される可能性を示唆している【仮説・未検証】。
+
+\subsubsection{6.2 未解決境界と次期課題（Part IX
+以降）}\label{ux672aux89e3ux6c7aux5883ux754cux3068ux6b21ux671fux8ab2ux984cpart-ix-ux4ee5ux964d}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{未解決境界}：\(K \ge 2\) の \texttt{SITE} 局所ロック下における
+  \(d = 0, 1, 2, 3\) の \(q\bar{q}\) 距離曲線（線形弦張力 \(\sigma d\)
+  か飽和か）の直接計測、および \(\kappa\) の殻数
+  \(K\)（解像度ゲージ）依存性。
+\item
+  \textbf{Part IX への接続}：今回確立した「2 作用結合 \(\kappa\) ＋
+  局所ファイバーロック」の枠組みをそのまま解像度ゲージ（殻数
+  \(K\)）へ適用し、素の統一比
+  \(\alpha_3:\alpha_2:\alpha_1 = 1:1:1,\; \sin^2\theta_W = 3/8\)
+  からの繰り込み群（RG）走行を検証する。
+\end{itemize}
+
+\subsubsection{6.3 再現手順}\label{ux518dux73feux624bux9806}
+
+\begin{itemize}
+\tightlist
+\item
+  検証スクリプト（乱数なし・\texttt{/usr/bin/python3}）：
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \texttt{tri\_loop\_part8\_su3\_confinement\_v0.py}（\texttt{{[}QCD-0{]}}〜\texttt{{[}QCD-4{]}}、出力：\texttt{results/tri\_loop\_part8\_su3\_confinement\_v0.txt}）
+  \item
+    \texttt{tri\_loop\_part8\_kappa\_lock\_test\_v0.py}（\texttt{{[}LOCK-0{]}}〜\texttt{{[}LOCK-3{]}}、出力：\texttt{results/tri\_loop\_part8\_kappa\_lock\_test\_v0.txt}）
+  \item
+    \texttt{tri\_loop\_part8\_kappa\_phase\_sweep\_v0.py}（\(\kappa\)
+    精密相図掃引、出力：\texttt{results/tri\_loop\_part8\_kappa\_phase\_sweep\_v0.\{txt,npz\}}）
+  \item
+    \texttt{plot\_part8\_figures\_v0.py}（日英図 4
+    枚：\texttt{results/fig\_p8\_*\_\{ja,en\}.png}）
+  \end{enumerate}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積からの量子・ゲージ・重力・フェルミオン構造の自発創発（統合完成論文
+  Part I）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622200}.
+\item
+  \textbf{{[}P2{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における重力・電磁気・QCD・ディラックの統一接続仮説（Part
+  II）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622565}.
+\item
+  \textbf{{[}P3{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における時空・内部空間読出し接続仮説（Part
+  III）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24625962}.
+\item
+  \textbf{{[}P4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における電弱対称性破れとパリティ最大破れ（Part
+  IV）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24626592}.
+\item
+  \textbf{{[}P5{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における多殻大格子重力、因果伝播、およびスピン
+  2 による \(g_{00}(d)\) 解禁（Part V）}, Zenodo (2026-11-28), Concept
+  DOI: \texttt{10.5281/zenodo.24627519}.
+\item
+  \textbf{{[}P6{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 2
+  粒子動的散乱、ゲージ媒介相互作用、および空間分離 CHSH
+  ベル不等式の動的破れ（Part VI）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24628297}.
+\item
+  \textbf{{[}P7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における例外ジョルダン代数
+  \(J_3(\mathbb{O})\) 結晶、3
+  世代トライアリティ、および素の結合定数幾何統一（Part VII）}, Zenodo
+  (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24628776}.
+\end{itemize}
+
+\subsubsection{B.
+外部一次文献}\label{b.-ux5916ux90e8ux4e00ux6b21ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} K. G. Wilson, \emph{Confinement of Quarks}, Phys.
+  Rev.~D \textbf{10}, 2445--2459 (1974).
+\item
+  \textbf{{[}E2{]}} D. J. Gross and F. Wilczek, \emph{Ultraviolet
+  Behavior of Non-Abelian Gauge Theories}, Phys. Rev.~Lett. \textbf{30},
+  1343--1346 (1973); H. D. Politzer, \emph{Reliable Perturbative Results
+  for Strong Interactions?}, Phys. Rev.~Lett. \textbf{30}, 1346--1349
+  (1973).
+\item
+  \textbf{{[}E3{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}, 145--205 (2002), arXiv:math/0105155.
+\item
+  \textbf{{[}E4{]}} Y. Kuramoto, \emph{Chemical Oscillations, Waves, and
+  Turbulence}, Springer-Verlag (1984).
+\end{itemize}
+
+\end{document}

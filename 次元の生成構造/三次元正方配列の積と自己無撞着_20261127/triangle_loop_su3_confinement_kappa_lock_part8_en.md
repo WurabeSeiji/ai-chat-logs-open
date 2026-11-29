@@ -4,8 +4,8 @@
 **Author:** Noriaki Kihara (WF System Co., Ltd.)
 **ORCID:** 0009-0004-6753-4020
 **Date:** November 29, 2026
-**Version DOI:** (Pending Zenodo registration)
-**Concept DOI:** (Pending Zenodo registration)
+**Version DOI:** 10.5281/zenodo.24638936
+**Concept DOI:** 10.5281/zenodo.24638935
 **Positioning:** First paper of Phase 2 (**Part VIII**) of the 3D triangle-loop product series, following Phase 1 Parts I–VII (Concept DOIs: `24622200`, `24622565`, `24625962`, `24626592`, `24627519`, `24628297`, `24628776`). On the Higgs-free, pure $G_2 \supset SU(3)_C$-invariant multi-shell vacuum $O_8^{\otimes K}\otimes O_8^{\mathrm{int}}$ ($K=1,2,3$, up to $N=4{,}096$), we perform zero-truncation exact-closure verification of color-singlet, triplet, and octet dynamics without random numbers (`tri_loop_part8_su3_confinement_v0.py`, `tri_loop_part8_kappa_lock_test_v0.py`, `tri_loop_part8_kappa_phase_sweep_v0.py`). We (1) establish exact rational Jacobian selection and $K=3$ exponential core trapping ($\sim 10^{-3d}$) at $\kappa=1$ while explicitly identifying the **falsification boundary** (absence of static linear confinement $V(r)=\sigma r$ and simple Casimir scaling), (2) diagnose its root cause as the lack of a competing locking mechanism in a single homogeneous action, and (3) show that introducing **one two-action coupling constant $\kappa$ and site-wise local fiber normalization (`SITE` lock)** immediately unlocks an exact rational phase diagram, a gluon-only unstable window, full-shell color flux expansion, and **exact sign reversal of the $q\bar{q}$ potential into singlet attraction (2.79×) vs. octet repulsion (2.43×)**.
 
 ---
