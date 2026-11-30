@@ -1,0 +1,997 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={E\_8 結晶の \textbackslash Lambda\^{}3 内最大乗数 7/5 の確定と全空間の単位元方向不安定性、\textbackslash kappa 結合の符号規約と G\_2 3 形式（\textbackslash lambda = +1/14）の浮上（速報 D）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\(E_8\) 結晶の \(\Lambda^3\) 内最大乗数 \(7/5\)
+の確定と全空間の単位元方向不安定性、\(\kappa\) 結合の符号規約と \(G_2\)
+3 形式（\(\lambda = +1/14\)）の浮上（速報 D）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{―
+リー代数の結晶から八元数の積表へ：単位元を持たない結晶が単位元を獲得する方向に最も強く不安定であること
+―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月1日　Version DOI 10.5281/zenodo.24688106}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月1日\\
+\textbf{Version DOI：} 10.5281/zenodo.24688106\\
+\textbf{Concept DOI：} 10.5281/zenodo.24688105\\
+\textbf{位置づけ：} 速報 A（シュア・カシミール安定性定理と \(E_8\)
+直積分裂）、速報 B（別演算比較）、速報 C（大統一カスケードの Tri
+独自不安定帯）に続く速報第 4 弾。速報 A・C で残した課題のうち、(i)
+\(E_8\) 結晶の接空間で \(7/5\) が完全反対称空間 \(\Lambda^3\)
+全体の最大か、(ii) テンソル全体での最も強い不安定方向の正体は何か、(iii)
+2 作用結合 \(\kappa\) が複数ゲージ因子の共存を生むか、の 3
+点に決定論的な計算で答える。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+実数 3 階テンソルの三角形ループ積と、その規格化つき反復
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+について、単純リー代数の構造定数結晶
+\(\mathrm{Tri}(f) = \lambda_0 f\)（\(\lambda_0 < 0\)）と、\(G_2\) の 3
+形式（八元数の虚部の積表）\(\varphi\)
+の接空間を調べた。乱数は使わず、すべて解析的に与えた値から計算した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(E_8\) 結晶の \(\Lambda^3\) 内最大乗数は
+  \(7/5\)【確立】}：\(\Lambda^3(\mathfrak{e}_8)\)（約 251
+  万次元）で反復法（ARPACK）により絶対値の大きい順に 8
+  個の乗数を求めると、8 個すべてが \(\mu = 7/5\)（\(\mathbf{3875}\)
+  表現）だった。速報 A
+  で計量変形（\(\mathrm{Sym}^2\)）について得た最大値 \(7/5\)
+  は、計量型でない反対称方向を含めた \(\Lambda^3\) 全体でも最大である。
+\item
+  \textbf{テンソル全体での最強不安定方向は「単位元型」\(v_a\delta_{bc}\)【確立】}：テンソル全体
+  \(\mathbb{R}^{248^3}\)（約 1525 万次元）では最大乗数
+  \(\mu = 2.120867\)（反対称成分 0\%）、次いで \(\mu = -2.014540\)
+  が現れる。\(su(2), su(3), so(5), su(4)\)
+  では全スペクトルを直接計算し、最大乗数の固有空間がちょうど
+  \(\dim\mathfrak{g}\) 重で、単位元型の方向 \(v_a\delta_{bc}\)（3
+  通りの脚の位置、計 \(3N\) 次元）に占める割合が \(su(2)\) で
+  100\%、\(su(3)\) で 74\%、\(so(5)\) で 63\%、\(su(4)\) で
+  67\%、\(E_8\) で 81\%（第 2 モード \(-2.0145\) は
+  99.8\%）であることを示した。リー括弧だけでできた結晶（単位元を持たない）は、\textbf{単位元を獲得する方向に最も強く不安定}である。
+\item
+  \textbf{\(\kappa\) 結合の符号規約と、\(E_8\)
+  ブロック閉包で共存窓が開かないこと【確立】}：2 作用結合
+  \(T' = \mathrm{Norm}((1-\kappa)T + \kappa\,\mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|)\)（規約
+  A、符号をそろえない）では、\(\lambda_0 < 0\) の結晶まわりの乗数が
+  \(\mu_\kappa = (1-\kappa-\kappa\mu)/(1-2\kappa)\) となり、\(\mu > 1\)
+  のモードは \(0 < \kappa < 2/(3+\mu)\) で安定化される一方、\(\mu < 1\)
+  のモードは逆に不安定化される。符号をそろえる規約 B では
+  \(\mu_\kappa = 1 - \kappa + \kappa\mu\) で反転は起きない。Part VIII の
+  \(O_8\) 結晶は \(\cos(O_8, \mathrm{Tri}(O_8)) = +3/4 > 0\)
+  なので、両規約は一致する。\(E_8\) の 3
+  つの正則直積のブロック閉包では、閉包内の接空間に \(7/5\) のほか
+  \(14/15\) と \(0\) が含まれ、規約 A でも B でもすべての \(\kappa\) で
+  \(E_8\) 結晶は不安定である。行き先は規約で分かれる。規約 B
+  では単一因子への勝者総取り。実際の符号（\(\lambda_0 < 0\)）の規約 A
+  では、\(\kappa \le 0.25\)（\(SU(5)\times SU(5)\) では
+  \(\kappa \le 0.40\)）で\textbf{小さい因子とその因子が余空間に作用するブロックからなる、固有値が正（\(\lambda > 0\)）の厳密な結晶}（残差
+  \(10^{-18}\)）に着き、\(0.40 \le \kappa \le 0.55\)
+  では収束せず、\(\kappa \ge 0.70\) では勝者総取りになる。背景の \(E_8\)
+  結晶を混ぜる結合（規約
+  C）でも、初期の符号に応じてどちらか一方の因子が残る双安定にとどまる。どの規約でも、二つの単純因子が同時に残る共存は現れなかった。
+\item
+  \textbf{\(G_2\) 3 形式 \(\varphi\) は \(\lambda = +1/14\)
+  の結晶で、規約 A の \(\kappa\) がリー代数結晶から \(\varphi\)
+  へ引き込む【確立】}：\(\varphi\) は
+  \(\mathrm{Tri}(\varphi) = +\varphi/14\)（規格化後、残差
+  0）を満たし、リー代数結晶（\(\lambda < 0\)）と固有値の符号が逆である。\(\Lambda^3(\mathbb{R}^7) = \mathbf{1}\oplus\mathbf{7}\oplus\mathbf{27}\)
+  の接空間乗数は \(0,\ +1\,(\times 7),\ -5/3\,(\times 27)\) で、規約 A
+  の \(\kappa\) では \(\kappa < 3/4\)
+  で安定である。\(\Lambda^3(\mathbb{R}^8)\) で \(su(3)\) の近くから規約
+  A を回すと、\(\kappa \le 0.55\) では
+  \(\lambda = +1/14\)・グラム行列が階数 7 で平坦な終着点（回転した
+  \(\varphi\)）に着き、\(\kappa \ge 0.80\) では
+  \(su(2)\)（\(\lambda = -1/6\)）に着く。
+\item
+  \textbf{\(\varphi\)
+  も単位元型の方向に不安定で、その先に八元数の積表がある【確立（\(G_2\)
+  不変部分空間内）＋仮説】}：\(\varphi\) のテンソル全体での最大の乗数
+  \(-2.621820\,(\times 7)\) と \(+2.288487\,(\times 7)\)
+  は、どちらも単位元型の方向が 100\% を占める。8 次元に埋め込んだ
+  \(\varphi\) に、八元数の積表の実単位 \(e_0\)
+  を含む成分を少し足して純粋な \(\mathrm{Tri}\) で反復すると、10〜20
+  ステップで八元数の積表の周期 2 軌道の近く（距離 \(10^{-3}\)
+  程度）に着き、その後ゆっくり近づき続ける（3200 ステップで
+  \(2.35\times10^{-3}\)、\(9.2\times10^{-4}\)、\(3.5\times10^{-3}\)）。\(e_0\)
+  を含む成分の割合は 0.344 で、八元数の積表の値 \(22/64\)
+  と一致する。ここから「リー代数の結晶 \(\to\)（\(\kappa\)）\(\to\)
+  \(G_2\) 3 形式 \(\to\)（単位元型の不安定性）\(\to\)
+  八元数の積表」という一本の流れが見えるが、これは【仮説・検証待ち】である。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入}\label{ux5c0eux5165}
+
+速報 A {[}A{]} は、任意の単純リー代数 \(\mathfrak{g}\) の構造定数結晶
+\(\mathrm{Tri}(f) = -\frac{h^\vee}{2} f\) のまわりで、対称 2 階変形
+\(S \in R \subset \mathrm{Sym}^2(\mathfrak{g})\) の線形安定性が
+\[\mu(R) = 3 - \frac{C_2(R)}{h^\vee(\mathfrak{g})} \tag{2}\]
+で決まることを示した。\(E_8\) では
+\(\mathrm{Sym}^2(\mathbf{248}) = \mathbf{1}\oplus\mathbf{3875}\oplus\mathbf{27000}\)
+に対して \(\mu = 3,\ 7/5,\ 14/15\) となる。速報 C {[}C{]}
+は、\(\mathrm{Tri}\) が完全反対称空間 \(\Lambda^3(\mathfrak{g})\)
+を保存し、その中では (2)
+の値が全スペクトルと一致すること、テンソル全体ではさらに強い不安定モード（\(su(2)\):
+3.70、\(su(3)\): 3.12）があることを示した。
+
+残った問いは次の 3 つである。
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \tightlist
+  \item
+    \(E_8\) のように大きな代数で、\(\Lambda^3\) 全体の最大乗数が本当に
+    \(7/5\) か。
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    テンソル全体での最も強い不安定方向は何か。
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    純粋な \(\mathrm{Tri}\) では単純因子の勝者総取りが起きる（速報
+    C）。2 作用結合 \(\kappa\)
+    はこれを止めて、複数の因子を共存させるか。
+  \end{enumerate}
+\end{itemize}
+
+本速報はこの 3 点に答え、その過程で現れた \(G_2\) 3 形式 \(\varphi\)
+の役割を報告する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. \(E_8\)
+結晶の接空間スペクトル（\(\Lambda^3\)
+とテンソル全体）【確立】}{2. E\_8 結晶の接空間スペクトル（\textbackslash Lambda\^{}3 とテンソル全体）【確立】}}\label{e_8-ux7d50ux6676ux306eux63a5ux7a7aux9593ux30b9ux30daux30afux30c8ux30eblambda3-ux3068ux30c6ux30f3ux30bdux30ebux5168ux4f53ux78baux7acb}
+
+\subsubsection{2.1 方法}\label{ux65b9ux6cd5}
+
+結晶 \(U\) での方向微分
+\(D\mathrm{Tri}_U[\delta] = \mathrm{Tri}(\delta,U,U) + \mathrm{Tri}(U,\delta,U) + \mathrm{Tri}(U,U,\delta)\)
+の 3 項を、\(U\) の積から前もって作った疎行列
+\(W_1, W_2, W_3\)（非零要素各 3,655,104
+個）との積で計算した。接空間ヤコビアン
+\(M = P\,D\mathrm{Tri}_U\,P/\lambda\)（\(P\) は \(U\)
+の直交補空間への射影）の絶対値最大の固有値を ARPACK
+で求め、\(\Lambda^3\) への制限は完全反対称化の射影 \(S\) で \(SMS\)
+とした。初期ベクトルも決定論的に与えた。まず \(su(3)\)
+で密行列の直接計算と一致すること（全空間 3.118846、\(\Lambda^3\) 内
+2.0）を確かめてから \(E_8\) を計算した。
+
+\subsubsection{2.2 結果}\label{ux7d50ux679c}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+空間
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+次元
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+上位 8 個の乗数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+反対称 / 対称 / 混合
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\Lambda^3(\mathfrak{e}_8)\) & 約 251 万 & \(+1.400000\)（8 個すべて）
+& 1.000 / 0 / 0 \\
+\(\mathbb{R}^{248^3}\) & 15,252,992 & \(+2.120867\)（4
+個）、\(-2.014540\)（4 個） & 0 / 0.285 / 0.715、0 / 0.668 / 0.332 \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\Lambda^3\) の中では、計量型でない反対称方向を含めても \(7/5\)
+  を超える乗数はない。速報 A の \(E_8\) 直積分裂の値 \(7/5\) は
+  \(\Lambda^3\) 全体の最大である。
+\item
+  テンソル全体では、反対称成分を持たない方向に \(2.120867\)
+  の不安定性がある。\(\Lambda^3\) 外の不安定性が \(E_8\)
+  でも残ることは、速報 C の \(su(2), su(3)\) の結果と同じ型である。
+\item
+  計算時間は \(\Lambda^3\) が 97 秒、全空間が 172 秒（メモリ約 6.3
+  GB）。ARPACK は上位 8 個だけを求めているので、\(2.120867\)
+  の重複度そのものは確定していない（§3 の小さい代数の結果からは
+  \(\dim\mathfrak{g} = 248\) 重と予想される）。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. 最強不安定方向の正体：単位元型
+\(v_a\delta_{bc}\)【確立】}{3. 最強不安定方向の正体：単位元型 v\_a\textbackslash delta\_\{bc\}【確立】}}\label{ux6700ux5f37ux4e0dux5b89ux5b9aux65b9ux5411ux306eux6b63ux4f53ux5358ux4f4dux5143ux578b-v_adelta_bcux78baux7acb}
+
+テンソル全体での最大乗数の方向が、単位元型の方向
+\[(v\otimes\delta)_{abc} = v_a\delta_{bc},\quad \delta_{ab}v_c,\quad \delta_{ac}v_b \qquad (v\in\mathbb{R}^N) \tag{3}\]
+（3 通りの脚の位置、計 \(3N\)
+次元）にどれだけ含まれるかを、各固有空間への射影で測った。\(su(2)\)〜\(su(4)\)
+は全スペクトルを密行列で計算した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1379}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+代数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+全空間次元
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+最大乗数（重複度）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+単位元型の割合
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+第 2 の大きさ（重複度）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+単位元型の割合
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(su(2)\) & 27 & \(+3.701562\)（\(\times 3\)） & 1.000 &
+\(-2.701562\)（\(\times 3\)） & 1.000 \\
+\(su(3)\) & 512 & \(+3.118846\)（\(\times 8\)） & 0.742 &
+\(-2.358496\)（\(\times 8\)） & 0.971 \\
+\(so(5)\) & 1000 & \(+3.111141\)（\(\times 10\)） & 0.625 &
+\(-2.327081\)（\(\times 10\)） & 0.937 \\
+\(su(4)\) & 3375 & \(+2.833155\)（\(\times 15\)） & 0.671 &
+\(-2.217073\)（\(\times 15\)） & 0.973 \\
+\(E_8\) & 15,252,992 & \(+2.120867\) & 0.813 & \(-2.014540\) & 0.998 \\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={テンソル全体で絶対値の大きい 2 つのモードが、単位元型の方向 v\_a\textbackslash delta\_\{bc\} に入る割合。棒の上の数字は乗数 \textbackslash mu。リー代数の結晶でも G\_2 3 形式 \textbackslash varphi でも、最も強い不安定性は単位元を付け加える方向に集中している。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidD/figs_ja/fig_rapidD_unit_element_share_ja.png}
+\caption{テンソル全体で絶対値の大きい 2 つのモードが、単位元型の方向
+\(v_a\delta_{bc}\) に入る割合。棒の上の数字は乗数
+\(\mu\)。リー代数の結晶でも \(G_2\) 3 形式 \(\varphi\)
+でも、最も強い不安定性は単位元を付け加える方向に集中している。}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  最大乗数の重複度は、計算した 4 例すべてでちょうど \(\dim\mathfrak{g}\)
+  である（\(v \in \mathfrak{g}\) の 1 本につき 1 方向）。
+\item
+  単位元型の割合は 60〜100\%
+  で、残りは結晶自身と結合した補正である。\(su(2)\)
+  では純粋に単位元型である。
+\item
+  \textbf{読み}：リー代数の結晶 \(f_{abc}\)
+  はリー括弧だけからなり、単位元に当たる成分（添字が二つそろう
+  \(\delta_{bc}\)
+  型）を持たない。テンソル全体で最も強い不安定方向は、まさにその単位元を付け加える方向である。四元数・八元数の積表（第
+  1 速報 {[}S1{]} の Hurwitz 結晶）は実単位 \(e_0\)
+  を持つので、この不安定性はリー代数の結晶と Hurwitz
+  結晶をつなぐ橋の候補になる（§6 で \(G_2\) 3
+  形式を経由した具体例を示す）。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4. \(\kappa\) 結合の符号規約と、\(E_8\)
+ブロック閉包での共存の有無【確立】}{4. \textbackslash kappa 結合の符号規約と、E\_8 ブロック閉包での共存の有無【確立】}}\label{kappa-ux7d50ux5408ux306eux7b26ux53f7ux898fux7d04ux3068e_8-ux30d6ux30edux30c3ux30afux9589ux5305ux3067ux306eux5171ux5b58ux306eux6709ux7121ux78baux7acb}
+
+\subsubsection{4.1 二つの規約}\label{ux4e8cux3064ux306eux898fux7d04}
+
+Part VIII {[}P8{]} 以降の 2
+作用結合には、符号の扱いが異なる二つの書き方が使われてきた。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{規約 A（符号をそろえない、Part
+  VIII）}：\(T' = \mathrm{Norm}\big((1-\kappa)T + \kappa\,\mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|\big)\)
+\item
+  \textbf{規約 B（符号をそろえる、Part X {[}P10{]}・Part
+  XI(b)）}：\(T' = \mathrm{Norm}\big((1-\kappa)T + \kappa\,\mathrm{sgn}\langle T,\mathrm{Tri}(T)\rangle\,\mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|\big)\)
+\end{itemize}
+
+固有値 \(\lambda\) の結晶 \(U\) のまわりで、純粋な \(\mathrm{Tri}\)
+の接空間乗数を \(\mu\) とすると、
+
+\[\lambda > 0:\ \ \mu_\kappa = 1 - \kappa + \kappa\mu \quad(\text{A・B 共通}), \qquad \lambda < 0:\ \ \mu_\kappa^{(A)} = \frac{1 - \kappa - \kappa\mu}{1 - 2\kappa},\quad \mu_\kappa^{(B)} = 1 - \kappa + \kappa\mu \tag{4}\]
+
+となる。規約 A では \(\lambda < 0\) のとき
+\(\mathrm{Tri}(U)/\|\mathrm{Tri}(U)\| = -U\) なので、\(\mu > 1\)
+のモードは \(0 < \kappa < 2/(3+\mu)\) で安定化され、\(\mu < 1\)
+のモードは \(0 < \kappa < 1/2\)
+で逆に不安定化される（安定と不安定が入れ替わる）。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Part VIII の \(O_8\) 結晶}：\(O_8\) は周期 2 の結晶で
+  \(\cos(O_8, \mathrm{Tri}(O_8)) = +0.75 > 0\) なので、規約 A と B
+  は完全に一致する（200
+  ステップの反復で両規約の数値が一致し、\(\kappa = 0.2, 0.5, 0.7\) では
+  1 ステップの変化が \(10^{-34}\) 以下の固定点、\(\kappa = 0.9\)
+  では収束しない）。Part VIII の結果は規約の違いの影響を受けない。
+\item
+  \textbf{リー代数の結晶（\(\lambda < 0\)）}：規約 A と B
+  は逆の安定性を与える。以下ではこの点を明示して比べる。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{4.2 \(E_8\) ブロック閉包での \(\kappa\)
+掃引}{4.2 E\_8 ブロック閉包での \textbackslash kappa 掃引}}\label{e_8-ux30d6ux30edux30c3ux30afux9589ux5305ux3067ux306e-kappa-ux6383ux5f15}
+
+\(E_8\) の 3 つの正則直積
+\(E_7\times SU(2)\)、\(E_6\times SU(3)\)、\(SU(5)\times SU(5)\)
+のブロック閉包部分空間（3 次閉包の残差 \(10^{-14}\)）で、\(E_8\) 結晶に
+\(\mathbf{3875}\) 方向の摂動 \(\pm 10^{-2}\) を入れ、600
+ステップ反復した。
+
+閉包内の接空間乗数を直接計算すると、
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+直積 & 閉包内の乗数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(E_7\times SU(2)\) & \(7/5,\ 14/15,\ 0\) \\
+\(E_6\times SU(3)\) & \(7/5,\ 14/15,\ 0,\ 0\) \\
+\(SU(5)\times SU(5)\) & \(7/5,\ 14/15\,(\times 2),\ 0\,(\times 4)\) \\
+\end{longtable}
+}
+
+（結晶自身の方向を除く）であり、\(\mathbf{3875}\)（\(7/5\)）のほかに
+\(\mathbf{27000}\)（\(14/15\)）と \(0\) のモードが含まれる。(4) から、
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{規約 B}：\(7/5\) のモードは
+  \(\mu_\kappa = 1 + (2/5)\kappa > 1\) で、すべての \(\kappa > 0\)
+  で不安定。
+\item
+  \textbf{規約 A}：\(7/5\) のモードは \(\kappa < 5/11\)
+  で安定化されるが、\(14/15\) のモードは
+  \(\mu_\kappa = 1 + \frac{\kappa/15}{1-2\kappa} > 1\)、\(0\) のモードは
+  \(\mu_\kappa = \frac{1-\kappa}{1-2\kappa} > 1\)
+  となり、\(0 < \kappa < 1/2\) で不安定化される。\(\kappa > 1/2\) では
+  \(7/5\) のモードが再び不安定（例：\(\kappa = 0.7\) で
+  \(\mu_\kappa = 1.7\)）。
+\end{itemize}
+
+したがって、\textbf{どちらの規約でも、すべての \(\kappa\) で \(E_8\)
+結晶は閉包内で不安定}である（\(\kappa\) を 0.01 刻みで調べ、全モードが
+\(|\mu_\kappa| < 1\) となる \(\kappa\) は 3 例とも存在しない）。「規約 A
+なら \(\kappa < 5/11\) で安定」という \(7/5\)
+のモードだけを見た予測は、\(14/15\) と \(0\)
+のモードの反転を見落としていた。
+
+\textbf{符号についての注意}：Part XIII のプログラムでは、閉包の係数が
+\(\mathrm{Tri}(w_{E_8}) = +15\,w_{E_8}\) の符号で表されている（実際の
+\(E_8\) 結晶は
+\(\lambda_0 = -15 < 0\)）。そのため閉包内の数値実験では規約 A と B
+が同じ計算になり、結果の表で両規約の行が完全に一致していた。規約 A
+は符号に依存するので、実際の符号（閉包の \(\mathrm{Tri}\) を
+\(-\mathrm{Tri}\) に置き換えたもの）で回し直した。
+
+\textbf{非線形の行き先}（\(\mathbf{3875}\) 方向に \(\pm 10^{-2}\)、3000
+ステップ）：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+規約
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\kappa\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+行き先
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B（＝ Part XIII の閉包内 A） & 0.10〜1.00 & \(+v\)
+側は大きい因子（\(E_7, E_6, SU(5)\)）、\(-v\)
+側は小さい因子（\(SU(2), SU(3), SU(5)\)）の純粋な結晶へ 100\%
+勝者総取り \\
+A（実際の符号） & 0.10, 0.25（\(SU(5)^2\) は 0.40 まで） &
+固有値が正の厳密な結晶（残差 \(10^{-18}\)）。\(\pm v\)
+のどちらからでも同じ \\
+A（実際の符号） & 0.40〜0.55 & 収束せず振動（1 ステップの変化
+0.6〜1.2） \\
+A（実際の符号） & 0.70, 0.90 & 単一因子への勝者総取り（\(\kappa > 1/2\)
+のため毎ステップ符号が反転する周期 2） \\
+\end{longtable}
+}
+
+規約 A・小さい \(\kappa\) での行き先の結晶は、
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+直積
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ブロックの内訳（ノルムの割合）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\lambda\)（規格化後）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(E_7\times SU(2)\) & \(SU(2)\) の構造定数
+0.094、\((SU(2), \text{余空間}, \text{余空間})\) 0.906 & \(+0.0084\) \\
+\(E_6\times SU(3)\) & \(SU(3)\) の構造定数
+0.105、\((SU(3), \text{余空間}, \text{余空間})\) 0.895 & \(+0.0039\) \\
+\(SU(5)\times SU(5)\) & 一方の \(SU(5)\)
+0.141、\((SU(5), \text{余空間}, \text{余空間})\) 0.859 & \(+0.0031\) \\
+\end{longtable}
+}
+
+である。どれも\textbf{小さい因子の構造定数と、その因子が余空間に作用する部分（表現行列）だけでできた、固有値が正の結晶}で、大きい因子は消えている。これは
+§5 で \(su(3)\) が規約 A のもとで固有値が正の \(G_2\) 3
+形式に移るのと同じ型である（\(\lambda < 0\) のリー代数結晶から
+\(\lambda > 0\) の結晶へ）。この結晶の代数的な正体（\(G_2\) 3
+形式のような既知の不変形式か）は未同定である。
+
+\subsubsection{4.3 背景結晶との結合（規約
+C）}\label{ux80ccux666fux7d50ux6676ux3068ux306eux7d50ux5408ux898fux7d04-c}
+
+背景に固定した \(E_8\) 結晶 \(U_{E_8}\) を混ぜる
+\(T' = \mathrm{Norm}\big((1-\alpha)\,\mathrm{sgn}\cdot\mathrm{Tri}(T)/\|\mathrm{Tri}(T)\| + \alpha U_{E_8}\big)\)
+では、
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ccc@{}}
+\toprule\noalign{}
+\(\alpha\) & \(+v\) から（因子 0 / 因子 1 / 残り） & \(-v\) から \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.05 & 0.998 / 0.000 / 0.002 & 0.001 / 0.997 / 0.002 \\
+0.25 & 0.927 / 0.000 / 0.073 & 0.032 / 0.901 / 0.067 \\
+0.35, 0.50 & 0.322 / 0.001 / 0.677 & 0.322 / 0.001 / 0.677 \\
+\end{longtable}
+}
+
+（\(E_7\times SU(2)\) の例。他の 2
+例も同じ型）となった。\(\alpha \le 0.25\)
+では固定点に収束するが、初期摂動の符号に応じて\textbf{どちらか一方の因子が残る双安定}であり、二つの因子が同時に残る状態ではない。\(\alpha \ge 0.35\)
+では \(E_8\) 結晶そのもの（\(E_7\) ブロックの割合
+\(0.322 = 133\cdot18/(248\cdot30)\)）に戻る。
+
+\textbf{結論【確立（ブロック閉包内）】}：規約 A・B・C
+のいずれでも、\(E_8\)
+のブロック閉包の中で二つの単純因子が同時に残る共存窓は開かなかった。規約
+A では単一因子の勝者総取りの代わりに「一つの因子＋その表現」からなる
+\(\lambda > 0\)
+の結晶が現れるが、これも二つの因子の共存ではない。複数ゲージ因子の共存には、ここで試した混合とは別の機構が要る。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. \(\Lambda^3(\mathbb{R}^8)\) で \(su(3)\)
+から出発したときの \(\kappa\)
+の終着点【確立】}{5. \textbackslash Lambda\^{}3(\textbackslash mathbb\{R\}\^{}8) で su(3) から出発したときの \textbackslash kappa の終着点【確立】}}\label{lambda3mathbbr8-ux3067-su3-ux304bux3089ux51faux767aux3057ux305fux3068ux304dux306e-kappa-ux306eux7d42ux7740ux70b9ux78baux7acb}
+
+\(su(3)\)
+の結晶（\(N = 8\)）に決定論的な小さい摂動（\(10^{-3}\)）を入れ、\(\Lambda^3(\mathbb{R}^8)\)（56
+次元）の中で規約 A・B の写像を回した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+規約
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\kappa\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+終着点の \(\lambda\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+グラム行列 \(\sum_{cd} T_{acd}T_{bcd}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+同定
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 0.10〜0.55 & \(+0.071429 = +1/14\) & 階数 7、平坦 & 回転した \(G_2\)
+3 形式 \(\varphi\) \\
+A & 0.80, 1.00 & \(-1/6\) & 階数 3、平坦 & \(su(2)\)
+部分代数（符号が毎回反転する周期 2） \\
+B & 0.10〜1.00 & \(-1/6\) & 階数 3、平坦 & \(su(2)\) 部分代数 \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  規約 B では、速報 C と同じく \(su(2)\) が唯一の終着点である。
+\item
+  規約 A では、\(su(3)\) の \(\Lambda^3\) 内乗数
+  \(\mu = 1/3\,(\times 27)\) が (4) により
+  \(\mu_\kappa = (1-4\kappa/3)/(1-2\kappa) > 1\)
+  へ反転して不安定になり、系は \(su(3)\)
+  から離れて\textbf{固有値の符号が逆（\(\lambda > 0\)）の結晶
+  \(\varphi\)} に着く。\(\varphi\) は \(\Lambda^3\) 内で
+  \(\kappa < 3/4\) まで安定（§6）なので、\(\kappa \le 0.55\) で
+  \(\varphi\)、\(\kappa \ge 0.80\) で \(su(2)\)
+  という切り替わりはこの閾値と整合する。
+\item
+  テンソル全体（512 次元）で規約 A
+  を回すと、反対称成分のない状態に着き、そこでの
+  \(\lambda_{\mathrm{Tri}}\) は \(\kappa\)
+  ごとに異なる（\(0.93\)〜\(0.76\)）。これは \(\kappa\)
+  写像の固定点であって \(\mathrm{Tri}\)
+  の結晶ではなく、正体は未同定である。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. \(G_2\) 3 形式 \(\varphi\)
+の結晶としての性質【確立（(d) は \(G_2\)
+不変部分空間内）】}{6. G\_2 3 形式 \textbackslash varphi の結晶としての性質【確立（(d) は G\_2 不変部分空間内）】}}\label{g_2-3-ux5f62ux5f0f-varphi-ux306eux7d50ux6676ux3068ux3057ux3066ux306eux6027ux8ceaux78baux7acbd-ux306f-g_2-ux4e0dux5909ux90e8ux5206ux7a7aux9593ux5185}
+
+\(\varphi_{abc} = O_{a+1,b+1,c+1}\)（\(a,b,c = 0,\dots,6\)、八元数の積表の虚部どうしの積の虚部）を考える。\(\|\varphi\|^2 = 42\)、非零成分
+42 個（7 本の結合的 3 つ組 \(\times\) 6
+通りの並べ方）で、完全反対称である。
+
+\textbf{(a) 結晶}：規格化した \(U = \varphi/\|\varphi\|\) について
+\(\mathrm{Tri}(U) = \lambda U\)、\(\lambda = +1/14\)（残差
+0）。リー代数の結晶はすべて
+\(\lambda < 0\)（\(\mathrm{Tri}(f) = -\frac{h^\vee}{2}f\)）なので、\textbf{\(\Lambda^3\)
+の結晶は固有値の符号でリー代数型（\(\lambda<0\)）と \(G_2\) 3
+形式型（\(\lambda>0\)）に分かれる}。
+
+\textbf{(b) 接空間スペクトル}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\Lambda^3(\mathbb{R}^7) = \mathbf{1}\oplus\mathbf{7}\oplus\mathbf{27}\)（\(G_2\)
+  の既約分解）：\(\mu = 0\,(\times 1\)、大きさの方向\()\)、\(+1\,(\times 7\)、\(SO(7)/G_2\)
+  の回転による中立方向\()\)、\(-5/3\,(\times 27)\)。
+\item
+  テンソル全体 \(\mathbb{R}^{7^3}\)（343 次元）：絶対値最大は
+  \(-2.621820\,(\times 7)\) と \(+2.288487\,(\times 7)\)
+  で、\textbf{どちらも単位元型の方向が 100\%} を占める。その次は絶対値
+  \(5/3\) の \(+5/3\,(\times 14)\) と \(-5/3\,(\times 27)\)
+  で、どちらも単位元型の方向を含まない。
+\end{itemize}
+
+\textbf{(c) \(\kappa\) 結合での安定性}：\(\lambda > 0\) なので (4) の
+\(\mu_\kappa = 1 - \kappa + \kappa\mu\) が両規約に共通である。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方向
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\mu\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+安定な範囲
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\Lambda^3\) 内 \(\mathbf{27}\) & \(-5/3\) & \(0 < \kappa < 3/4\) \\
+全空間（単位元型） & \(-2.621820\) & \(0 < \kappa < 0.5522\) \\
+全空間（単位元型） & \(+2.288487\) & なし（すべての \(\kappa > 0\)
+で不安定） \\
+\end{longtable}
+}
+
+\(\Lambda^3\) に制限すれば \(\varphi\) は \(\kappa < 3/4\)
+で安定だが、テンソル全体では \(+2.288487\) の単位元型の方向がどの
+\(\kappa\) でも不安定のまま残る。
+
+\textbf{(d) 単位元型の不安定性の行き先（非線形）}：8 次元に埋め込んだ
+\(\varphi_8\)（\(\varphi_8[1{:},1{:},1{:}] = \varphi\)）に、八元数の積表
+\(O\) から \(\varphi_8\) を除いた残り（実単位 \(e_0\) を含む 22 成分）を
+\(\varepsilon\) だけ足し、純粋な \(\mathrm{Tri}\)（(1)）で反復した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\(\varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+20
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+400
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+3200 ステップ
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(10^{-3}\) & \(0.56\) & \(0.11\) & \(3.1\times10^{-3}\) &
+\(3.1\times10^{-3}\) & \(3.0\times10^{-3}\) & \(2.35\times10^{-3}\) \\
+\(0.1\) & \(2.3\times10^{-2}\) & \(9.6\times10^{-4}\) &
+\(9.5\times10^{-4}\) & \(9.5\times10^{-4}\) & \(9.5\times10^{-4}\) &
+\(9.2\times10^{-4}\) \\
+\(0.5\) & \(2.1\times10^{-2}\) & \(2.0\times10^{-2}\) &
+\(1.9\times10^{-2}\) & \(1.4\times10^{-2}\) & \(9.1\times10^{-3}\) &
+\(3.5\times10^{-3}\) \\
+\end{longtable}
+}
+
+（八元数の積表の周期 2 軌道 \(\{O, \mathrm{Tri}(O)\}\) への射影距離
+\(\sqrt{1 - \langle\hat T,\hat O\rangle^2}\)）
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={\textbackslash varphi に実単位 e\_0 を含む成分を \textbackslash varepsilon だけ足して純粋な \textbackslash mathrm\{Tri\} で反復したときの、八元数の積表の周期 2 軌道への距離（両対数）。10〜20 ステップで積表の近くに着き、その後ゆっくり近づき続ける（G\_2 不変部分空間の中の流れ）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidD/figs_ja/fig_rapidD_phi_to_octonion_ja.png}
+\caption{\(\varphi\) に実単位 \(e_0\) を含む成分を \(\varepsilon\)
+だけ足して純粋な \(\mathrm{Tri}\) で反復したときの、八元数の積表の周期 2
+軌道への距離（両対数）。10〜20
+ステップで積表の近くに着き、その後ゆっくり近づき続ける（\(G_2\)
+不変部分空間の中の流れ）。}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  どの \(\varepsilon\) でも、\(\varphi\) から離れ（\(\varphi\) への距離
+  0.58〜0.59）、10〜20
+  ステップで八元数の積表のすぐ近くに着き、その後ゆっくり近づき続ける。
+\item
+  \(e_0\) を含む成分の割合は 400 ステップで 0.340〜0.345
+  となり、八元数の積表の値 \(22/64 = 0.3438\) と一致する。
+\item
+  \textbf{適用範囲}：\(\varphi_8\) と \(e_0\) を含む成分はどちらも
+  \(G_2\) 不変であり、\(\mathrm{Tri}\) は \(O(N)\)
+  共変なので、この流れは \(G_2\) 不変な部分空間（5
+  次元）の中にとどまる。八元数の積表がテンソル全体で吸引的かどうかは、この計算からは言えない。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. 議論}\label{ux8b70ux8ad6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(\Lambda^3\) 内の結論は閉じた【確立】}：\(E_8\)
+  を含めて、\(\Lambda^3\) 内の最大乗数はシュア・カシミール値 (2)
+  で与えられ（\(E_8\) では \(7/5\)）、速報 A の直積分裂の地図はそのまま
+  \(\Lambda^3\) 全体の結論になる。
+\item
+  \textbf{\(\Lambda^3\)
+  の外は単位元の方向【確立】}：テンソル全体での最強不安定性は、リー代数の結晶でも
+  \(G_2\) 3 形式でも、単位元型の方向 \(v_a\delta_{bc}\)
+  に集中している。\(\mathrm{Tri}\)
+  にとって「単位元を持たないこと」が最大の不安定要因である。
+\item
+  \textbf{リー代数から八元数への一本の流れ【仮説・検証待ち】}：§4〜§6
+  を並べると、
+  \[\text{リー代数の結晶}\ (\lambda<0,\ \text{単位元なし}) \xrightarrow{\ \kappa\ (\text{規約 A})\ } G_2\ 3\text{ 形式}\ \varphi\ (\lambda>0) \xrightarrow{\ \text{単位元型の不安定性}\ } \text{八元数の積表 (Hurwitz 結晶)}\]
+  という流れが見える。§4.2 の \(E_8\) 閉包でも、規約 A のもとで
+  \(\lambda<0\) のリー代数結晶から「小さい因子＋その表現」の
+  \(\lambda>0\) 結晶への移行が起きており、第 1 段は \(su(3)\)
+  に限らない可能性がある。シリーズの出発点（第 1 速報 {[}S1{]}）で
+  \(\mathrm{Tri}\)
+  が選び出した八元数の積表に、リー代数の側から戻ってくる道筋である。ただし、各段は次の条件付きで確かめたにすぎない。第
+  1 段は \(\Lambda^3(\mathbb{R}^8)\) に制限した規約 A の写像、第 2 段は
+  \(G_2\) 不変部分空間の中の純粋な \(\mathrm{Tri}\)
+  である。テンソル全体で一続きに起きるかは未検証である。
+\item
+  \textbf{複数ゲージ因子の共存【未解決】}：規約 A・B・C
+  のいずれでも、\(E_8\)
+  のブロック閉包で二つの単純因子は同時に残らなかった。速報 C
+  の結論「純粋 \(\mathrm{Tri}\) 単体では共存しない」は、ここで試した
+  \(\kappa\) 混合と背景結合を加えても変わらない。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 残る課題}\label{ux6b8bux308bux8ab2ux984c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(E_8\) 全空間の最大乗数 \(2.120867\)
+  の重複度と表現の同定}：小さい代数の結果から予想される
+  \(\dim\mathfrak{g} = 248\) 重を確かめ、単位元型の割合 81\%
+  の残りの成分を同定する。
+\item
+  \textbf{八元数の積表のテンソル全体での安定性}：§6(d) は \(G_2\)
+  不変部分空間内の結果である。\(O_8\) の周期 2
+  軌道のテンソル全体での乗数を求め、§7.3
+  の流れがテンソル全体で一続きに起きるかを調べる。
+\item
+  \textbf{規約 A の終着点の正体}：§4.2
+  の「小さい因子＋その表現」からなる \(\lambda>0\)
+  結晶の代数的な同定（既知の不変形式か）と、§5
+  でテンソル全体に現れた反対称成分のない \(\kappa\) 写像の固定点の同定。
+\item
+  \textbf{共存の機構}：単純な \(\kappa\)
+  混合と背景結合では共存が出ないことが分かったので、Part IX--XI
+  の局所ファイバー規格化（\texttt{SITE}/\texttt{SECTOR-LOCK}）など、別の機構を同じ閉包で試す。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9.
+再現手順と公開ファイル}\label{ux518dux73feux624bux9806ux3068ux516cux958bux30d5ux30a1ux30a4ux30eb}
+
+\begin{itemize}
+\tightlist
+\item
+  \(E_8\) の
+  \(\Lambda^3\)・全空間スペクトル（ARPACK）：\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}e8\_\allowbreak{}fullspace\_\allowbreak{}spectrum\_\allowbreak{}v0.py}
+  \(\to\) \texttt{results/\allowbreak{}cmp\_\allowbreak{}ops\_\allowbreak{}e8\_\allowbreak{}fullspace\_\allowbreak{}spectrum\_\allowbreak{}v0.txt}
+\item
+  単位元型の割合：\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}unit\_\allowbreak{}element\_\allowbreak{}share\_\allowbreak{}v0.py} \(\to\)
+  \texttt{results/\allowbreak{}cmp\_\allowbreak{}ops\_\allowbreak{}unit\_\allowbreak{}element\_\allowbreak{}share\_\allowbreak{}v0.txt}
+\item
+  \(\kappa\) 規約と \(E_8\) ブロック閉包・\(su(3)\) の \(\kappa\)
+  掃引：\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part13\_\allowbreak{}kappa\_\allowbreak{}coexistence\_\allowbreak{}window\_\allowbreak{}v0.py}
+  \(\to\)
+  \texttt{results/\allowbreak{}tri\_\allowbreak{}loop\_\allowbreak{}part13\_\allowbreak{}kappa\_\allowbreak{}coexistence\_\allowbreak{}window\_\allowbreak{}v0.txt}
+\item
+  \(G_2\) 3 形式の結晶・スペクトル・非線形の行き先・§5
+  の終着点の同定：\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}g2\_\allowbreak{}phi\_\allowbreak{}spectrum\_\allowbreak{}v0.py} \(\to\)
+  \texttt{results/\allowbreak{}cmp\_\allowbreak{}ops\_\allowbreak{}g2\_\allowbreak{}phi\_\allowbreak{}spectrum\_\allowbreak{}v0.txt}
+\item
+  §4.2 の閉包内乗数（\(7/5, 14/15, 0\)）・全 \(\kappa\)
+  での安定性判定・実際の符号での規約 A
+  の非線形の行き先：\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}e8\_\allowbreak{}closure\_\allowbreak{}tangent\_\allowbreak{}v0.py}
+  \(\to\)
+  \texttt{results/\allowbreak{}cmp\_\allowbreak{}ops\_\allowbreak{}e8\_\allowbreak{}closure\_\allowbreak{}tangent\_\allowbreak{}v0.txt}（閉包の構成は
+  \texttt{tri\_\allowbreak{}loop\_\allowbreak{}part13\_\allowbreak{}kappa\_\allowbreak{}coexistence\_\allowbreak{}window\_\allowbreak{}v0.py} の
+  \texttt{build\_\allowbreak{}e8\_\allowbreak{}block\_\allowbreak{}closure} を使用）
+\item
+  図 1・図 2：\texttt{plot\_\allowbreak{}rapidD\_\allowbreak{}figures\_\allowbreak{}v0.py} \(\to\)
+  \texttt{results/\allowbreak{}fig\_\allowbreak{}rapidD\_\allowbreak{}unit\_\allowbreak{}element\_\allowbreak{}share\_\allowbreak{}\{ja,en\}.png}、\texttt{results/\allowbreak{}fig\_\allowbreak{}rapidD\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}\{ja,en\}.png}
+\end{itemize}
+
+すべて乱数なし・決定論。依存は
+\texttt{numpy}、\texttt{scipy}（ARPACK）、同じフォルダの
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}common\_\allowbreak{}v0.py}、\texttt{bm\_\allowbreak{}product\_\allowbreak{}algebra\_\allowbreak{}tables\_\allowbreak{}v0.py}、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part11\_\allowbreak{}e8\_\allowbreak{}crystal\_\allowbreak{}and\_\allowbreak{}lock\_\allowbreak{}v0.py}、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part12\_\allowbreak{}e8\_\allowbreak{}nonlinear\_\allowbreak{}competition\_\allowbreak{}v0.py}。\(E_8\)
+の全空間計算には約 6.3 GB のメモリを要する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（第
+  1 速報）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24614040} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24614041}.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24638935} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24638936}.
+\item
+  \textbf{{[}P10{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における \(J_3(\mathbb{O})\) 3
+  世代連成からの自発的 CP 破れ、PMNS/CKM 2 相分離、第 2 結合定数
+  \(\kappa_2\) の概略値、および第 3 ロック機構の必要性（Part X）},
+  Zenodo (2026-11-29), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24640131} /
+  Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24640132}.
+\item
+  \textbf{{[}S{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読（第 2 次総括論文）}, Zenodo (2026-11-30), Concept
+  DOI: \texttt{10.5281/\allowbreak{}zenodo.24667653} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+  \(E_8\) の直積分裂（速報 A）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672927} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672928}.
+\item
+  \textbf{{[}B{]}} 木原範昭, \emph{三角形ループ積と別の 3
+  次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+  変種（速報 B）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672929} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672930}.
+\item
+  \textbf{{[}C{]}} 木原範昭, \emph{大統一カスケード全 6 段の Tri
+  独自不安定帯、非線形勝者総取り、および \(\Lambda^3\)
+  外の反対称性崩壊と角度 3 倍写像（速報 C）}, Zenodo (2026-11-30),
+  Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24675249} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24675250}.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}, 145--205 (2002).
+\item
+  \textbf{{[}E2{]}} R. L. Bryant, \emph{Some remarks on
+  \(G_2\)-structures}, Proceedings of Gökova Geometry-Topology
+  Conference 2005, 75--109 (2006).
+\item
+  \textbf{{[}E3{]}} R. Harvey and H. B. Lawson, \emph{Calibrated
+  geometries}, Acta Math. \textbf{148}, 47--157 (1982).
+\item
+  \textbf{{[}E4{]}} R. Slansky, \emph{Group theory for unified model
+  building}, Phys. Rep.~\textbf{79}, 1--128 (1981).
+\item
+  \textbf{{[}E5{]}} R. B. Lehoucq, D. C. Sorensen and C. Yang,
+  \emph{ARPACK Users' Guide: Solution of Large-Scale Eigenvalue Problems
+  with Implicitly Restarted Arnoldi Methods}, SIAM (1998).
+\end{itemize}
+
+\end{document}
