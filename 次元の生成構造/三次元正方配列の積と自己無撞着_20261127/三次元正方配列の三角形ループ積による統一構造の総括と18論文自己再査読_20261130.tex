@@ -1,0 +1,1575 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積による統一構造の総括と既存 18 論文の自己再査読},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+論文の自己再査読}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{―
+状態＝作用とゲージ内蔵による確立骨格、標準模型・重力の読出し構図、\((x,y,z,t)\)
+読出しの本質的困難と取り下げ、および第 1 速報〜Part XI 補遺査読 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年11月30日　Version DOI 10.5281/zenodo.24667654}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年11月30日\\
+\textbf{Version DOI：} 10.5281/zenodo.24667654\\
+\textbf{Concept DOI：} 10.5281/zenodo.24667653\\
+\textbf{位置づけ：} 三角形ループ積シリーズ（第 1〜第 7 速報 {[}S1--S7{]}
+および Part I〜Part XI {[}P1--P11{]}、全 18
+論文）の全体像を現時点で分かった範囲で再構成した\textbf{第 2
+次総括論文（新基準点）}。既存の 18
+論文は思考の履歴として改変せずそのまま残し、本稿では「確度の高い数学・数値事実（第
+I 部）」「新視点と仮説段階の構図（第 II
+部）」「明確な取り下げ・本質的困難・誤り訂正（第 III
+部）」を厳密に分離した上で、\textbf{補遺 A・B として既存 18
+論文すべての逐次自己再査読と訂正台帳}を収録する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+背景時空・作用・量子公理・乱数を一切仮定しない実数 3
+階テンソルの三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+から物理構造の創発を探る本シリーズは、第 1〜第 7 速報 {[}S1--S7{]}
+および Part I〜Part XI {[}P1--P11{]} の計 18
+論文にわたって膨大な代数・数値結果を蓄積してきた。しかし、体系の拡大に伴い、既存論文の内部には「無傷の数学・数値事実」と「時空座標
+\((x, y, z, t)\)
+の読出しに関する誤読・行き過ぎた主張」および「数式・実装上の明確な誤り」が混在する状態が生じた。
+
+本総括論文では、研究プロジェクト設計 {[}K0{]}
+の紀律（§11--§14）に従い、現時点の到達点を確度別に 3
+部構成で再整理する。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{【確立】\(xyzt\) 読出しに依存しない無傷の数学・数値骨格（第 I
+  部）}：最小演算 \(\mathrm{Tri}(T)\) は \textbf{状態 \(=\) 作用}
+  を実現し、Hurwitz 乗積表から \(\mathbb{H}, \mathbb{O}\) のみを厳密周期
+  2 結晶として選別する（\(\mathbb{C}\) は 1
+  ステップ消滅）。\(O_8 \otimes O_8\) の相転移（10/21 反証条件 {[}K9{]}
+  を通過する一定割合の膨張段を伴う）から自己修復する直積背景状態
+  \(H = O_8 \otimes M_8\) が析出し、完全真空において
+  \(\left|\sum_{C=0}^7 z_C^2\right| = \sum |z_C|^2 = R_0^2 = 2.534693\)（比
+  \texttt{1.000000}、\(R_0 = 1.592072\) が 6
+  桁不動）という固定曲率半径を持つ。さらに \(O(64)\) 共変性と \(L^2\)
+  一意性、自発複素構造 \(J\)、\(Spin(8)\) Triality、CAR
+  \texttt{1:3:3:1}、\(G_2 \supset SO(4)\) の 100\%:0\% カイラル分離
+  {[}P4{]}、\(J_{\mathrm{off}}\)（24D）厳密結晶と
+  \(F_4 \supset SO(8) \supset G_2 \supset SU(3)_C\) 3 世代トライアリティ
+  {[}P7{]}、\textbf{全 5 例外リー群を含む 10 リー代数の
+  \(\mathrm{Tri}(f) = -\frac{h^\vee}{2} f\) 厳密結晶定理} {[}P9,
+  P11{]}、248D \(E_8\) 普遍スペクトル \([7/5, 14/15, 0,0,0]\)
+  による選択的自発対称性破れ {[}P11{]}、10D 厳密閉包での Farey
+  アーノルドの舌 {[}P9{]}、および 5D\$\times\$4D 厳密閉包エンジン
+  {[}P5{]} は、時空座標の読出し方に依存せず機械精度で成立している。
+\item
+  \textbf{【仮説・検証待ち】ゲージ内蔵・標準模型近似・第 2 期の構図（第
+  II 部）}：背景状態 \(H\) が等方固定された曲率半径 \(R_0\)（円周
+  \(2\pi R_0\)）を自ら内蔵しているため、外部から観測者を置かなくても距離（視野角）が測れ、量子力学の観測問題が自己解決する構図が見える。\(\mathrm{Tri}(H + \epsilon P)\)
+  の交差項 \(H^2 P\)
+  が固定ゲージとの二等辺三角形による距離計測、\(H P^2\)
+  が背景ゲージ自身の間隔変化（＝重力）を自動で担い、標準模型は「弱曲率領域での等間隔ゲージ近似＋間隔の違いの頂点重み（結合定数）への吸収」として位置づけられる。また第
+  2 期（Part
+  VIII〜XI）の新しい仮定（\(\kappa_1, \kappa_2\)、\texttt{SITE}/\texttt{SECTOR-LOCK}）の位置づけと、指数読み直し・第十四思考実験の視点を整理する。
+\item
+  \textbf{【取り下げ・本質的困難】\((x, y, z, t)\)
+  読出しの明確な取り下げと誤り訂正（第 III 部）}：Part III
+  等における「状態空間から \((x, y, z, t)\)
+  が読み出せた／読出し写像が閉じた」とする主張、および外側 \(O_8\)
+  添字を空間サイト座標とみなした主張（Part V の \(1/r\)
+  等）は\textbf{明らかな誤りとして明確に取り下げる}。この問題は単なる未実装ではなく、(a)
+  既知の初期超曲面からの発展問題（一般相対論）と光円錐関係からの自己無撞着な構成問題の断絶、(b)
+  Stoica (2016)・因果集合論等の先行研究でも定説・一般解が未確立、(c)
+  写像が 1:1 ではなく部分投射（\(S^3 = S^3\) vs \(S^1\)
+  落ち込み）であり、ゲージ内蔵により外部観測者基準まで失われている点、(d)
+  局所位相空間の多様性（次元・\(R\)・中心がまちまち）という \textbf{4
+  つの本質的困難} を伴うため、独立課題として一旦保留する。あわせて既存
+  18 論文中の明確なバグ・数式誤り（E1--E4、\(SU(3)\) カシミール 4
+  倍ズレ等）を訂正し、\textbf{補遺 A・B に全 18
+  論文の逐次自己再査読と対照台帳}を付す。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入：位置づけ・研究紀律・4
+段階の確度基準}\label{ux5c0eux5165ux4f4dux7f6eux3065ux3051ux7814ux7a76ux7d00ux5f8b4-ux6bb5ux968eux306eux78baux5ea6ux57faux6e96}
+
+\subsubsection{1.1 なぜ第 2 次総括論文と 18
+論文自己再査読を作るのか}\label{ux306aux305cux7b2c-2-ux6b21ux7dcfux62ecux8ad6ux6587ux3068-18-ux8ad6ux6587ux81eaux5df1ux518dux67fbux8aadux3092ux4f5cux308bux306eux304b}
+
+本シリーズは 2026 年 9 月 20 日の研究プロジェクト設計 {[}K0{]}
+で定めた紀律に基づき、10 月 21 日の結晶化インフレーション予言
+{[}K9{]}、10 月 23 日の複素数・指数読み点検 {[}K10{]}、11 月 16
+日の投影軸共変性 {[}K13{]} を経て、11 月 27--29 日に三角形ループ積
+\(\mathrm{Tri}(T)\) の 18 本の論文（{[}S1--S7{]},
+{[}P1--P11{]}）として実行された。
+
+しかし総括論文は第 1〜第 7 速報をまとめた Part I {[}P1{]} の 1
+度しか作られておらず、Part II〜XI
+の大きな進展と、一方でシリーズ全体を通じて連鎖していた「時空座標
+\((x,y,z,t)\)
+と背景ゲージの誤読」を同時に俯瞰できる正本が存在しない。今後さらに続編を進めていく上で、既存の
+18
+論文は履歴として改変せず残しつつ、現時点の到達点と取り下げ・本質的困難を
+1 本の総括論文＋補遺自己再査読として固定する。
+
+\subsubsection{1.2 本稿における 4
+段階の資格表示}\label{ux672cux7a3fux306bux304aux3051ux308b-4-ux6bb5ux968eux306eux8cc7ux683cux8868ux793a}
+
+事実と仮説の混同による誤読の連鎖を断ち切るため、本稿の全記述は以下の 4
+区分を厳守する。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+資格表示
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{【既知】} &
+既存の数学・物理学で確立している定理・定義・実測値。 \\
+\textbf{【確立】} &
+本シリーズの決定論的計算（乱数なし・機械精度）または代数証明により確定し、\(xyzt\)
+座標読出しの成否に依存しない数学・数値事実。 \\
+\textbf{【仮説・検証待ち】} &
+確立事実に基づく新しい物理的読み方・構図・第 2
+期の新しい仮定を含む見通し。未検証であり事実へ格上げしない。 \\
+\textbf{【取り下げ・本質的困難】} & 既存 18
+論文中で誤り・バグ・行き過ぎた主張と確定したため明確に取り下げる事項、および解析的に解けない本質的困難のため一旦保留する課題。 \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{第 I
+部：確実に成立している数学・数値事実（確度：高）}\label{ux7b2c-i-ux90e8ux78baux5b9fux306bux6210ux7acbux3057ux3066ux3044ux308bux6570ux5b66ux6570ux5024ux4e8bux5b9fux78baux5ea6ux9ad8}
+
+第 I 部には、\textbf{時空座標 \((x, y, z, t)\)
+の読出し仮定に一切依存せず、純粋な代数・数値事実として無傷で成立している骨格}のみを収録する。
+
+\subsection{\texorpdfstring{2. 最小作用系
+\(\mathrm{Tri}(T)\)・状態＝作用・Hurwitz 選別・真空固定半径
+\(R_0\)【確立】}{2. 最小作用系 \textbackslash mathrm\{Tri\}(T)・状態＝作用・Hurwitz 選別・真空固定半径 R\_0【確立】}}\label{ux6700ux5c0fux4f5cux7528ux7cfb-mathrmtritux72b6ux614bux4f5cux7528hurwitz-ux9078ux5225ux771fux7a7aux56faux5b9aux534aux5f84-r_0ux78baux7acb}
+
+\subsubsection{\texorpdfstring{2.1 三角形ループ積の一意性と「状態 \(=\)
+作用」}{2.1 三角形ループ積の一意性と「状態 = 作用」}}\label{ux4e09ux89d2ux5f62ux30ebux30fcux30d7ux7a4dux306eux4e00ux610fux6027ux3068ux72b6ux614b-ux4f5cux7528}
+
+無名な 3 階実テンソル \(T \in \mathbb{R}^{N\times N\times N}\)
+を、自己相互作用・\(O(N)\) 共変・最小の非線形（3 因子）・各因子対等（外
+1 脚・内 2 脚の連結縮約）で自分自身へ戻す演算は、三角形ループ積
+\(\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}\)
+に事実上ただ一つに絞られる {[}S1, P1{]}。 - \textbf{状態 \(=\)
+作用}：従来の物理や先行モデルでは「状態配列」と「相互作用（演算子）配列」を別々に用意する必要があったが、\(\mathrm{Tri}(T)\)
+ではテンソル \(T\) そのものが状態であると同時に作用（3
+辺の掛け算規則）を兼ねている。 - \textbf{3
+次斉次性と全体規格化}：\(\mathrm{Tri}(cT) = c^3\mathrm{Tri}(T)\)
+であるため、全体 Frobenius ノルムでの規格化
+\(T \mapsto \mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|_F\) は、対数振幅
+\(\ln A\)
+の一様シフト（原点の平行移動）にすぎず、成分間の比を一切変えない {[}S1,
+P3{]}。
+
+\subsubsection{2.2 Hurwitz 代数選別と 10/21
+反証条件の通過}\label{hurwitz-ux4ee3ux6570ux9078ux5225ux3068-1021-ux53cdux8a3cux6761ux4ef6ux306eux901aux904e}
+
+乗積表 \(f_{abc}\) に対する厳密周期 2 結晶の選別結果（{[}S1{]}；Part I
+要旨の誤記 E2 を訂正した正確な事実）： - \textbf{厳密周期 2
+結晶}：四元数 \(\mathbb{H}\;(N=4)\) と八元数 \(\mathbb{O}\;(N=8)\)
+のみ。 - \textbf{非結晶}：複素数 \(\mathbb{C}\;(N=2)\) は 1 ステップで
+\(\mathrm{Tri}(\mathbb{C}) = 0\) へ完全消滅し、十六元数
+\(\mathbb{S}\;(N=16)\) は自壊する（\(\mathbb{C}\) 構造は \(O_8\)
+結晶の欠陥崩壊後に 8 マス厳密解 \(z_j' = (z_0^2 + z_1^2) z_j\)
+として生き残る {[}S1{]}）。 - \textbf{10/21 予言 {[}K9{]}
+の反証条件通過}：\(O_8 \otimes O_8\;(N=64)\)
+結晶への微小欠陥投入時、背景三角形の対数辺長比 \(\ln(L_1/L_3)\) は
+\(\tau = 36\text{–}69\) で約 \texttt{1.82\ e-fold/step}
+の一定割合で膨張する段を示し（終盤 \(\tau = 67\text{–}74\) は二重指数で
+float64 下限 \texttt{687.5} へ到達）、10/21 論文の事前反証条件「倍率が 1
+を明確に超える段が出なければ捨てる」を通過している（※「倍率
+3」自体の検証はブロック数と視野角 \(\rho\)
+の対応定義が未了のため留保）。
+
+\subsubsection{\texorpdfstring{2.3 直積背景状態 \(H = O_8 \otimes M_8\)
+の自己修復・4 段階相転移・真空固定半径
+\(R_0\)}{2.3 直積背景状態 H = O\_8 \textbackslash otimes M\_8 の自己修復・4 段階相転移・真空固定半径 R\_0}}\label{ux76f4ux7a4dux80ccux666fux72b6ux614b-h-o_8-otimes-m_8-ux306eux81eaux5df1ux4feeux5fa94-ux6bb5ux968eux76f8ux8ee2ux79fbux771fux7a7aux56faux5b9aux534aux5f84-r_0}
+
+\(O_8 \otimes O_8\) の相転移（\(\tau \approx 70\)）から析出する 512
+マス状態 \(H = O_8 \otimes M_8\)（\(\|P\| = 0.046873\)、SVD 精度 7
+桁直積）は以下の厳密な数値事実を持つ {[}S1, S2, S3, S5{]}： 1.
+\textbf{硬い自己修復と弾性}：背景 0 領域への \(+0.1\) 摂動を 5
+ステップで \(10^{-165}\) へ弾き、1 マス穴あけも 1 ステップで修復する
+{[}S2{]}。外側 \(O_8\) に対する \(SO(3)\) 反対称回転は
+\(|\lambda|=1.000\)（平坦）、対称伸縮・計量変形は厳密に \((1/3)^\tau\)
+で復元する {[}S3{]}。また \(H\) の媒介により 2
+局在塊が勝者総取りを起こさず厳密 1:1 で共存する {[}S3{]}。 2. \textbf{4
+段階・倍々エンタングルメント相転移}：\(\tau = 10{,}000\)
+追跡において、第 3 層（単一複素構造ロック・rank 2）と第 4 層（3 重外積
+\(a_i b_j c_k \times\) ベル状態ペア・rank
+4）が解析定理として確立されている（Case 1・2 で 4 段、Case 3 は第 3
+層で停止 {[}S2{]}）。 3. \textbf{真空固定曲率半径 \(R_0\)（2026-11-29
+検算確定）}：完全真空 \(H = O_8 \otimes M_8\) において、各外側軸
+\(C=0\dots 7\) の内側 \(\{4,5\}\) 複素射影 \(z_C\) は全 8
+軸で完全等方（\(|z_C| = 0.562882\)、最大差
+\texttt{3.33e-07}）であり、\(\sum_{C=0}^7 z_C^2 = 0\) ではなく
+\[\left|\sum_{C=0}^7 z_C^2\right| = \sum_{C=0}^7 |z_C|^2 = R_0^2 = \mathbf{2.534693} \quad (\text{比 } = \mathbf{1.000000},\;\; R_0 = \mathbf{1.592072}) \tag{2}\]
+を満たす。\(\tau = 0 \to 4\) を通じて \(R_0\) は 6
+桁不動のまま、全体の位相 \(\arg(\sum z_C^2)\) のみが回転し続ける。 4.
+\textbf{4 クラス歪みと臨界崩壊}：局在摂動
+P4（\(\delta_{000}\otimes M_8, \epsilon=0.16, \tau=40\)）に対し、背景 64
+エッジが 7 方向 7 桁等方な 4 クラス（\texttt{1.3248}, \texttt{1.0719},
+\texttt{1.0123},
+\texttt{1.0000}）へ分裂し、\(\epsilon_c \in (0.270, 0.275)\) で
+\texttt{nz:\ 576\ -\textgreater{}\ 16}・\(\|P\| \to 1/2\)
+の一次崩壊を起こす（\(A=0\) と \(A=1\) で 6
+桁一致）{[}S5{]}。また弱結合共存相では背景全エッジの複素位相ズレが
+\(|\Delta\theta| < 10^{-9}\text{ rad}\) に同期している {[}S5{]}。 5.
+\textbf{シンプレックス・2 部構造（2026-11-29 検算確定）}：元結晶
+\(O_8\)（8 頂点）は全 28 辺等長の完璧な 7 次元正単体（MDS グラム行列
+\texttt{pos=7,\ neg=0}）であるのに対し、真空 \(H = O_8 \otimes M_8\)
+は活性 \texttt{32/64} 頂点が「状態側 16 頂点（軸 \(i, k\):
+\(O_8 \times \{4,5\}\)）」と「関係・演算子側 16 頂点（軸 \(j\):
+\(O_8 \times \{0,1\}\)）」の重なりゼロの 2 層へ自発分離している。状態側
+16 頂点のみの辺重み \(W_{ik} = \sqrt{\sum_j T_{ijk}^2}\) では、生の辺長
+\(D=W_{ik}\) でユークリッド 15 次元（\texttt{pos=15,\ neg=0}）、指数読み
+\(D=-\ln W_{ik}\) でローレンツ型 \((14, 1)\)
+へ符号反転する（\texttt{tri\_loop\_simplex\_gram\_audit\_v0.py}）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 量子・ゲージ・パリティ・3
+世代の厳密代数骨格【確立】}\label{ux91cfux5b50ux30b2ux30fcux30b8ux30d1ux30eaux30c6ux30a33-ux4e16ux4ee3ux306eux53b3ux5bc6ux4ee3ux6570ux9aa8ux683cux78baux7acb}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(O(64)\) 共変性・\(L^2\) 一意性・自発複素構造 \(J\)}
+  {[}S4{]}：\(\mathrm{Tri}\) は \(O(64)\) 回転共変（誤差
+  \texttt{8.84e-16}）であり、回転不変な \(L^p\) ノルムは \(p=2\)
+  のみ（変化 \texttt{2.22e-16}）。実数配列から内側 \(M_8\)
+  の局所複素構造 \(\mathbb{C}\) が異方性 \(10^{-16}\)
+  で自発選択される。真空 \(H\) の第 1・第 3 指標 \(\{4,5\}\)
+  ブロックの形式密度行列 \(\rho_{AB}\) は純粋度
+  \texttt{1.0000}・\(S_{\mathrm{CHSH}} = 2.828358 \approx 2\sqrt{2}\)
+  を満たし、積状態摂動から \(\tau=3\) で復元される {[}P6{]}（第 4 速報
+  Q2 の回転行列構造と同一の数学事実）。
+\item
+  \textbf{\(Spin(8)\) Triality・CAR
+  \texttt{1:3:3:1}・カイラル非対称分裂} {[}S7{]}：28 次元 Triality
+  不変カーネル（誤差 \texttt{8.93e-16}）、\(2\pi\) 回転での \(R_v=+I\)
+  vs \(R_s=R_c=-I\)（スピン \(1/2\)）、左乗算 \(Cl_6\)・CAR 関係（誤差
+  \texttt{0.000e+00}）と \(SU(3)\) 可換電荷 \(Q=N/3\) の
+  \texttt{1:3:3:1} 分解、および外側転置不変・内側
+  \(M_8 \leftrightarrow M_8^T\) 反転での \(-1.41\%\)
+  分裂（背景と粒子の同時鏡映では完全一致 {[}P4{]}）。※CAR 構成時の外部
+  \(i\) 使用（E3）および第 7 速報の \(\lambda_A\) 正規化による \(C_2\) 4
+  倍ズレは第 8 章で明示的に切り分ける。
+\item
+  \textbf{\(G_2 \supset SO(4)\) の 100\%:0\%
+  カイラル分離（パリティ最大破れの代数的起源）} {[}P3, P4{]}：外側
+  \(O_8\) の \texttt{3+4} 保存部分群
+  \(SO(4) = SU(2)_{\mathrm{pure4}} \times SU(2)_{\mathrm{space}} \subset G_2\)
+  において、3 成分 \(\{e_1,e_2,e_3\}\) を固定（誤差
+  \texttt{8.327e-17}）し 4 成分 \(\{e_4,e_5,e_6,e_7\}\) をスピン
+  \(1/2\)（\(2\pi\) 回転で \(-I\)、誤差
+  \texttt{5.778e-15}）として回す内部 \(SU(2)_{\mathrm{pure4}}\)
+  は、\(\mathfrak{so}(4) \cong \mathfrak{su}(2)_{\mathrm{SD}} \oplus \mathfrak{su}(2)_{\mathrm{ASD}}\)
+  に対し \textbf{SD 占有率 \texttt{1.000000000000}・ASD 占有率
+  \texttt{0.000000000000}}（\(G_2\) 微分残差・リー代数残差
+  \texttt{0.000e+00}）を満たす。逆カイラル（ASD）側は 100\% 随伴
+  \(SO(3)\) 回転にロックされ独立内部ゲージになれない。また \(H\) 上の
+  P4\(_4\) 投入（\(\tau=40\)）で \(\|W_1\|_F = \|W_2\|_F = \|W_3\|_F\)
+  が 6 桁縮退で立ち上がり、\(e_4\) 固定残余 8D 対称群が
+  \texttt{3.82e-14} で保存される {[}P4{]}。
+\item
+  \textbf{例外ジョルダン代数 \(J_3(\mathbb{O})\) の非対角 3 世代厳密結晶
+  \(J_{\mathrm{off}}\)} {[}P7{]}：27D の \(J_3(\mathbb{O})\)
+  のうち、フル積 \(J\) と行列式 \(D\) は rank-1 崩壊する一方、非対角 3
+  世代巡回積 \(J_{\mathrm{off}}\)（24D：\(\mathrm{Re}((xy)z)\)）は
+  \textbf{\(\mathrm{Tri}(J_{\mathrm{off}}) = -\frac{1}{64} J_{\mathrm{off}}\)}（1-step・100-step
+  とも誤差 \texttt{0.000e+00}）の厳密不動点結晶をなす。導分代数 SVD
+  により
+  \(F_4(52\mathrm{D}) \supset SO(8)(28\mathrm{D}) \supset SO(7)_1(21\mathrm{D}) \supset G_2(14\mathrm{D}) \supset SU(3)_C(8\mathrm{D})\)
+  が機械精度で抽出され、\(\mathfrak{so}(7)_1\) の固定次元
+  \texttt{{[}1,\ 0,\ 0{]}} により 3 世代が非同値なトライアリティ表現
+  \(8_v \oplus 8_s \oplus 8_c\) であること、および全 3 世代の
+  \(SU(3)_C\) カシミール固有値が
+  \texttt{{[}0,\ 0,\ 8/9\$\textbackslash{}times\$6{]}}
+  で完全一致することが証明された {[}P7{]}。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.
+非可換ゲージ・例外リー群と非線形動力学の厳密定理【確立】}\label{ux975eux53efux63dbux30b2ux30fcux30b8ux4f8bux5916ux30eaux30fcux7fa4ux3068ux975eux7ddaux5f62ux52d5ux529bux5b66ux306eux53b3ux5bc6ux5b9aux7406ux78baux7acb}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{全 5 例外リー群を含む 10 リー代数の
+  \(\mathrm{Tri}(f) = -\frac{h^\vee}{2} f\) 厳密結晶定理} {[}P9,
+  P11{]}：リー代数の正規直交構造定数テンソル \(f_{abc}\)
+  に対し、三角形ループ積 \(\mathrm{Tri}(f)\) を直接計算すると、全 10
+  代数（\(SU(2), SU(3), G_2, SO(8), SO(10), F_4, E_6, SO(16), E_7, E_8\)）が
+  \(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj})\,f = -\frac{h^\vee}{2} f\)（固有値
+  \(-1, -3/2, -2, -3, -4, -9/2, -6, -7, -9, -15\)、特に 248D \(E_8\)
+  は非ゼロ \texttt{30,624} 成分・ヤコビ残差 \texttt{2.776e-16}
+  で相対誤差 \texttt{5.59e-15}）を満たし、可換 \(U(1)\) は \texttt{0}
+  となる（図 1(a)）。すなわち \(\mathrm{Tri}(f)\) は非可換ゲージ理論の 1
+  ループ三角形図のカラー因子（\textbf{純ゲージ部分}の
+  \(\frac{11}{3}C_2(\mathrm{adj})\) に対応する反遮蔽比
+  \(3:2:0\)）を無パラメータで抽出する（※フェルミオンおよびヒッグスの
+  \(\beta\) 関数寄与との比較は未了であり、第 8.2 節の残課題とする）。
+\item
+  \textbf{\(E_8\) 普遍接空間スペクトル \([7/5, 14/15, 0, 0, 0]\) による
+  3 世代選択的 SSB} {[}P11{]}：248D \(E_8\)
+  構造定数の最大部分群分解に対する厳密閉包多項式（残差
+  \texttt{1.28e-15}〜\texttt{6.47e-14}）において、\(E_8\)
+  結晶まわりの接空間ヤコビアン固有値は、対称対 \(SO(16)\) 方向では
+  \(\mu = 14/15 < 1\)（線形安定）であるのに対し、3 世代構造を内蔵する
+  \(E_6 \times SU(3)_{\mathrm{gen}}\) および \(G_2 \times F_4\)
+  の両方向では同一の普遍スペクトル \([7/5, 14/15, 0, 0, 0]\)
+  を持ち、\(\mu_{\mathrm{SSB}} = 7/5 > 1\)
+  で選択的に自発対称性を破る（図 1(b)）。
+\item
+  \textbf{純粋 \(O_8\) ヤコビアン有理固有値と 10D Farey アーノルドの舌}
+  {[}P8, P9{]}：規格化 \(\mathrm{Tri}\) の \(O_8\)
+  まわり線形化ヤコビアンは厳密有理固有値 \(+1/5, -3/5, -7/5\)
+  を持ち、\(\kappa=1\)
+  で孤立クォーク（\texttt{5/6}）と反対称グルーオン（\texttt{5/9}）のみを不安定化し、\(\kappa\)
+  結合では \(\mu = 1-\frac{4}{5}\kappa\) vs
+  \(1-\frac{8}{5}\kappa\)（折返し \(5/8\)、分岐
+  \(5/6\)）の有理相図を生む
+  {[}P8{]}。さらに外部から蔵本モデルを持ち込まない 10D
+  厳密閉包（\(\Delta\kappa=0.0005, \tau=2{,}000\)）の内部に、Farey
+  中間項を伴う有理ロック窓列
+  \(p = 23 \to 24 \to 49 \to 25 \to 51 \to 26 \to \dots \to 31\)（アーノルドの舌）が自発創発する
+  {[}P9{]}。
+\item
+  \textbf{5D\$\times\(4D / 5D\)\times\$6D 厳密閉包エンジン} {[}P5,
+  P8{]}：外側 1 殻 \(\{O_8, \delta_{000}\}\) が厳密 5 次元、内側
+  \(\{M_8, M_{\mathrm{probe}}\}\) が厳密 4 次元（\(\sigma_x\) 源は 6
+  次元）で閉じることの発見により、280 TB 相当の \(K=4\;(N=32{,}768)\) を
+  9.5 秒で近似ゼロ計算可能にした（\(K=1\) 密配列対照誤差
+  \texttt{8.89e-14}）。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 1：xyzt 読出しに依存しない無傷の数学・数値骨格。(a) 全 5 例外リー群を含む 10 リー代数の \textbackslash mathrm\{Tri\}(f) = -(h\^{}\textbackslash vee/2) f 厳密結晶定理（Part IX, XI）、(b) 248D E\_8 普遍スペクトルによる 3 世代選択的 SSB（7/5 vs 14/15）および G\_2 \textbackslash supset SO(4) 100\%:0\% カイラル分離（Part IV, XI）。}]{figs_ja/fig_summary1_algebra_ladder_and_ssb_ja.png}
+\caption{図 1：\(xyzt\) 読出しに依存しない無傷の数学・数値骨格。(a) 全 5
+例外リー群を含む 10 リー代数の \(\mathrm{Tri}(f) = -(h^\vee/2) f\)
+厳密結晶定理（Part IX, XI）、(b) 248D \(E_8\) 普遍スペクトルによる 3
+世代選択的 SSB（\(7/5\) vs \(14/15\)）および \(G_2 \supset SO(4)\)
+100\%:0\% カイラル分離（Part IV, XI）。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{第 II
+部：新視点と仮説段階の構図（確度：中〜仮説・検証待ち）}\label{ux7b2c-ii-ux90e8ux65b0ux8996ux70b9ux3068ux4eeeux8aacux6bb5ux968eux306eux69cbux56f3ux78baux5ea6ux4e2dux4eeeux8aacux691cux8a3cux5f85ux3061}
+
+ここからは確立事実の上に立つ\textbf{新しい物理的読み方・構図・第 2
+期の新しい仮定}であり、いずれも【仮説・検証待ち】として事実と厳密に区別する。
+
+\subsection{5.
+ゲージ内蔵による観測問題の自己解決・重力統合構図・標準模型近似【仮説・検証待ち】}\label{ux30b2ux30fcux30b8ux5185ux8535ux306bux3088ux308bux89b3ux6e2cux554fux984cux306eux81eaux5df1ux89e3ux6c7aux91cdux529bux7d71ux5408ux69cbux56f3ux6a19ux6e96ux6a21ux578bux8fd1ux4f3cux4eeeux8aacux691cux8a3cux5f85ux3061}
+
+\subsubsection{\texorpdfstring{5.1 真空固定ゲージ \(R_0\)
+の内蔵と観測問題の自己解決}{5.1 真空固定ゲージ R\_0 の内蔵と観測問題の自己解決}}\label{ux771fux7a7aux56faux5b9aux30b2ux30fcux30b8-r_0-ux306eux5185ux8535ux3068ux89b3ux6e2cux554fux984cux306eux81eaux5df1ux89e3ux6c7a}
+
+通常の物理・量子力学では、距離や状態を測るために外部から「物差し（ゲージ）」と「観測者」を持ち込む必要がある。しかし本系では、第
+2.3 節の通り完全真空の背景状態 \(H = O_8 \otimes M_8\)
+自体が真空エネルギー由来の等方固定された曲率半径 \(R_0 = 1.592072\)（式
+(2)：\(\sum z_n^2 + (iR_0)^2 = 0\) の形）を内蔵している。 -
+完全真空は完全等方であるため \(R_0\) が定数に固定され、位相空間上の角度
+\(\Delta\theta\) と組んで \textbf{\(R_0\Delta\theta\)（大円の円周
+\(2\pi R_0\)）} として等間隔の読出し物差し（ゲージ）が成立する。 -
+したがって、外部から特権的な観測者を置かなくても、\textbf{内蔵された背景ゲージ
+\(H\)
+そのものが系全体の読出し物差しとして機能する}（観測問題の自己解決構図）。
+
+\subsubsection{\texorpdfstring{5.2 交差項 \(H^2 P, H P^2\)
+による距離計測と重力の自動統合構図}{5.2 交差項 H\^{}2 P, H P\^{}2 による距離計測と重力の自動統合構図}}\label{ux4ea4ux5deeux9805-h2-p-h-p2-ux306bux3088ux308bux8dddux96e2ux8a08ux6e2cux3068ux91cdux529bux306eux81eaux52d5ux7d71ux5408ux69cbux56f3}
+
+\(T = H + \epsilon P\) に対する三角形ループ積の展開
+\[\mathrm{Tri}(H + \epsilon P) = \underbrace{\mathrm{Tri}(H)}_{H^3:\,\text{固定ゲージ } R_0} + \epsilon\underbrace{(H^2 P + HPH + PH^2)}_{H^2 P:\,\text{1 次交差項}} + \epsilon^2\underbrace{(H P^2 + PHP + P^2 H)}_{H P^2:\,\text{2 次交差項}} + \epsilon^3\underbrace{\mathrm{Tri}(P)}_{P^3:\,\text{純粒子}} \tag{3}\]
+は、特別な重力相互作用やグラビトンを別枠で付け足すことなく、以下の二重の役割を自動で生む：
+1. \textbf{1 次交差項 \(H^2 P\)}：背景の固定ゲージ \(H\)（2 辺）と粒子
+\(P\)（1 辺）が組む二等辺三角形（10/21 論文 {[}K9{]} §1
+の視野角読出しに対応）により、観測者なしで粒子と背景ゲージの距離・位相差が毎ステップ自動計測される。
+2. \textbf{2 次交差項 \(H P^2\)}：\textbf{背景ゲージ \(H\)
+も外付けの固定舞台ではなく所詮は同じテンソル \(T\)
+の中の一つの「状態」}であるため、粒子 \(P\)
+との相互作用によって背景ゲージ自身の間隔（\(R_0 \to R_{\mathrm{loc}}\)）が何もしなくても自動で書き換わる（図
+2(a) の 4 クラス歪み・Part III §3.2 の
+\(R_{\mathrm{loc}}/R_0 = e^{-\Delta\phi}\) に対応する構図；※なお第 5
+速報の 4 クラス歪み自体は \(\epsilon=0.16, \tau=40\)
+での全次数が混ざった結果であり、\(H P^2\)
+の寄与だけを分離して確認する検証は今後の課題である）。すなわち「標準模型＝背景ゲージ
+\(H\)
+の対称性と等間隔近似」「重力＝背景ゲージ自身も状態であるゆえの間隔変化（反作用）」として、1
+つの更新則 \(\mathrm{Tri}(T)\) の中に最初から同居している。
+
+\subsubsection{5.3
+標準模型の位置づけ仮説：弱曲率等間隔ゲージ近似＋頂点重み（結合定数）調整}\label{ux6a19ux6e96ux6a21ux578bux306eux4f4dux7f6eux3065ux3051ux4eeeux8aacux5f31ux66f2ux7387ux7b49ux9593ux9694ux30b2ux30fcux30b8ux8fd1ux4f3cux9802ux70b9ux91cdux307fux7d50ux5408ux5b9aux6570ux8abfux6574}
+
+粒子や相互作用が入ると、局所位相空間は次元・曲率半径
+\(R\)・中心（原点）がまちまちになり、背景波の間隔も不均一に歪む。しかし曲率が大きすぎない領域（弱重力・低エネルギー）では、
+-
+「本当は間隔がまちまちになる背景波」を「おおよそ等間隔の平坦ゲージ場」として近似する精度が極めて高く、
+-
+その近似で平坦に押しつぶした\textbf{間隔の違い（局所曲率・中心のズレ）を、頂点の重み＝結合定数（\(\alpha_{\mathrm{em}}, \alpha_s, g_W\)
+等）の調整として吸収している}
+
+と読むことができる（先行幾何学では離散外微分幾何 DEC のホッジスター重み
+\(\star\) に対応）。この見立てでは、観測スケール（分解能・殻数
+\(K\)）を変えることで押しつぶす間隔のズレが変わる現象が繰り込み群（RG）走行にあたり、強重力（地平面
+\(R_{\mathrm{loc}} \to 0\)
+やプランク領域）で標準模型と重力の統合が破綻するのは、等間隔近似そのものが壊れるためと説明される。ただし、この構図がワイル
+1918
+年の目盛りゲージに対するアインシュタインの反論（第二時計効果）を回避できるかは未検証（P22）である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 2：(a) 真空固定ゲージ R\_0 = 1.592072（比 1.000000）と交差項 HP\^{}2 による質量 P4 の 4 クラス歪み（第 5 速報・Part III 実測）、(b) 全 18 論文の 4 段階確度マップおよび xyzt 読出しの取り下げ・本質的困難の境界（2026-11-30）。}]{figs_ja/fig_summary2_gauge_r0_and_audit_map_ja.png}
+\caption{図 2：(a) 真空固定ゲージ \(R_0 = 1.592072\)（比
+\protect\texttt{1.000000}）と交差項 \(HP^2\) による質量 P4 の 4
+クラス歪み（第 5 速報・Part III 実測）、(b) 全 18 論文の 4
+段階確度マップおよび \(xyzt\)
+読出しの取り下げ・本質的困難の境界（2026-11-30）。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 第 2 期（Part
+VIII〜XI）の新しい仮定・第十四思考実験・指数読み直し【仮説・検証待ち】}\label{ux7b2c-2-ux671fpart-viiixiux306eux65b0ux3057ux3044ux4eeeux5b9aux7b2cux5341ux56dbux601dux8003ux5b9fux9a13ux6307ux6570ux8aadux307fux76f4ux3057ux4eeeux8aacux691cux8a3cux5f85ux3061}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{第 2 期の新しい仮定の明示（9/20 紀律 §12 準拠）}：Part
+  VIII〜XI では、単一斉次作用 \(\mathrm{Tri}(T)\;(\kappa=1)\)
+  の反証境界を特定した上で、2 作用結合定数
+  \(\kappa_1\)、カラー--世代シフト
+  \(\kappa_2\)、および局所ノルム固定（\texttt{SITE} / \texttt{LINK} /
+  \texttt{SECTOR-LOCK}）を導入した。これらは 11/28
+  の方針宣言に沿う正当な探索だが、局所ロックは相対振幅を書き換えて背景ゲージの歪み（重力）を消す操作であるため、「パラメータゼロ」とは書かず\textbf{新しい仮定}として明示する（S20,
+  S28）。
+\item
+  \textbf{第十四思考実験（近いが完全にはロックしない組）の基準}：Part IX
+  の 10D アーノルドの舌の窓端や、Part IX--XI
+  の三重交差付近のわずかなずれ（\texttt{0.6370–0.6415},
+  \texttt{0.640–0.645}, \texttt{0.638503}）、および窓位置の
+  \((\tau, \varepsilon)\)
+  依存性（S25--S26）は、単なる一致精度の不足ではなく「長い滞在とときどきの位相スリップ」という動的ずれの履歴（P10）として検証する価値がある。
+\item
+  \textbf{\(\kappa=1\) データの指数読み直し（P15--P17）}：Part VIII は
+  \(\kappa=1, K=3\) の \texttt{8\_gluon\_T3} の
+  \(\langle C_2\rangle(d) = [2.891, 1.96\times 10^{-4}, 2.56\times 10^{-7}, 1.85\times 10^{-10}]\)
+  を振幅側で見て「線形閉じ込めなし」としたが、対数
+  \(\ln\langle C_2\rangle = [1.06, -8.54, -15.18, -22.41]\) では 1
+  殻あたり約 \texttt{-6.6\ \textasciitilde{}\ -7.2}
+  でほぼ一直線となっている。閉じ込め（面積則）と質量ギャップ遮蔽（周長則）をウィルソン・ループで判別する検証（P16）が残課題である。
+\item
+  \textbf{物理的傾き（任意パラメータ数）の数え上げ（P18--P19）}：対称群
+  \(G\) と安定化部分群 \(H\) の下で物理的傾きの数は
+  \((N-1) - (\dim G - \dim H)\) で数えられ、24D \(J_{\mathrm{off}}\) に
+  \(Spin(8)\)（28D）が作用する場合は
+  \(H = SU(3)\)（8D）で物理的傾きはちょうど \(23 - 20 = 3\)
+  本となる。\(E_8\) からの破れの段ごとの数え上げが今後の課題である。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{第 III
+部：明確な取り下げ・本質的困難・未解決境界}\label{ux7b2c-iii-ux90e8ux660eux78baux306aux53d6ux308aux4e0bux3052ux672cux8ceaux7684ux56f0ux96e3ux672aux89e3ux6c7aux5883ux754c}
+
+\subsection{\texorpdfstring{7. \((x, y, z, t)\) 読出しの明確な取り下げと
+4
+つの本質的困難【取り下げ・本質的困難】}{7. (x, y, z, t) 読出しの明確な取り下げと 4 つの本質的困難【取り下げ・本質的困難】}}\label{x-y-z-t-ux8aadux51faux3057ux306eux660eux78baux306aux53d6ux308aux4e0bux3052ux3068-4-ux3064ux306eux672cux8ceaux7684ux56f0ux96e3ux53d6ux308aux4e0bux3052ux672cux8ceaux7684ux56f0ux96e3}
+
+\subsubsection{7.1
+明確に取り下げる主張}\label{ux660eux78baux306bux53d6ux308aux4e0bux3052ux308bux4e3bux5f35}
+
+既存 18
+論文のうち、以下の主張は\textbf{明らかな誤り・行き過ぎとして明確に取り下げる}：
+1. \textbf{Part III {[}P3{]}（要旨・§2.2 表 1・§6）}における「本 Part
+III によって状態空間から \((x, y, z, t, R, Q_1, Q_2, Q_3)\)
+への読出し接続は閉じた」という主張、および外側 \(O_8^{\mathrm{ext}}\)
+の固定基底に \(e_0 \mapsto t,\; \{e_1,e_2,e_3\} \mapsto (x, y, z)\)
+と直接ラベルを貼った記述。 2. \textbf{第 2〜第 5 速報・Part I §9.2・Part
+III §4・Part V・Part VI・Part VIII} において、外側 \(O_8\)（および
+\(O_8^{\otimes K}\)）の添字をそのまま「3 次元空間の 8
+サイト（または同心球殻の空間距離）」として読んだ空間的解釈。実際に 1
+粒子並進テスト（\texttt{tri\_loop\_xyzt\_translation\_test\_v0.py}）を行うと、8
+サイト重心読みは全ケースで 3〜5 ステップで対称中心
+\texttt{(0.5,\ 0.5,\ 0.5)} に潰れて不合格となる。
+
+\subsubsection{\texorpdfstring{7.2 なぜ \(xyzt\)
+読出しは一旦保留とするのか（4
+つの本質的困難）}{7.2 なぜ xyzt 読出しは一旦保留とするのか（4 つの本質的困難）}}\label{ux306aux305c-xyzt-ux8aadux51faux3057ux306fux4e00ux65e6ux4fddux7559ux3068ux3059ux308bux306eux304b4-ux3064ux306eux672cux8ceaux7684ux56f0ux96e3}
+
+\((x, y, z, t)\) の読出しは単なるプログラム上の未実装ではなく、以下の
+\textbf{4 つの本質的な困難}
+に直面しているため、本総括の段階では解析的な解決を断念・一旦保留し、独立した大課題として切り分ける。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{発展問題と構成問題の断絶（解析的には解けない自己無撞着逆問題）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    既存の一般相対性理論（シュワルツシルト解・FLRW
+    解・Choquet-Bruhat--Geroch (1969) {[}E16{]}
+    の初期値問題）は、いずれも既知の多様体・初期 3 次元超曲面
+    \((\Sigma, h_{ij}, K_{ij})\)・強い対称性・計量を先に与えて発展を解く問題である。
+  \item
+    対して本系が直面しているのは、背景時空も初期超曲面も対称性も一切与えず、\textbf{光円錐の相互配置・観測関係だけからイベントの配置・光の測地線・曲率・距離構造を循環のまま同時決定する自己無撞着な逆問題}であり、局所微分方程式（アインシュタイン方程式）の存在・一意性定理とは別問題である。
+  \end{itemize}
+\item
+  \textbf{先行研究でも定説・一般解が未確立}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    光的関係や因果順序から時空幾何を再構成する先行研究------Hawking--King--McCarthy
+    (1976) {[}E14{]}、Malament (1977) {[}E15{]}、因果集合論（Bombelli et
+    al.~1987 {[}E17{]}）、Horismotic Relation（Stoica 2016
+    {[}E18{]}）、Boundary Light Observation
+    Sets（Kurylev--Lassas--Uhlmann 2018 / IMRN 2019
+    {[}E19{]}）------においても、全イベントの光円錐を原点を特権化せず相互依存のまま自己無撞着に配置して一般時空を復元する統一的な定説・一般解は確立していない。
+  \end{itemize}
+\item
+  \textbf{写像が 1:1
+  ではなく部分投射であり、しかも観測者基準が失われている}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    8 次元ヌル条件
+    \[x^2 + y^2 + z^2 + (it)^2 + (iR)^2 + (iQ_1)^2 + (iQ_2)^2 + (iQ_3)^2 = 0 \tag{4}\]
+    （指数表現では \(90^\circ\) 位相差の閉包
+    \(\sum e^{2i\phi_a} = 0\)）において、どの軸をいくつ右辺の投影軸へまとめるかによって
+    \(S^5, S^3, S^2, S^1\)
+    と主観空間の次元・見え方が変わる（部分投射であり 1:1
+    写像は存在しない）。
+  \item
+    球面 \(S^n\)
+    のうち代数的に安定した定常波（結合的リー群）が存在できるのは
+    \(S^1\;(U(1))\) と \(S^3\;(SU(2))\) のみであるため、安易に読むと
+    \(n\) の方向を捨てた \(S^1\) に落ちてしまう。8
+    成分で両辺とも安定定常波となる \texttt{(1+3)\ =\ (1+3)} すなわち
+    \(S^3 = S^3\)
+    が最も自然だが、本来は観測者依存であった部分投射の選択基準が、\textbf{本系のゲージ内蔵（外部観測者の不要化）によって同時に失われてしまった}ことが読出しをさらに難しくしている。
+  \item
+    \textbf{数値検証による具体例（2026-11-29 検証）}：実際に
+    \(H = O_8 \otimes M_8\) の外側 7
+    虚軸が完全等方であるため、単純なエネルギー分割では
+    \(x^2 : R'^2 = 3 : 5 = 0.600\)（\texttt{tri\_loop\_null\_cone\_readout\_v0.py}）、関係を八元数として読んだ
+    \(k\) の分割では
+    \(x^2 : W^2 = 3 : 4\)（\texttt{tri\_loop\_relation\_octonion\_k\_readout\_v0.py}）が数え上げだけで決まってしまい、\(x^2 - t^2 = W^2\)
+    がそのままでは成り立たない。また 8 サイト重心読み・\(\tau\)
+    を時間とみなした指数読み・固定軸比・八元数関係 \(k\)
+    の各検証（\texttt{tri\_loop\_xyzt\_translation\_test\_v0.py},
+    \texttt{tri\_loop\_xyzt\_exp\_velocity\_test\_v1.py},
+    \texttt{tri\_loop\_xyzt\_rapidity\_and\_clock\_test\_v2.py},
+    \texttt{tri\_loop\_sr\_and\_coord\_audit\_v3.py},
+    \texttt{tri\_loop\_relation\_octonion\_k\_readout\_v0.py}）を通じても、部分投射の選択基準なしに一意な
+    \((x,y,z,t)\) 並進動力学を取り出す困難さが確認されている。
+  \end{itemize}
+\item
+  \textbf{局所位相空間の多様性（次元・曲率半径
+  \(R\)・中心がまちまち）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    完全真空 \(H\) では \(R_0\)
+    が等方固定されるが、粒子や相互作用が入ると局所位相空間の次元・曲率半径
+    \(R_{\mathrm{loc}}\)・中心（原点）が場所ごとに異なるため、単一の大域座標系へは原理的に乗らない。全体（光円錐）には穴も凹もない凸性があり特定の軸のスライスにだけブラックホールの穴（地平面）が現れるという構造は、離散共形幾何（Bobenko--Pinkall--Springborn
+    2015
+    {[}E20{]}：\(l_{ij} = e^{(u_i+u_j)/2} l_{ij}^0\)）やレッジェ微積分
+    {[}E13{]} と強く響き合うが、\(\mathrm{Tri}(T)\)
+    の状態列からの具体的な写像構成は未解決である。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{7.3 反復ステップ \(\tau\)
+の位置づけ}{7.3 反復ステップ \textbackslash tau の位置づけ}}\label{ux53cdux5fa9ux30b9ux30c6ux30c3ux30d7-tau-ux306eux4f4dux7f6eux3065ux3051}
+
+\(\tau\)
+は宇宙全体に号令をかける物理的なグローバル・クロックではなく、自己無撞着公理のもとでの反復回数（1
+回の三角形閉包という分割不能な最小イベントのカウント）にすぎない。したがって
+\(\tau\) を物理時間 \(t\)
+と同一視してはならず、「演算中に状態が変わらない前提」も計算機実装側の連続時間イメージを持ち込まないことが本質である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 既存 18
+論文の明確な誤り・バグ訂正と今後の続編課題【取り下げ・訂正】}\label{ux65e2ux5b58-18-ux8ad6ux6587ux306eux660eux78baux306aux8aa4ux308aux30d0ux30b0ux8a02ux6b63ux3068ux4ecaux5f8cux306eux7d9aux7de8ux8ab2ux984cux53d6ux308aux4e0bux3052ux8a02ux6b63}
+
+\subsubsection{8.1
+明確な誤り・バグ・規約ズレの訂正一覧}\label{ux660eux78baux306aux8aa4ux308aux30d0ux30b0ux898fux7d04ux30baux30ecux306eux8a02ux6b63ux4e00ux89a7}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{E1（Part VI §4.3・要旨 5、および公開済み note
+  記事）}：地平面崩壊後の「完全混合状態 \(\mathbb{I}/4\)、purity
+  \texttt{0.2500}、\(S_{\mathrm{CHSH}} = 0\)」は計算結果ではなく、\texttt{tri\_loop\_part6\_chsh\_and\_coulomb\_v0.py:43-45}
+  が振幅ゼロ（トレース \(< 10^{-20}\)）のときに代替値
+  \texttt{np.eye(4)/4.0} を返しているバグである。正しくは
+  \textbf{「遠方振幅が 0 になり \(\rho_{AB}\)
+  が定義不能（読み出せない＝ヌル）」}
+  であり、混合状態への転移の主張を取り下げる。
+\item
+  \textbf{E2（Part I 要旨 1・§2.1、第 4 速報
+  §1）}：「\(\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}\)
+  を厳密結晶として選別」は誤記。乗積表 \(f_{abc}\) の厳密周期 2 結晶は
+  \textbf{\(\mathbb{H}\) と \(\mathbb{O}\) のみ}であり、\(\mathbb{C}\)
+  は 1 ステップで \(\mathrm{Tri}(\mathbb{C}) = 0\) へ完全消滅する。
+\item
+  \textbf{E3（第 7 速報 §3、Part I 要旨・§8.2）}：CAR 演算子
+  \(\alpha_m = \frac{1}{2}(-L_a + i\,\mathrm{sgn}\cdot L_b)\)
+  では外部の虚数単位 \(i\) と \(\dagger\) を使用している。自発複素構造
+  \(J\)（実 \(2\times 2\) 表現）のみで閉じ直すまでは「\(i\)
+  を一切仮定しない CAR 導出」とは書かない。
+\item
+  \textbf{E4（Part VII 要旨
+  4・§5）}：「\(\sin^2\theta_W^{\mathrm{bare}} = \alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_s^{\mathrm{bare}}\)」は誤記。正しくは
+  \textbf{\(\alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_2^{\mathrm{bare}}\)}（統一比
+  \(1:1:1\) のため数値 \(3/8\) は不変）。
+\item
+  \textbf{\(SU(3)\) 二次カシミール正規化の 4 倍ズレ（第 7 速報・Part
+  I--II vs Part VIII 以降）}：第 7 速報〜Part II は \(\lambda_A\)
+  正規化（3 重項 \(C_2 = 16/3\)）、Part VIII 以降は標準の
+  \(\lambda_A/2\) 正規化（3 重項 \(C_2 = 4/3\)、8 重項
+  \(C_2 = 3\)）を用いており 4 倍ずれている。今後は標準正規化
+  \(\lambda_A/2\) へ統一する。
+\item
+  \textbf{Part V の \(1/r\) 主張（S12）・順序逆転（S14）・\(g_{00}\)
+  断定（S13）の取り下げ・修正}：未定義の \(r = 5^d\)
+  と符号の揺れるデータに基づく \(1/r\) 重力の主張、および \(\tau=2\) で
+  \(d=2\) に先に届き \(\tau=3\) で \(d=1\)
+  に届く順序逆転を「光円錐フロント」と呼ぶ記述を取り下げる。またスカラー質量で
+  \(g_{00}\) が動かないとする断定は、内側 \(M_8\)
+  位相のみを見た結果であり一般相対論と食い違うため留保し、背景振幅歪み側での再点検（P21）へ移す。
+\end{enumerate}
+
+\subsubsection{8.2
+今後の続編へ引き継ぐ未解決課題}\label{ux4ecaux5f8cux306eux7d9aux7de8ux3078ux5f15ux304dux7d99ux3050ux672aux89e3ux6c7aux8ab2ux984c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{独立大課題（保留）}：光円錐の自己無撞着逆問題・\(S^3 = S^3\)
+  部分投射による \((x, y, z, t)\) 読出し。
+\item
+  \textbf{\(xyzt\)
+  保留後に直ちに進めるべき最優先課題（代数・RG・スペクトル系）}：
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{\(\beta\) 係数の残りの部分}：\(\mathrm{Tri}(f)\)
+    が抽出した純ゲージ部分の反遮蔽比（\(3:2:0\)）に対し、フェルミオンおよびヒッグスの寄与を含めた
+    1 ループ \(\beta\) 係数全体との比較。
+  \item
+    \textbf{繰り込みスケール \(\mu\) に当たるものの宣言}：多殻の殻数
+    \(K\)・分解能閾値 \(\delta_{\mathrm{res}}\)・反復回数 \(\tau\)
+    のうち、物理的スケール
+    \(\mu\)（\(\ln\mu\)）を何として定義するかの明示的宣言。
+  \item
+    \textbf{ヤコビアンの全スペクトルの分類}：\(O_8\)（\(+1/5, -3/5, -7/5\)）や
+    \(E_8\)（\(7/5, 14/15\)）で現れた有理固有値の普遍性（P4）を含め、\(\mathrm{Tri}\)
+    線形化ヤコビアンの全スペクトルを体系的に分類すること。
+  \end{enumerate}
+\item
+  \textbf{その他の検証可能な具体的課題}：Part VIII \(\kappa=1\)
+  の指数読み直しとウィルソン・ループ面積則（P15--P17）、Part V
+  振幅側での \(g_{00}\) 再点検（P21）、第二時計効果の 2
+  経路検証（P22）、10D
+  アーノルドの舌窓端での位相スリップ滞在時間（P10）、\(J_7\)
+  以外の複素構造での CP 破れ（P3）、24D 傾きの数え上げと \(E_8\)
+  破れ段のパラメータ数（P18--P19）。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用（シリーズ全 18
+論文および先行基礎論文）}\label{a.-ux81eaux5df1ux5f15ux7528ux30b7ux30eaux30fcux30baux5168-18-ux8ad6ux6587ux304aux3088ux3073ux5148ux884cux57faux790eux8ad6ux6587}
+
+\paragraph{A.1 三角形ループ積シリーズ（全 18
+論文：履歴として無改変で保存）}\label{a.1-ux4e09ux89d2ux5f62ux30ebux30fcux30d7ux7a4dux30b7ux30eaux30fcux30baux5168-18-ux8ad6ux6587ux5c65ux6b74ux3068ux3057ux3066ux7121ux6539ux5909ux3067ux4fddux5b58}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による結晶選択と融解（第 1
+  速報）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24614040} / Version DOI:
+  \texttt{10.5281/zenodo.24614041}（改訂版 Concept \texttt{24616930} /
+  Version \texttt{24616931}）.
+\item
+  \textbf{{[}S2{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 4
+  段階相転移とプローブ選別（第 2 速報）}, Zenodo (2026-11-28), Concept
+  DOI: \texttt{10.5281/zenodo.24618399} / Version DOI:
+  \texttt{10.5281/zenodo.24618400}.
+\item
+  \textbf{{[}S3{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における \(SO(3)\)
+  スピン選別、\(G_2/SU(3)\) ゲージ対称性、空間倍音による局在化、および 2
+  粒子の完全共存（第 3 速報）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24619356} / Version DOI:
+  \texttt{10.5281/zenodo.24619357}.
+\item
+  \textbf{{[}S4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積からの量子構造の創発（第 4
+  速報）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24620261} / Version DOI:
+  \texttt{10.5281/zenodo.24620262}.
+\item
+  \textbf{{[}S5{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における球対称空間計量歪み、離散曲率勾配、スピン
+  2 時空引きずり、および臨界質量崩壊（第 5 速報）}, Zenodo (2026-11-28),
+  Concept DOI: \texttt{10.5281/zenodo.24621138} / Version DOI:
+  \texttt{10.5281/zenodo.24621139}.
+\item
+  \textbf{{[}S6{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における Hurwitz 4
+  段階局在質量階層と直積準同型による指数関数的階層則（第 6 速報）},
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24621453} /
+  Version DOI: \texttt{10.5281/zenodo.24621454}.
+\item
+  \textbf{{[}S7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における八元数 Triality スピン
+  \(1/2\)、CAR
+  フェルミオン電荷スペクトル、および時間結晶カイラル分裂（第 7 速報）},
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24621787} /
+  Version DOI: \texttt{10.5281/zenodo.24621788}.
+\item
+  \textbf{{[}P1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積からの量子・ゲージ・重力・フェルミオン構造の自発創発（統合完成論文
+  Part I）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622200} / Version DOI:
+  \texttt{10.5281/zenodo.24622201}.
+\item
+  \textbf{{[}P2{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における重力・電磁気・QCD・ディラックの統一接続仮説（Part
+  II）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24622565} / Version DOI:
+  \texttt{10.5281/zenodo.24622566}.
+\item
+  \textbf{{[}P3{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における時空・内部空間読出し接続仮説（Part
+  III）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24625962} / Version DOI:
+  \texttt{10.5281/zenodo.24625963}.
+\item
+  \textbf{{[}P4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における電弱対称性破れとパリティ最大破れ（Part
+  IV）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24626592} / Version DOI:
+  \texttt{10.5281/zenodo.24626593}.
+\item
+  \textbf{{[}P5{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における多殻大格子重力、因果伝播、およびスピン
+  2 による \(g_{00}(d)\) 解禁（Part V）}, Zenodo (2026-11-28), Concept
+  DOI: \texttt{10.5281/zenodo.24627519} / Version DOI:
+  \texttt{10.5281/zenodo.24627520}.
+\item
+  \textbf{{[}P6{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 2
+  粒子動的散乱、ゲージ媒介相互作用、および空間分離 CHSH
+  ベル不等式の動的破れ（Part VI）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24628297} / Version DOI:
+  \texttt{10.5281/zenodo.24628298}.
+\item
+  \textbf{{[}P7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における例外ジョルダン代数
+  \(J_3(\mathbb{O})\) 結晶、3
+  世代トライアリティ、および素の結合定数幾何統一（Part VII）}, Zenodo
+  (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24628776} / Version
+  DOI: \texttt{10.5281/zenodo.24628777}.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/zenodo.24638935} / Version DOI:
+  \texttt{10.5281/zenodo.24638936}.
+\item
+  \textbf{{[}P9{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌（\(m/n\)
+  ロック窓）、および RG 走行の中間検証（Part IX）}, Zenodo (2026-11-29),
+  Concept DOI: \texttt{10.5281/zenodo.24639626} / Version DOI:
+  \texttt{10.5281/zenodo.24639627}.
+\item
+  \textbf{{[}P10{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における \(J_3(\mathbb{O})\) 3
+  世代連成からの自発的 CP 破れ、PMNS/CKM 2 相分離、第 2 結合定数
+  \(\kappa_2\) の概略値、および第 3 ロック機構の必要性（Part X）},
+  Zenodo (2026-11-29), Concept DOI: \texttt{10.5281/zenodo.24640131} /
+  Version DOI: \texttt{10.5281/zenodo.24640132}.
+\item
+  \textbf{{[}P11{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 248 次元 \(E_8\) の
+  \(\mathrm{Tri}(f)\) 厳密結晶定理、普遍固有値 \(7/5\)
+  による選択的自発対称性破れ、無パラメータ \texttt{SECTOR-LOCK}
+  三重拘束交差窓、および \(G_2 \times F_4\) レプトン窓監査（Part XI）},
+  Zenodo (2026-11-29), Concept DOI: \texttt{10.5281/zenodo.24640678} /
+  Version DOI: \texttt{10.5281/zenodo.24640679}.
+\end{itemize}
+
+\paragraph{A.2
+先行基礎論文・設計書}\label{a.2-ux5148ux884cux57faux790eux8ad6ux6587ux8a2dux8a08ux66f8}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}K0{]}} 木原範昭,
+  \emph{状態と関係性から時空・粒子・相互作用の創発を探索する研究プロジェクト設計},
+  Zenodo (2026-09-20), Concept DOI: \texttt{10.5281/zenodo.22851944}.
+\item
+  \textbf{{[}K6{]}} 木原範昭, \emph{QCD を八元数で表現したら}, Zenodo
+  (2026-11-19), Concept DOI: \texttt{10.5281/zenodo.24369465}.
+\item
+  \textbf{{[}K7{]}} 木原範昭,
+  \emph{八元数の積から、ヤン＝ミルズとディラックを読み出す ―
+  方向を逆にした思考実験 ―}, Zenodo (2026-11-20), Concept DOI:
+  \texttt{10.5281/zenodo.24387753}.
+\item
+  \textbf{{[}K9{]}} 木原範昭,
+  \emph{四元数の関係読み出しと、結晶化としてのインフレーション ―
+  無名性を保った自律的構造化と部分投射 ―}, Zenodo (2026-10-21), Concept
+  DOI: \texttt{10.5281/zenodo.23523237}.
+\item
+  \textbf{{[}K10{]}} 木原範昭, \emph{複素数を正しく理解していたか ―
+  振幅はどこに住むか、虚数読み、\(\mathbb{C}\to\mathbb{H}\to\mathbb{O}\)
+  の帰属 ―}, Zenodo (2026-10-23), Concept DOI:
+  \texttt{10.5281/zenodo.23585436}.
+\item
+  \textbf{{[}K11{]}} 木原範昭, \emph{観測者の分解能はゲージである ―
+  次数を逆に読む思考実験と、既知の対称性から組み上がる理論の予言 ―},
+  Zenodo (2026-11-10), Concept DOI: \texttt{10.5281/zenodo.24097611}.
+\item
+  \textbf{{[}K12{]}} 木原範昭,
+  \emph{有界なヒルベルト空間と八元数による時空・素粒子の創発}, Zenodo
+  (2026-11-16), Concept DOI: \texttt{10.5281/zenodo.24267347}.
+\item
+  \textbf{{[}K13{]}} 木原範昭, \emph{投影軸の選択と保存則の共変性 ―
+  全波が乗る「2つの \(R\)」、1, 2, 4
+  次元部分多元体の投射非対称性、および最小系への縮約原理 ―}, Zenodo
+  (2026-11-16), Concept DOI: \texttt{10.5281/zenodo.24273723}.
+\item
+  \textbf{{[}K14{]}} 木原範昭, \emph{コインとコップの思考実験 ―
+  作用の成立条件から、系の要求仕様を逆算する ―}, Zenodo (2026-11-26),
+  Concept DOI: \texttt{10.5281/zenodo.24562867}.
+\end{itemize}
+
+\subsubsection{B.
+外部一次文献}\label{b.-ux5916ux90e8ux4e00ux6b21ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}(2), 145--205 (2002), arXiv:math/0105155.
+\item
+  \textbf{{[}E2{]}} G. M. Dixon, \emph{Division Algebras: Octonions,
+  Quaternions, Complex Numbers and the Algebraic Design of Physics},
+  Kluwer Academic Publishers (1994).
+\item
+  \textbf{{[}E3{]}} C. Furey,
+  \emph{\(SU(3)_C \times SU(2)_L \times U(1)_Y (\times U(1)_X)\) as a
+  symmetry of division algebraic ladder operators}, Eur. Phys. J. C
+  \textbf{78}, 375 (2018), arXiv:1806.00612.
+\item
+  \textbf{{[}E4{]}} P. Jordan, J. von Neumann, and E. Wigner, \emph{On
+  an Algebraic Generalization of the Quantum Mechanical Formalism}, Ann.
+  of Math. \textbf{35}, 29--64 (1934).
+\item
+  \textbf{{[}E5{]}} S. Weinberg, \emph{A Model of Leptons}, Phys.
+  Rev.~Lett. \textbf{19}, 1264--1266 (1967); A. Salam, in
+  \emph{Elementary Particle Theory}, ed.~N. Svartholm (1968).
+\item
+  \textbf{{[}E6{]}} P. W. Higgs, \emph{Broken Symmetries and the Masses
+  of Gauge Bosons}, Phys. Rev.~Lett. \textbf{13}, 508--509 (1964).
+\item
+  \textbf{{[}E7{]}} H. Georgi and S. L. Glashow, \emph{Unity of All
+  Elementary-Particle Forces}, Phys. Rev.~Lett. \textbf{32}, 438--441
+  (1974).
+\item
+  \textbf{{[}E8{]}} K. G. Wilson, \emph{Confinement of Quarks}, Phys.
+  Rev.~D \textbf{10}, 2445--2459 (1974).
+\item
+  \textbf{{[}E9{]}} D. J. Gross and F. Wilczek, \emph{Ultraviolet
+  Behavior of Non-Abelian Gauge Theories}, Phys. Rev.~Lett. \textbf{30},
+  1343--1346 (1973); H. D. Politzer, \emph{Reliable Perturbative Results
+  for Strong Interactions?}, Phys. Rev.~Lett. \textbf{30}, 1346--1349
+  (1973).
+\item
+  \textbf{{[}E10{]}} V. I. Arnold, \emph{Small Denominators I: Mapping
+  the Circle onto Itself}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25},
+  21--86 (1961).
+\item
+  \textbf{{[}E11{]}} Y. Kuramoto, \emph{Chemical Oscillations, Waves,
+  and Turbulence}, Springer-Verlag (1984).
+\item
+  \textbf{{[}E12{]}} I. B. Frenkel and V. G. Kac, \emph{Basic
+  representations of affine Lie algebras and dual resonance models},
+  Invent. Math. \textbf{62}, 23--66 (1980).
+\item
+  \textbf{{[}E13{]}} T. Regge, \emph{General Relativity without
+  Coordinates}, Nuovo Cimento \textbf{19}, 558--571 (1961).
+\item
+  \textbf{{[}E14{]}} S. W. Hawking, A. R. King, and P. J. McCarthy,
+  \emph{A new topology for curved space-time which incorporates the
+  causal, differential, and conformal structures}, J. Math. Phys.
+  \textbf{17}, 174--181 (1976).
+\item
+  \textbf{{[}E15{]}} D. B. Malament, \emph{The class of continuous
+  timelike curves determines the topology of spacetime}, J. Math. Phys.
+  \textbf{18}, 1399--1404 (1977).
+\item
+  \textbf{{[}E16{]}} Y. Choquet-Bruhat and R. Geroch, \emph{Global
+  Aspects of the Cauchy Problem in General Relativity}, Commun. Math.
+  Phys. \textbf{14}, 329--335 (1969).
+\item
+  \textbf{{[}E17{]}} L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin,
+  \emph{Space-Time as a Causal Set}, Phys. Rev.~Lett. \textbf{59},
+  521--524 (1987).
+\item
+  \textbf{{[}E18{]}} O. C. Stoica, \emph{Spacetime Causal Structure and
+  Dimension from Horismotic Relation}, Adv. Math. Phys. \textbf{2016},
+  6151726 (2016).
+\item
+  \textbf{{[}E19{]}} Y. Kurylev, M. Lassas, and G. Uhlmann,
+  \emph{Inverse problems for Lorentzian manifolds and non-linear
+  hyperbolic equations}, Invent. Math. \textbf{212}, 781--857 (2018);
+  \emph{Reconstruction of Lorentzian Manifolds from Boundary Light
+  Observation Sets}, Int. Math. Res. Not. \textbf{2019}(22), 6949--6980
+  (2019).
+\item
+  \textbf{{[}E20{]}} A. I. Bobenko, U. Pinkall, and B. A. Springborn,
+  \emph{Discrete conformal maps and ideal hyperbolic polyhedra}, Geom.
+  Topol. \textbf{19}, 2155--2215 (2015).
+\item
+  \textbf{{[}E21{]}} Particle Data Group, \emph{Review of Particle
+  Physics}, Phys. Rev.~D \textbf{110}, 030001 (2024).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{補遺 A：既存 18 論文（第 1〜第 7 速報・Part
+I〜XI）の逐次自己再査読}\label{ux88dcux907a-aux65e2ux5b58-18-ux8ad6ux6587ux7b2c-1ux7b2c-7-ux901fux5831part-ixiux306eux9010ux6b21ux81eaux5df1ux518dux67fbux8aad}
+
+既存の 18 論文は思考の履歴として改変せず保存し、以下に各論文の
+\textbf{A. 無傷の事実 / B. 誤読・ズレ・取り下げ対象 / C.
+新視点（仮説・検証待ち）} を記録する。
+
+\subsubsection{A.1 第 1 速報
+{[}S1{]}（結晶選択と融解）}\label{a.1-ux7b2c-1-ux901fux5831-s1ux7d50ux6676ux9078ux629eux3068ux878dux89e3}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：3 次斉次性と全体規格化（\(\ln A\)
+  の一様シフト）、\(\mathbb{H}, \mathbb{O}\) のみの厳密周期 2
+  結晶選別（\(\mathbb{C}\) は 1 ステップ消滅、\(\mathbb{S}\)
+  は自壊）、全 1,024 通り欠陥でのゼロ消滅 0 件、8 マス厳密解
+  \(z_j'=(z_0^2+z_1^2)z_j\)、10/21 反証条件通過（一定割合の膨張段）。
+\item
+  \textbf{B. 誤読・取り下げ}：析出した 512
+  マス（\(H=O_8\otimes M_8\)）を「粒子」と呼んだことが、背景ゲージと粒子の役割ねじれの最初の起点。\texttt{(0,0,0)}・\texttt{(5,16,20)}
+  を空間代表位置と呼んだ点も取り下げ対象。
+\item
+  \textbf{C. 新視点（仮説）}：512 マス析出は「真空固定半径 \(R_0\)
+  を持つ自発的ゲージの誕生」候補。8
+  マス厳密解は経路依存性検証（P22）の注目対象。
+\end{itemize}
+
+\subsubsection{A.2 第 2 速報 {[}S2{]}（4
+段階相転移とプローブ選別）}\label{a.2-ux7b2c-2-ux901fux5831-s24-ux6bb5ux968eux76f8ux8ee2ux79fbux3068ux30d7ux30edux30fcux30d6ux9078ux5225}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(H=O_8\otimes M_8\) の 7
+  桁直積性と硬い自己修復、プローブ 4 分岐、\(\tau=10{,}000\) の第 3・第
+  4 層解析定理。
+\item
+  \textbf{B.
+  誤読・取り下げ}：P4（\(\delta_{000}\otimes M_8\)）を「空間の単一サイト塊」と呼んだことが、第
+  5 速報・Part V へ続く空間サイト読みの直接の起点（取り下げ）。また Case
+  2 の \texttt{\{2,4,7\}} は Fano
+  直線ではなく非閉包・丸め誤差種（\(\sim 10^{-16}\)）、Case 3 は第 3
+  層停止（S1, S2）。
+\item
+  \textbf{C.
+  新視点（仮説）}：硬い自己修復性は等間隔ゲージの自発維持の候補。P4
+  の衣は静止質量による背景ゲージ歪みの原型。
+\end{itemize}
+
+\subsubsection{A.3 第 3 速報
+{[}S3{]}（スピン選別と倍音局在）}\label{a.3-ux7b2c-3-ux901fux5831-s3ux30b9ux30d4ux30f3ux9078ux5225ux3068ux500dux97f3ux5c40ux5728}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(SO(3)\) 回転 \(|\lambda|=1\) vs 伸縮
+  \((1/3)^\tau\)、\(G_2(14) \supset SU(3)(8)\) 次元、第 4
+  層ヤコビアン（平坦 9・遮断 55）、背景媒介による 2 塊の 1:1 共存。
+\item
+  \textbf{B. 誤読・取り下げ}：§2 で外側 \(O_8\) 添字を「方向（軸）」、§3
+  で「3 次元空間の 8
+  サイト（\(\mathbb{Z}_2^3\)）」と無自覚に読み替えた定着点（空間サイト読みを取り下げ）。\texttt{3:3:1}
+  は \(\mathbb{Z}_2^3\) の 1
+  点デルタ関数の二項比恒等式（S3）、逆相「対消滅」は初期値 \(P+(-P)=0\)
+  の恒等式（S4）。
+\item
+  \textbf{C. 新視点（仮説）}：回転平坦・伸縮 \((1/3)^\tau\) は背景ゲージ
+  \(H\) の弾性構造。
+\end{itemize}
+
+\subsubsection{A.4 第 4 速報
+{[}S4{]}（量子構造の創発）}\label{a.4-ux7b2c-4-ux901fux5831-s4ux91cfux5b50ux69cbux9020ux306eux5275ux767a}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：3 倍角離散化、実数配列からの局所複素構造
+  \(M_8\) 自発選択（異方性 \(10^{-16}\)）、\(O(64)\)
+  共変性（\texttt{8.84e-16}）と \(L^2\)
+  ノルム一意性（\texttt{2.22e-16}）。
+\item
+  \textbf{B. 誤読・取り下げ}：定理 Q4（\(\Delta x_{\min}=1\)
+  サイト＝プランク長さ）は 8
+  サイト空間読みに依存するため取り下げ（裸状態の下限飽和は部分群指示関数の一般的性質：S6）。Q3
+  の Gleason の定理は確率測度の存在を前提とするため、厳密導出は \(L^2\)
+  測度一意性まで（S5）。§1 の Hurwitz 結晶要約に E2 の芽。
+\item
+  \textbf{C. 新視点（仮説）}：\(O(64)\) 共変性と \(L^2\)
+  一意性は投影軸選択共変性 {[}K13{]} の演算レベルでの基礎定理。
+\end{itemize}
+
+\subsubsection{A.5 第 5 速報
+{[}S5{]}（球対称空間計量歪みと臨界重力崩壊）}\label{a.5-ux7b2c-5-ux901fux5831-s5ux7403ux5bfeux79f0ux7a7aux9593ux8a08ux91cfux6b6aux307fux3068ux81e8ux754cux91cdux529bux5d29ux58ca}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：P4 投入時の 4
+  クラス厳密分裂（\texttt{1.3248,\ 1.0719,\ 1.0123,\ 1.0000}、7 方向 7
+  桁等方）、\(A=1\) 対照一致、\(\epsilon_c \in (0.270, 0.275)\)
+  一次崩壊、背景複素位相同期（\(<10^{-9}\text{ rad}\)）。
+\item
+  \textbf{B. 誤読・取り下げ}：\((0,0,0)\)
+  を「空間中心サイト」と呼び、内側 \(M_8\)
+  位相で時間遅延を探して「時間遅延なし」と結論した点（空間サイト読みを取り下げ）。\texttt{nz:\ 576\ -\textgreater{}\ 16}
+  の「遠方 7 サイト空間切断」解釈も空間サイト読みに依存。
+\item
+  \textbf{C. 新視点（仮説）}：4
+  クラス分裂は背景ゲージの振幅歪み（\((0,0,0)\) が \(g_{00}\)
+  候補、\((m,n,p)\) が \(g_{ij}\) 候補、\(+1.2\%\) クラスは \((0,m,m)\)
+  と \((m,m,0)\) の 2
+  型を含む：P21）。第二時計効果の回避は未検証（P22）。
+\end{itemize}
+
+\subsubsection{A.6 第 6 速報 {[}S6{]}（Hurwitz 4
+段階局在質量階層と直積指数則）}\label{a.6-ux7b2c-6-ux901fux5831-s6hurwitz-4-ux6bb5ux968eux5c40ux5728ux8ceaux91cfux968eux5c64ux3068ux76f4ux7a4dux6307ux6570ux5247}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(d \in \{8,4,2,1\}\) の有理数則
+  \((8-d)/d, d/8, (d/8)^2\)、直積準同型定理（誤差 \texttt{2.855e-16}）。
+\item
+  \textbf{B. 誤読・取り下げ}：\(d=8,4,2,1\)
+  の「空間サイト局在」読みを取り下げ。H1--H3 は弱結合極限の 8 軸等分配 1
+  つからの帰結（S7）、\(K\) と \(r\) の任意性のため H4
+  は予言ではない（S8）。
+\item
+  \textbf{C. 新視点（仮説）}：\(d\) 次元部分多元体投影軸と余剰 \((8-d)\)
+  次元のエネルギー配分則 {[}K13{]}。
+\end{itemize}
+
+\subsubsection{A.7 第 7 速報 {[}S7{]}（八元数
+Triality・CAR・カイラル分裂）}\label{a.7-ux7b2c-7-ux901fux5831-s7ux516bux5143ux6570-trialitycarux30abux30a4ux30e9ux30ebux5206ux88c2}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：28D \(Spin(8)\) Triality と \(2\pi\)
+  回転符号反転（\(-I\)）、\(Cl_6\)・CAR 関係（\texttt{0.000e+00}）と
+  \(Q=N/3\) \texttt{1:3:3:1} 分解、内側 \(M_8 \leftrightarrow M_8^T\) の
+  \(-1.41\%\) 分裂。
+\item
+  \textbf{B. 誤読・取り下げ}：CAR 演算子への外部 \(i\)
+  持ち込み（E3）、\(\lambda_A\) 正規化による \(SU(3)\) カシミール
+  \(16/3\)（標準 \(\lambda_A/2\) の \(4/3\) と 4 倍ズレ）、空間倍音
+  \texttt{1:3:3:1} との同一視。
+\item
+  \textbf{C. 新視点（仮説）}：Triality と CAR
+  自体は空間サイト読みに依存しない無傷の代数骨格。
+\end{itemize}
+
+\subsubsection{A.8 Part I
+{[}P1{]}（統合完成論文）}\label{a.8-part-i-p1ux7d71ux5408ux5b8cux6210ux8ad6ux6587}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：第 1〜第 7 速報の数学・数値事実の体系的記録。
+\item
+  \textbf{B. 誤読・取り下げ}：要旨 1・§2.1 の
+  \(\mathrm{Tri}(\mathbb{C})\) 結晶誤記（E2）、要旨の「\(i\)
+  なし」表記（E3）、§9.2
+  の「\(M_8\)＝時間、\(O_8^{\mathrm{ext}}\)＝空間」例示提案と後続 Part
+  III/V/VI での食い違い。
+\item
+  \textbf{C. 新視点（仮説）}：7
+  本柱のうち数学・数値事実の部分は読み直しによっても一切損なわれない。
+\end{itemize}
+
+\subsubsection{A.9 Part II
+{[}P2{]}（重力・電磁気・QCD・ディラックの統一接続仮説）}\label{a.9-part-ii-p2ux91cdux529bux96fbux78c1ux6c17qcdux30c7ux30a3ux30e9ux30c3ux30afux306eux7d71ux4e00ux63a5ux7d9aux4eeeux8aac}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.
+  無傷の事実}：\(O_8^{\mathrm{ext}}\otimes O_8^{\mathrm{int}}\) 上の 27
+  組可換性（\texttt{0.000e+00}）、ヤコビ恒等式・ディラック分散・1
+  世代選択的ゲージ結合の機械精度確認、4 段階資格表示の明記。
+\item
+  \textbf{B. 誤読・取り下げ}：\(\mathrm{Tri}\)
+  反復を回さない静的恒等式確認（S9）、§6
+  での空間切断崩壊の継承、\(\lambda_A\) 正規化の継続。
+\item
+  \textbf{C. 新視点（仮説）}：§2 の「2 つの物差し仮説が
+  \(H=O_8\otimes M_8\) で二層同時実現」は背景ゲージ構図の前駆。
+\end{itemize}
+
+\subsubsection{A.10 Part III
+{[}P3{]}（時空・内部空間読出し接続仮説）}\label{a.10-part-iii-p3ux6642ux7a7aux5185ux90e8ux7a7aux9593ux8aadux51faux3057ux63a5ux7d9aux4eeeux8aac}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(G_2\) 内の純粋 \(SU(2)\)（3 空間不変
+  \texttt{8.327e-17}、4 空間 \(2\pi\) 回転 \(-I\)
+  \texttt{5.778e-15}）、全 7 種 \texttt{(1+3)+(1+3)} 分割での
+  \(|a|^2=|b|^2=0.500000\)（\texttt{3.331e-16}）、\(\Delta\phi\)・\(D_{\log}\)・\(K_{\mathrm{cut}}=m\)
+  の数値データそのもの。
+\item
+  \textbf{B. 誤読・取り下げ（★最重要）}：\textbf{「状態空間から
+  \((x,y,z,t,R,Q_1,Q_2,Q_3)\) への読出し接続が閉じた」とする主張および表
+  1 の固定基底ラベル・§4 の空間サイト読みの二重使用を全面取り下げ}（第 7
+  章の 4 つの本質的困難により一旦保留）。§5.1 の \(\tau=75\) 18
+  桁不変性は自明（S10, P2）。
+\item
+  \textbf{C. 新視点（仮説）}：対数変換・全体規格化＝\(\ln A\)
+  原点シフト・分解能＝ゲージの理念自体は有効であり、8
+  次元ヌル条件と部分投射 \(S^3=S^3\) の枠組みへ引き継がれる。
+\end{itemize}
+
+\subsubsection{A.11 Part IV
+{[}P4{]}（電弱対称性破れとパリティ最大破れ）}\label{a.11-part-iv-p4ux96fbux5f31ux5bfeux79f0ux6027ux7834ux308cux3068ux30d1ux30eaux30c6ux30a3ux6700ux5927ux7834ux308c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(G_2 \supset SO(4)\) の SD \texttt{1.000000}
+  : ASD \texttt{0.000000} カイラル分離、12
+  生成子可換性（\texttt{0.000e+00}）、P4\(_4\) 投入での \(W_1,W_2,W_3\)
+  6 桁縮退破れノルムと残余 8D
+  無質量保存（\texttt{3.82e-14}）、\(M_8 \to M_8^T\) 同時反転監査。
+\item
+  \textbf{B. 誤読・取り下げ}：Part III の \(xyzt\) 固定基底読み・§4.1
+  の「4 空間サイト \(A=4\)」表記の取り下げ。§4.2 の
+  \(\sin^2\theta_W = 3/8\) は \(Y\) の \(-\frac{1}{2}P_4\otimes I_8\)
+  項に依存し、4\$\times\$4
+  質量スペクトルは静的計算であるため「パラメータゼロ」表現を弱める（S11）。
+\item
+  \textbf{C. 新視点（仮説）}：\(G_2\) 100\%:0\% カイラル分離と \(M_8\)
+  鏡映監査は \(xyzt\) 読出しと独立に成立する強固な骨格。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{A.12 Part V
+{[}P5{]}（多殻大格子重力・因果伝播・スピン 2 \(g_{00}\)
+解禁）}{A.12 Part V {[}P5{]}（多殻大格子重力・因果伝播・スピン 2 g\_\{00\} 解禁）}}\label{a.12-part-v-p5ux591aux6bbbux5927ux683cux5b50ux91cdux529bux56e0ux679cux4f1dux64adux30b9ux30d4ux30f3-2-g_00-ux89e3ux7981}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.
+  無傷の事実}：5D\$\times\(4D / 5D\)\times\(6D 厳密閉包エンジン（\)K=4,
+  280\text{ TB}\$ 相当を 9.5 秒、\(K=1\) 対照差
+  \texttt{8.89e-14}）、\(\epsilon_c(K)\) スケーリング、強結合線形勾配
+  \(\Delta\phi(d) \approx 3.8(K-d)\)、独立時計 \(H^{\otimes 2}\)
+  ロック（\(1.35\times 10^{-13}\text{ rad}\)）、\(\sigma_x\) 源による 12
+  桁位相差解禁の数値データ。
+\item
+  \textbf{B. 誤読・取り下げ}：\(O_8^{\otimes K}\) のハミング距離 \(d\)
+  の空間距離読み・未定義 \(r=5^d\) による \(1/r\)
+  重力主張（S12）、順序逆転（\(\tau=2\) で \(d=2\)、\(\tau=3\) で
+  \(d=1\)）の「光円錐」呼称（S14）、スカラー質量で \(g_{00}\)
+  が動かないとする断定（S13）を取り下げ・修正。
+\item
+  \textbf{C. 新視点（仮説）}：強結合勾配 \(3.8(K-d)\)
+  は指数側線形構造（\(2\ln 7 \approx 3.89\): P9）。\(g_{00}\)
+  は背景振幅歪み側で再点検（P21）。
+\end{itemize}
+
+\subsubsection{A.13 Part VI {[}P6{]}（2 粒子動的散乱と CHSH
+ベル不等式の動的破れ）}\label{a.13-part-vi-p62-ux7c92ux5b50ux52d5ux7684ux6563ux4e71ux3068-chsh-ux30d9ux30ebux4e0dux7b49ux5f0fux306eux52d5ux7684ux7834ux308c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：2
+  粒子臨界低下（\texttt{0.273580\ \$\textbackslash{}to\$\ 0.269267}）、局所
+  \(U(1)\) 冗長性（\texttt{0.000e+00}）、\(\sigma_x\)
+  散乱二乗則（\(-1.494\,\epsilon_{\mathrm{s2}}^2\)）、真空 \(H\) の
+  \(\{4,5\}\) 形式密度行列
+  \(S_{\mathrm{CHSH}} = 2.828358 \approx 2\sqrt{2}\) と復元。
+\item
+  \textbf{B. 誤読・取り下げ（★バグ E1）}：地平面崩壊後の「完全混合
+  \(\mathbb{I}/4\)、purity
+  \texttt{0.2500}、\(S_{\mathrm{CHSH}} = 0\)」は振幅ゼロ代替値バグであり取り下げ（正しくは定義不能＝ヌル）。「空間分離
+  2
+  サイト」「空間分離ベル検証」の空間読みも取り下げ（基底指標間の形式相関に限定：S17）。§2.1
+  は質量の加算（S16）、§2.2 は非単調（S15）。
+\item
+  \textbf{C. 新視点（仮説）}：E1
+  修正後は「地平面の向こうが分解能以下へ消える（ヌル）」{[}K14{]}
+  と整合。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{A.14 Part VII
+{[}P7{]}（例外ジョルダン代数 \(J_3(\mathbb{O})\) と 3
+世代構造）}{A.14 Part VII {[}P7{]}（例外ジョルダン代数 J\_3(\textbackslash mathbb\{O\}) と 3 世代構造）}}\label{a.14-part-vii-p7ux4f8bux5916ux30b8ux30e7ux30ebux30c0ux30f3ux4ee3ux6570-j_3mathbbo-ux3068-3-ux4e16ux4ee3ux69cbux9020}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.
+  無傷の事実}：\(J_{\mathrm{off}}\)（24D）厳密不動点結晶（\(\mathrm{Tri}(J_{\mathrm{off}}) = -\frac{1}{64} J_{\mathrm{off}}\),
+  誤差
+  \texttt{0.000e+00}）、\(F_4 \supset SO(8) \supset SO(7)_1 \supset G_2 \supset SU(3)_C\)
+  と \(8_v \oplus 8_s \oplus 8_c\) 証明、小出比 \(Q\)
+  非ロックの反証境界明示。
+\item
+  \textbf{B. 誤読・取り下げ（★数式誤り
+  E4）}：\(\sin^2\theta_W^{\mathrm{bare}} = \alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_s^{\mathrm{bare}}\)
+  を \(\alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_2^{\mathrm{bare}}\)
+  へ訂正。§4 の世代比は \(\tau=40\) 過渡値（S18）、§5 の \texttt{1:1:1}
+  は Part IV の \(3/8\) の言い換え（S19）。
+\item
+  \textbf{C. 新視点（仮説）}：\(xyzt\)
+  読出しに非依存な最強の骨格の一つ。24D の物理的傾き 3 本（安定化部分群
+  \(SU(3)\)：P18）へ接続。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{A.15 Part VIII {[}P8{]}（純粋 \(SU(3)_C\)
+多殻閉じ込めと 2
+作用結合ロック）}{A.15 Part VIII {[}P8{]}（純粋 SU(3)\_C 多殻閉じ込めと 2 作用結合ロック）}}\label{a.15-part-viii-p8ux7d14ux7c8b-su3_c-ux591aux6bbbux9589ux3058ux8fbcux3081ux3068-2-ux4f5cux7528ux7d50ux5408ux30edux30c3ux30af}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：\(O_{8n}\) の \(SU(3)_C\)
+  不変性（\texttt{1.348e-16}）と 7 表現閉包、\(\kappa=1\)
+  ヤコビアン有理固有値（\(+1/5, -3/5, -7/5\)：S21）と \(\kappa\)
+  厳密有理相図（折返し \(5/8\)、分岐 \(5/6\)）、\(\kappa=1\)
+  反証境界の誠実明示。
+\item
+  \textbf{B. 誤読・取り下げ}：\texttt{SITE}
+  ロックを「パラメータゼロ」と書かず新しい仮定として明記（S20）。空間距離
+  \(d\) 読みの取り下げ、および \(\|\mathrm{Tri}\|\)
+  増減の引力／斥力対応の未定義（S22）。
+\item
+  \textbf{C. 新視点（仮説）}：\(\kappa=1\) の
+  \(\ln\langle C_2\rangle(d)\)
+  は指数側でほぼ一直線（P15--P17、ウィルソン・ループ面積則での判別が課題）。
+\end{itemize}
+
+\subsubsection{A.16 Part IX {[}P9{]}（ゲージ構造定数結晶とアーノルドの舌
+RG
+走行）}\label{a.16-part-ix-p9ux30b2ux30fcux30b8ux69cbux9020ux5b9aux6570ux7d50ux6676ux3068ux30a2ux30fcux30ceux30ebux30c9ux306eux820c-rg-ux8d70ux884c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A.
+  無傷の事実}：\(\mathrm{Tri}(f) = -\frac{1}{2}C_2(\mathrm{adj}) f\)（\(3:2:0\)
+  厳密抽出）、10D 厳密閉包での Farey
+  アーノルドの舌（\(p=23\dots 31\)）、64D 共鳴窓（2.08
+  倍）と上向きラダー反証境界。
+\item
+  \textbf{B. 誤読・取り下げ}：§3.2 非線形 RG 写像は手動漸化式（S23）、§4
+  は \texttt{SITE} ロック依存・結合定数読出し定義域の未確立（P6）。
+\item
+  \textbf{C. 新視点（仮説）}：\(\mathrm{Tri}(f)\) 定理は \(xyzt\)
+  非依存の最強の柱。10D 窓端は第十四思考実験（P10）の検証場。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{A.17 Part X
+{[}P10{]}（\(J_3(\mathbb{O})\) 3 世代 CP 破れと第 2
+結合定数）}{A.17 Part X {[}P10{]}（J\_3(\textbackslash mathbb\{O\}) 3 世代 CP 破れと第 2 結合定数）}}\label{a.17-part-x-p10j_3mathbbo-3-ux4e16ux4ee3-cp-ux7834ux308cux3068ux7b2c-2-ux7d50ux5408ux5b9aux6570}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：実 3 階テンソルからの
+  \(J_{\mathrm{CP}} \neq 0\) 生成、\(\kappa=5/8\) での PMNS/CKM 2
+  相分離、2 本結合 \((\kappa_1,\kappa_2)\) 限界の誠実明示。
+\item
+  \textbf{B. 誤読・取り下げ}：\(J_7\) 固定依存（S24, P3）、転移端の
+  \((\tau,\varepsilon)\) 依存性（S25）、\(\kappa_2 \approx \alpha_s\)
+  の未導出（S27）。
+\item
+  \textbf{C. 新視点（仮説）}：窓位置の \(\tau\)
+  依存は第十四思考実験の「ずれの履歴」（P10）として解析対象。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{A.18 Part XI {[}P11{]}（248D \(E_8\)
+厳密結晶定理と三重拘束ロック窓）}{A.18 Part XI {[}P11{]}（248D E\_8 厳密結晶定理と三重拘束ロック窓）}}\label{a.18-part-xi-p11248d-e_8-ux53b3ux5bc6ux7d50ux6676ux5b9aux7406ux3068ux4e09ux91cdux62d8ux675fux30edux30c3ux30afux7a93}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A. 無傷の事実}：全 5 例外リー群を含む 10 リー代数の
+  \(\mathrm{Tri}(f) = -\frac{h^\vee}{2} f\) 厳密結晶定理、\(E_8\)
+  普遍スペクトル \([7/5, 14/15, 0,0,0]\) による選択的
+  SSB、多安定ベイスン反証境界の誠実明示。
+\item
+  \textbf{B. 誤読・取り下げ}：\texttt{SECTOR-LOCK}
+  を新しい仮定として明記（S28）、三重交差幅 \texttt{0.23\%} の
+  \((\tau,\varepsilon)\) 依存と 3
+  窓の独立性懸念（S25--S26）、\(\kappa_2 \approx \alpha_s\)
+  の未導出（S27）。
+\item
+  \textbf{C. 新視点（仮説）}：Part VIII の \texttt{-7/5} と Part XI の
+  \texttt{+7/5} の普遍性（P4）、および 3 窓のわずかなずれの由来（A.3）。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{補遺 B：取り下げ・誤り訂正・主張調整・今後の検証課題
+対照台帳}\label{ux88dcux907a-bux53d6ux308aux4e0bux3052ux8aa4ux308aux8a02ux6b63ux4e3bux5f35ux8abfux6574ux4ecaux5f8cux306eux691cux8a3cux8ab2ux984c-ux5bfeux7167ux53f0ux5e33}
+
+\subsubsection{B.1
+明確な取り下げ・バグ・数式誤り（必須修正）}\label{b.1-ux660eux78baux306aux53d6ux308aux4e0bux3052ux30d0ux30b0ux6570ux5f0fux8aa4ux308aux5fc5ux9808ux4feeux6b63}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+区分
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+該当論文
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+誤り・取り下げ内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+正しい記述・処置
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{取り下げ①} & Part III §2.2, §6 他全編 & 「\((x,y,z,t)\)
+が読み出せた／読出し写像が閉じた」、固定基底ラベル・空間サイト読み &
+\textbf{全面取り下げ・一旦保留}（第 7 章の 4 つの本質的困難を明記） \\
+\textbf{E1（バグ）} & Part VI §4.3・note & 地平面崩壊後の「完全混合
+\(\mathbb{I}/4\)、purity \texttt{0.25}、\(S_{\mathrm{CHSH}}=0\)」 &
+振幅ゼロ時のコード代替値バグ。「定義不能（見えなくなる＝ヌル）」へ訂正 \\
+\textbf{E2（誤記）} & Part I 要旨・第 4 速報 §1 &
+「\(\mathbb{R},\mathbb{C},\mathbb{H},\mathbb{O}\) を厳密結晶選別」 &
+厳密周期 2 結晶は \textbf{\(\mathbb{H}, \mathbb{O}\)
+のみ}（\(\mathrm{Tri}(\mathbb{C})=0\)） \\
+\textbf{E3（規約）} & 第 7 速報 §3・Part I & 「\(i\)
+を仮定しない」としつつ CAR 構成で外部 \(i\) を使用 & 自発 \(J\)
+で閉じ直すまで外部 \(i\) 使用を明記 \\
+\textbf{E4（誤記）} & Part VII 要旨 4・§5 &
+\(\sin^2\theta_W^{\mathrm{bare}} = \alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_s^{\mathrm{bare}}\)
+& 正しくは
+\textbf{\(\alpha_{\mathrm{em}}^{\mathrm{bare}}/\alpha_2^{\mathrm{bare}}\)}（数値
+\(3/8\) は不変） \\
+\textbf{規約ズレ} & 第 7 速報・Part I--II & \(SU(3)\) カシミール
+\(16/3\)（\(\lambda_A\) 正規化） & Part VIII 以降の標準
+\(\lambda_A/2\)（\(4/3\)）へ 4 倍正規化統一 \\
+\textbf{S12--S14} & Part V §3.1, §4.1, §4.3 & \(r=5^d\) による \(1/r\)
+主張、順序逆転の「光円錐」呼称、\(g_{00}\) 非変動断定 &
+\(1/r\)・光円錐呼称を取り下げ、\(g_{00}\) は振幅側で再点検（P21） \\
+\end{longtable}
+}
+
+\subsubsection{B.2 主張の強さの調整（S1--S28
+要約）}\label{b.2-ux4e3bux5f35ux306eux5f37ux3055ux306eux8abfux6574s1s28-ux8981ux7d04}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{恒等式・過渡値・前提の明示}：第 2 速報 Case 2 丸め誤差種と
+  \texttt{\{2,4,7\}} 非閉包（S1--S2）、第 3--6 速報の \(\mathbb{Z}_2^3\)
+  恒等式・Gleason 前提・等分配還元・\(K\) 任意性（S3--S8）、Part II
+  静的恒等式（S9）、Part III \(\tau=75\) 自明性（S10）、Part IV
+  \(-\frac{1}{2}P_4\) 未導出（S11）、Part VI
+  質量加算・非単調・形式密度行列（S15--S17）、Part VII
+  過渡世代比・\texttt{1:1:1} 言い換え（S18--S19）。
+\item
+  \textbf{第 2 期の新しい仮定と窓の解釈}：\texttt{SITE}
+  ロック・\texttt{SECTOR-LOCK}・\(\kappa_1,\kappa_2\) の明示（S20,
+  S28）、\(O_8\) ヤコビアン固有値の前面化（S21）、\(\|\mathrm{Tri}\|\)
+  引力対応未定義（S22）、Part IX 手動漸化式（S23）、Part X \(J_7\)
+  固定依存（S24）、窓の \((\tau,\varepsilon)\)
+  依存と独立性（S25--S26）、\(\kappa_2 \approx \alpha_s\)
+  未導出（S27）。
+\end{itemize}
+
+\subsubsection{B.3 今後の続編で検証すべき優先課題（P
+番号対応）}\label{b.3-ux4ecaux5f8cux306eux7d9aux7de8ux3067ux691cux8a3cux3059ux3079ux304dux512aux5148ux8ab2ux984cp-ux756aux53f7ux5bfeux5fdc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{指数・閉じ込め・重力}：Part VIII \(\kappa=1\)
+  指数読み直しとウィルソン・ループ面積則（P15--P17）、Part V 振幅側
+  \(g_{00}\) 再点検（P21）、第二時計効果の 2 経路検証（P22）、強結合傾き
+  \(2\ln 7\)（P9）。
+\item
+  \textbf{代数・傾き・第十四思考実験}：10D
+  窓端での位相スリップ滞在時間（P10）、\(J_7\) 以外の複素構造での CP
+  破れ（P3）、7/5 普遍性（P4）、24D
+  安定化部分群と破れ段ごとの傾き数え上げ（P18--P19）、\(\tau=40\text{–}60\)
+  分解能スイープ（P2）、10\(^{-300}\) 床越えインフレーション追跡（P1）。
+\end{itemize}
+
+\end{document}
