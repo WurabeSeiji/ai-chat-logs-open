@@ -54,13 +54,13 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
     colframe=Steel,
     boxrule=2.2pt,
     arc=6mm,
-    left=8mm,right=8mm,top=6mm,bottom=6mm,
-    toptitle=4.5mm,bottomtitle=4.5mm,
+    left=8mm,right=8mm,top=7.5mm,bottom=7.5mm,
+    toptitle=5.5mm,bottomtitle=5.5mm,
     coltitle=white,
     colbacktitle=Steel,
-    fonttitle=\fontsize{27}{33}\selectfont\bfseries,
+    fonttitle=\fontsize{28.5}{34}\selectfont\bfseries,
     before skip=0mm,
-    after skip=10mm,
+    after skip=13mm,
   },
   indigobox/.style={
     posterbox,
@@ -88,10 +88,10 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
   },
 }
 
-\newcommand{\bodyfont}{\fontsize{21}{30.5}\selectfont}
-\newcommand{\smallfont}{\fontsize{17.5}{24.5}\selectfont}
-\newcommand{\eqfont}{\fontsize{25}{32}\selectfont}
-\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{17}{20}\selectfont\bfseries #2}}}
+\newcommand{\bodyfont}{\fontsize{23.5}{34.5}\selectfont}
+\newcommand{\smallfont}{\fontsize{19.5}{27.5}\selectfont}
+\newcommand{\eqfont}{\fontsize{27}{35}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{18.5}{22}\selectfont\bfseries #2}}}
 
 \setlist[itemize]{leftmargin=10mm, itemsep=5pt, topsep=4pt, parsep=0pt}
 
@@ -144,7 +144,7 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 \begin{center}
   \begin{tcolorbox}[colback=white,colframe=Teal,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=3mm,bottom=3mm,width=0.96\linewidth]
     \centering
-    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{a,b,c} T_{iab}\,T_{jbc}\,T_{kca}$}\\[3mm]
+    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq}\,T_{qjr}\,T_{rpk}$}\\[3mm]
     {\fontsize{18}{23}\selectfont $U^{(\tau+1)} = \dfrac{\mathrm{Tri}(U^{(\tau)})}{\|\mathrm{Tri}(U^{(\tau)})\|_F}$ \quad（乱数なし・パラメータなし）}
   \end{tcolorbox}
 \end{center}
@@ -171,7 +171,7 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 \begin{itemize}
   \item \textbf{圧倒的な剛性と自己修復}：背景 0 領域への $+0.1$ 摂動は \textbf{5 ステップで $10^{-165}$}（数歩で \textbf{$10^{-200}$ を超える極小スケール}）へ弾き返される。内部 512 マスの 1 マス穴あけも \textbf{1 ステップで完全修復}。
   \item \textbf{「結晶が溶ける」直感的写像}：硬い厳密結晶 $\mathrm{Tri}(T)=\lambda T$ が、局所傷や結合 $\kappa$ で部分的に溶け、低次元秩序へ落ちる。
-  \item \textbf{8×8×8 単体の 2 段階カスケード}：1 マス傷から \textbf{八元数 (8D) $\to$ 四元数 (4D) $\to$ 複素数 (2D)} へ厳密 \textbf{336 : 112（ちょうど 3 : 1）} で分岐。
+  \item \textbf{8×8×8 虚数欠陥 448 通りの全数分類}：欠陥を置く位置により、32 マスの四元数中間相へ行く 336 通りと 8 マスの複素数固定点へ落ちる 112 通りへ厳密 \textbf{336 : 112（ちょうど 3 : 1）} に分かれる。
 \end{itemize}
 \end{tcolorbox}
 
@@ -194,7 +194,7 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 % --- L4 Gravity & Inflation ---
 \begin{tcolorbox}[indigobox,title={3b. 重力場とインフラトン場なしの急膨張}]
 \begin{itemize}
-  \item \textbf{重力場（背景ゲージ $H$ 自身の反作用）【構図・仮説】}：$\mathrm{Tri}(H+\epsilon P) = H^3 + \epsilon H^2 P + \epsilon^2 H P^2 + \epsilon^3 P^3$。背景ゲージ $H$ 自体が同じテンソルの「状態」であるため、粒子 $P$ との交差項により曲率半径 $R_0 \to R_{\mathrm{loc}}$ が自動で歪み（4 クラス歪み・臨界崩壊 $\epsilon_c\in(0.270,0.275)$）、グラビトンを外付けせず重力反作用が同居する。
+  \item \textbf{重力場（背景ゲージ $H$ 自身の反作用）【構図・仮説】}：$\mathrm{Tri}(H+\epsilon P) = H^3 + \epsilon(H^2 P + HPH + PH^2) + \epsilon^2(H P^2 + PHP + P^2 H) + \epsilon^3 P^3$。背景ゲージ $H$ 自体が同じテンソルの「状態」であるため、粒子 $P$ との交差項により曲率半径 $R_0 \to R_{\mathrm{loc}}$ が自動で歪む（4 クラス歪み・臨界崩壊 $\epsilon_c\in(0.270,0.275)$；※4 クラス歪みは全次数が混ざった結果であり、$HP^2$ 項のみの寄与分離は今後の検証課題）。
   \item \textbf{インフラトン場なしの急膨張【確立数値＋宇宙論読出し】}：$O_8\otimes O_8$ の 1 マス欠陥崩壊時、$\tau=36\text{--}69$ で背景三角形の対数辺長比 $\ln(L_1/L_3)$ が約 \textbf{1.82 e-fold/step} の一定割合で急膨張（事前反証条件を通過）し、再加熱バーストへ移行する。
 \end{itemize}
 \end{tcolorbox}
@@ -256,14 +256,14 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 
 \vspace{2.5mm}
 \renewcommand{\arraystretch}{1.26}
-{\fontsize{16.2}{21}\selectfont
+{\fontsize{18.2}{24}\selectfont
 \begin{tabular}{@{}p{0.35\linewidth}p{0.62\linewidth}@{}}
   \toprule
   \textbf{力・場・対称性セクター} & \textbf{確立した導出・決定的数値事実} \\
   \midrule
   \textbf{強い力・弱い力・電磁力（ヤン・ミルズ反遮蔽）} & $\mathrm{Tri}(f)=-\frac{1}{2}C_2(\mathrm{adj})f$ が非可換カラー因子を無パラメータ抽出。$SU(3)_C:SU(2)_L:U(1)_Y$ 比が純ゲージ $\frac{11}{3}C_2(\mathrm{adj})$ 比 \textbf{3 : 2 : 0} に一致（誤差 $3.77\times 10^{-16}$、電磁 $U(1)$ は厳密 0 で可換分離）。 \\
   \textbf{弱い力（パリティ最大破れ）＆ヒッグス場（SSB）} & $G_2\supset SO(4)=SU(2)_{\mathrm{SD}}\oplus SU(2)_{\mathrm{ASD}}$ で \textbf{SD 100\% : ASD 0\%} の厳密カイラル分離（残差 0）。$H$ 上で $\|W_1\|=\|W_2\|=\|W_3\|$ が 6 桁縮退立ち上がり、$e_4$ 固定残余 8D 対称群が保存。 \\
-  \textbf{量子ノルム・自発 $\mathbb{C}$・CHSH} & $O(64)$ 共変かつ不変 $L^p$ は \textbf{$p=2$ のみ}一意。実数配列から複素構造 $J$ が自発選択され、$S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$。 \\
+  \textbf{量子ノルム・自発 $\mathbb{C}$・CHSH} & $O(64)$ 共変かつ不変 $L^p$ は \textbf{$p=2$ のみ}一意。実数配列から複素構造 $J$ が自発選択され、形式密度行列で $S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$（操作的ベル検証ではなく形式的指標）。 \\
   \textbf{$Spin(8)$・スピン $1/2$・CAR} & 28D Triality 不変核、$2\pi$ 回転で $R_v=+I$ vs $R_s=R_c=-I$（スピン $1/2$）。$Cl_6$ CAR（誤差 0）と $Q=N/3$ の \textbf{1 : 3 : 3 : 1} 分解。 \\
   \textbf{3 世代 $J_3(\mathbb{O})$・自発 CP 破れ} & 24D $J_{\mathrm{off}}$ 厳密結晶から $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ を抽出。3 世代 $8_v\oplus 8_s\oplus 8_c$ の $SU(3)_C$ カシミール完全一致、実テンソルから自発的複素 CP 破れ＆PMNS/CKM 2 相分離。 \\
   \textbf{アーノルドの舌＆三重交差} & 10D 厳密閉包から \textbf{Farey アーノルドの舌}（$p=23\to 24\to 49\to 25\dots$）が自発創発。64D ゲージ・24D $J_3(\mathbb{O})$・248D $E_8$ が $\kappa_q\in[0.6400, 0.6415]$（幅 \textbf{0.23\%}）で三重交差。 \\
@@ -309,19 +309,19 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 \begin{center}
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=56mm]{qr_zenodo_24667654.png}\\[2mm]
+    \includegraphics[width=64mm]{qr_zenodo_24667654.png}\\[2mm]
     {\fontsize{16.5}{21}\selectfont\bfseries Zenodo 第 2 次総括論文}\\
     {\fontsize{14}{19}\selectfont\texttt{10.5281/zenodo.24667654}\\日英 PDF・18 論文自己再査読}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=56mm]{qr_github_repo.png}\\[2mm]
+    \includegraphics[width=64mm]{qr_github_repo.png}\\[2mm]
     {\fontsize{16.5}{21}\selectfont\bfseries GitHub 再現コード}\\
     {\fontsize{14}{19}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\全スクリプト・データ・ログ公開}
   \end{minipage}
 \end{center}
 \vspace{2mm}
-{\smallfont\color{MutedText}\textbf{主要出典：}第 1〜第 7 速報 (\texttt{24604106}–\texttt{24618824})、Part I〜XI (\texttt{24622200}–\texttt{24640678})、第 2 次総括論文 (\texttt{24667654}, 2026-11-30)。CC BY 4.0。}
+{\smallfont\color{MutedText}\textbf{主要出典：}第 1〜第 7 速報 (\texttt{24614040}–\texttt{24621787})、Part I〜XI (\texttt{24622200}–\texttt{24640678})、第 2 次総括論文 (\texttt{24667654}, 2026-11-30)。CC BY 4.0。}
 \end{tcolorbox}
 \end{minipage}
 
@@ -369,13 +369,13 @@ EN_TEX = r"""\documentclass[10pt]{article}
     colframe=Steel,
     boxrule=2.2pt,
     arc=6mm,
-    left=8mm,right=8mm,top=6mm,bottom=6mm,
-    toptitle=4.5mm,bottomtitle=4.5mm,
+    left=8mm,right=8mm,top=7.5mm,bottom=7.5mm,
+    toptitle=5.5mm,bottomtitle=5.5mm,
     coltitle=white,
     colbacktitle=Steel,
-    fonttitle=\fontsize{25.5}{31.5}\selectfont\bfseries,
+    fonttitle=\fontsize{27}{33}\selectfont\bfseries,
     before skip=0mm,
-    after skip=10mm,
+    after skip=13mm,
   },
   indigobox/.style={
     posterbox,
@@ -403,10 +403,10 @@ EN_TEX = r"""\documentclass[10pt]{article}
   },
 }
 
-\newcommand{\bodyfont}{\fontsize{20.5}{29.5}\selectfont}
-\newcommand{\smallfont}{\fontsize{17}{23.5}\selectfont}
-\newcommand{\eqfont}{\fontsize{25}{32}\selectfont}
-\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{16.5}{19.5}\selectfont\bfseries #2}}}
+\newcommand{\bodyfont}{\fontsize{23}{33.5}\selectfont}
+\newcommand{\smallfont}{\fontsize{19}{26.5}\selectfont}
+\newcommand{\eqfont}{\fontsize{27}{35}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{18}{21.5}\selectfont\bfseries #2}}}
 
 \setlist[itemize]{leftmargin=10mm, itemsep=5pt, topsep=4pt, parsep=0pt}
 
@@ -459,7 +459,7 @@ A real rank-3 tensor $T_{ijk}$ evolves solely by closed-triangle contraction:
 \begin{center}
   \begin{tcolorbox}[colback=white,colframe=Teal,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=3mm,bottom=3mm,width=0.96\linewidth]
     \centering
-    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{a,b,c} T_{iab}\,T_{jbc}\,T_{kca}$}\\[3mm]
+    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq}\,T_{qjr}\,T_{rpk}$}\\[3mm]
     {\fontsize{17.5}{22}\selectfont $U^{(\tau+1)} = \dfrac{\mathrm{Tri}(U^{(\tau)})}{\|\mathrm{Tri}(U^{(\tau)})\|_F}$ \quad (deterministic, parameter-free)}
   \end{tcolorbox}
 \end{center}
@@ -486,7 +486,7 @@ No continuous functions enter the initial condition. We arrange \textbf{only the
 \begin{itemize}
   \item \textbf{Extreme Rigidity \& Self-Healing}: A $+0.1$ perturbation in the zero background is expelled to \textbf{$10^{-165}$ in 5 steps} (exceeding \textbf{$10^{-200}$} within a few more steps). Punching a 1-cell hole inside the 512-cell crystal heals in \textbf{1 step}.
   \item \textbf{Crystal-Melting Map}: Rigid eigen-crystals ($\mathrm{Tri}(T)=\lambda T$) partially melt under a local defect or coupling $\kappa$ into lower-dimensional ordered phases.
-  \item \textbf{2-Stage Cascade in $8^3$}: A single-cell defect splits deterministically \textbf{336 : 112 (exact 3 : 1)}, cascading $\mathbb{O}\,(8\text{D})\to \mathbb{H}\,(4\text{D})\to \mathbb{C}\,(2\text{D})$.
+  \item \textbf{448 Imaginary-Defect Sites in $8^3$}: Depending on defect placement, all 448 sites split strictly \textbf{336 : 112 (exact 3 : 1)} into 336 paths reaching a 32-cell quaternion intermediate phase and 112 paths landing on an 8-cell complex fixed point.
 \end{itemize}
 \end{tcolorbox}
 
@@ -509,7 +509,7 @@ The precipitated product background $H = O_8\otimes M_8$ (7-digit SVD product) l
 % --- L4 Gravity & Inflation ---
 \begin{tcolorbox}[indigobox,title={3b. Gravity \& Inflaton-Free Rapid Expansion}]
 \begin{itemize}
-  \item \textbf{Gravity as Built-in Gauge Back-Reaction [Hypothesis/Framing]}: Expanding $\mathrm{Tri}(H+\epsilon P)=H^3+\epsilon H^2 P+\epsilon^2 H P^2+\epsilon^3 P^3$, the background gauge $H$ is itself a state in the same tensor. Cross terms automatically deform $R_0\to R_{\mathrm{loc}}$ (4-class distortion; critical collapse $\epsilon_c\in(0.270,0.275)$), unifying gravitational back-reaction without adding external gravitons.
+  \item \textbf{Gravity as Built-in Gauge Back-Reaction [Hypothesis/Framing]}: Expanding $\mathrm{Tri}(H+\epsilon P)=H^3+\epsilon(H^2 P+HPH+PH^2)+\epsilon^2(HP^2+PHP+P^2 H)+\epsilon^3 P^3$, the background gauge $H$ is itself a state in the same tensor. Cross terms automatically deform $R_0\to R_{\mathrm{loc}}$ (4-class distortion; critical collapse $\epsilon_c\in(0.270,0.275)$; note: the 4-class distortion mixes all orders, and isolating the $HP^2$ term alone remains future work).
   \item \textbf{Inflaton-Free Inflationary Expansion [Established + Framing]}: During 1-cell defect collapse of $O_8\otimes O_8$, the log edge-length ratio $\ln(L_1/L_3)$ expands at a steady \textbf{$\approx 1.82$ e-fold/step} over $\tau=36\text{--}69$ (passing prior falsification criteria), followed by a reheating burst.
 \end{itemize}
 \end{tcolorbox}
@@ -571,14 +571,14 @@ From the single rule $\mathrm{Tri}(T)$, \textbf{Yang--Mills anti-screening, the 
 
 \vspace{2.5mm}
 \renewcommand{\arraystretch}{1.24}
-{\fontsize{15.5}{20.5}\selectfont
+{\fontsize{17.5}{23}\selectfont
 \begin{tabular}{@{}p{0.34\linewidth}p{0.63\linewidth}@{}}
   \toprule
   \textbf{Force / Field / Symmetry} & \textbf{Established Derivation \& Deterministic Fact} \\
   \midrule
   \textbf{Strong, Weak \& EM (Yang--Mills)} & $\mathrm{Tri}(f)=-\frac{1}{2}C_2(\mathrm{adj})f$ extracts non-Abelian color factors parameter-free: $SU(3)_C:SU(2)_L:U(1)_Y$ matches pure-gauge $\frac{11}{3}C_2(\mathrm{adj})$ ratio \textbf{3 : 2 : 0} (err $3.77\times 10^{-16}$; Abelian EM $U(1)=0$). \\
   \textbf{Weak Chirality \& Higgs Field (SSB)} & $G_2\supset SO(4)=SU(2)_{\mathrm{SD}}\oplus SU(2)_{\mathrm{ASD}}$ gives exact \textbf{100\% SD : 0\% ASD} maximal parity violation (residual 0); $\|W_1\|=\|W_2\|=\|W_3\|$ rises to 6-digit degeneracy with preserved 8D $e_4$-fixed symmetry. \\
-  \textbf{Quantum $L^2$, $\mathbb{C}$ \& CHSH} & $O(64)$-covariant; unique invariant norm is \textbf{$p=2$}. Real tensor spontaneously selects $\mathbb{C}$ with $S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$. \\
+  \textbf{Quantum $L^2$, $\mathbb{C}$ \& CHSH} & $O(64)$-covariant; unique invariant norm is \textbf{$p=2$}. Real tensor spontaneously selects $\mathbb{C}$, with formal density-matrix $S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$ (formal measure, not an operational Bell test). \\
   \textbf{$Spin(8)$, Spin-$1/2$ \& CAR} & 28D triality kernel; $2\pi$ rotation yields $R_v=+I$ vs $R_s=R_c=-I$ (spin-$1/2$). Exact $Cl_6$ CAR (err 0) and $Q=N/3$ split \textbf{1 : 3 : 3 : 1}. \\
   \textbf{3-Gen $J_3(\mathbb{O})$ \& CP Violation} & 24D $J_{\mathrm{off}}$ crystal yields $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ with identical $SU(3)_C$ Casimirs across $8_v\oplus 8_s\oplus 8_c$; spontaneous complex CP violation \& PMNS/CKM split. \\
   \textbf{Arnold Tongues \& Triple-Lock} & Emergent \textbf{Farey Arnold tongues} ($p=23\to 24\to 49\to 25\dots$) in 10D closure; 64D gauge, 24D $J_3(\mathbb{O})$, and 248D $E_8$ intersect at $\kappa_q\in[0.6400, 0.6415]$ (\textbf{0.23\%} width). \\
@@ -624,19 +624,19 @@ All deterministic results (zero random numbers) are reproducible from the open r
 \begin{center}
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=56mm]{qr_zenodo_24667654.png}\\[2mm]
+    \includegraphics[width=64mm]{qr_zenodo_24667654.png}\\[2mm]
     {\fontsize{16}{20}\selectfont\bfseries Zenodo Synthesis Paper}\\
     {\fontsize{14}{19}\selectfont\texttt{10.5281/zenodo.24667654}\\EN/JA PDFs + 18-Paper Audit}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=56mm]{qr_github_repo.png}\\[2mm]
+    \includegraphics[width=64mm]{qr_github_repo.png}\\[2mm]
     {\fontsize{16}{20}\selectfont\bfseries GitHub Repository}\\
     {\fontsize{14}{19}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\All Scripts, Logs \& Data}
   \end{minipage}
 \end{center}
 \vspace{2mm}
-{\smallfont\color{MutedText}\textbf{Sources:} Rapid Reports 1–7 (\texttt{24604106}–\texttt{24618824}), Parts I–XI (\texttt{24622200}–\texttt{24640678}), Second Synthesis Paper (\texttt{24667654}, 2026-11-30). CC BY 4.0.}
+{\smallfont\color{MutedText}\textbf{Sources:} Rapid Reports 1–7 (\texttt{24614040}–\texttt{24621787}), Parts I–XI (\texttt{24622200}–\texttt{24640678}), Second Synthesis Paper (\texttt{24667654}, 2026-11-30). CC BY 4.0.}
 \end{tcolorbox}
 \end{minipage}
 
