@@ -109,13 +109,13 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
   after skip=10mm
 ]
 \begin{minipage}[c]{0.77\textwidth}
-  {\fontsize{40}{50}\selectfont\bfseries\color{white}
-  八元数符号配列「たった 1 マスの傷」から起きる\\
-  過冷却・多段階相転移と $E_8$ 厳密結晶\par}
-  \vspace{5mm}
-  {\fontsize{23}{30}\selectfont\color{Gold!90!white}
-  ― 背景時空・乱数なしの実数 3 階テンソル反復 $\mathrm{Tri}(T)$ の決定論的構造 ―\par}
-  \vspace{6mm}
+  {\fontsize{34}{44}\selectfont\bfseries\color{white}
+  八元数符号配列「1 マスの傷」と単一反復則 $\mathrm{Tri}(T)$ から創発する\\
+  過冷却多段階相転移・ヤン・ミルズ反遮蔽・標準模型対称性・$E_8$ 厳密結晶\par}
+  \vspace{4.5mm}
+  {\fontsize{21}{28}\selectfont\color{Gold!90!white}
+  ― 背景時空・乱数なしでの重力反作用・急膨張構図と 18 論文自己再査読（時空読出し保留を含む） ―\par}
+  \vspace{5.5mm}
   {\fontsize{19}{24}\selectfont\color{white!92!Navy}
   \textbf{木原 範昭}（株式会社 WF システム）\quad ORCID: \texttt{0009-0004-6753-4020} \quad Version DOI: \texttt{10.5281/zenodo.24667654}\par}
 \end{minipage}\hfill
@@ -424,11 +424,12 @@ EN_TEX = r"""\documentclass[10pt]{article}
   after skip=10mm
 ]
 \begin{minipage}[c]{0.77\textwidth}
-  {\fontsize{38}{47}\selectfont\bfseries\color{white}
-  Supercooling, Multi-Stage Phase Transitions, and Exact $E_8$ Crystallization from a Single-Cell Defect in an Octonion Sign Tensor\par}
+  {\fontsize{34}{43}\selectfont\bfseries\color{white}
+  Supercooled Multi-Stage Transitions, Yang--Mills Anti-Screening,\\
+  Standard Model Symmetries, and Exact $E_8$ Crystallization\par}
   \vspace{4.5mm}
-  {\fontsize{22}{28}\selectfont\color{Gold!90!white}
-  --- Deterministic Dynamics of the Background-Free 3D Triangle-Loop Product $\mathrm{Tri}(T)$ ---\par}
+  {\fontsize{20}{26}\selectfont\color{Gold!90!white}
+  --- Deterministic Emergence from a Single-Cell Defect in an Octonion Sign Tensor $\mathrm{Tri}(T)$, with Gravity/Expansion Framing \& 18-Paper Self-Audit ---\par}
   \vspace{5.5mm}
   {\fontsize{18.5}{23}\selectfont\color{white!92!Navy}
   \textbf{Noriaki Kihara} (WF System Co., Ltd.) \quad ORCID: \texttt{0009-0004-6753-4020} \quad Version DOI: \texttt{10.5281/zenodo.24667654}\par}
