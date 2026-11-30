@@ -6,6 +6,7 @@
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24667653`（https://doi.org/10.5281/zenodo.24667653）
 - **Version DOI（v1）**：`10.5281/zenodo.24667654`（https://doi.org/10.5281/zenodo.24667654）
 - **note 記事（日本語・A0 パネル解説付き）**：https://note.com/kiharanoriaki/n/nb81f2f2963eb
+- **note 記事（英語・A0 パネル解説付き）**：https://note.com/kiharanoriaki/n/n1bd14df58df2
 - **接続する先行論文**：
   - 第 1〜第 7 速報 [S1–S7]：`10.5281/zenodo.24614040`〜`24621787`
   - Part I〜Part XI [P1–P11]：`10.5281/zenodo.24622200`〜`24640678`
@@ -29,4 +30,4 @@
 - `三次元正方配列の三角形ループ積による統一構造の総括と18論文自己再査読_20261130.tex` / `.md`
 - `triangle_loop_synthesis_and_18paper_self_review_20261130_en.tex` / `.md`
 - `figures_and_programs_summary_20261130.zip`（作図・TeX 生成・検証スクリプト、結果テキスト、日英図 4 枚、自己再査読メモ）
-- リポジトリ付随：`plot_summary_review_figures_v0.py`、`build_tex_summary_20261130.py`、`SHA256SUMS_summary_20261130`、`自己再査読メモ_ゲージ誤読と時空読出し再点検_20261129.md`、`ポスター_三角形ループ積の過冷却相転移とE8厳密結晶_A0縦_20261130_ja.pdf` / `poster_triangle_loop_supercooling_e8_crystal_A0_20261130_en.pdf`、`note_triangle_loop_poster_synthesis_ja_20261130.md`
+- リポジトリ付随：`plot_summary_review_figures_v0.py`、`build_tex_summary_20261130.py`、`SHA256SUMS_summary_20261130`、`自己再査読メモ_ゲージ誤読と時空読出し再点検_20261129.md`、`ポスター_三角形ループ積の過冷却相転移とE8厳密結晶_A0縦_20261130_ja.pdf` / `poster_triangle_loop_supercooling_e8_crystal_A0_20261130_en.pdf`、`note_triangle_loop_poster_synthesis_ja_20261130.md` / `note_triangle_loop_poster_synthesis_en_20261130.md`
