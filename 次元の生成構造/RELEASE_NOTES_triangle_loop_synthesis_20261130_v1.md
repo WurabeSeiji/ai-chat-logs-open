@@ -9,6 +9,7 @@
 - **note 記事（英語・A0 パネル解説付き）**：https://note.com/kiharanoriaki/n/n1bd14df58df2
 - **Facebook 投稿（日本語）**：https://www.facebook.com/kihara.noriaki/posts/pfbid02katf8YWBExLCdxQJs8Yi8mW9wu3w792iYcTLy5Nn8DbVnsS2VyqMQ64m6SpwMkJJl
 - **Facebook 投稿（英語）**：https://www.facebook.com/kihara.noriaki/posts/pfbid0JmBgpNy71mAXjLyJAAocBPazZoC33nvwWVHeWMBQRM6Vo1QFAk3QiraRboR2mLn8l
+- **X 投稿（日本語）**：https://x.com/NoriakiKihara/status/2127252950276067442
 - **接続する先行論文**：
   - 第 1〜第 7 速報 [S1–S7]：`10.5281/zenodo.24614040`〜`24621787`
   - Part I〜Part XI [P1–P11]：`10.5281/zenodo.24622200`〜`24640678`
