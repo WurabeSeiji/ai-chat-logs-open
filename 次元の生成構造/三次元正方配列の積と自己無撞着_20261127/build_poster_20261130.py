@@ -1,0 +1,690 @@
+#!/usr/bin/env python3
+"""Generate A0 portrait physics conference posters (JA & EN) in LuaLaTeX and compile to PDF + PNG preview."""
+
+from pathlib import Path
+import shutil
+import subprocess
+
+BASE = Path(__file__).resolve().parent
+RES = BASE / "results"
+WORK = Path("/tmp/poster_compile_20261130")
+
+
+JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=20mm]{geometry}
+\usepackage{luatexja-fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{setspace}
+
+\setmainjfont[BoldFont=HaranoAjiGothic-Bold]{HaranoAjiGothic-Regular}
+\setsansjfont[BoldFont=HaranoAjiGothic-Bold]{HaranoAjiGothic-Regular}
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Palette
+\definecolor{Navy}{HTML}{102A43}
+\definecolor{Steel}{HTML}{1B4965}
+\definecolor{Indigo}{HTML}{2E3A87}
+\definecolor{Teal}{HTML}{0F766E}
+\definecolor{Crimson}{HTML}{B83227}
+\definecolor{Gold}{HTML}{F0B429}
+\definecolor{AmberDark}{HTML}{9A3412}
+\definecolor{AmberBg}{HTML}{FFF7ED}
+\definecolor{LightBg}{HTML}{F7FAFC}
+\definecolor{IndigoBg}{HTML}{F5F7FF}
+\definecolor{SlateBg}{HTML}{F1F5F9}
+\definecolor{DarkText}{HTML}{102A43}
+\definecolor{MutedText}{HTML}{486581}
+
+\tcbset{
+  posterbox/.style={
+    enhanced,
+    colback=LightBg,
+    colframe=Steel,
+    boxrule=2.2pt,
+    arc=6mm,
+    left=8mm,right=8mm,top=6mm,bottom=6mm,
+    toptitle=4.5mm,bottomtitle=4.5mm,
+    coltitle=white,
+    colbacktitle=Steel,
+    fonttitle=\fontsize{27}{33}\selectfont\bfseries,
+    before skip=0mm,
+    after skip=10mm,
+  },
+  indigobox/.style={
+    posterbox,
+    colback=IndigoBg,
+    colframe=Indigo,
+    colbacktitle=Indigo,
+  },
+  tealbox/.style={
+    posterbox,
+    colback=LightBg,
+    colframe=Teal,
+    colbacktitle=Teal,
+  },
+  warnbox/.style={
+    posterbox,
+    colback=AmberBg,
+    colframe=AmberDark,
+    colbacktitle=AmberDark,
+  },
+  qrbox/.style={
+    posterbox,
+    colback=white,
+    colframe=Navy,
+    colbacktitle=Navy,
+  },
+}
+
+\newcommand{\bodyfont}{\fontsize{21}{30.5}\selectfont}
+\newcommand{\smallfont}{\fontsize{17.5}{24.5}\selectfont}
+\newcommand{\eqfont}{\fontsize{25}{32}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{17}{20}\selectfont\bfseries #2}}}
+
+\setlist[itemize]{leftmargin=10mm, itemsep=5pt, topsep=4pt, parsep=0pt}
+
+\begin{document}
+\color{DarkText}
+
+% ================= HEADER =================
+\begin{tcolorbox}[
+  enhanced,
+  colback=Navy,
+  colframe=Navy,
+  arc=7mm,
+  left=12mm,right=12mm,top=10mm,bottom=10mm,
+  borderline south={3.5pt}{0pt}{Gold},
+  after skip=10mm
+]
+\begin{minipage}[c]{0.77\textwidth}
+  {\fontsize{40}{50}\selectfont\bfseries\color{white}
+  八元数符号配列「たった 1 マスの傷」から起きる\\
+  過冷却・多段階相転移と $E_8$ 厳密結晶\par}
+  \vspace{5mm}
+  {\fontsize{23}{30}\selectfont\color{Gold!90!white}
+  ― 背景時空・乱数なしの実数 3 階テンソル反復 $\mathrm{Tri}(T)$ の決定論的構造 ―\par}
+  \vspace{6mm}
+  {\fontsize{19}{24}\selectfont\color{white!92!Navy}
+  \textbf{木原 範昭}（株式会社 WF システム）\quad ORCID: \texttt{0009-0004-6753-4020} \quad Version DOI: \texttt{10.5281/zenodo.24667654}\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.21\textwidth}
+  \raggedleft
+  \begin{tcolorbox}[colback=Steel,colframe=Gold,boxrule=2pt,arc=4mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+    \centering
+    {\fontsize{18}{24}\selectfont\bfseries\color{Gold}極小の前提\par}
+    \vspace{2mm}
+    {\fontsize{16.5}{23}\selectfont\color{white}
+    式は 1 本のみ\\
+    乱数ゼロ・決定論\\
+    背景時空・外部作用なし\\
+    初期値＝八元数符号のみ\par}
+  \end{tcolorbox}
+\end{minipage}
+\end{tcolorbox}
+
+% ================= 3 COLUMNS =================
+\bodyfont
+\noindent
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- L1 ---
+\begin{tcolorbox}[posterbox,title={1. たった 1 式の定義：状態 ＝ 作用}]
+実数 3 階テンソル $T_{ijk}$ に対し、三角形の閉路縮約のみを反復する：
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Teal,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=3mm,bottom=3mm,width=0.96\linewidth]
+    \centering
+    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{a,b,c} T_{iab}\,T_{jbc}\,T_{kca}$}\\[3mm]
+    {\fontsize{18}{23}\selectfont $U^{(\tau+1)} = \dfrac{\mathrm{Tri}(U^{(\tau)})}{\|\mathrm{Tri}(U^{(\tau)})\|_F}$ \quad（乱数なし・パラメータなし）}
+  \end{tcolorbox}
+\end{center}
+\begin{itemize}
+  \item \textbf{状態 ＝ 作用}：状態配列 $U$ 自身がそのまま更新演算子として働く。
+  \item \textbf{ゲージと曲率の内蔵}：外部から観測者・座標系・作用を与えない。
+  \item \textbf{Hurwitz 選別}：乗積表を投入すると複素数 $\mathbb{C}$ は 1 歩で消滅し、\textbf{四元数 $\mathbb{H}$ と八元数 $\mathbb{O}$ のみ}が厳密な周期 2 結晶（$\mathrm{Tri}(T)=\lambda T$）として生き残る。
+\end{itemize}
+\end{tcolorbox}
+
+% --- L2 ---
+\begin{tcolorbox}[posterbox,title={2. 初期値＝八元数符号のみ＆「1 マスの傷」からの融解}]
+初期値に連続関数は使わない。\textbf{八元数乗積表の符号（$\pm 1, 0$）だけ}を $8\times 8$ の直積 $O_8 \otimes O_8$（$64\times 64\times 64 = 262{,}144$ マス）に並べ、\textbf{たった 1 マスだけ}微小な傷（$+10^{-4}$ または丸め誤差 $10^{-16}$）を入れる。
+
+\vspace{3mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_poster_melt_3step_ja.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{図 1：}$64^3$ 均一結晶（左）に 1 マスだけ傷を入れると、step 40 で $8\times 8$ の黒い「融解の溝」（中）が走り、step 500 で 512 マスの複合溶け残り $H=O_8\otimes M_8$（右）へ再結晶化する。}
+
+\vspace{4mm}
+\textbf{\color{Crimson}硬い結晶の「融解」と $10^{-200}$ 超の超多桁スケール変動：}
+\begin{itemize}
+  \item \textbf{圧倒的な剛性と自己修復}：背景 0 領域への $+0.1$ 摂動は \textbf{5 ステップで $10^{-165}$}（数歩で \textbf{$10^{-200}$ を超える極小スケール}）へ弾き返される。内部 512 マスの 1 マス穴あけも \textbf{1 ステップで完全修復}。
+  \item \textbf{「結晶が溶ける」直感的写像}：硬い厳密結晶 $\mathrm{Tri}(T)=\lambda T$ が、局所傷や結合 $\kappa$ で部分的に溶け、低次元秩序へ落ちる。
+  \item \textbf{8×8×8 単体の 2 段階カスケード}：1 マス傷から \textbf{八元数 (8D) $\to$ 四元数 (4D) $\to$ 複素数 (2D)} へ厳密 \textbf{336 : 112（ちょうど 3 : 1）} で分岐。
+\end{itemize}
+\end{tcolorbox}
+
+% --- L3 ---
+\begin{tcolorbox}[posterbox,title={3. 真空が内蔵する固定曲率半径 $R_0$}]
+相転移で析出する直積背景 $H = O_8 \otimes M_8$（SVD 精度 7 桁直積）の完全真空は、外部スケールなしで厳密な幾何学半径を内蔵する：
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Steel,boxrule=1.5pt,arc=3mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,width=0.96\linewidth]
+    \centering
+    {\fontsize{19}{25}\selectfont $\displaystyle \left|\sum_{C=0}^{7} z_C^2\right| = \sum_{C=0}^{7} |z_C|^2 = R_0^2 = 2.534693$ \quad（比 \texttt{1.000000}）}\\[2mm]
+    {\fontsize{18.5}{23}\selectfont \textbf{固定曲率半径 $R_0 = 1.592072$（6 桁不動）}}
+  \end{tcolorbox}
+\end{center}
+\begin{itemize}
+  \item 外側 $O_8$ に対する $SO(3)$ 反対称回転は $|\lambda|=1.000$（平坦）、対称伸縮変形は厳密に $(1/3)^\tau$ で復元する弾性を持つ。
+  \item 2 局在塊は勝者総取りを起こさず厳密 1:1 で共存する。
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- C1 ---
+\begin{tcolorbox}[posterbox,title={4. 過冷却と多段階相転移（4 段階・倍々カスケード）}]
+512 マス状態 $H = O_8 \otimes M_8$ は終着点ではなく\textbf{「過冷却の中間相」}に過ぎなかった。$\tau = 10{,}000$ ステップまで厳密追跡すると、長い準安定プラトーののち\textbf{再加熱バースト}と\textbf{複数回の急峻な相転移}が自発的に連鎖する。
+
+\vspace{3mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_r2_four_stage_cascade_ja.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{図 2：}過冷却 512 マス状態からの 4 段階・倍々エンタングルメント相転移（$\tau=0\text{--}10{,}000$）。(a) 局所種 Case 1 は $\tau=928$ で第 4 層へ。(b) 丸め誤差種 Case 2 は約 5,000 歩の第 3 層プラトー後 $\tau=6{,}541$ で急転移。(c) 再加熱バースト（nz: $512\to 3{,}072\to 1{,}560$）。(d) 外側 8 軸の自発的対称性の破れ（実数軸消失・虚数 3 軸が 84.8\%）。}
+
+\vspace{3mm}
+\begin{itemize}
+  \item \textbf{倍々エンタングルメント}：SVD ランクが $\text{rank } 1 \to 2 \to 4$（3 重外積 $\times$ ベル状態ペア）へ段階的に倍増する解析構造が確立。
+  \item 外部から温度制御や確率ノイズを一切入れず、\textbf{純粋に決定論的な 1 式}から過冷却 $\to$ 再加熱 $\to$ 多段階相転移が生じる。
+\end{itemize}
+\end{tcolorbox}
+
+% --- C2 ---
+\begin{tcolorbox}[posterbox,title={5. 同じ 1 式が全 5 例外リー代数・$248\text{D } E_8$ を厳密結晶化}]
+任意の単純リー代数の構造定数 $f_{abc}$ に対し、三角形ループ積は二重コクセター数 $h^\vee$ を固有値とする\textbf{厳密固有結晶定理}を満たす：
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Indigo,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,width=0.96\linewidth]
+    \centering
+    {\eqfont $\displaystyle \mathrm{Tri}(f) = -\frac{h^\vee}{2}\, f$ \quad（248D $E_8$ 残差 $5.59\times 10^{-15}$）}
+  \end{tcolorbox}
+\end{center}
+\vspace{1mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_summary1_algebra_ladder_and_ssb_ja.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{図 3：}(左) 全 5 例外リー代数（$G_2, F_4, E_6, E_7, 248\text{D } E_8$）を含む 10 リー代数の厳密結晶ラダー。(右) $248\text{D } E_8$ 結晶まわりの普遍接ヤコビアンスペクトル $[7/5, 14/15, 0, 0, 0]$ による選択的自発対称性破れ（SSB）。}
+
+\vspace{3mm}
+\begin{itemize}
+  \item \textbf{選択的自発対称性破れ}：$SO(16)$ 方向は安定（固有値 $14/15 < 1$）である一方、\textbf{3 世代を含む $E_6 \times SU(3)_{\mathrm{gen}}$ および $G_2 \times F_4$ 方向のみ}固有値 $7/5 > 1$ で自発的に破れる。
+\end{itemize}
+\end{tcolorbox}
+
+% --- C3 Takeaway ---
+\begin{tcolorbox}[tealbox,title={まとめ：1 式・1 マス傷から広がる決定論的階層}]
+\begin{itemize}
+  \item \textbf{極小入力}：八元数符号配列（$64^3$）の\textbf{たった 1 マス変更}のみ。
+  \item \textbf{豊かな相変化}：$10^{-165}\!\sim\!10^{-200}$ 超の自己修復剛性、硬い結晶の融解、過冷却からの\textbf{4 段階・倍々相転移}が乱数なしで発生。
+  \item \textbf{深い代数接続}：同一演算が $SU(3)\times SU(2)\times U(1)$ の純ゲージ比 \textbf{3 : 2 : 0} から全 5 例外リー代数・$248\text{D } E_8$ の選択的 SSB まで一貫して支配する。
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- R1 ---
+\begin{tcolorbox}[indigobox,title={6. 標準模型の対称性から $E_8$ への接続（確立骨格と射程）}]
+単一の反復則 $\mathrm{Tri}(T)$ から、標準模型に必要な代数的骨格が $E_8$ まで連鎖的に接続している（確立した数値・代数学的事実のみ抜粋）：
+
+\vspace{3mm}
+\renewcommand{\arraystretch}{1.35}
+{\fontsize{16.5}{22}\selectfont
+\begin{tabular}{@{}p{0.36\linewidth}p{0.61\linewidth}@{}}
+  \toprule
+  \textbf{構造・セクター} & \textbf{確立した数学・決定的数値事実} \\
+  \midrule
+  \textbf{純ゲージ構造定数比} & $SU(3)_C : SU(2)_L : U(1)_Y$ の $\mathrm{Tri}(f)$ 固有値比が純ゲージ部分の $\frac{11}{3}C_2(\mathrm{adj})$ 比 \textbf{3 : 2 : 0} に一致（誤差 $3.77\times 10^{-16}$）。 \\
+  \textbf{カイラル分離・CAR} & $G_2 \supset SO(4)$ で \textbf{100\% : 0\%} の厳密カイラル分離。反交換関係（CAR）多重度 \textbf{1 : 3 : 3 : 1}。 \\
+  \textbf{3 世代 $J_3(\mathbb{O})$ 骨格} & 24D $J_{\mathrm{off}}$ 厳密結晶と $F_4 \supset SO(8) \supset G_2 \supset SU(3)_C$ 3 世代トライアリティ。実テンソルから自発的複素 CP 破れ。 \\
+  \textbf{無パラメータ三重交差} & 64D ゲージ・24D $J_3(\mathbb{O})$・248D $E_8$ が $\kappa_q \in [0.6400, 0.6415]$（相対幅 \textbf{0.23\%}）で三重交差。 \\
+  \bottomrule
+\end{tabular}
+}
+\vspace{3mm}
+{\smallfont\color{MutedText}\textbf{位置づけの注意：}結合定数や質量比の最終同定・物理的解釈は「仮説・検証待ち」として厳密に分離しており、本発表の主題は上記「確立骨格」と「決定論的相転移」にある。}
+\end{tcolorbox}
+
+% --- R2 ---
+\begin{tcolorbox}[warnbox,title={7. 誠実な境界：明示的な取り下げと未解決課題}]
+全 18 論文の自己再査読（第 2 次総括論文）に基づき、\textbf{未達成・誤読箇所を明示的に切り分けている}：
+
+\vspace{2mm}
+\badge{AmberDark}{明示的取り下げ・保留} \textbf{4 次元時空座標 $(x,y,z,t)$ の読出し}
+\begin{itemize}
+  \item 初期論文での「$(x,y,z,t)$ 読出しが閉じた」という主張および外側 $O_8$ の空間サイト解釈を\textbf{正式に取り下げ・保留}。
+  \item \textbf{4 つの本質的困難}：① 発展問題（一般相対論）と光円錐構成の自己無撞着逆問題の断絶、② 先行研究（Stoica 2016, Bombelli et al.\ 1987 等）でも定説・一般解未確立、③ 部分投射とゲージ内蔵による外部観測者基準の喪失、④ 局所位相空間の多様性。
+\end{itemize}
+
+\vspace{3mm}
+\badge{Steel}{最優先の次課題 3 点}
+\begin{itemize}
+  \item \textbf{(1) $\beta$ 係数の残部比較}：純ゲージ部分に加え、フェルミオン・ヒッグス寄与を対照検証する。
+  \item \textbf{(2) 走行スケール $\mu$ の宣言}：離散ステップ $\tau$・結合 $\kappa$ と物理スケール $\mu$ の対応を明文化する。
+  \item \textbf{(3) ヤコビアン全スペクトル分類}：$E_8$ 以外の分岐方向を含めた全固有モードを完全分類する。
+\end{itemize}
+
+\vspace{2mm}
+\begin{tcolorbox}[colback=white,colframe=AmberDark!70!white,boxrule=1.2pt,arc=3mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm]
+  \centering
+  {\fontsize{17}{23}\selectfont\bfseries\color{AmberDark}
+  議論歓迎：光円錐逆問題・部分投射・例外リー代数力学について\\
+  会場でのご批判・先行研究のご教示を歓迎いたします。}
+\end{tcolorbox}
+\end{tcolorbox}
+
+% --- R3 ---
+\begin{tcolorbox}[qrbox,title={8. 第 2 次総括論文（18 論文査読付）＆全再現コード}]
+すべての数値結果（乱数なし）は下記リポジトリの Python スクリプトで再現可能です。
+\vspace{4mm}
+\begin{center}
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=56mm]{qr_zenodo_24667654.png}\\[2mm]
+    {\fontsize{16.5}{21}\selectfont\bfseries Zenodo 第 2 次総括論文}\\
+    {\fontsize{14}{19}\selectfont\texttt{10.5281/zenodo.24667654}\\日英 PDF・18 論文自己再査読}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=56mm]{qr_github_repo.png}\\[2mm]
+    {\fontsize{16.5}{21}\selectfont\bfseries GitHub 再現コード}\\
+    {\fontsize{14}{19}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\全スクリプト・データ・ログ公開}
+  \end{minipage}
+\end{center}
+\vspace{2mm}
+{\smallfont\color{MutedText}\textbf{主要出典：}第 1〜第 7 速報 (\texttt{24604106}–\texttt{24618824})、Part I〜XI (\texttt{24622200}–\texttt{24640678})、第 2 次総括論文 (\texttt{24667654}, 2026-11-30)。CC BY 4.0。}
+\end{tcolorbox}
+\end{minipage}
+
+\end{document}
+"""
+
+
+EN_TEX = r"""\documentclass[10pt]{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=20mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Palette
+\definecolor{Navy}{HTML}{102A43}
+\definecolor{Steel}{HTML}{1B4965}
+\definecolor{Indigo}{HTML}{2E3A87}
+\definecolor{Teal}{HTML}{0F766E}
+\definecolor{Crimson}{HTML}{B83227}
+\definecolor{Gold}{HTML}{F0B429}
+\definecolor{AmberDark}{HTML}{9A3412}
+\definecolor{AmberBg}{HTML}{FFF7ED}
+\definecolor{LightBg}{HTML}{F7FAFC}
+\definecolor{IndigoBg}{HTML}{F5F7FF}
+\definecolor{DarkText}{HTML}{102A43}
+\definecolor{MutedText}{HTML}{486581}
+
+\tcbset{
+  posterbox/.style={
+    enhanced,
+    colback=LightBg,
+    colframe=Steel,
+    boxrule=2.2pt,
+    arc=6mm,
+    left=8mm,right=8mm,top=6mm,bottom=6mm,
+    toptitle=4.5mm,bottomtitle=4.5mm,
+    coltitle=white,
+    colbacktitle=Steel,
+    fonttitle=\fontsize{25.5}{31.5}\selectfont\bfseries,
+    before skip=0mm,
+    after skip=10mm,
+  },
+  indigobox/.style={
+    posterbox,
+    colback=IndigoBg,
+    colframe=Indigo,
+    colbacktitle=Indigo,
+  },
+  tealbox/.style={
+    posterbox,
+    colback=LightBg,
+    colframe=Teal,
+    colbacktitle=Teal,
+  },
+  warnbox/.style={
+    posterbox,
+    colback=AmberBg,
+    colframe=AmberDark,
+    colbacktitle=AmberDark,
+  },
+  qrbox/.style={
+    posterbox,
+    colback=white,
+    colframe=Navy,
+    colbacktitle=Navy,
+  },
+}
+
+\newcommand{\bodyfont}{\fontsize{20.5}{29.5}\selectfont}
+\newcommand{\smallfont}{\fontsize{17}{23.5}\selectfont}
+\newcommand{\eqfont}{\fontsize{25}{32}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{16.5}{19.5}\selectfont\bfseries #2}}}
+
+\setlist[itemize]{leftmargin=10mm, itemsep=5pt, topsep=4pt, parsep=0pt}
+
+\begin{document}
+\color{DarkText}
+
+% ================= HEADER =================
+\begin{tcolorbox}[
+  enhanced,
+  colback=Navy,
+  colframe=Navy,
+  arc=7mm,
+  left=12mm,right=12mm,top=10mm,bottom=10mm,
+  borderline south={3.5pt}{0pt}{Gold},
+  after skip=10mm
+]
+\begin{minipage}[c]{0.77\textwidth}
+  {\fontsize{38}{47}\selectfont\bfseries\color{white}
+  Supercooling, Multi-Stage Phase Transitions, and Exact $E_8$ Crystallization from a Single-Cell Defect in an Octonion Sign Tensor\par}
+  \vspace{4.5mm}
+  {\fontsize{22}{28}\selectfont\color{Gold!90!white}
+  --- Deterministic Dynamics of the Background-Free 3D Triangle-Loop Product $\mathrm{Tri}(T)$ ---\par}
+  \vspace{5.5mm}
+  {\fontsize{18.5}{23}\selectfont\color{white!92!Navy}
+  \textbf{Noriaki Kihara} (WF System Co., Ltd.) \quad ORCID: \texttt{0009-0004-6753-4020} \quad Version DOI: \texttt{10.5281/zenodo.24667654}\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.21\textwidth}
+  \raggedleft
+  \begin{tcolorbox}[colback=Steel,colframe=Gold,boxrule=2pt,arc=4mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+    \centering
+    {\fontsize{17.5}{23}\selectfont\bfseries\color{Gold}Minimal Setup\par}
+    \vspace{2mm}
+    {\fontsize{15.5}{22}\selectfont\color{white}
+    Single Equation Only\\
+    Zero Randomness\\
+    No Spacetime / Action\\
+    Octonion Signs Only\par}
+  \end{tcolorbox}
+\end{minipage}
+\end{tcolorbox}
+
+% ================= 3 COLUMNS =================
+\bodyfont
+\noindent
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- L1 ---
+\begin{tcolorbox}[posterbox,title={1. Single-Equation Rule: State = Action}]
+A real rank-3 tensor $T_{ijk}$ evolves solely by closed-triangle contraction:
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Teal,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=3mm,bottom=3mm,width=0.96\linewidth]
+    \centering
+    {\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{a,b,c} T_{iab}\,T_{jbc}\,T_{kca}$}\\[3mm]
+    {\fontsize{17.5}{22}\selectfont $U^{(\tau+1)} = \dfrac{\mathrm{Tri}(U^{(\tau)})}{\|\mathrm{Tri}(U^{(\tau)})\|_F}$ \quad (deterministic, parameter-free)}
+  \end{tcolorbox}
+\end{center}
+\begin{itemize}
+  \item \textbf{State = Action}: The state array $U$ itself serves as its own update operator.
+  \item \textbf{Built-in Gauge \& Scale}: Neither external spacetime nor an external observer/gauge is presupposed.
+  \item \textbf{Hurwitz Selection}: Feeding division-algebra multiplication tables annihilates $\mathbb{C}$ in 1 step and selects \textbf{only $\mathbb{H}$ and $\mathbb{O}$} as exact period-2 crystals ($\mathrm{Tri}(T)=\lambda T$).
+\end{itemize}
+\end{tcolorbox}
+
+% --- L2 ---
+\begin{tcolorbox}[posterbox,title={2. Octonion Signs Only \& 1-Cell Defect Melting}]
+No continuous functions enter the initial condition. We arrange \textbf{only the signs ($\pm 1, 0$) of the octonion table} into an $8\times 8$ product $O_8\otimes O_8$ ($64^3 = 262{,}144$ cells) and perturb \textbf{just a single cell} ($+10^{-4}$ or $10^{-16}$ rounding seed).
+
+\vspace{3mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_poster_melt_3step_en.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{Fig.\ 1:} A single-cell defect in the uniform $64^3$ crystal (left) carves $8\times 8$ melting grooves by step 40 (center) and recrystallizes into a 512-cell remnant $H=O_8\otimes M_8$ by step 500 (right).}
+
+\vspace{4mm}
+\textbf{\color{Crimson}Rigid Crystal Melting \& $>10^{-200}$ Multi-Decade Scales:}
+\begin{itemize}
+  \item \textbf{Extreme Rigidity \& Self-Healing}: A $+0.1$ perturbation in the zero background is expelled to \textbf{$10^{-165}$ in 5 steps} (exceeding \textbf{$10^{-200}$} within a few more steps). Punching a 1-cell hole inside the 512-cell crystal heals in \textbf{1 step}.
+  \item \textbf{Crystal-Melting Map}: Rigid eigen-crystals ($\mathrm{Tri}(T)=\lambda T$) partially melt under a local defect or coupling $\kappa$ into lower-dimensional ordered phases.
+  \item \textbf{2-Stage Cascade in $8^3$}: A single-cell defect splits deterministically \textbf{336 : 112 (exact 3 : 1)}, cascading $\mathbb{O}\,(8\text{D})\to \mathbb{H}\,(4\text{D})\to \mathbb{C}\,(2\text{D})$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- L3 ---
+\begin{tcolorbox}[posterbox,title={3. Built-in Vacuum Curvature Radius $R_0$}]
+The precipitated product background $H = O_8\otimes M_8$ (7-digit SVD product) locks an exact geometric radius in its pure vacuum without any external scale:
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Steel,boxrule=1.5pt,arc=3mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,width=0.96\linewidth]
+    \centering
+    {\fontsize{18.5}{24}\selectfont $\displaystyle \left|\sum_{C=0}^{7} z_C^2\right| = \sum_{C=0}^{7} |z_C|^2 = R_0^2 = 2.534693$ \quad (ratio \texttt{1.000000})}\\[2mm]
+    {\fontsize{18}{22}\selectfont \textbf{Fixed Curvature Radius $R_0 = 1.592072$ (6-digit invariant)}}
+  \end{tcolorbox}
+\end{center}
+\begin{itemize}
+  \item Antisymmetric $SO(3)$ rotations on outer $O_8$ are flat ($|\lambda|=1.000$), while symmetric metric stretches restore strictly as $(1/3)^\tau$.
+  \item Two localized lumps coexist at exact 1 : 1 amplitude without winner-take-all collapse.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- C1 ---
+\begin{tcolorbox}[posterbox,title={4. Supercooling \& 4-Stage Phase Transitions}]
+The 512-cell phase $H = O_8\otimes M_8$ is not the final state but a \textbf{supercooled intermediate phase}. Deterministic tracking to $\tau = 10{,}000$ reveals a \textbf{reheating burst} followed by \textbf{multiple abrupt phase transitions}.
+
+\vspace{3mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_r2_four_stage_cascade_en.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{Fig.\ 2:} Four-stage doubling-entanglement phase transitions ($\tau=0\text{--}10{,}000$). (a) Local seed Case 1 jumps to Layer 4 at $\tau=928$. (b) Rounding-error seed Case 2 sits on a ~5,000-step Layer-3 plateau before jumping at $\tau=6{,}541$. (c) Reheating burst (nz: $512\to 3{,}072\to 1{,}560$). (d) Spontaneous symmetry breaking of outer 8 axes (real axis vanishes; 3 imaginary axes carry 84.8\%).}
+
+\vspace{3mm}
+\begin{itemize}
+  \item \textbf{Doubling Entanglement}: SVD rank doubles stepwise ($\text{rank } 1\to 2\to 4$, triple outer product $\times$ Bell-state pair), established analytically.
+  \item Supercooling, reheating, and multi-stage transitions all emerge \textbf{without temperature baths or stochastic noise}.
+\end{itemize}
+\end{tcolorbox}
+
+% --- C2 ---
+\begin{tcolorbox}[posterbox,title={5. Exact Crystallization of All 5 Exceptional Lie Algebras ($E_8$)}]
+For the structure constants $f_{abc}$ of any simple Lie algebra, $\mathrm{Tri}(f)$ satisfies an \textbf{exact eigen-crystal theorem} governed by the dual Coxeter number $h^\vee$:
+\begin{center}
+  \begin{tcolorbox}[colback=white,colframe=Indigo,boxrule=2pt,arc=4mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,width=0.96\linewidth]
+    \centering
+    {\eqfont $\displaystyle \mathrm{Tri}(f) = -\frac{h^\vee}{2}\, f$ \quad (248D $E_8$ residual $5.59\times 10^{-15}$)}
+  \end{tcolorbox}
+\end{center}
+\vspace{1mm}
+\begin{center}
+  \includegraphics[width=0.99\linewidth]{fig_summary1_algebra_ladder_and_ssb_en.png}
+\end{center}
+\vspace{-2mm}
+{\smallfont\color{MutedText}\textbf{Fig.\ 3:} (Left) Exact crystal ladder across 10 Lie algebras including all five exceptional algebras ($G_2, F_4, E_6, E_7, 248\text{D } E_8$). (Right) Selective spontaneous symmetry breaking (SSB) around the 248D $E_8$ crystal via the universal Jacobian spectrum $[7/5, 14/15, 0, 0, 0]$.}
+
+\vspace{3mm}
+\begin{itemize}
+  \item \textbf{Selective SSB}: The $SO(16)$ direction is stable ($\mu=14/15 < 1$), whereas \textbf{only the 3-generation-bearing $E_6\times SU(3)_{\mathrm{gen}}$ and $G_2\times F_4$ directions} break spontaneously ($\mu=7/5 > 1$).
+\end{itemize}
+\end{tcolorbox}
+
+% --- C3 Takeaway ---
+\begin{tcolorbox}[tealbox,title={Takeaway: Deterministic Hierarchy from 1 Equation \& 1 Cell}]
+\begin{itemize}
+  \item \textbf{Minimal input}: Just a \textbf{single-cell defect} in an octonion sign tensor ($64^3$).
+  \item \textbf{Rich dynamics}: $>10^{-200}$-scale self-healing rigidity, rigid-crystal melting, and \textbf{4-stage supercooled phase transitions} emerge with zero randomness.
+  \item \textbf{Deep algebraic bridge}: The exact same rule governs the pure-gauge \textbf{3 : 2 : 0} ratio, all 5 exceptional Lie algebras, and selective $248\text{D } E_8$ SSB.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{255mm}\vspace{0pt}
+% --- R1 ---
+\begin{tcolorbox}[indigobox,title={6. Standard Model Symmetries to $E_8$}]
+The same single-equation dynamics connects Standard Model algebraic structures up to $248\text{D } E_8$ (established deterministic facts only):
+
+\vspace{3mm}
+\renewcommand{\arraystretch}{1.35}
+{\fontsize{16}{21.5}\selectfont
+\begin{tabular}{@{}p{0.35\linewidth}p{0.62\linewidth}@{}}
+  \toprule
+  \textbf{Sector / Structure} & \textbf{Established Algebraic \& Numerical Fact} \\
+  \midrule
+  \textbf{Pure-Gauge Ratio} & $\mathrm{Tri}(f)$ eigenvalues for $SU(3)_C:SU(2)_L:U(1)_Y$ match the pure-gauge $\frac{11}{3}C_2(\mathrm{adj})$ ratio \textbf{3 : 2 : 0} (error $3.77\times 10^{-16}$). \\
+  \textbf{Chirality \& CAR} & Exact \textbf{100\% : 0\%} chiral split in $G_2\supset SO(4)$; CAR multiplicities \textbf{1 : 3 : 3 : 1}. \\
+  \textbf{3-Gen $J_3(\mathbb{O})$} & 24D $J_{\mathrm{off}}$ exact crystal and $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ triality; spontaneous complex CP violation from real tensors. \\
+  \textbf{Triple-Lock Window} & Parameter-free intersection of 64D gauge, 24D $J_3(\mathbb{O})$, and 248D $E_8$ at $\kappa_q\in[0.6400, 0.6415]$ (\textbf{0.23\%} width). \\
+  \bottomrule
+\end{tabular}
+}
+\vspace{3mm}
+{\smallfont\color{MutedText}\textbf{Scope note:} Full identification of physical couplings and mass ratios remains in the hypothesis/pending tier; this poster centers on the intact algebraic backbone and deterministic phase transitions.}
+\end{tcolorbox}
+
+% --- R2 ---
+\begin{tcolorbox}[warnbox,title={7. Honest Boundaries: Explicit Retractions \& Open Tasks}]
+Following a full self-review of all 18 prior papers (Second Synthesis Paper), \textbf{unresolved issues and retractions are stated explicitly}:
+
+\vspace{2mm}
+\badge{AmberDark}{Explicit Retraction / Suspended} \textbf{4D $(x,y,z,t)$ Readout}
+\begin{itemize}
+  \item Prior claims that 4D spacetime $(x,y,z,t)$ readout had closed—and the spatial-site interpretation of outer $O_8$—are \textbf{formally retracted and suspended}.
+  \item \textbf{Four Fundamental Difficulties}: (1) gap between GR initial-value evolution and self-consistent light-cone reconstruction; (2) no consensus general solution even in the literature (Stoica 2016; Bombelli et al.\ 1987); (3) partial projection plus loss of external observer reference due to built-in gauge; (4) local phase-space diversity.
+\end{itemize}
+
+\vspace{3mm}
+\badge{Steel}{Top-3 Next Priority Tasks}
+\begin{itemize}
+  \item \textbf{(1) Full $\beta$-function audit}: Compare fermion and Higgs contributions beyond the pure-gauge sector.
+  \item \textbf{(2) Declare running scale $\mu$}: Formalize the mapping between discrete step $\tau$ / coupling $\kappa$ and scale $\mu$.
+  \item \textbf{(3) Complete Jacobian spectrum}: Classify all eigenmodes beyond the tested $E_8$ breaking directions.
+\end{itemize}
+
+\vspace{2mm}
+\begin{tcolorbox}[colback=white,colframe=AmberDark!70!white,boxrule=1.2pt,arc=3mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm]
+  \centering
+  {\fontsize{16.5}{22}\selectfont\bfseries\color{AmberDark}
+  Discussion Welcome: Comments and references on light-cone inverse problems,\\
+  partial projection, and exceptional Lie-algebra dynamics are very welcome.}
+\end{tcolorbox}
+\end{tcolorbox}
+
+% --- R3 ---
+\begin{tcolorbox}[qrbox,title={8. Synthesis Paper (18-Paper Audit) \& Full Code}]
+All deterministic results (zero random numbers) are reproducible from the open repository:
+\vspace{4mm}
+\begin{center}
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=56mm]{qr_zenodo_24667654.png}\\[2mm]
+    {\fontsize{16}{20}\selectfont\bfseries Zenodo Synthesis Paper}\\
+    {\fontsize{14}{19}\selectfont\texttt{10.5281/zenodo.24667654}\\EN/JA PDFs + 18-Paper Audit}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=56mm]{qr_github_repo.png}\\[2mm]
+    {\fontsize{16}{20}\selectfont\bfseries GitHub Repository}\\
+    {\fontsize{14}{19}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\All Scripts, Logs \& Data}
+  \end{minipage}
+\end{center}
+\vspace{2mm}
+{\smallfont\color{MutedText}\textbf{Sources:} Rapid Reports 1–7 (\texttt{24604106}–\texttt{24618824}), Parts I–XI (\texttt{24622200}–\texttt{24640678}), Second Synthesis Paper (\texttt{24667654}, 2026-11-30). CC BY 4.0.}
+\end{tcolorbox}
+\end{minipage}
+
+\end{document}
+"""
+
+
+def compile_poster(name: str, tex_src: str, out_pdf_name: str, out_tex_name: str, out_png_name: str) -> None:
+    tex_path = WORK / f"{name}.tex"
+    tex_path.write_text(tex_src, encoding="utf-8")
+    for run in (1, 2):
+        res = subprocess.run(
+            ["lualatex", "-interaction=nonstopmode", f"{name}.tex"],
+            cwd=WORK,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        (WORK / f"{name}_{run}.log").write_text(res.stdout, encoding="utf-8")
+        if res.returncode != 0:
+            print(f"ERROR compiling {name} (run {run}):")
+            for line in res.stdout.splitlines():
+                if line.startswith("!") or "Error" in line or "Overfull" in line:
+                    print(" ", line)
+            raise RuntimeError(f"lualatex failed for {name}")
+    shutil.copy2(tex_path, BASE / out_tex_name)
+    shutil.copy2(WORK / f"{name}.pdf", BASE / out_pdf_name)
+    # Render preview PNG at 72 dpi (~2384 x 3370 px for A0)
+    subprocess.run(
+        ["pdftoppm", "-png", "-r", "72", "-singlefile", str(WORK / f"{name}.pdf"), str(WORK / f"{name}_preview")],
+        check=True,
+    )
+    shutil.copy2(WORK / f"{name}_preview.png", RES / out_png_name)
+    print(f"OK: {out_pdf_name} ({(BASE / out_pdf_name).stat().st_size} bytes) + preview {out_png_name}")
+
+
+def main() -> None:
+    if WORK.exists():
+        shutil.rmtree(WORK)
+    WORK.mkdir(parents=True)
+    # Copy required figures into /tmp working directory
+    figs = [
+        "fig_poster_melt_3step_ja.png",
+        "fig_poster_melt_3step_en.png",
+        "fig_r2_four_stage_cascade_ja.png",
+        "fig_r2_four_stage_cascade_en.png",
+        "fig_summary1_algebra_ladder_and_ssb_ja.png",
+        "fig_summary1_algebra_ladder_and_ssb_en.png",
+        "qr_zenodo_24667654.png",
+        "qr_github_repo.png",
+    ]
+    for f in figs:
+        shutil.copy2(RES / f, WORK / f)
+
+    compile_poster(
+        "poster_ja",
+        JA_TEX,
+        "ポスター_三角形ループ積の過冷却相転移とE8厳密結晶_A0縦_20261130_ja.pdf",
+        "ポスター_三角形ループ積の過冷却相転移とE8厳密結晶_A0縦_20261130_ja.tex",
+        "preview_poster_A0_20261130_ja.png",
+    )
+    compile_poster(
+        "poster_en",
+        EN_TEX,
+        "poster_triangle_loop_supercooling_e8_crystal_A0_20261130_en.pdf",
+        "poster_triangle_loop_supercooling_e8_crystal_A0_20261130_en.tex",
+        "preview_poster_A0_20261130_en.png",
+    )
+
+
+if __name__ == "__main__":
+    main()
