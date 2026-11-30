@@ -1,0 +1,616 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三角形ループ積と別の 3 次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216 変種（速報 B）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三角形ループ積と別の 3
+次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+変種（速報 B）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― リー代数の領域では
+\(\mathrm{Tri} = \frac{1}{4}\nabla I_{K_4}\)（四面体テンソル模型の勾配流）、八元数の選別は三角形の向きの少数類だけが行う
+―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年11月30日　Version DOI 10.5281/zenodo.24672930}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年11月30日\\
+\textbf{Version DOI：} 10.5281/zenodo.24672930\\
+\textbf{Concept DOI：} 10.5281/zenodo.24672929\\
+\textbf{位置づけ：} 第 2 次総括論文（DOI: 10.5281/zenodo.24667654）§2.1
+の「自己縮約は三角形ループ積に事実上一つに絞られる」という主張について、テンソル模型の代表的な縮約と三角形ループの全変種を、シリーズと同じ順番・同じ判定の実験にかけて比較した速報。速報
+A（シュア・カシミール安定性定理）と同時公開。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+物理では、全く別の理論が同じことをしていたと後で分かることが多い。そこで、三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Op}(T(\tau))}{\|\mathrm{Op}(T(\tau))\|_F} \tag{1}\]
+と同じく 3 次斉次・\(O(N)\) 共変な自己縮約 Op として、(B)
+三角形ループの脚の付け方を全て動かした 216 変種、(C) 四面体（\(K_4\)）型
+4 次不変量の勾配、(D) メロン型 4
+次不変量の勾配、を取り上げ、シリーズの主要な実験（Hurwitz
+の選別、\(O_8\) の 1 マス欠陥、リー代数の不動点、\(E_8\)
+の部分群方向の安定性）を同じ順番で行った。乱数は使っていない。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{リー代数の領域では、Tri
+  は四面体テンソル模型の勾配流そのものである。}
+  完全反対称（および完全対称）なテンソルの上では、\(I_{K_4}(T) = \langle T, \mathrm{Tri}(T)\rangle\)
+  に対して \(\nabla I_{K_4} = 4\,\mathrm{Tri}(T)\)
+  が恒等的に成り立つ（数値誤差
+  \(7 \times 10^{-10}\)、中心差分の精度）。不動点、固有値、\(E_8\)
+  の安定性スペクトル（\(14/15\) と
+  \(7/5\)）はすべて一致する。\(I_{K_4}\) は Klebanov--Tarnopolsky /
+  Carrozza--Tanasa のテンソル模型の四面体相互作用と同じ型の縮約である。
+\item
+  \textbf{八元数の領域では、四面体型もメロン型も代わりにならない。} Tri
+  は第 1 速報のとおり \(\mathbb{H}, \mathbb{O}\) だけを周期 2
+  の結晶として残し、\(\mathbb{C}\) を 1 回で消し、\(\mathbb{S}\)
+  を崩す。四面体型の勾配は \(\mathbb{O}\) を崩し、メロン型は
+  \(\mathbb{R}\) から \(\mathbb{S}\)
+  まで全てを不動にして何も選ばない。三角形ループ族 216 変種のうち
+  \(\mathbb{O}\) を結晶として残すのは \textbf{10 変種（6
+  つの同値類）だけ}で、Tri はその一つである。
+\item
+  \textbf{メロン型は、どの段階でも選別をしない対照群になる。}
+  リー代数は不動点になるが、\(E_8\)
+  結晶は全ての部分群方向に不安定（\(29/15, 73/45, 1\)）で、単純群と積を区別しない。これにより、Tri（＝四面体型）が行う「単純群は安定、積は不安定」の選別が自明でないことが分かる。
+\end{enumerate}
+
+まとめると、\textbf{Tri
+は「リー代数の領域では既存の四面体テンソル模型と一致し、非結合的な八元数の領域ではそれを超えて選別する演算」}である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入}\label{ux5c0eux5165}
+
+総括論文 §2.1 は、自己相互作用・\(O(N)\) 共変・3 因子・各因子が外 1
+脚と内 2
+脚、という条件の下で、自己縮約が三角形ループ積に事実上一つに絞られると述べた。一方、ランダム・テンソル模型の分野
+{[}E1--E4{]} には、四面体型やメロン型の 4 次不変量があり、その勾配も 3
+次の自己縮約になる。
+
+本速報の問いは二つである。(i) Tri
+の結果は、既存の別の縮約でも同じように出るか。(ii)
+出るならどの範囲で、出ないならどこが Tri に固有か。
+
+本稿の計算と草稿は、筆者の指示のもとで Claude Code（Anthropic）と
+Antigravity（Google Gemini）を並行して用いて行った。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 比較した演算}\label{ux6bd4ux8f03ux3057ux305fux6f14ux7b97}
+
+すべて「3 階テンソル \(\to\) 3 階テンソル」で、3 次斉次かつ \(O(N)\)
+共変である。反復はすべて式 (1) で行う。3 次斉次なので、全体の規格化は
+\(\ln A\) の一様シフトであり、成分比を変えない（総括論文 §2.1）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+演算
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+定義
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & Tri（基準） & \(\sum T_{ipq} T_{qjr} T_{rpk}\) \\
+B & 三角形ループ族 & 3 因子を三角形に結び、各因子の自由脚の位置（3
+通り）と内側 2 脚の向き（2 通り）を全て動かした \(3^3 \times 2^3 = 216\)
+変種。A はこの中の 1 つ \\
+C & 四面体（\(K_4\)）型勾配 &
+\(I_{K_4}(T) = \sum T_{ijk} T_{ipq} T_{qjr} T_{rpk}\)（4
+頂点が互いに全て結ばれた縮約）の勾配 \(\frac{1}{4}\nabla I_{K_4}\) \\
+D & メロン型勾配 & メロン型 4 次不変量の勾配を 3 色で対称化したもの
+\(\frac{1}{3}\sum_c T \times_c G_c\)（\(G_c\) は色 \(c\) 以外の 2
+脚で縮約したグラム行列） \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Tri
+と四面体型の関係}\label{tri-ux3068ux56dbux9762ux4f53ux578bux306eux95a2ux4fc2}
+
+\(I_{K_4}\) を 4 つの頂点のどれで微分するかで 4 つの項が出る。そのうち 1
+つが \(\mathrm{Tri}(T)\) そのものである。\(T\)
+が完全反対称（または完全対称）なら、\(K_4\) グラフの対称性によって 4
+つの項はすべて等しくなり、
+\[\nabla I_{K_4}(T) = 4\,\mathrm{Tri}(T) \qquad (T\ \text{完全反対称または完全対称}) \tag{2}\]
+が恒等的に成り立つ。決定論的な 6\$\times\(6\)\times\$6
+テンソルでの数値確認（\texttt{cmp\_ops\_tet\_gradient\_identity\_v0.py}）：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+テンソルの型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\|\nabla I - 4\,\mathrm{Tri}\| / \|4\,\mathrm{Tri}\|\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+一般（非対称。八元数の乗積表の型） & \texttt{3.7}（一致しない） \\
+完全反対称（リー代数の構造定数の型） & \texttt{6.9e-10} \\
+完全対称 & \texttt{6.0e-10} \\
+\end{longtable}
+}
+
+リー代数の構造定数は完全反対称なので、その領域で Tri
+の反復は、四面体型ポテンシャル \(I_{K_4}\)
+の単位球面上の勾配流と同じものになる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.
+シリーズと同じ順番の比較実験}\label{ux30b7ux30eaux30fcux30baux3068ux540cux3058ux9806ux756aux306eux6bd4ux8f03ux5b9fux9a13}
+
+\subsubsection{4.1 Hurwitz の選別（第 1
+速報と同じ）}\label{hurwitz-ux306eux9078ux5225ux7b2c-1-ux901fux5831ux3068ux540cux3058}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+演算
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathbb{R}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathbb{C}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathbb{H}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathbb{O}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\mathbb{S}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A Tri & 不動 & \textbf{1 回で消滅} & \textbf{周期 2 結晶} & \textbf{周期
+2 結晶} & 崩れる \\
+C 四面体型 & 不動 & 周期 2 & 不動 & \textbf{崩れる} & 崩れる \\
+D メロン型 & 不動 & 不動 & 不動 & 不動 & 不動 \\
+\end{longtable}
+}
+
+Tri は第 1 速報の結果をそのまま再現した。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 1：(a) Hurwitz の選別（第 1 速報と同じ判定）。Tri だけが \textbackslash mathbb\{H\}, \textbackslash mathbb\{O\} を周期 2 結晶として残し \textbackslash mathbb\{C\} を消す。四面体型は \textbackslash mathbb\{O\} を崩し、メロン型は全てを不動にする。(b) 三角形ループ族 216 変種のパターン別の内訳。赤が \textbackslash mathbb\{O\} を結晶として残す 10 変種。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_ja/fig_rB_hurwitz_selection_and_216_variants_ja.png}
+\caption{図 1：(a) Hurwitz の選別（第 1 速報と同じ判定）。Tri だけが
+\(\mathbb{H}, \mathbb{O}\) を周期 2 結晶として残し \(\mathbb{C}\)
+を消す。四面体型は \(\mathbb{O}\)
+を崩し、メロン型は全てを不動にする。(b) 三角形ループ族 216
+変種のパターン別の内訳。赤が \(\mathbb{O}\) を結晶として残す 10 変種。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{4.2 \(O_8\) の 1 マス欠陥（第 1
+速報と同じ）}{4.2 O\_8 の 1 マス欠陥（第 1 速報と同じ）}}\label{o_8-ux306e-1-ux30deux30b9ux6b20ux9665ux7b2c-1-ux901fux5831ux3068ux540cux3058}
+
+512 マスそれぞれに \(+10^{-4}\) を入れて 150 ステップ反復した。Tri では
+512 通りすべてが元の結晶とは別の状態へ移った（融解。ゼロ消滅は 0
+件）。四面体型では \(\mathbb{O}\)
+が結晶にならないので対象外、メロン型では 512
+通りすべてが別の状態へ移った。
+
+\subsubsection{4.3 リー代数の不動点（Part IX
+と同じ）}\label{ux30eaux30fcux4ee3ux6570ux306eux4e0dux52d5ux70b9part-ix-ux3068ux540cux3058}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+演算 & \(SU(2)\) & \(SU(3)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A Tri & \(\lambda = -1\) & \(\lambda = -3/2\) \\
+C 四面体型 & \(\lambda = -1\) & \(\lambda = -3/2\) \\
+D メロン型 & \(\lambda = +2\) & \(\lambda = +3\) \\
+\end{longtable}
+}
+
+どの演算でもリー代数の構造定数は不動点になる。Tri と四面体型の固有値は
+\(-h^\vee/2\)、メロン型は \(+h^\vee\) である。三角形ループ族 216
+変種でも、全ての変種で \(SU(2), SU(3)\) は不動点になった。
+
+\subsubsection{\texorpdfstring{4.4 \(E_8\) 結晶まわりの部分群方向（Part
+XI・速報 A
+と同じ）}{4.4 E\_8 結晶まわりの部分群方向（Part XI・速報 A と同じ）}}\label{e_8-ux7d50ux6676ux307eux308fux308aux306eux90e8ux5206ux7fa4ux65b9ux5411part-xiux901fux5831-a-ux3068ux540cux3058}
+
+式 (2) により、四面体型の結果は Tri と同一である。メロン型を 248
+次元で直接計算した（\texttt{cmp\_ops\_step4\_e8\_mel\_v0.py}、閉包残差はすべて
+\(10^{-16}\) 程度）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部分群
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tri（＝四面体型）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+メロン型
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SO(16)\) & \(14/15\)：安定 & \(73/45\)：不安定 \\
+\(SU(9)\) & \(14/15\)：安定 & \(73/45,\ 1\)：不安定 \\
+\(E_7 \times SU(2)\) & \(7/5,\ 14/15\)：不安定 &
+\(29/15,\ 73/45,\ 1\)：不安定 \\
+\(E_6 \times SU(3)\) & \(7/5,\ 14/15\)：不安定 &
+\(29/15,\ 73/45,\ 1,\ 1\)：不安定 \\
+\(SU(5) \times SU(5)\) & \(7/5,\ 14/15,\ 14/15\)：不安定 &
+\(29/15,\ 73/45,\ 73/45,\ 1, \dots\)：不安定 \\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 2：E\_8 結晶まわりの部分群方向の最大乗数。Tri（＝四面体型）は単純群 14/15（安定）と積 7/5（不安定）を選び分けるが、メロン型は全方向で不安定で選別しない。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_ja/fig_rB_e8_tri_vs_melonic_ja.png}
+\caption{図 2：\(E_8\)
+結晶まわりの部分群方向の最大乗数。Tri（＝四面体型）は単純群
+\(14/15\)（安定）と積
+\(7/5\)（不安定）を選び分けるが、メロン型は全方向で不安定で選別しない。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{4.5 \(O_8\)
+結晶まわりの乗数}{4.5 O\_8 結晶まわりの乗数}}\label{o_8-ux7d50ux6676ux307eux308fux308aux306eux4e57ux6570}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+演算
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+周期
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+乗数（重複度）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A Tri（2 ステップ写像） & 2 &
+\(25/9\)（28）、\(1\)（210）、\(1/9\)（273）、\(0\)（1） \\
+D メロン型 & 1 & \(5/3\)（105）、\(1\)（406）、\(0\)（1） \\
+\end{longtable}
+}
+
+Tri の 1 ステップあたりの最大乗数 \(5/3\) は、Part VIII の純粋
+Tri（\(\kappa = 1\)）の漸近成長率 \(\lambda_R \approx 1.66\)
+と一致し、4.2 の融解と整合する。Part VIII の \(+1/5, -3/5, -7/5\) は κ
+結合写像の静止不動点 \(O_8^*(\kappa)\) の固有値であり、別の量である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. \(\mathbb{O}\)
+を選ぶ三角形ループの同値類}{5. \textbackslash mathbb\{O\} を選ぶ三角形ループの同値類}}\label{mathbbo-ux3092ux9078ux3076ux4e09ux89d2ux5f62ux30ebux30fcux30d7ux306eux540cux5024ux985e}
+
+216
+変種の内訳（\(\mathbb{R}\ \mathbb{C}\ \mathbb{H}\ \mathbb{O}\ \mathbb{S}\)
+の順）：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+変種数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+パターン
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+備考
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+112 & 不動・消滅・崩・崩・崩 & \\
+24 & 不動・崩・崩・崩・崩 & \\
+24 & 不動・不動・崩・崩・崩 & \\
+20 & 不動・消滅・周期2・崩・崩 & \(\mathbb{H}\) だけ残す \\
+10 & 不動・消滅・不動・崩・崩 & \(\mathbb{H}\) だけ残す \\
+8 & 不動・周期2・崩・崩・崩 & \\
+\textbf{7} & \textbf{不動・消滅・周期2・周期2・崩} & \textbf{Tri
+を含む} \\
+4 & 不動・不動・周期2・崩・崩 & \\
+4 & 不動・不動・不動・崩・崩 & \\
+3 & 不動・消滅・不動・不動・崩 & \(\mathbb{H}, \mathbb{O}\) を周期 1
+で残す \\
+\end{longtable}
+}
+
+脚の置換 \(S_3\)（全因子と出力に同時に作用）のうち、216 変種すべてで
+Hurwitz の結果を保つのは、恒等と「入力 2 脚の入れ替え」（反対代数
+\(T_{abc} \to T_{bac}\)。合成代数では共役で \(O(N)\) 同値）の 2
+つだけだった。この \(\mathbb{Z}_2\) で分類すると、\(\mathbb{O}\)
+を結晶として残す 10 変種は 6 つの同値類になり、Tri の類はそのうちの 1
+つ（2 変種）である（\texttt{cmp\_ops\_prepub\_checks\_v0.py}）。
+
+したがって正確な主張は、\textbf{「216 の三角形ループのうち
+\(\mathbb{O}\) を選ぶのは 10 変種（6 類）だけで、Tri
+はその一つ。四面体型・メロン型の勾配は \(\mathbb{O}\)
+を選ばない」}である。なお、異なる類どうしで決定論的なテスト入力に対する出力ノルムが一致する組があり、\(S_3\)
+以外の隠れた同値関係が残っている可能性がある。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 議論}\label{ux8b70ux8ad6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{既存理論との接続【確立】}：リー代数・\(E_8\) の領域では、Tri
+  の反復は四面体テンソル模型の相互作用項の勾配流と同じものである。速報 A
+  のシュア・カシミール安定性定理 \(\mu(R) = 3 - C_2(R)/h^\vee\)
+  は、この四面体型ポテンシャルの計量方向のヘッセ行列を表現論で対角化したものと読める。既知の大きな分野の言葉で結果を表現できることは、\(E_8\)
+  の結果の足場になる。
+\item
+  \textbf{Tri に固有な部分【確立】}：Tri
+  の出発点である「\(\mathbb{H}, \mathbb{O}\)
+  だけが結晶として残り、\(\mathbb{C}\)
+  は消える」という性質は、テンソル模型の代表的な勾配（四面体型・メロン型）にはない。非結合的な八元数の乗積表は完全反対称でも完全対称でもないため、式
+  (2) が成り立たず、Tri
+  と四面体型の勾配が分かれる。八元数の領域では、三角形の向きの付け方そのものが選別を決めている。
+\item
+  \textbf{メロン型の役割}：メロン型はリー代数を不動点にするが、何も選別しない。これは、\(E_8\)
+  の「単純群は安定、積は不安定」という選別が、勾配流一般の性質ではなく、三角形（＝四面体）の縮約の形に由来することを示す。
+\item
+  \textbf{一意性の主張の修正}：総括論文 §2.1
+  の「事実上ただ一つ」は、「\(\mathbb{O}\)
+  を選ぶ三角形ループの少数類（216 中 10 変種・6
+  類）」と言い直すのが正確である。物理的な選別能力が、ごく少数の縮約の形にだけ宿っているという意味では、主張はむしろ鋭くなる。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. 残る課題}\label{ux6b8bux308bux8ab2ux984c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathbb{O}\) を選ぶ 6 つの同値類のあいだに、出力の脚の置換など
+  \(S_3\) 以外の同値関係があるかを確かめ、本当に独立な類の数を確定する。
+\item
+  Tri と同じパターンを持つ他の類で、\(O_8 \otimes O_8\)
+  の過冷却・多段階相転移（第 1・第 2
+  速報）が同じように起きるかを比べる。
+\item
+  四面体テンソル模型の文献にある大 \(N\) の結果（メロン優勢など）と、Tri
+  の不動点・安定性の結果との対応を調べる。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.
+再現手順と公開ファイル}\label{ux518dux73feux624bux9806ux3068ux516cux958bux30d5ux30a1ux30a4ux30eb}
+
+\begin{itemize}
+\item
+  演算と代数表の共通部品：\texttt{cmp\_ops\_common\_v0.py}
+\item
+  式 (2) の確認：\texttt{cmp\_ops\_tet\_gradient\_identity\_v0.py}
+  \(\to\) \texttt{results/cmp\_ops\_tet\_gradient\_identity\_v0.txt}
+\item
+  Hurwitz 選別・\(O_8\) 欠陥・リー代数不動点・\(O_8\)
+  乗数：\texttt{cmp\_ops\_steps123\_v0.py} \(\to\)
+  \texttt{results/cmp\_ops\_steps123\_v0.txt}
+\item
+  \(E_8\)
+  の部分群方向（メロン型）：\texttt{cmp\_ops\_step4\_e8\_mel\_v0.py}
+  \(\to\) \texttt{results/cmp\_ops\_step4\_e8\_mel\_v0.txt}
+\item
+  同値類の分類：\texttt{cmp\_ops\_prepub\_checks\_v0.py} \(\to\)
+  \texttt{results/cmp\_ops\_prepub\_checks\_v0.txt}
+\item
+  実験記録：\texttt{別演算との比較実験\_Tri対K4対メロン\_Claude実験\_20261130.md}
+\item
+  作図：\texttt{plot\_rapidAB\_figures\_v0.py} \(\to\)
+  \texttt{results/fig\_rB\_hurwitz\_selection\_and\_216\_variants\_\{ja,en\}.png},
+  \texttt{results/fig\_rB\_e8\_tri\_vs\_melonic\_\{ja,en\}.png}
+\end{itemize}
+
+すべて乱数なし・決定論的計算。依存は \texttt{numpy}, \texttt{scipy}
+と、同じフォルダの
+\texttt{bm\_product\_algebra\_tables\_v0.py}（乗積表）、\texttt{tri\_loop\_part11\_e8\_crystal\_and\_lock\_v0.py}（\(E_8\)
+構造定数）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による結晶選択と融解（第 1
+  速報）}, Zenodo (2026-11-28), Concept DOI:
+  \texttt{10.5281/zenodo.24614040} / Version DOI:
+  \texttt{10.5281/zenodo.24614041}（改訂版 Concept DOI:
+  \texttt{10.5281/zenodo.24616930} / Version DOI:
+  \texttt{10.5281/zenodo.24616931}）.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/zenodo.24638935} / Version DOI:
+  \texttt{10.5281/zenodo.24638936}.
+\item
+  \textbf{{[}P11{]}} 木原範昭, \emph{\ldots248 次元 \(E_8\) の
+  \(\mathrm{Tri}(f)\) 厳密結晶定理\ldots（Part XI）}, Zenodo
+  (2026-11-29), Concept DOI: \texttt{10.5281/zenodo.24640678} / Version
+  DOI: \texttt{10.5281/zenodo.24640679}.
+\item
+  \textbf{{[}S{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読（第 2 次総括論文）}, Zenodo (2026-11-30), Concept
+  DOI: \texttt{10.5281/zenodo.24667653} / Version DOI:
+  \texttt{10.5281/zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+  \(E_8\) の直積分裂（速報 A）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/zenodo.24672927} / Version DOI:
+  \texttt{10.5281/zenodo.24672928}（本稿と同時公開）.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} R. Gurau, \emph{The 1/N expansion of colored tensor
+  models}, Ann. Henri Poincaré \textbf{12}, 829--847 (2011).
+\item
+  \textbf{{[}E2{]}} S. Carrozza and A. Tanasa, \emph{O(N) random tensor
+  models}, Lett. Math. Phys. \textbf{106}, 1531--1559 (2016),
+  arXiv:1512.06718.
+\item
+  \textbf{{[}E3{]}} E. Witten, \emph{An SYK-like model without
+  disorder}, J. Phys. A \textbf{52}, 474002 (2019), arXiv:1610.09758.
+\item
+  \textbf{{[}E4{]}} I. R. Klebanov and G. Tarnopolsky, \emph{Uncolored
+  random tensors, melon diagrams, and the Sachdev--Ye--Kitaev models},
+  Phys. Rev.~D \textbf{95}, 046004 (2017), arXiv:1611.08915.
+\end{itemize}
+
+\end{document}

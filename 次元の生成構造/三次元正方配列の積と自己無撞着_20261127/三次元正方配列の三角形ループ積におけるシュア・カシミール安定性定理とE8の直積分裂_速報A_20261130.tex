@@ -1,0 +1,702 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と E\_8 の直積分裂（速報 A）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+\(E_8\) の直積分裂（速報 A）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― 一般公式 \(\mu(R) = 3 - C_2(R)/h^\vee\)、\(E_8\) の
+\(\mathbf{3875}\) 不安定性、リッチ流との閾値の 2 倍差（\(h^\vee\) vs
+\(2h^\vee\)）―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年11月30日　Version DOI 10.5281/zenodo.24672928}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年11月30日\\
+\textbf{Version DOI：} 10.5281/zenodo.24672928\\
+\textbf{Concept DOI：} 10.5281/zenodo.24672927\\
+\textbf{位置づけ：} 第 2 次総括論文（DOI: 10.5281/zenodo.24667654）§4 の
+2「\(E_8\) 普遍スペクトル \([7/5, 14/15, 0, 0, 0]\)
+による選択的自発対称性破れ」と §8.2 の最優先課題
+3「ヤコビアン全スペクトルの分類」に対する速報。\(E_8\)
+の全ての正則極大部分群での監査、任意の単純リー代数に対する一般定理、およびリッチ流（アインシュタイン計量の安定性）との直接比較を報告する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+実数 3 階テンソルの三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+において、単純リー代数 \(\mathfrak{g}\) の構造定数 \(f\) は厳密な結晶
+\(\mathrm{Tri}(f) = \lambda_0 f\)（\(\lambda_0 = -h^\vee/2\)、長ルート規格化）をなす（Part
+IX, XI）。式 (1) の全体規格化は、3 次斉次性により \(\ln A\)
+の一様シフトにすぎず、成分比を変えない（総括論文
+§2.1）。本速報では、この結晶まわりの線形安定性について次の 3
+点を確定した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{シュア・カシミール安定性定理}：対称行列 \(S\) による計量変形
+  \((\delta_S f)_{ijk} = \sum_a (S_{ia} f_{ajk} + S_{ja} f_{iak} + S_{ka} f_{ija})\)
+  について、\(S\) が \(\mathrm{Sym}^2(\mathfrak{g})\) の既約表現 \(R\)
+  に属するとき、
+  \[\frac{D\mathrm{Tri}_f(\delta_S f)}{\lambda_0} = \left(3 - \frac{C_2(R)}{h^\vee}\right) \delta_S f\]
+  が厳密に成り立つ。不安定条件は \textbf{\(C_2(R) < 2h^\vee\)} の 1
+  行になる。\(SU(2), SU(3), SO(8)\) の \(\mathrm{Sym}^2(\mathfrak{g})\)
+  全体と、248 次元 \(E_8\) で機械精度（誤差 \(10^{-15}\)）で検算した。
+\item
+  \textbf{\(E_8\)
+  の直積分裂}：\(\mathrm{Sym}^2(\mathbf{248}) = \mathbf{1} \oplus \mathbf{3875} \oplus \mathbf{27000}\)、\(C_2 = 0, 48, 62\)、\(h^\vee = 30\)
+  より、固有値は
+  \(3\)（全体スケール）、\textbf{\(7/5\)（\(\mathbf{3875}\)、不安定）}、\textbf{\(14/15\)（\(\mathbf{27000}\)、安定）}
+  の 3 値に限られる。全ての正則極大部分群（Borel--de
+  Siebenthal）で直接計算すると、単純な部分群 \(SO(16), SU(9)\)
+  の方向は安定、\textbf{2 個以上の単純因子の積
+  \(E_7 \times SU(2),\ E_6 \times SU(3),\ SU(5) \times SU(5)\)（および
+  \(G_2 \times F_4\)）の方向だけが \(7/5\) で不安定}である。これは部分群
+  \(H\) が \(\mathbf{3875}\) に不変元を持つかどうかで完全に決まる。Part
+  XI の「3
+  世代を内蔵する方向だけが破れる」という読みは、\textbf{「積の群へ割れる方向だけが破れる」}へ改める。
+\item
+  \textbf{リッチ流との閾値の 2 倍差}：同じ \(E_8\)
+  の左不変計量のリッチ流を 248
+  次元で直接線形化すると、\(D\mathrm{Ric}[h]/\Lambda = C_2(R)/h^\vee\)
+  が厳密に成り立ち、不安定条件は \textbf{\(C_2(R) < h^\vee\)}
+  である。判定の土俵（\(\mathrm{Sym}^2(\mathfrak{g})\)
+  上のカシミール）は同じで、閾値がちょうど 2
+  倍違う。\(\mathbf{3875}\)（\(C_2 = 48\)）はこの間の帯 \([30, 60)\)
+  に入るので、\textbf{\(E_8\) の積への分裂はリッチ流では起きず、Tri
+  の力学でだけ起きる。}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入：「3
+世代選択」の監査から一般定理へ}\label{ux5c0eux51653-ux4e16ux4ee3ux9078ux629eux306eux76e3ux67fbux304bux3089ux4e00ux822cux5b9aux7406ux3078}
+
+Part XI {[}P11{]} は、\(E_8\) 結晶まわりの接空間ヤコビアンを 3
+つの分解（\(SO(16)\)、\(E_6 \times SU(3)_{\mathrm{gen}}\)、\(G_2 \times F_4\)）で計算し、\(SO(16)\)
+方向が \(14/15\) で安定、3 世代を内蔵する 2 方向が \(7/5\)
+で不安定であることを見出した。これを「3
+世代を内蔵する方向だけが選択的に破れる」と読んだ。
+
+この読みを確かめるには、3
+世代と関係のない部分群でも同じ計算をする必要がある。本速報では、まず
+\(E_8\)
+の全ての正則極大部分群で監査を行い（§3）、そこで見つかった規則を任意の単純リー代数の定理として導出した（§2）。さらに、同じ判定の土俵を持つ既知の理論として、アインシュタイン計量の安定性（リッチ流）と直接比較した（§4）。
+
+本稿の計算と草稿は、筆者の指示のもとで Antigravity（Google Gemini）と
+Claude Code（Anthropic）を並行して用いて行った。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2.
+シュア・カシミール安定性定理}\label{ux30b7ux30e5ux30a2ux30abux30b7ux30dfux30fcux30ebux5b89ux5b9aux6027ux5b9aux7406}
+
+\subsubsection{2.1 設定}\label{ux8a2dux5b9a}
+
+\(\mathfrak{g}\) を単純リー代数、\(f_{abc}\)
+を正規直交基底での完全反対称な構造定数とする。随伴生成子
+\((T_a)_{bc} = -f_{abc}\) は
+\(\mathrm{Tr}(T_a T_b) = -h^\vee \delta_{ab}\)
+を満たす（長ルート規格化）。三角形ループ積は
+\[\mathrm{Tri}(f) = \lambda_0 f, \qquad \lambda_0 = -\frac{h^\vee}{2} \tag{2}\]
+を満たす【既知】。これは 1 ループ三角形図のカラー因子の恒等式
+\(\mathrm{Tr}(T_i T_j T_k) = -\frac{1}{2} h^\vee f_{ijk}\)
+と同じものである（Part IX, XI で \(SU(2)\) から \(E_8\) まで 10
+代数を機械精度で確認済み）。
+
+対称行列 \(S \in \mathrm{Sym}^2(\mathfrak{g})\) による変形
+\(T(\epsilon) = (e^{\epsilon S})^{\otimes 3} f\) の 1 次変分を
+\[(\delta_S f)_{ijk} = \sum_a \left(S_{ia} f_{ajk} + S_{ja} f_{iak} + S_{ka} f_{ija}\right) \tag{3}\]
+とする。これは \(\mathfrak{g}\) 上の計量を \(S\)
+の向きに変える変形である。
+
+\subsubsection{2.2 定理}\label{ux5b9aux7406}
+
+\textbf{定理（シュア・カシミール安定性公式）．} \(S\) が
+\(\mathrm{Sym}^2(\mathfrak{g})\) の既約表現 \(R\)（2 次カシミール
+\(C_2(R)\)）に属し、\(\delta_S f \neq 0\) のとき、
+\[\boxed{\frac{D\mathrm{Tri}_f(\delta_S f)}{\lambda_0} = \left(3 - \frac{C_2(R)}{h^\vee}\right) \delta_S f} \tag{4}\]
+が成り立つ。したがって正規化反復 (1)
+での線形不安定（自発対称性の破れ）の条件は
+\[\boxed{\mu(R) > 1 \iff C_2(R) < 2\,h^\vee(\mathfrak{g})} \tag{5}\]
+である。
+
+\subsubsection{2.3 証明の骨子}\label{ux8a3cux660eux306eux9aa8ux5b50}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathrm{Tri}(T(\epsilon))\) では、\(e^{\epsilon S}\) が外側の 3
+  脚にそのまま残り、内側の 3 辺では 2 つずつ出会って
+  \(e^{2\epsilon S} = I + 2\epsilon S + O(\epsilon^2)\) になる。
+\item
+  外側 3 脚からの 1 次の寄与は \(\lambda_0\, \delta_S f\) である（式 (2)
+  を使う）。
+\item
+  内側の各辺に \(2S\) を 1 回挿入した項は、\(\sum_a T_a S T_a\)
+  を含む。\(\mathrm{Sym}^2(\mathfrak{g})\) 上のカシミール作用素は
+  \(\mathcal{C}_2(S) = -\sum_a [T_a, [T_a, S]] = 2h^\vee S + 2\sum_a T_a S T_a\)
+  と書けるので、\(S \in R\) では
+  \[\sum_a T_a S T_a = \left(\frac{C_2(R)}{2} - h^\vee\right) S \tag{6}\]
+  となる（シュアの補題）。\(S = I\)（\(C_2 = 0\)）で \(-h^\vee I\)
+  となり、\(\mathrm{Tr}(T_aT_b) = -h^\vee\delta_{ab}\) と整合する。
+\item
+  内側 3 辺の寄与を合わせると
+  \(\lambda_0 \left(2 - C_2(R)/h^\vee\right) \delta_S f\)
+  になり、外側の寄与 \(\lambda_0 \cdot 1\) と合わせて式 (4) を得る。
+\end{enumerate}
+
+全体スケール方向 \(S = I\) では \(\mu = 3\) となり、式 (1) の 3
+次斉次性と一致する。
+
+\subsubsection{2.4
+小さいリー代数での検算}\label{ux5c0fux3055ux3044ux30eaux30fcux4ee3ux6570ux3067ux306eux691cux7b97}
+
+\texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py}
+で、\(\mathrm{Sym}^2(\mathfrak{g})\)
+上のカシミール作用素を対角化し、各既約成分で \(D\mathrm{Tri}\)
+を直接計算した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\mathfrak{g}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R \subset \mathrm{Sym}^2(\mathfrak{g})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+予言 \(3 - C_2/h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+数値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+誤差
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SU(2)\) & 2 & \(\mathbf{1}\) / \(\mathbf{5}\) & 0 / 6 & 3 /
+(\(\delta_S f = 0\)) & 3 & \texttt{1.8e-15} \\
+\(SU(3)\) & 3 & \(\mathbf{1}\) / \(\mathbf{8}\) / \(\mathbf{27}\) & 0 /
+3 / 8 & 3 / 2 / 1/3 & 3 / 2 / 0.333333 & \texttt{4.2e-15} \\
+\(SO(8)\) & 6 & \(\mathbf{1}\) / \(\mathbf{35}_{v,s,c}\) /
+\(\mathbf{300}\) & 0 / 8 / 14 & 3 / 5/3 / 2/3 & 3 / 1.666667 / 0.666667
+& \texttt{6.4e-15} \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3.
+\(E_8\)：全ての正則極大部分群での監査}{3. E\_8：全ての正則極大部分群での監査}}\label{e_8ux5168ux3066ux306eux6b63ux5247ux6975ux5927ux90e8ux5206ux7fa4ux3067ux306eux76e3ux67fb}
+
+\subsubsection{\texorpdfstring{3.1 \(\mathrm{Sym}^2(\mathbf{248})\) の 3
+値}{3.1 \textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathbf\{248\}) の 3 値}}\label{mathrmsym2mathbf248-ux306e-3-ux5024}
+
+\(E_8\)（\(h^\vee = 30\)、\(2h^\vee = 60\)）では
+\(\mathrm{Sym}^2(\mathbf{248}) = \mathbf{1} \oplus \mathbf{3875} \oplus \mathbf{27000}\)（\(1 + 3875 + 27000 = 30876 = 248 \cdot 249/2\)）であり、式
+(4) から固有値は次の 3 値に限られる。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lccl@{}}
+\toprule\noalign{}
+既約成分 & \(C_2\) & \(\mu = 3 - C_2/30\) & 判定 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbf{1}\) & 0 & 3 & 全体スケール（式 (1) で除かれる） \\
+\(\mathbf{3875}\) & 48 & \textbf{\(7/5\)} &
+\textbf{不安定}（\(48 < 60\)） \\
+\(\mathbf{27000}\) & 62 & \textbf{\(14/15\)} & 安定（\(62 > 60\)） \\
+\end{longtable}
+}
+
+\subsubsection{3.2
+部分群の作り方}\label{ux90e8ux5206ux7fa4ux306eux4f5cux308aux65b9}
+
+ボレル＝ド・ジーベンタールの方法 {[}E2{]} を使う。\(E_8\)
+の最高ルートの係数（マーク）が素数 \(p\) のノード \(i\)
+について、\(\Phi_H = \{\alpha : n_i(\alpha) \equiv 0 \bmod p\}\)
+を部分ルート系とする（乱数なし・解析的構成）。248
+次元を「部分群の各単純因子」と「余空間（\(\mathbb{Z}_p\)
+次数で区画化）」に分け、ブロック重みテンソル
+\(T(w) = \sum_I w_I f^{(I)}\) に対する \(\mathrm{Tri}\) の厳密 3
+次閉包を 248 次元の構造定数から直接取り出して、\(E_8\)
+結晶まわりのヤコビアンを求めた（\texttt{tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.py}）。
+
+\subsubsection{3.3 結果}\label{ux7d50ux679c}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+部分群 \(H\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+単純因子数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+区画次元
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+接空間固有値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\dim \mathbf{3875}^H\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+判定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+閉包残差
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SO(16)\) & 1 & 120, 128 & \(14/15\) & 0 & 安定 & \texttt{1.3e-15} \\
+\(SU(9)\) & 1 & 80, 168 & \(14/15\) & 0 & 安定 & \texttt{9.5e-15} \\
+\(E_7 \times SU(2)\) & 2 & 133, 3, 112 & \(7/5,\ 14/15\) & 1 &
+\textbf{不安定} & \texttt{4.8e-14} \\
+\(E_6 \times SU(3)\) & 2 & 78, 8, 162 & \(7/5,\ 14/15\) & 1 &
+\textbf{不安定} & \texttt{5.7e-14} \\
+\(SU(5) \times SU(5)\) & 2 & 24, 24, 100, 100 & \(7/5,\ 14/15,\ 14/15\)
+& 1 & \textbf{不安定} & \texttt{1.1e-14} \\
+\(G_2 \times F_4\)（Part XI） & 2 & 14, 52, 182 & \(7/5,\ 14/15\) &
+\(\ge 1\)（固有値 \(7/5\) から） & \textbf{不安定} & --- \\
+\end{longtable}
+}
+
+固有値 0 の方向（表では省略）は、計量型でない変形にあたる。正則な 5
+つの部分群の \(\mathbf{3875}^H, \mathbf{27000}^H\)
+の次元は、\texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py}
+で各部分群の区画射影空間上のカシミールを対角化して確認した（\(SU(5) \times SU(5)\)
+の \(14/15\) の 2 重縮退は \(\dim \mathbf{27000}^H = 2\)
+による）。\(G_2 \times F_4\)（正則でない部分群）のカシミール分解は未確認である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 1：(a) シュア・カシミール安定性公式 \textbackslash mu(R) = 3 - C\_2(R)/h\^{}\textbackslash vee と SU(3), SO(8), E\_8 の \textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathfrak\{g\}) 既約成分での数値（すべて機械精度で直線上）、(b) E\_8 の正則極大部分群（および G\_2 \textbackslash times F\_4）方向の最大乗数。単純な部分群は 14/15 で安定、積の部分群だけが 7/5 で不安定。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_ja/fig_rA_schur_casimir_and_e8_subgroups_ja.png}
+\caption{図 1：(a) シュア・カシミール安定性公式
+\(\mu(R) = 3 - C_2(R)/h^\vee\) と \(SU(3), SO(8), E_8\) の
+\(\mathrm{Sym}^2(\mathfrak{g})\)
+既約成分での数値（すべて機械精度で直線上）、(b) \(E_8\)
+の正則極大部分群（および
+\(G_2 \times F_4\)）方向の最大乗数。単純な部分群は \(14/15\)
+で安定、積の部分群だけが \(7/5\) で不安定。}
+\end{figure}
+
+\subsubsection{3.4
+閉じた式による確認}\label{ux9589ux3058ux305fux5f0fux306bux3088ux308bux78baux8a8d}
+
+\(\mathfrak{m}\cdot\mathfrak{m}\cdot\mathfrak{m}\) ブロックを持たない 2
+つの分解では、閉包の係数を \(h^\vee\) と余空間上のカシミール
+\(C_i(\mathfrak{m})\)
+だけで書き下せる（\texttt{tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.py}）。本節の閉包多項式と特性多項式は
+\(-\mathrm{Tri}\) の符号規約（固定点 \(+15\)）で表記している。式 (2)
+の規約（固定点
+\(\lambda_0 = -15\)）とは全体の符号だけが異なり、接空間固有値 \(\mu\)
+は同じである。
+
+\begin{itemize}
+\tightlist
+\item
+  \(SO(16)\)：\(\mathrm{Tri}_0 = 7w_0^3 + 8w_1^3\)、\(\mathrm{Tri}_1 = 7w_0w_1^2 + 8w_1^3\)。特性多項式
+  \((\lambda - 45)(\lambda - 14)\) より
+  \(\mu = 14/15 = 2h^\vee(SO(16))/h^\vee(E_8)\)。
+\item
+  \(E_7 \times SU(2)\)：\(h^\vee = 18, 2\)、\(C_{E_7}(\mathbf{56}) = 57/4\)、\(C_{SU(2)}(\mathbf{2}) = 3/4\)
+  を入れると、特性多項式は
+  \(\lambda(\lambda-45)(\lambda-21)(\lambda-14)\)
+  で、\(\mu = 7/5,\ 14/15\)。
+\end{itemize}
+
+どちらも数値の監査と完全に一致する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. リッチ流との比較：同じ土俵で閾値が 2
+倍違う}\label{ux30eaux30c3ux30c1ux6d41ux3068ux306eux6bd4ux8f03ux540cux3058ux571fux4ff5ux3067ux95beux5024ux304c-2-ux500dux9055ux3046}
+
+\subsubsection{4.1 先行研究}\label{ux5148ux884cux7814ux7a76}
+
+コンパクト単純リー群の両側不変（アインシュタイン）計量のリッチ流での安定性は、Cao--He
+{[}E3{]} と Hall {[}E4{]} によって分類が完了している【既知】。安定なのは
+\(SU(2)\)、\(Spin(n)\ (n \ge 7)\)、\(E_6, E_7, E_8, F_4\)、不安定なのは
+\(SU(n)\ (n \ge 3)\)、\(Sp(n)\ (n \ge 2)\)、\(G_2\)
+である。判定には、リヒネロヴィッチ・ラプラシアンがカシミール作用素に一致すること（Schwahn
+{[}E5{]} 命題 3.1）が使われる。
+
+\subsubsection{\texorpdfstring{4.2 \(E_8\)
+での直接計算}{4.2 E\_8 での直接計算}}\label{e_8-ux3067ux306eux76f4ux63a5ux8a08ux7b97}
+
+左不変計量のリッチ曲率（ユニモジュラー群の公式 {[}E6{]}）を 248
+次元の構造定数から直接計算し、両側不変計量
+\(g_0\)（\(\mathrm{Ric}(g_0) = \Lambda g_0\)、\(\Lambda = 7.5\)、ずれ
+\texttt{9.2e-17}）のまわりで、トレースゼロの左不変方向 \(h\)
+について線形化した（\texttt{cmp\_ops\_prepub\_checks\_v0.py}）。体積正規化リッチ流の線形化は
+\(Lh = -2(D\mathrm{Ric}[h] - \Lambda h)\)
+なので、\(D\mathrm{Ric}[h] = c\,h\) で \(c < \Lambda\)
+なら不安定である。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方向
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(c/\Lambda\)（数値）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)/h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+リッチ流
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tri（式 (4)）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbf{3875}\) & \texttt{1.600000} & \(48/30\) & 安定 &
+\textbf{不安定（\(7/5\)）} \\
+\(\mathbf{27000}\) & \texttt{2.066667} & \(62/30\) & 安定 &
+安定（\(14/15\)） \\
+\end{longtable}
+}
+
+リッチ流では \(D\mathrm{Ric}[h]/\Lambda = C_2(R)/h^\vee\)
+が数値で厳密に成り立つ（閉包残差
+\texttt{9e-10}、中心差分の精度）。不安定条件は \(C_2(R) < h^\vee\)
+である。この換算は \(SU(n)\)
+でも整合する。\(\mathrm{Sym}^2(\mathfrak{su}(n))\)
+に含まれる随伴表現（\(d\) 記号）は \(C_2 = h^\vee\)
+でちょうど中立になり、Lauret {[}E7{]} の「\(SU(n)\) の両側不変計量は
+\(G\)-中立安定で退化度 \(n^2-1\)」と一致する。
+
+\subsubsection{4.3 対比}\label{ux5bfeux6bd4}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={図 2：E\_8 における不安定条件の比較。判定の土俵（\textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathfrak\{g\}) 上の C\_2）は同じで、リッチ流は C\_2 \textless{} h\^{}\textbackslash vee = 30、Tri は C\_2 \textless{} 2h\^{}\textbackslash vee = 60。\textbackslash mathbf\{3875\}（C\_2 = 48）は Tri だけが不安定な帯に入る。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_ja/fig_rA_ricci_vs_tri_threshold_ja.png}
+\caption{図 2：\(E_8\)
+における不安定条件の比較。判定の土俵（\(\mathrm{Sym}^2(\mathfrak{g})\)
+上の \(C_2\)）は同じで、リッチ流は \(C_2 < h^\vee = 30\)、Tri は
+\(C_2 < 2h^\vee = 60\)。\(\mathbf{3875}\)（\(C_2 = 48\)）は Tri
+だけが不安定な帯に入る。}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+リッチ流
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+三角形ループ積 Tri
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+判定の土俵 & \(\mathrm{Sym}^2(\mathfrak{g})\) 上の \(C_2(R)\) & 同じ \\
+不安定条件 & \(C_2(R) < h^\vee\) & \textbf{\(C_2(R) < 2h^\vee\)} \\
+\(E_8\) の \(\mathbf{3875}\)（\(C_2 = 48\)） & 安定 &
+\textbf{不安定（\(7/5\)）} \\
+\(E_8\) の結論 & 両側不変計量は安定で、割れない & \textbf{積の群
+\(H_1 \times H_2\) へ割れる} \\
+\end{longtable}
+}
+
+\(h^\vee \le C_2(R) < 2h^\vee\) の帯は、Tri
+だけが不安定になる帯である。\(E_8\) の \(\mathbf{3875}\)
+はちょうどこの帯に入る。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. 議論}\label{ux8b70ux8ad6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{直積分裂の選択則【確立】}：\(E_8\)
+  結晶は、単一の単純な極大部分群（\(SO(16), SU(9)\)）の方向には安定に留まり、2
+  個以上の単純因子の積の方向にだけ、普遍固有値 \(7/5\)
+  で自発的に破れる。この選択はブロック構造の詳細によらず、\(\dim \mathbf{3875}^H\)
+  だけで決まる。外からポテンシャルを入れずに、三角形ループ積 1
+  本からこの選択が出る。
+\item
+  \textbf{Part XI・総括論文の訂正}：「3
+  世代を内蔵する方向だけが選択的に破れる（3 世代選択的
+  SSB）」という読みは正しくない。3 世代と関係のない \(E_7 \times SU(2)\)
+  と \(SU(5) \times SU(5)\) も同じ \(7/5\) で破れ、\(\mathbb{Z}_3\)
+  構造を持つ \(SU(9)\)
+  は安定である。正しくは「積の群へ割れる方向だけが破れる」である。
+\item
+  \textbf{物理的な読み【仮説・検証待ち】}：標準模型のゲージ群
+  \(SU(3) \times SU(2) \times U(1)\)
+  は積の群であり、大統一理論では「なぜ単純群のままでなく積に割れるのか」をヒッグス・ポテンシャルの選び方に委ねてきた。Tri
+  の力学では、\(E_8\)
+  から積の群への分裂が、\(\mathrm{Sym}^2(\mathbf{248})\) のカシミール値
+  \(48 < 60 < 62\)
+  だけから選ばれる。これが標準模型のゲージ群の積構造の起源であるという仮説を立てる。ただし、どの積が最終的に選ばれるかは線形の段階では決まらない（4
+  つの積がすべて同じ
+  \(7/5\)）。非線形の発展でどの積が勝つかの検証が必要である。
+\item
+  \textbf{重力の幾何との違い}：判定の土俵はアインシュタイン計量の安定性理論と同じであり、既知の枠組みの言葉で書ける。そのうえで閾値が
+  2 倍違うことが、Tri
+  の力学がリッチ流とは別物であることを示している。閾値 \(2h^\vee\)
+  は、式 (1) の 3 次斉次性（外側 3 脚と内側 3 辺）から来ている。
+\item
+  \textbf{テンソル模型との関係}：完全反対称なテンソルの上では、Tri
+  は四面体（K4）型 4 次不変量
+  \(I(T) = \langle T, \mathrm{Tri}(T)\rangle\) の勾配
+  \(\frac{1}{4}\nabla I\) に一致する（速報 B）。したがって式 (4)
+  は、四面体テンソル模型の相互作用項の、計量方向のヘッセ行列の対角化と読める。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 残る課題}\label{ux6b8bux308bux8ab2ux984c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{計量型でない方向}：定理 (4) は計量変形 \(\delta_S f\)
+  の方向についてのものである。248³
+  次元の接空間全体（リー代数でなくなる方向を含む）の安定性は未確定であり、総括論文
+  §8.2 の課題 3 として残る。
+\item
+  \textbf{非線形の競争}：\(E_8\) 結晶から 4
+  つの積の方向へ同じ大きさの摂動を入れ、どの積が育つかを非線形の反復で比べる。
+\item
+  \textbf{他の単純リー代数への適用}：式 (5)
+  により、\(E_6, E_7, F_4, G_2\)
+  や古典群の結晶が、どの表現の方向へどの固有値で破れるかを、重いテンソル計算の前に予言できる。予言の一覧と数値確認を行う。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+再現手順と公開ファイル}\label{ux518dux73feux624bux9806ux3068ux516cux958bux30d5ux30a1ux30a4ux30eb}
+
+\begin{itemize}
+\item
+  一般定理の検算：\texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py}
+  \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.txt}
+\item
+  \(E_8\)
+  極大部分群の監査：\texttt{tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.py}
+  \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.txt}
+\item
+  閉じた式による確認：\texttt{tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.py}
+  \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.txt}
+\item
+  リッチ流の直接線形化：\texttt{cmp\_ops\_prepub\_checks\_v0.py} \(\to\)
+  \texttt{results/cmp\_ops\_prepub\_checks\_v0.txt}
+\item
+  実験記録：\texttt{E8極大部分群の接空間安定性監査\_Claude実験\_20261130.md}
+\item
+  作図：\texttt{plot\_rapidAB\_figures\_v0.py} \(\to\)
+  \texttt{results/fig\_rA\_schur\_casimir\_and\_e8\_subgroups\_\{ja,en\}.png},
+  \texttt{results/fig\_rA\_ricci\_vs\_tri\_threshold\_\{ja,en\}.png}
+\end{itemize}
+
+すべて乱数なし・決定論的計算。依存は \texttt{numpy}, \texttt{scipy},
+\texttt{sympy} と、同じフォルダの
+\texttt{tri\_loop\_part11\_e8\_crystal\_and\_lock\_v0.py}（\(E_8\)
+構造定数の構成）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P9{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌、および
+  RG 走行の中間検証（Part IX）}, Zenodo (2026-11-29), Concept DOI:
+  \texttt{10.5281/zenodo.24639626} / Version DOI:
+  \texttt{10.5281/zenodo.24639627}.
+\item
+  \textbf{{[}P11{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 248 次元 \(E_8\) の
+  \(\mathrm{Tri}(f)\) 厳密結晶定理、普遍固有値 \(7/5\)
+  による選択的自発対称性破れ、\ldots（Part XI）}, Zenodo (2026-11-29),
+  Concept DOI: \texttt{10.5281/zenodo.24640678} / Version DOI:
+  \texttt{10.5281/zenodo.24640679}.
+\item
+  \textbf{{[}S{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読（第 2 次総括論文）}, Zenodo (2026-11-30), Concept
+  DOI: \texttt{10.5281/zenodo.24667653} / Version DOI:
+  \texttt{10.5281/zenodo.24667654}.
+\item
+  \textbf{{[}B{]}} 木原範昭, \emph{三角形ループ積と別の 3
+  次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+  変種（速報 B）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/zenodo.24672929} / Version DOI:
+  \texttt{10.5281/zenodo.24672930}（本稿と同時公開）.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} R. Slansky, \emph{Group theory for unified model
+  building}, Phys. Rep.~\textbf{79}, 1--128 (1981).
+\item
+  \textbf{{[}E2{]}} A. Borel and J. de Siebenthal, \emph{Les
+  sous-groupes fermés de rang maximum des groupes de Lie clos}, Comment.
+  Math. Helv. \textbf{23}, 200--221 (1949).
+\item
+  \textbf{{[}E3{]}} H.-D. Cao and C. He, \emph{Linear stability of
+  Perelman's ν-entropy on symmetric spaces of compact type}, J. Reine
+  Angew. Math. \textbf{709}, 229--246 (2015).
+\item
+  \textbf{{[}E4{]}} S. J. Hall, \emph{The canonical Einstein metric on
+  G2 is dynamically unstable under the Ricci flow}, arXiv:1808.00344.
+\item
+  \textbf{{[}E5{]}} P. Schwahn, \emph{Stability of Einstein metrics on
+  symmetric spaces of compact type}, arXiv:2012.10524.
+\item
+  \textbf{{[}E6{]}} A. L. Besse, \emph{Einstein Manifolds}, Springer
+  (1987), Ch. 7.
+\item
+  \textbf{{[}E7{]}} J. Lauret, \emph{On the stability of homogeneous
+  Einstein manifolds}, arXiv:2105.06336.
+\end{itemize}
+
+\end{document}

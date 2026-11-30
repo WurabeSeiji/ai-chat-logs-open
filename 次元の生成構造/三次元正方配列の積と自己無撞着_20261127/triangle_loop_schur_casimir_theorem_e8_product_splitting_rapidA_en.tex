@@ -1,0 +1,749 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{luatexja}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Schur--Casimir Stability Theorem and Product Splitting of E\_8 in the 3D Cubic Triangle-Loop Product (Rapid Report A)},
+  pdfauthor={Noriaki Kihara (WF System Co., Ltd.) ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Schur--Casimir Stability Theorem and Product Splitting of \(E_8\)
+in the 3D Cubic Triangle-Loop Product (Rapid Report A)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― General Formula \(\mu(R) = 3 - C_2(R)/h^\vee\), Instability
+of the \(E_8\) Representation \(\mathbf{3875}\), and a Factor-of-Two
+Threshold Gap with the Ricci Flow (\(h^\vee\) vs \(2h^\vee\)) ―}
+\author{Noriaki Kihara (WF System Co., Ltd.) ORCID 0009-0004-6753-4020}
+\date{November 30, 2026 Version DOI 10.5281/zenodo.24672928}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{Author:} Noriaki Kihara (WF System Co., Ltd.)\\
+\textbf{ORCID:} 0009-0004-6753-4020\\
+\textbf{Date:} November 30, 2026\\
+\textbf{Version DOI:} 10.5281/zenodo.24672928\\
+\textbf{Concept DOI:} 10.5281/zenodo.24672927\\
+\textbf{Scope \& Role:} Rapid report addressing §4 item 2 (``selective
+spontaneous symmetry breaking by the universal \(E_8\) spectrum
+\([7/5, 14/15, 0, 0, 0]\)'') and top-priority task 3 of §8.2 (``full
+classification of Jacobian spectra'') of the second synthesis paper
+(DOI: 10.5281/zenodo.24667654). We report an audit over all regular
+maximal subgroups of \(E_8\), a general theorem valid for every simple
+Lie algebra, and a direct comparison with the Ricci flow (stability of
+Einstein metrics).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Abstract}\label{abstract}
+
+For the triangle-loop product of a real rank-3 tensor,
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+the structure constants \(f\) of any simple Lie algebra \(\mathfrak{g}\)
+form an exact crystal \(\mathrm{Tri}(f) = \lambda_0 f\)
+(\(\lambda_0 = -h^\vee/2\), long-root normalization; Parts IX, XI). By
+cubic homogeneity, the global normalization in (1) is only a uniform
+shift of \(\ln A\) and does not change component ratios (synthesis paper
+§2.1). In this rapid report we establish three results on the linear
+stability around this crystal.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Schur--Casimir stability theorem}: for the metric deformation
+  \((\delta_S f)_{ijk} = \sum_a (S_{ia} f_{ajk} + S_{ja} f_{iak} + S_{ka} f_{ija})\)
+  by a symmetric matrix \(S\) lying in an irreducible representation
+  \(R \subset \mathrm{Sym}^2(\mathfrak{g})\),
+  \[\frac{D\mathrm{Tri}_f(\delta_S f)}{\lambda_0} = \left(3 - \frac{C_2(R)}{h^\vee}\right) \delta_S f\]
+  holds exactly. The instability condition reduces to a single line,
+  \textbf{\(C_2(R) < 2h^\vee\)}. We verified it to machine precision
+  (error \(10^{-15}\)) on all of \(\mathrm{Sym}^2(\mathfrak{g})\) for
+  \(SU(2), SU(3), SO(8)\) and on the 248-dimensional \(E_8\).
+\item
+  \textbf{Product splitting of \(E_8\)}: since
+  \(\mathrm{Sym}^2(\mathbf{248}) = \mathbf{1} \oplus \mathbf{3875} \oplus \mathbf{27000}\)
+  with \(C_2 = 0, 48, 62\) and \(h^\vee = 30\), the multipliers can only
+  take three values: \(3\) (overall scale), \textbf{\(7/5\)
+  (\(\mathbf{3875}\), unstable)}, and \textbf{\(14/15\)
+  (\(\mathbf{27000}\), stable)}. Direct computation over all regular
+  maximal subgroups (Borel--de Siebenthal) shows that the directions of
+  the simple subgroups \(SO(16), SU(9)\) are stable, while \textbf{only
+  the directions of products of two or more simple factors,
+  \(E_7 \times SU(2),\ E_6 \times SU(3),\ SU(5) \times SU(5)\) (and
+  \(G_2 \times F_4\)), are unstable with \(7/5\)}. This is decided
+  entirely by whether the subgroup \(H\) has an invariant in
+  \(\mathbf{3875}\). The reading of Part XI, ``only the directions
+  containing three generations break'', is revised to \textbf{``only the
+  directions splitting into a product group break''}.
+\item
+  \textbf{Factor-of-two threshold gap with the Ricci flow}: linearizing
+  the Ricci flow of left-invariant metrics on the same \(E_8\) directly
+  in 248 dimensions gives exactly
+  \(D\mathrm{Ric}[h]/\Lambda = C_2(R)/h^\vee\), so the instability
+  condition is \textbf{\(C_2(R) < h^\vee\)}. The arena of the criterion
+  (the Casimir on \(\mathrm{Sym}^2(\mathfrak{g})\)) is the same, but the
+  threshold differs by exactly a factor of two. The \(\mathbf{3875}\)
+  (\(C_2 = 48\)) lies in the intermediate band \([30, 60)\), so
+  \textbf{the product splitting of \(E_8\) does not occur under the
+  Ricci flow and occurs only under the Tri dynamics.}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Introduction: From an Audit of ``Three-Generation
+Selection'' to a General
+Theorem}\label{introduction-from-an-audit-of-three-generation-selection-to-a-general-theorem}
+
+Part XI {[}P11{]} computed the tangent Jacobian around the \(E_8\)
+crystal for three decompositions (\(SO(16)\),
+\(E_6 \times SU(3)_{\mathrm{gen}}\), \(G_2 \times F_4\)) and found that
+the \(SO(16)\) direction is stable with \(14/15\), while the two
+directions containing three generations are unstable with \(7/5\). This
+was read as ``only the directions containing three generations break
+selectively''.
+
+To test this reading, the same computation must be done for subgroups
+unrelated to three generations. In this rapid report we first audit all
+regular maximal subgroups of \(E_8\) (§3), then derive the rule found
+there as a theorem for any simple Lie algebra (§2), and finally compare
+directly with a known theory sharing the same arena of criterion, the
+stability of Einstein metrics under the Ricci flow (§4).
+
+The computations and drafting of this paper were carried out under the
+author's direction using Antigravity (Google Gemini) and Claude Code
+(Anthropic) in parallel.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Schur--Casimir Stability
+Theorem}\label{schurcasimir-stability-theorem}
+
+\subsubsection{2.1 Setting}\label{setting}
+
+Let \(\mathfrak{g}\) be a simple Lie algebra and \(f_{abc}\) its totally
+antisymmetric structure constants in an orthonormal basis. The adjoint
+generators \((T_a)_{bc} = -f_{abc}\) satisfy
+\(\mathrm{Tr}(T_a T_b) = -h^\vee \delta_{ab}\) (long-root
+normalization). The triangle-loop product satisfies
+\[\mathrm{Tri}(f) = \lambda_0 f, \qquad \lambda_0 = -\frac{h^\vee}{2} \tag{2}\]
+{[}KNOWN{]}. This is the same as the color-factor identity of the
+one-loop triangle diagram,
+\(\mathrm{Tr}(T_i T_j T_k) = -\frac{1}{2} h^\vee f_{ijk}\) (verified to
+machine precision for 10 algebras from \(SU(2)\) to \(E_8\) in Parts IX
+and XI).
+
+Let the first-order variation of the deformation
+\(T(\epsilon) = (e^{\epsilon S})^{\otimes 3} f\) by a symmetric matrix
+\(S \in \mathrm{Sym}^2(\mathfrak{g})\) be
+\[(\delta_S f)_{ijk} = \sum_a \left(S_{ia} f_{ajk} + S_{ja} f_{iak} + S_{ka} f_{ija}\right). \tag{3}\]
+This deformation changes the metric on \(\mathfrak{g}\) in the direction
+\(S\).
+
+\subsubsection{2.2 Theorem}\label{theorem}
+
+\textbf{Theorem (Schur--Casimir stability formula).} If \(S\) belongs to
+an irreducible representation \(R\) of \(\mathrm{Sym}^2(\mathfrak{g})\)
+(quadratic Casimir \(C_2(R)\)) and \(\delta_S f \neq 0\), then
+\[\boxed{\frac{D\mathrm{Tri}_f(\delta_S f)}{\lambda_0} = \left(3 - \frac{C_2(R)}{h^\vee}\right) \delta_S f}. \tag{4}\]
+Hence the condition for linear instability (spontaneous symmetry
+breaking) under the normalized iteration (1) is
+\[\boxed{\mu(R) > 1 \iff C_2(R) < 2\,h^\vee(\mathfrak{g})}. \tag{5}\]
+
+\subsubsection{2.3 Outline of the Proof}\label{outline-of-the-proof}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In \(\mathrm{Tri}(T(\epsilon))\), the factors \(e^{\epsilon S}\)
+  remain on the three outer legs, while on each of the three inner edges
+  two of them meet and give
+  \(e^{2\epsilon S} = I + 2\epsilon S + O(\epsilon^2)\).
+\item
+  The first-order contribution from the three outer legs is
+  \(\lambda_0\, \delta_S f\) (using (2)).
+\item
+  Each term with one insertion of \(2S\) on an inner edge contains
+  \(\sum_a T_a S T_a\). Since the Casimir operator on
+  \(\mathrm{Sym}^2(\mathfrak{g})\) can be written as
+  \(\mathcal{C}_2(S) = -\sum_a [T_a, [T_a, S]] = 2h^\vee S + 2\sum_a T_a S T_a\),
+  for \(S \in R\) we have
+  \[\sum_a T_a S T_a = \left(\frac{C_2(R)}{2} - h^\vee\right) S \tag{6}\]
+  (Schur's lemma). For \(S = I\) (\(C_2 = 0\)) this gives \(-h^\vee I\),
+  consistent with \(\mathrm{Tr}(T_aT_b) = -h^\vee\delta_{ab}\).
+\item
+  Summing the three inner edges gives
+  \(\lambda_0 \left(2 - C_2(R)/h^\vee\right) \delta_S f\); adding the
+  outer contribution \(\lambda_0 \cdot 1\) yields (4).
+\end{enumerate}
+
+In the overall-scale direction \(S = I\) one obtains \(\mu = 3\),
+consistent with the cubic homogeneity of (1).
+
+\subsubsection{2.4 Checks on Small Lie
+Algebras}\label{checks-on-small-lie-algebras}
+
+Using \texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py}, we
+diagonalized the Casimir operator on \(\mathrm{Sym}^2(\mathfrak{g})\)
+and computed \(D\mathrm{Tri}\) directly on each irreducible component.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1212}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1515}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\mathfrak{g}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R \subset \mathrm{Sym}^2(\mathfrak{g})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+prediction \(3 - C_2/h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+numerical
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SU(2)\) & 2 & \(\mathbf{1}\) / \(\mathbf{5}\) & 0 / 6 & 3 /
+(\(\delta_S f = 0\)) & 3 & \texttt{1.8e-15} \\
+\(SU(3)\) & 3 & \(\mathbf{1}\) / \(\mathbf{8}\) / \(\mathbf{27}\) & 0 /
+3 / 8 & 3 / 2 / 1/3 & 3 / 2 / 0.333333 & \texttt{4.2e-15} \\
+\(SO(8)\) & 6 & \(\mathbf{1}\) / \(\mathbf{35}_{v,s,c}\) /
+\(\mathbf{300}\) & 0 / 8 / 14 & 3 / 5/3 / 2/3 & 3 / 1.666667 / 0.666667
+& \texttt{6.4e-15} \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. \(E_8\): Audit over All Regular Maximal
+Subgroups}{3. E\_8: Audit over All Regular Maximal Subgroups}}\label{e_8-audit-over-all-regular-maximal-subgroups}
+
+\subsubsection{\texorpdfstring{3.1 The Three Values of
+\(\mathrm{Sym}^2(\mathbf{248})\)}{3.1 The Three Values of \textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathbf\{248\})}}\label{the-three-values-of-mathrmsym2mathbf248}
+
+For \(E_8\) (\(h^\vee = 30\), \(2h^\vee = 60\)),
+\(\mathrm{Sym}^2(\mathbf{248}) = \mathbf{1} \oplus \mathbf{3875} \oplus \mathbf{27000}\)
+(\(1 + 3875 + 27000 = 30876 = 248 \cdot 249/2\)), and by (4) the
+multipliers are restricted to three values.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lccl@{}}
+\toprule\noalign{}
+irreducible component & \(C_2\) & \(\mu = 3 - C_2/30\) & verdict \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbf{1}\) & 0 & 3 & overall scale (removed by (1)) \\
+\(\mathbf{3875}\) & 48 & \textbf{\(7/5\)} & \textbf{unstable}
+(\(48 < 60\)) \\
+\(\mathbf{27000}\) & 62 & \textbf{\(14/15\)} & stable (\(62 > 60\)) \\
+\end{longtable}
+}
+
+\subsubsection{3.2 Construction of the
+Subgroups}\label{construction-of-the-subgroups}
+
+We use the Borel--de Siebenthal method {[}E2{]}. For each node \(i\)
+whose coefficient (mark) in the highest root of \(E_8\) is a prime
+\(p\), we take \(\Phi_H = \{\alpha : n_i(\alpha) \equiv 0 \bmod p\}\) as
+the root subsystem (analytic construction, no randomness). The 248
+dimensions are divided into ``each simple factor of the subgroup'' and
+``the complement (sectored by the \(\mathbb{Z}_p\) grading)''. The exact
+cubic closure of \(\mathrm{Tri}\) on block-weighted tensors
+\(T(w) = \sum_I w_I f^{(I)}\) is extracted directly from the
+248-dimensional structure constants, and the Jacobian around the \(E_8\)
+crystal is computed
+(\texttt{tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.py}).
+
+\subsubsection{3.3 Results}\label{results}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1290}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1613}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+subgroup \(H\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\# simple factors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sector dimensions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+tangent eigenvalues
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\dim \mathbf{3875}^H\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+closure residual
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SO(16)\) & 1 & 120, 128 & \(14/15\) & 0 & stable & \texttt{1.3e-15} \\
+\(SU(9)\) & 1 & 80, 168 & \(14/15\) & 0 & stable & \texttt{9.5e-15} \\
+\(E_7 \times SU(2)\) & 2 & 133, 3, 112 & \(7/5,\ 14/15\) & 1 &
+\textbf{unstable} & \texttt{4.8e-14} \\
+\(E_6 \times SU(3)\) & 2 & 78, 8, 162 & \(7/5,\ 14/15\) & 1 &
+\textbf{unstable} & \texttt{5.7e-14} \\
+\(SU(5) \times SU(5)\) & 2 & 24, 24, 100, 100 & \(7/5,\ 14/15,\ 14/15\)
+& 1 & \textbf{unstable} & \texttt{1.1e-14} \\
+\(G_2 \times F_4\) (Part XI) & 2 & 14, 52, 182 & \(7/5,\ 14/15\) &
+\(\ge 1\) (from eigenvalue \(7/5\)) & \textbf{unstable} & --- \\
+\end{longtable}
+}
+
+Directions with eigenvalue 0 (omitted in the table) correspond to
+non-metric deformations. For the five regular subgroups, the dimensions
+of \(\mathbf{3875}^H\) and \(\mathbf{27000}^H\) were confirmed with
+\texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py} by
+diagonalizing the Casimir on the sector-projector space of each subgroup
+(the twofold degeneracy of \(14/15\) for \(SU(5) \times SU(5)\) comes
+from \(\dim \mathbf{27000}^H = 2\)). The Casimir decomposition for
+\(G_2 \times F_4\) (a non-regular subgroup) has not been checked.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Figure 1: (a) Schur--Casimir stability formula \textbackslash mu(R) = 3 - C\_2(R)/h\^{}\textbackslash vee and the numerical values on the irreducible components of \textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathfrak\{g\}) for SU(3), SO(8), E\_8 (all on the line to machine precision). (b) Largest multiplier along the regular maximal subgroups of E\_8 (and G\_2 \textbackslash times F\_4). Simple subgroups are stable with 14/15; only product subgroups are unstable with 7/5.}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_en/fig_rA_schur_casimir_and_e8_subgroups_en.png}
+\caption{Figure 1: (a) Schur--Casimir stability formula
+\(\mu(R) = 3 - C_2(R)/h^\vee\) and the numerical values on the
+irreducible components of \(\mathrm{Sym}^2(\mathfrak{g})\) for
+\(SU(3), SO(8), E_8\) (all on the line to machine precision). (b)
+Largest multiplier along the regular maximal subgroups of \(E_8\) (and
+\(G_2 \times F_4\)). Simple subgroups are stable with \(14/15\); only
+product subgroups are unstable with \(7/5\).}
+\end{figure}
+
+\subsubsection{3.4 Closed-Form
+Confirmation}\label{closed-form-confirmation}
+
+For the two decompositions without an
+\(\mathfrak{m}\cdot\mathfrak{m}\cdot\mathfrak{m}\) block, the closure
+coefficients can be written using only \(h^\vee\) and the Casimirs
+\(C_i(\mathfrak{m})\) on the complement
+(\texttt{tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.py}). The closure
+and characteristic polynomials in this subsection are written in the
+sign convention of \(-\mathrm{Tri}\) (fixed point \(+15\)); they differ
+from the convention of (2) (fixed point \(\lambda_0 = -15\)) only by an
+overall sign, and the tangent eigenvalues \(\mu\) are the same.
+
+\begin{itemize}
+\tightlist
+\item
+  \(SO(16)\): \(\mathrm{Tri}_0 = 7w_0^3 + 8w_1^3\),
+  \(\mathrm{Tri}_1 = 7w_0w_1^2 + 8w_1^3\). The characteristic polynomial
+  \((\lambda - 45)(\lambda - 14)\) gives
+  \(\mu = 14/15 = 2h^\vee(SO(16))/h^\vee(E_8)\).
+\item
+  \(E_7 \times SU(2)\): with \(h^\vee = 18, 2\),
+  \(C_{E_7}(\mathbf{56}) = 57/4\), \(C_{SU(2)}(\mathbf{2}) = 3/4\), the
+  characteristic polynomial is
+  \(\lambda(\lambda-45)(\lambda-21)(\lambda-14)\), giving
+  \(\mu = 7/5,\ 14/15\).
+\end{itemize}
+
+Both agree exactly with the numerical audit.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Comparison with the Ricci Flow: Same Arena, Threshold
+Differing by a Factor of
+Two}\label{comparison-with-the-ricci-flow-same-arena-threshold-differing-by-a-factor-of-two}
+
+\subsubsection{4.1 Prior Work}\label{prior-work}
+
+The stability of the bi-invariant (Einstein) metrics on compact simple
+Lie groups under the Ricci flow has been completely classified by
+Cao--He {[}E3{]} and Hall {[}E4{]} {[}KNOWN{]}. The stable cases are
+\(SU(2)\), \(Spin(n)\ (n \ge 7)\), \(E_6, E_7, E_8, F_4\); the unstable
+ones are \(SU(n)\ (n \ge 3)\), \(Sp(n)\ (n \ge 2)\), \(G_2\). The
+criterion uses the fact that the Lichnerowicz Laplacian coincides with a
+Casimir operator (Schwahn {[}E5{]}, Proposition 3.1).
+
+\subsubsection{\texorpdfstring{4.2 Direct Computation on
+\(E_8\)}{4.2 Direct Computation on E\_8}}\label{direct-computation-on-e_8}
+
+We computed the Ricci curvature of left-invariant metrics (formula for
+unimodular groups {[}E6{]}) directly from the 248-dimensional structure
+constants and linearized it around the bi-invariant metric \(g_0\)
+(\(\mathrm{Ric}(g_0) = \Lambda g_0\), \(\Lambda = 7.5\), deviation
+\texttt{9.2e-17}) in trace-free left-invariant directions \(h\)
+(\texttt{cmp\_ops\_prepub\_checks\_v0.py}). The linearization of the
+volume-normalized Ricci flow is
+\(Lh = -2(D\mathrm{Ric}[h] - \Lambda h)\), so if
+\(D\mathrm{Ric}[h] = c\,h\), the direction is unstable when
+\(c < \Lambda\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(c/\Lambda\) (numerical)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)/h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ricci flow
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tri (eq. (4))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbf{3875}\) & \texttt{1.600000} & \(48/30\) & stable &
+\textbf{unstable (\(7/5\))} \\
+\(\mathbf{27000}\) & \texttt{2.066667} & \(62/30\) & stable & stable
+(\(14/15\)) \\
+\end{longtable}
+}
+
+For the Ricci flow, \(D\mathrm{Ric}[h]/\Lambda = C_2(R)/h^\vee\) holds
+exactly in the numerics (closure residual \texttt{9e-10}, the precision
+of central differences), and the instability condition is
+\(C_2(R) < h^\vee\). This conversion is also consistent for \(SU(n)\):
+the adjoint representation contained in
+\(\mathrm{Sym}^2(\mathfrak{su}(n))\) (the \(d\)-symbol) has
+\(C_2 = h^\vee\) and is exactly neutral, in agreement with Lauret
+{[}E7{]}, ``the bi-invariant metric on \(SU(n)\) is \(G\)-neutrally
+stable with nullity \(n^2-1\)''.
+
+\subsubsection{4.3 Contrast}\label{contrast}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Figure 2: Comparison of the instability conditions on E\_8. The arena of the criterion (C\_2 on \textbackslash mathrm\{Sym\}\^{}2(\textbackslash mathfrak\{g\})) is the same; the Ricci flow requires C\_2 \textless{} h\^{}\textbackslash vee = 30, Tri requires C\_2 \textless{} 2h\^{}\textbackslash vee = 60. The \textbackslash mathbf\{3875\} (C\_2 = 48) lies in the band where only Tri is unstable.}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidAB/figs_en/fig_rA_ricci_vs_tri_threshold_en.png}
+\caption{Figure 2: Comparison of the instability conditions on \(E_8\).
+The arena of the criterion (\(C_2\) on \(\mathrm{Sym}^2(\mathfrak{g})\))
+is the same; the Ricci flow requires \(C_2 < h^\vee = 30\), Tri requires
+\(C_2 < 2h^\vee = 60\). The \(\mathbf{3875}\) (\(C_2 = 48\)) lies in the
+band where only Tri is unstable.}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ricci flow
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+triangle-loop product Tri
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+arena of criterion & \(C_2(R)\) on \(\mathrm{Sym}^2(\mathfrak{g})\) &
+same \\
+instability condition & \(C_2(R) < h^\vee\) &
+\textbf{\(C_2(R) < 2h^\vee\)} \\
+\(E_8\) representation \(\mathbf{3875}\) (\(C_2 = 48\)) & stable &
+\textbf{unstable (\(7/5\))} \\
+conclusion for \(E_8\) & the bi-invariant metric is stable and does not
+split & \textbf{splits into a product group \(H_1 \times H_2\)} \\
+\end{longtable}
+}
+
+The band \(h^\vee \le C_2(R) < 2h^\vee\) is unstable only under Tri. The
+\(\mathbf{3875}\) of \(E_8\) lies exactly in this band.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Discussion}\label{discussion}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Selection rule for product splitting {[}ESTABLISHED{]}}: the
+  \(E_8\) crystal stays stable along the directions of single simple
+  maximal subgroups (\(SO(16), SU(9)\)) and breaks spontaneously, with
+  the universal multiplier \(7/5\), only along the directions of
+  products of two or more simple factors. This selection does not depend
+  on the details of the block structure and is decided solely by
+  \(\dim \mathbf{3875}^H\). It arises from the single triangle-loop
+  product without any external potential.
+\item
+  \textbf{Correction to Part XI and the synthesis paper}: the reading
+  ``only the directions containing three generations break selectively
+  (three-generation selective SSB)'' is incorrect. \(E_7 \times SU(2)\)
+  and \(SU(5) \times SU(5)\), which are unrelated to three generations,
+  break with the same \(7/5\), and \(SU(9)\), which has a
+  \(\mathbb{Z}_3\) structure, is stable. The correct statement is ``only
+  the directions splitting into a product group break''.
+\item
+  \textbf{Physical reading {[}HYPOTHESIS / PENDING{]}}: the gauge group
+  of the Standard Model, \(SU(3) \times SU(2) \times U(1)\), is a
+  product group, and grand unified theories have left the question ``why
+  does it split into a product rather than remain simple'' to the choice
+  of the Higgs potential. Under the Tri dynamics, the splitting of
+  \(E_8\) into product groups is selected solely by the Casimir values
+  \(48 < 60 < 62\) of \(\mathrm{Sym}^2(\mathbf{248})\). We put forward
+  the hypothesis that this is the origin of the product structure of the
+  Standard Model gauge group. However, which product is finally selected
+  is not decided at the linear level (all four products share \(7/5\));
+  the nonlinear evolution deciding which product wins remains to be
+  tested.
+\item
+  \textbf{Difference from the geometry of gravity}: the arena of the
+  criterion is the same as in the stability theory of Einstein metrics,
+  so the result can be stated in the language of a known framework. The
+  factor-of-two difference in the threshold shows that the Tri dynamics
+  is different from the Ricci flow. The threshold \(2h^\vee\) comes from
+  the cubic homogeneity of (1) (three outer legs and three inner edges).
+\item
+  \textbf{Relation to tensor models}: on totally antisymmetric tensors,
+  Tri coincides with \(\frac{1}{4}\nabla I\), the gradient of the
+  tetrahedral (\(K_4\)) quartic invariant
+  \(I(T) = \langle T, \mathrm{Tri}(T)\rangle\) (Rapid Report B).
+  Equation (4) can therefore be read as the diagonalization of the
+  Hessian of the tetrahedral tensor-model interaction in metric
+  directions.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Open Problems}\label{open-problems}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Non-metric directions}: Theorem (4) concerns the directions of
+  metric deformations \(\delta_S f\). Stability over the full
+  \(248^3\)-dimensional tangent space (including directions leaving the
+  space of Lie algebras) is not yet determined and remains as task 3 of
+  §8.2 of the synthesis paper.
+\item
+  \textbf{Nonlinear competition}: perturb the \(E_8\) crystal equally
+  along the four product directions and compare, by nonlinear iteration,
+  which product grows.
+\item
+  \textbf{Application to other simple Lie algebras}: by (5), one can
+  predict before any heavy tensor computation along which representation
+  and with which multiplier the crystals of \(E_6, E_7, F_4, G_2\) and
+  the classical groups break. A list of predictions and numerical checks
+  is to be made.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Reproduction and Public
+Files}\label{reproduction-and-public-files}
+
+\begin{itemize}
+\tightlist
+\item
+  Check of the general theorem:
+  \texttt{tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.py} \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_schur\_casimir\_theorem\_v0.txt}
+\item
+  Audit of the \(E_8\) maximal subgroups:
+  \texttt{tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.py}
+  \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_maximal\_subgroups\_audit\_v0.txt}
+\item
+  Closed-form confirmation:
+  \texttt{tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.py} \(\to\)
+  \texttt{results/tri\_loop\_part11\_e8\_jacobian\_analytic\_v0.txt}
+\item
+  Direct linearization of the Ricci flow:
+  \texttt{cmp\_ops\_prepub\_checks\_v0.py} \(\to\)
+  \texttt{results/cmp\_ops\_prepub\_checks\_v0.txt}
+\item
+  Experiment record:
+  \texttt{E8極大部分群の接空間安定性監査\_Claude実験\_20261130.md}
+\item
+  Figures: \texttt{plot\_rapidAB\_figures\_v0.py} \(\to\)
+  \texttt{results/fig\_rA\_schur\_casimir\_and\_e8\_subgroups\_\{ja,en\}.png},
+  \texttt{results/fig\_rA\_ricci\_vs\_tri\_threshold\_\{ja,en\}.png}
+\end{itemize}
+
+All computations are deterministic with no randomness. Dependencies:
+\texttt{numpy}, \texttt{scipy}, \texttt{sympy}, and
+\texttt{tri\_loop\_part11\_e8\_crystal\_and\_lock\_v0.py} in the same
+folder (construction of the \(E_8\) structure constants).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{References}\label{references}
+
+\subsubsection{A. Self-citations}\label{a.-self-citations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P9{]}} N. Kihara, \emph{Gauge Structure-Constant Crystal
+  Theorem, Arnold Tongues, and RG Running Interim Audit (Part IX)},
+  Zenodo (2026-11-29), Concept DOI: \texttt{10.5281/zenodo.24639626} /
+  Version DOI: \texttt{10.5281/zenodo.24639627}.
+\item
+  \textbf{{[}P11{]}} N. Kihara, \emph{248D \(E_8\) \(\mathrm{Tri}(f)\)
+  Exact Crystal Theorem, Universal \(7/5\) Selective SSB, and
+  Triple-Constraint Lock Window (Part XI)}, Zenodo (2026-11-29), Concept
+  DOI: \texttt{10.5281/zenodo.24640678} / Version DOI:
+  \texttt{10.5281/zenodo.24640679}.
+\item
+  \textbf{{[}S{]}} N. Kihara, \emph{Synthesis of Unified Structures in
+  the 3D Cubic Triangle-Loop Product and Self-Review Audit of 18 Prior
+  Papers (Second Synthesis Paper)}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/zenodo.24667653} / Version DOI:
+  \texttt{10.5281/zenodo.24667654}.
+\item
+  \textbf{{[}B{]}} N. Kihara, \emph{The Triangle-Loop Product versus
+  Other Cubic Self-Contractions: Tetrahedral Tensor Model, Melonic Type,
+  and 216 Triangle-Loop Variants (Rapid Report B)}, Zenodo (2026-11-30),
+  Concept DOI: \texttt{10.5281/zenodo.24672929} / Version DOI:
+  \texttt{10.5281/zenodo.24672930} (published simultaneously).
+\end{itemize}
+
+\subsubsection{B. External references}\label{b.-external-references}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} R. Slansky, \emph{Group theory for unified model
+  building}, Phys. Rep.~\textbf{79}, 1--128 (1981).
+\item
+  \textbf{{[}E2{]}} A. Borel and J. de Siebenthal, \emph{Les
+  sous-groupes fermés de rang maximum des groupes de Lie clos}, Comment.
+  Math. Helv. \textbf{23}, 200--221 (1949).
+\item
+  \textbf{{[}E3{]}} H.-D. Cao and C. He, \emph{Linear stability of
+  Perelman's ν-entropy on symmetric spaces of compact type}, J. Reine
+  Angew. Math. \textbf{709}, 229--246 (2015).
+\item
+  \textbf{{[}E4{]}} S. J. Hall, \emph{The canonical Einstein metric on
+  G2 is dynamically unstable under the Ricci flow}, arXiv:1808.00344.
+\item
+  \textbf{{[}E5{]}} P. Schwahn, \emph{Stability of Einstein metrics on
+  symmetric spaces of compact type}, arXiv:2012.10524.
+\item
+  \textbf{{[}E6{]}} A. L. Besse, \emph{Einstein Manifolds}, Springer
+  (1987), Ch. 7.
+\item
+  \textbf{{[}E7{]}} J. Lauret, \emph{On the stability of homogeneous
+  Einstein manifolds}, arXiv:2105.06336.
+\end{itemize}
+
+\end{document}
