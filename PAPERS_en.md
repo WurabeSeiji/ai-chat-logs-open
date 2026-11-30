@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 189**
+**Papers: 190**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -673,6 +673,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    三角形ループ積と別の 3 次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216 変種（速報 B）  
    DOI [10.5281/zenodo.24672930](https://doi.org/10.5281/zenodo.24672930) · Concept [10.5281/zenodo.24672929](https://doi.org/10.5281/zenodo.24672929) · 2026-11-30 · [PDF en](https://zenodo.org/records/24672930/files/triangle_loop_vs_tetrahedral_melonic_216variants_rapidB_en.pdf) [PDF ja](https://zenodo.org/records/24672930/files/%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%A8%E5%88%A5%E3%81%AE3%E6%AC%A1%E8%87%AA%E5%B7%B1%E7%B8%AE%E7%B4%84%E3%81%AE%E6%AF%94%E8%BC%83_%E5%9B%9B%E9%9D%A2%E4%BD%93%E3%83%86%E3%83%B3%E3%82%BD%E3%83%AB%E6%A8%A1%E5%9E%8B%E3%83%BB%E3%83%A1%E3%83%AD%E3%83%B3%E5%9E%8B%E3%83%BB216%E5%A4%89%E7%A8%AE_%E9%80%9F%E5%A0%B1B_20261130.pdf)  
    folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidA_schur_casimir_e8_v1.md)
+74. **Tri-Only Instability Band Across All Six GUT Cascade Steps, Block-Closure Nonlinear Winner-Take-All, and Angle-Tripling Map Outside Lambda^3 in the 3D Triangle-Loop Product (Rapid Report C)**  
+   大統一カスケード全 6 段の Tri 独自不安定帯、非線形勝者総取り、および $\Lambda^3$ 外の反対称性崩壊と角度 3 倍写像（速報 C）  
+   DOI [10.5281/zenodo.24675250](https://doi.org/10.5281/zenodo.24675250) · Concept [10.5281/zenodo.24675249](https://doi.org/10.5281/zenodo.24675249) · 2026-11-30 · [PDF en](https://zenodo.org/records/24675250/files/gut_cascade_tri_only_band_and_nonlinear_rapidC_20261130_en.pdf) [PDF ja](https://zenodo.org/records/24675250/files/%E5%A4%A7%E7%B5%B1%E4%B8%80%E3%82%AB%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%89%E3%81%AETri%E7%8B%AC%E8%87%AA%E4%B8%8D%E5%AE%89%E5%AE%9A%E5%B8%AF%E3%81%A8%E9%9D%9E%E7%B7%9A%E5%BD%A2%E5%8B%9D%E8%80%85%E7%B7%8F%E5%8F%96%E3%82%8A_%E9%80%9F%E5%A0%B1C_20261130.pdf)  
+   folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidC_gut_cascade_20261130_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 
