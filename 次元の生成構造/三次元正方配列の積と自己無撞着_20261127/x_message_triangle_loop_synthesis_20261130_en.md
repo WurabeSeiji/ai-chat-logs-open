@@ -1,7 +1,7 @@
-One Equation, One Defect Cell: Synthesis & A0 Poster
+One Equation, One Defect Cell
 
-Zero-randomness dynamics from octonion signs yields supercooled transitions, Yang–Mills anti-screening, SM symmetries, and exact E8 crystallization.
+Octonion signs alone yield supercooled transitions, Yang–Mills, SM symmetries & exact E8.
 
 https://note.com/kiharanoriaki/n/n1bd14df58df2
 
-#Physics #TheoreticalPhysics #Octonions #E8 #YangMills
+#Physics #Octonions #E8 #YangMills
