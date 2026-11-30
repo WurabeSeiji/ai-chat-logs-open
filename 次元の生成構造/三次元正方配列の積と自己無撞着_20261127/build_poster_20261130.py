@@ -54,13 +54,13 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
     colframe=Steel,
     boxrule=2.2pt,
     arc=6mm,
-    left=8mm,right=8mm,top=7.5mm,bottom=7.5mm,
-    toptitle=5.5mm,bottomtitle=5.5mm,
+    left=8mm,right=8mm,top=8.5mm,bottom=8.5mm,
+    toptitle=5.8mm,bottomtitle=5.8mm,
     coltitle=white,
     colbacktitle=Steel,
-    fonttitle=\fontsize{28.5}{34}\selectfont\bfseries,
+    fonttitle=\fontsize{29}{35}\selectfont\bfseries,
     before skip=0mm,
-    after skip=13mm,
+    after skip=14.5mm,
   },
   indigobox/.style={
     posterbox,
@@ -88,12 +88,12 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
   },
 }
 
-\newcommand{\bodyfont}{\fontsize{23.5}{34.5}\selectfont}
-\newcommand{\smallfont}{\fontsize{19.5}{27.5}\selectfont}
-\newcommand{\eqfont}{\fontsize{27}{35}\selectfont}
-\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{18.5}{22}\selectfont\bfseries #2}}}
+\newcommand{\bodyfont}{\fontsize{24.8}{36.8}\selectfont}
+\newcommand{\smallfont}{\fontsize{20.2}{28.8}\selectfont}
+\newcommand{\eqfont}{\fontsize{28}{36}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=3mm,colback=#1,colframe=#1,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,boxrule=0pt]{\textcolor{white}{\fontsize{19}{23}\selectfont\bfseries #2}}}
 
-\setlist[itemize]{leftmargin=10mm, itemsep=5pt, topsep=4pt, parsep=0pt}
+\setlist[itemize]{leftmargin=10mm, itemsep=6.5pt, topsep=5pt, parsep=0pt}
 
 \begin{document}
 \color{DarkText}
@@ -255,8 +255,8 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 単一の反復則 $\mathrm{Tri}(T)$ の中から、\textbf{ヤン・ミルズ反遮蔽・標準模型の 3 つの力とヒッグス対称性破れ}が $E_8$ まで連鎖的に導出されている（確立した数学・決定的数値事実）：
 
 \vspace{2.5mm}
-\renewcommand{\arraystretch}{1.26}
-{\fontsize{18.2}{24}\selectfont
+\renewcommand{\arraystretch}{1.32}
+{\fontsize{19}{25.8}\selectfont
 \begin{tabular}{@{}p{0.35\linewidth}p{0.62\linewidth}@{}}
   \toprule
   \textbf{力・場・対称性セクター} & \textbf{確立した導出・決定的数値事実} \\
@@ -309,15 +309,15 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 \begin{center}
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=64mm]{qr_zenodo_24667654.png}\\[2mm]
-    {\fontsize{16.5}{21}\selectfont\bfseries Zenodo 第 2 次総括論文}\\
-    {\fontsize{14}{19}\selectfont\texttt{10.5281/zenodo.24667654}\\日英 PDF・18 論文自己再査読}
+    \includegraphics[width=68mm]{qr_zenodo_24667654.png}\\[2.5mm]
+    {\fontsize{18}{23}\selectfont\bfseries Zenodo 第 2 次総括論文}\\
+    {\fontsize{15}{20.5}\selectfont\texttt{10.5281/zenodo.24667654}\\日英 PDF・18 論文自己再査読}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.47\linewidth}
     \centering
-    \includegraphics[width=64mm]{qr_github_repo.png}\\[2mm]
-    {\fontsize{16.5}{21}\selectfont\bfseries GitHub 再現コード}\\
-    {\fontsize{14}{19}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\全スクリプト・データ・ログ公開}
+    \includegraphics[width=68mm]{qr_github_repo.png}\\[2.5mm]
+    {\fontsize{18}{23}\selectfont\bfseries GitHub 再現コード}\\
+    {\fontsize{15}{20.5}\selectfont\texttt{WurabeSeiji/ai-chat-logs-open}\\全スクリプト・データ・ログ公開}
   \end{minipage}
 \end{center}
 \vspace{2mm}
