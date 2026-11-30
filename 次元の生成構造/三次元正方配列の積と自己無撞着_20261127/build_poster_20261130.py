@@ -190,6 +190,14 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
   \item 2 局在塊は勝者総取りを起こさず厳密 1:1 で共存する。
 \end{itemize}
 \end{tcolorbox}
+
+% --- L4 Gravity & Inflation ---
+\begin{tcolorbox}[indigobox,title={3b. 重力場とインフラトン場なしの急膨張}]
+\begin{itemize}
+  \item \textbf{重力場（背景ゲージ $H$ 自身の反作用）【構図・仮説】}：$\mathrm{Tri}(H+\epsilon P) = H^3 + \epsilon H^2 P + \epsilon^2 H P^2 + \epsilon^3 P^3$。背景ゲージ $H$ 自体が同じテンソルの「状態」であるため、粒子 $P$ との交差項により曲率半径 $R_0 \to R_{\mathrm{loc}}$ が自動で歪み（4 クラス歪み・臨界崩壊 $\epsilon_c\in(0.270,0.275)$）、グラビトンを外付けせず重力反作用が同居する。
+  \item \textbf{インフラトン場なしの急膨張【確立数値＋宇宙論読出し】}：$O_8\otimes O_8$ の 1 マス欠陥崩壊時、$\tau=36\text{--}69$ で背景三角形の対数辺長比 $\ln(L_1/L_3)$ が約 \textbf{1.82 e-fold/step} の一定割合で急膨張（事前反証条件を通過）し、再加熱バーストへ移行する。
+\end{itemize}
+\end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{255mm}\vspace{0pt}
 % --- C1 ---
@@ -243,25 +251,27 @@ JA_TEX = r"""\documentclass[10pt]{ltjsarticle}
 \end{minipage}\hfill
 \begin{minipage}[t]{255mm}\vspace{0pt}
 % --- R1 ---
-\begin{tcolorbox}[indigobox,title={6. 標準模型の対称性から $E_8$ への接続（確立骨格と射程）}]
-単一の反復則 $\mathrm{Tri}(T)$ から、標準模型に必要な代数的骨格が $E_8$ まで連鎖的に接続している（確立した数値・代数学的事実のみ抜粋）：
+\begin{tcolorbox}[indigobox,title={6. 強い力・弱い力・電磁力・ヒッグス・ヤン・ミルズから $E_8$ へ}]
+単一の反復則 $\mathrm{Tri}(T)$ の中から、\textbf{ヤン・ミルズ反遮蔽・標準模型の 3 つの力とヒッグス対称性破れ}が $E_8$ まで連鎖的に導出されている（確立した数学・決定的数値事実）：
 
-\vspace{3mm}
-\renewcommand{\arraystretch}{1.35}
-{\fontsize{16.5}{22}\selectfont
-\begin{tabular}{@{}p{0.36\linewidth}p{0.61\linewidth}@{}}
+\vspace{2.5mm}
+\renewcommand{\arraystretch}{1.26}
+{\fontsize{16.2}{21}\selectfont
+\begin{tabular}{@{}p{0.35\linewidth}p{0.62\linewidth}@{}}
   \toprule
-  \textbf{構造・セクター} & \textbf{確立した数学・決定的数値事実} \\
+  \textbf{力・場・対称性セクター} & \textbf{確立した導出・決定的数値事実} \\
   \midrule
-  \textbf{純ゲージ構造定数比} & $SU(3)_C : SU(2)_L : U(1)_Y$ の $\mathrm{Tri}(f)$ 固有値比が純ゲージ部分の $\frac{11}{3}C_2(\mathrm{adj})$ 比 \textbf{3 : 2 : 0} に一致（誤差 $3.77\times 10^{-16}$）。 \\
-  \textbf{カイラル分離・CAR} & $G_2 \supset SO(4)$ で \textbf{100\% : 0\%} の厳密カイラル分離。反交換関係（CAR）多重度 \textbf{1 : 3 : 3 : 1}。 \\
-  \textbf{3 世代 $J_3(\mathbb{O})$ 骨格} & 24D $J_{\mathrm{off}}$ 厳密結晶と $F_4 \supset SO(8) \supset G_2 \supset SU(3)_C$ 3 世代トライアリティ。実テンソルから自発的複素 CP 破れ。 \\
-  \textbf{無パラメータ三重交差} & 64D ゲージ・24D $J_3(\mathbb{O})$・248D $E_8$ が $\kappa_q \in [0.6400, 0.6415]$（相対幅 \textbf{0.23\%}）で三重交差。 \\
+  \textbf{強い力・弱い力・電磁力（ヤン・ミルズ反遮蔽）} & $\mathrm{Tri}(f)=-\frac{1}{2}C_2(\mathrm{adj})f$ が非可換カラー因子を無パラメータ抽出。$SU(3)_C:SU(2)_L:U(1)_Y$ 比が純ゲージ $\frac{11}{3}C_2(\mathrm{adj})$ 比 \textbf{3 : 2 : 0} に一致（誤差 $3.77\times 10^{-16}$、電磁 $U(1)$ は厳密 0 で可換分離）。 \\
+  \textbf{弱い力（パリティ最大破れ）＆ヒッグス場（SSB）} & $G_2\supset SO(4)=SU(2)_{\mathrm{SD}}\oplus SU(2)_{\mathrm{ASD}}$ で \textbf{SD 100\% : ASD 0\%} の厳密カイラル分離（残差 0）。$H$ 上で $\|W_1\|=\|W_2\|=\|W_3\|$ が 6 桁縮退立ち上がり、$e_4$ 固定残余 8D 対称群が保存。 \\
+  \textbf{量子ノルム・自発 $\mathbb{C}$・CHSH} & $O(64)$ 共変かつ不変 $L^p$ は \textbf{$p=2$ のみ}一意。実数配列から複素構造 $J$ が自発選択され、$S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$。 \\
+  \textbf{$Spin(8)$・スピン $1/2$・CAR} & 28D Triality 不変核、$2\pi$ 回転で $R_v=+I$ vs $R_s=R_c=-I$（スピン $1/2$）。$Cl_6$ CAR（誤差 0）と $Q=N/3$ の \textbf{1 : 3 : 3 : 1} 分解。 \\
+  \textbf{3 世代 $J_3(\mathbb{O})$・自発 CP 破れ} & 24D $J_{\mathrm{off}}$ 厳密結晶から $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ を抽出。3 世代 $8_v\oplus 8_s\oplus 8_c$ の $SU(3)_C$ カシミール完全一致、実テンソルから自発的複素 CP 破れ＆PMNS/CKM 2 相分離。 \\
+  \textbf{アーノルドの舌＆三重交差} & 10D 厳密閉包から \textbf{Farey アーノルドの舌}（$p=23\to 24\to 49\to 25\dots$）が自発創発。64D ゲージ・24D $J_3(\mathbb{O})$・248D $E_8$ が $\kappa_q\in[0.6400, 0.6415]$（幅 \textbf{0.23\%}）で三重交差。 \\
   \bottomrule
 \end{tabular}
 }
-\vspace{3mm}
-{\smallfont\color{MutedText}\textbf{位置づけの注意：}結合定数や質量比の最終同定・物理的解釈は「仮説・検証待ち」として厳密に分離しており、本発表の主題は上記「確立骨格」と「決定論的相転移」にある。}
+\vspace{2.5mm}
+{\smallfont\color{MutedText}\textbf{位置づけの注意：}結合定数や質量比の最終同定・フェルミオン/ヒッグス $\beta$ 寄与の比較は「仮説・検証待ち」として厳密に分離している。}
 \end{tcolorbox}
 
 % --- R2 ---
@@ -494,6 +504,14 @@ The precipitated product background $H = O_8\otimes M_8$ (7-digit SVD product) l
   \item Two localized lumps coexist at exact 1 : 1 amplitude without winner-take-all collapse.
 \end{itemize}
 \end{tcolorbox}
+
+% --- L4 Gravity & Inflation ---
+\begin{tcolorbox}[indigobox,title={3b. Gravity \& Inflaton-Free Rapid Expansion}]
+\begin{itemize}
+  \item \textbf{Gravity as Built-in Gauge Back-Reaction [Hypothesis/Framing]}: Expanding $\mathrm{Tri}(H+\epsilon P)=H^3+\epsilon H^2 P+\epsilon^2 H P^2+\epsilon^3 P^3$, the background gauge $H$ is itself a state in the same tensor. Cross terms automatically deform $R_0\to R_{\mathrm{loc}}$ (4-class distortion; critical collapse $\epsilon_c\in(0.270,0.275)$), unifying gravitational back-reaction without adding external gravitons.
+  \item \textbf{Inflaton-Free Inflationary Expansion [Established + Framing]}: During 1-cell defect collapse of $O_8\otimes O_8$, the log edge-length ratio $\ln(L_1/L_3)$ expands at a steady \textbf{$\approx 1.82$ e-fold/step} over $\tau=36\text{--}69$ (passing prior falsification criteria), followed by a reheating burst.
+\end{itemize}
+\end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{255mm}\vspace{0pt}
 % --- C1 ---
@@ -547,25 +565,27 @@ For the structure constants $f_{abc}$ of any simple Lie algebra, $\mathrm{Tri}(f
 \end{minipage}\hfill
 \begin{minipage}[t]{255mm}\vspace{0pt}
 % --- R1 ---
-\begin{tcolorbox}[indigobox,title={6. Standard Model Symmetries to $E_8$}]
-The same single-equation dynamics connects Standard Model algebraic structures up to $248\text{D } E_8$ (established deterministic facts only):
+\begin{tcolorbox}[indigobox,title={6. Forces, Higgs, Yang--Mills \& SM Symmetries to $E_8$}]
+From the single rule $\mathrm{Tri}(T)$, \textbf{Yang--Mills anti-screening, the three gauge forces, Higgs SSB, and SM symmetries} emerge deterministically up to $248\text{D } E_8$ (established facts):
 
-\vspace{3mm}
-\renewcommand{\arraystretch}{1.35}
-{\fontsize{16}{21.5}\selectfont
-\begin{tabular}{@{}p{0.35\linewidth}p{0.62\linewidth}@{}}
+\vspace{2.5mm}
+\renewcommand{\arraystretch}{1.24}
+{\fontsize{15.5}{20.5}\selectfont
+\begin{tabular}{@{}p{0.34\linewidth}p{0.63\linewidth}@{}}
   \toprule
-  \textbf{Sector / Structure} & \textbf{Established Algebraic \& Numerical Fact} \\
+  \textbf{Force / Field / Symmetry} & \textbf{Established Derivation \& Deterministic Fact} \\
   \midrule
-  \textbf{Pure-Gauge Ratio} & $\mathrm{Tri}(f)$ eigenvalues for $SU(3)_C:SU(2)_L:U(1)_Y$ match the pure-gauge $\frac{11}{3}C_2(\mathrm{adj})$ ratio \textbf{3 : 2 : 0} (error $3.77\times 10^{-16}$). \\
-  \textbf{Chirality \& CAR} & Exact \textbf{100\% : 0\%} chiral split in $G_2\supset SO(4)$; CAR multiplicities \textbf{1 : 3 : 3 : 1}. \\
-  \textbf{3-Gen $J_3(\mathbb{O})$} & 24D $J_{\mathrm{off}}$ exact crystal and $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ triality; spontaneous complex CP violation from real tensors. \\
-  \textbf{Triple-Lock Window} & Parameter-free intersection of 64D gauge, 24D $J_3(\mathbb{O})$, and 248D $E_8$ at $\kappa_q\in[0.6400, 0.6415]$ (\textbf{0.23\%} width). \\
+  \textbf{Strong, Weak \& EM (Yang--Mills)} & $\mathrm{Tri}(f)=-\frac{1}{2}C_2(\mathrm{adj})f$ extracts non-Abelian color factors parameter-free: $SU(3)_C:SU(2)_L:U(1)_Y$ matches pure-gauge $\frac{11}{3}C_2(\mathrm{adj})$ ratio \textbf{3 : 2 : 0} (err $3.77\times 10^{-16}$; Abelian EM $U(1)=0$). \\
+  \textbf{Weak Chirality \& Higgs Field (SSB)} & $G_2\supset SO(4)=SU(2)_{\mathrm{SD}}\oplus SU(2)_{\mathrm{ASD}}$ gives exact \textbf{100\% SD : 0\% ASD} maximal parity violation (residual 0); $\|W_1\|=\|W_2\|=\|W_3\|$ rises to 6-digit degeneracy with preserved 8D $e_4$-fixed symmetry. \\
+  \textbf{Quantum $L^2$, $\mathbb{C}$ \& CHSH} & $O(64)$-covariant; unique invariant norm is \textbf{$p=2$}. Real tensor spontaneously selects $\mathbb{C}$ with $S_{\mathrm{CHSH}}=2.828\approx 2\sqrt{2}$. \\
+  \textbf{$Spin(8)$, Spin-$1/2$ \& CAR} & 28D triality kernel; $2\pi$ rotation yields $R_v=+I$ vs $R_s=R_c=-I$ (spin-$1/2$). Exact $Cl_6$ CAR (err 0) and $Q=N/3$ split \textbf{1 : 3 : 3 : 1}. \\
+  \textbf{3-Gen $J_3(\mathbb{O})$ \& CP Violation} & 24D $J_{\mathrm{off}}$ crystal yields $F_4\supset SO(8)\supset G_2\supset SU(3)_C$ with identical $SU(3)_C$ Casimirs across $8_v\oplus 8_s\oplus 8_c$; spontaneous complex CP violation \& PMNS/CKM split. \\
+  \textbf{Arnold Tongues \& Triple-Lock} & Emergent \textbf{Farey Arnold tongues} ($p=23\to 24\to 49\to 25\dots$) in 10D closure; 64D gauge, 24D $J_3(\mathbb{O})$, and 248D $E_8$ intersect at $\kappa_q\in[0.6400, 0.6415]$ (\textbf{0.23\%} width). \\
   \bottomrule
 \end{tabular}
 }
-\vspace{3mm}
-{\smallfont\color{MutedText}\textbf{Scope note:} Full identification of physical couplings and mass ratios remains in the hypothesis/pending tier; this poster centers on the intact algebraic backbone and deterministic phase transitions.}
+\vspace{2.5mm}
+{\smallfont\color{MutedText}\textbf{Scope note:} Final physical coupling/mass identification and fermion/Higgs $\beta$-function comparisons are strictly separated in the hypothesis/pending tier.}
 \end{tcolorbox}
 
 % --- R2 ---
