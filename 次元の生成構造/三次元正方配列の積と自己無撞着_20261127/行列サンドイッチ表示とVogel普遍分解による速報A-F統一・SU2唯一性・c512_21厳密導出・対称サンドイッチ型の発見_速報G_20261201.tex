@@ -1,0 +1,1070 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三角形ループ積の行列サンドイッチ表示と Vogel 普遍分解：全単純リー代数での SU(2) 唯一性、c = 512/21 の厳密導出、216 変種の特徴づけ、および O(N)\^{}3 対称サンドイッチ型の発見（速報 G）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三角形ループ積の行列サンドイッチ表示と Vogel
+普遍分解：全単純リー代数での \(SU(2)\) 唯一性、\(c = 512/21\)
+の厳密導出、216 変種の特徴づけ、および \(O(N)^3\)
+対称サンドイッチ型の発見（速報 G）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― 速報 A〜F を 1
+本の行列構造へ畳み、未解決課題を前進させるとともに、八元数を融解させずに保持する双子演算子
+\(S\) を同定する ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月1日　Version DOI 10.5281/zenodo.24714533}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月1日（v1.1）\\
+\textbf{Version DOI：}
+10.5281/zenodo.24714533（v1.1。v1.0：10.5281/zenodo.24714297）\\
+\textbf{Concept DOI：} 10.5281/zenodo.24714296\\
+\textbf{v1.1 の変更点：} 英語版を日本語版から全文訳し直した（v1.0
+の英語版は日本語版の要約にとどまり、注意書きや式 (18)
+などが抜けていた）。§2.1・§4
+の丸め誤差の値を、公開した再現コードの実行結果（Python 3.11.0、NumPy
+2.4.4）に合わせた。§8 の依存モジュールの一覧を補った。結果と結論は v1.0
+から変わっていない。\\
+\textbf{位置づけ：} 第 2 次総括論文 {[}S{]}、速報 A〜F
+{[}A--F{]}、および純粋数学総括論文 {[}S-AF{]} に続く速報第 7
+弾。単なる添字並べ替えで得られる行列サンドイッチ表示
+\(\mathrm{Tri}(T)_j = \sum_p M_p M_j M_p\) を起点に、速報 A〜F
+の主要結果を単一の代数的骨格へ整理すると同時に、(1)
+全単純リー代数における \(SU(2)\) 絶対安定唯一性、(2) 中心多様体係数
+\(c = 512/21\) の浮動小数なしの厳密導出（総括論文 {[}S-AF{]} §7.1 課題
+3）、(3) 216 変種から \(\mathbb{O}\) 残存 10
+変種を切り出す条件と脚の置換に関する独立類数の整理（速報 B {[}B{]} §7
+課題 1）、および (4) \(O(N)^3\) 共変・三対性 \(\mathrm{Spin}(8)\)
+安定化をもつ対称サンドイッチ型
+\(S(T)_j = \sum_p M_p M_j^{\mathsf T} M_p\) の発見を報告する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+実数 3 階テンソルの三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+について、第 2 添字をラベルとする行列の組 \((M_j)_{ik} := T_{ijk}\)
+を導入すると、恒等的に
+\[\mathrm{Tri}(T)_j = \sum_p M_p\, M_j\, M_p \tag{2}\]
+と書ける。本速報では、この行列サンドイッチ表示と決定論的な厳密計算・数値計算（乱数なし）により、以下の
+6 点を得た。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{行列サンドイッチ表示による既存定理の統一【確立】}：式 (2)
+  から、速報 E {[}E{]} の連続対称群 \(GL(N)\times O(N)\) は同時共役
+  \(M_j \mapsto X M_j X^{-1}\) とラベル回転 \(O(N)\)
+  として直ちに従う。リー代数結晶 \(\mathrm{Tri}(f) = -(h^\vee/2)f\)
+  は色因子恒等式 \(T^a T^b T^a = (C_F - C_A/2)T^b\)
+  そのものであり、Hurwitz 選別（\(\mathbb{C}\)
+  消滅、\(\mathbb{H},\mathbb{O}\) 周期 2、\(\mathbb{S}\)
+  崩壊、\(\cos(T,\mathrm{Tri}\,T) = (n-2)/n\)）は Clifford 関係
+  \(M_a M_b + M_b M_a = -2\delta_{ab}\) だけから 3
+  行で導かれる（八元数の非結合性は不使用）。
+\item
+  \textbf{Vogel 普遍分解と全単純リー代数での \(SU(2)\)
+  唯一性定理【確立】}：Vogel の普遍分解 {[}E1--E3{]}
+  \(\mathrm{Sym}^2(\mathfrak{g}) = \mathbf{1}\oplus Y_2(\alpha)\oplus Y_2(\beta)\oplus Y_2(\gamma)\)（\(\alpha=-2,\ \alpha+\beta+\gamma=h^\vee\)）を速報
+  A {[}A{]} の定理 \(\mu(R) = 3 - C_2(R)/h^\vee\)
+  に入れると、カルタン二乗 \(2\theta\)
+  は常に安定（\(\mu = 1 - 2/h^\vee < 1\)）、その他の成分は常に不安定（\(\mu = 1 + \beta/h^\vee,\ 1 + \gamma/h^\vee > 1\)）となり、\(Sp(n)\)
+  系を除く全単純リー代数で Tri
+  独自帯に入る。これとは独立に直接計算として、35
+  の単純リー代数（\(A_1\)--\(A_{10}, B_2\)--\(B_8, C_2\)--\(C_8, D_3\)--\(D_8, G_2, F_4, E_6, E_7, E_8\)）の
+  Brauer--Klimyk
+  厳密分解と古典系列全階数での明示成分により、\textbf{\(\Lambda^3\)
+  内で不安定な計量変形を一つも持たない単純リー代数は \(SU(2)\)
+  だけである}ことを証明した。
+\item
+  \textbf{反ヤコビ平坦族の正体＝\(su(N+k)\) の切り詰め【確立】}：速報 F
+  {[}F{]} の平坦族
+  \(SU(N)\oplus k\cdot(\mathbf{N}\oplus\bar{\mathbf{N}})\)
+  は、親リー代数 \(su(N+k)\supset su(N)\oplus su(k)\oplus u(1)\) から
+  \(su(k)\oplus u(1)\) を落とし \(su(N)^3\) に \(r=-k/N\)
+  を掛けた切り詰めである（\((2,1)=su(3)\to 7\text{D}\ (\lambda=1/14)\)、\((5,3)=su(8)\to 54\text{D}\ (\lambda=1/162)\)）。平坦条件
+  \(N^2 - Nk - k^2 = 1\) は黄金整数環 \(\mathbb{Z}[(1+\sqrt{5})/2]\)
+  のノルム 1 方程式である。
+\item
+  \textbf{中心多様体係数 \(c = 512/21\)
+  の浮動小数なしの厳密導出【確立】}：式 (2) で \(V_5\) 上の 3 次写像（14
+  単項式）を SymPy の厳密算術（有理数と \(\sqrt{7},\ \sqrt{42}\)
+  のみ）で展開し、直線 \(L\) を含む平面のグノモン座標で \(F^2\) を 3
+  次まで縮約した。2 次係数は厳密に \(a_{uu}=0\)、直接 3 次項
+  \(a_{uuu} = -4/3\)、\(1/9\) 方向との結合
+  \(a_{uw} = -44\sqrt{14}/21\)、中心多様体係数 \(h_2 = 11\sqrt{14}/14\)
+  から
+  \[c = -(a_{uuu} + a_{uw}h_2) = \frac{4}{3} + \frac{484}{21} = \frac{512}{21},\qquad \frac{1}{\sqrt{c}} = \frac{\sqrt{42}}{32} \tag{3}\]
+  が導出された（総括論文 {[}S-AF{]} §7.1 課題 3 の解決）。
+\item
+  \textbf{三角形ループ族 216
+  変種の特徴づけと脚の置換による類数【全数照合・数値で確認】}：全 216
+  変種は各々 3 通りの一般化サンドイッチ表示を持つ。そのうち
+  \(\mathbb{O}\) を結晶として残す 10 変種は、Clifford 軸 \(s\in\{0,1\}\)
+  の同軸・左右同転置サンドイッチかつ出力整合を課す代数的条件
+  \textbf{(C)} と 216 変種の全数照合で一致する（216 \(\to\) 18 \(\to\)
+  14 \(\to\) 10、漏れ 0・余剰 0、周期 1/2 およびリー代数固有値符号も全
+  10 変種で一致）。入力\(\times\)出力脚置換 \(S_3\times S_3\) で 10
+  変種は \textbf{2 つの基本演算子}（基本型 I：Tri 型 6 変種、基本型
+  II：対称サンドイッチ型 \(S(T)_j = \sum_p M_p M_j^{\mathsf T} M_p\) 4
+  変種）に畳まれる。反復力学系として脚の置換について独立なのは 6 つの
+  \(\mathbb{Z}_2\) 類であり、\(O_8\) まわり \(F^2\)
+  の数値線形化スペクトルにより 3 型に分かれる（類 2 と類 5 のあいだに
+  \(O(N)\) 回転や転置等の他の変換による共役があるかは未確認）。
+\item
+  \textbf{\(O(N)^3\) 対称サンドイッチ型 \(S(T)\) の発見と \(O_8\)
+  欠陥での保持【恒等式は確立、対称群・スペクトル・欠陥は数値で確認】}：基本型
+  II（代表 \texttt{izx,yjx,yzk-\textgreater{}ijk}）の連続対称群は
+  \(N=3, 4\) の数値確認でちょうど \(O(N)^3\) であり、\(O_8\)
+  の安定化部分代数は三対性 \(\mathrm{Spin}(8)\)（28
+  次元、\(512 = \mathbf{1}\oplus 2\cdot\mathbf{28}\oplus \mathbf{35}_v\oplus \mathbf{35}_s\oplus \mathbf{35}_c\oplus \mathbf{350}\)）である。第
+  1・第 3 脚反対称空間（\(\Lambda^3\) を含む）では \(S = -\mathrm{Tri}\)
+  が恒等式として成り立つため、リー代数・\(E_8\)・\(SU(2)\) 唯一性は Tri
+  と同一である。一方、\(O_8\) まわりでは Tri の不安定 28
+  方向（\(\mathrm{Spin}(7)\) で \(\mathbf{7}\oplus\mathbf{21}\)）のうち
+  21 方向が \(O(8)^3\) 軌道接空間に吸収され、\(S\) の数値乗数は
+  \(\{1\ (\times 406),\ 1/9\ (\times 105),\ 0\ (\times 1)\}\)
+  となって\textbf{不安定方向が 0 本}になる。\(O_8\) の 1 マス欠陥（512
+  通り・150 ステップ）では 512/512 すべてが \(O_8\) から射影距離
+  \(9.0\times 10^{-5}\) 以内に留まった（対照の Tri は 448 通りが離脱）。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入}\label{ux5c0eux5165}
+
+第 2 次総括論文 {[}S{]}、速報 A〜F {[}A--F{]}、および純粋数学総括論文
+{[}S-AF{]} では、式 (1) の三角形ループ積 \(\mathrm{Tri}(T)\)
+が、八元数乗積表 \(O_8\) の周期 2 選択、\(E_8\)
+をはじめとする単純リー代数の計量変形安定性（シュア・カシミール定理
+\(\mu(R) = 3 - C_2(R)/h^\vee\)）、\(G_2\) 3 形式 \(\varphi\) から
+\(O_8\) への \(\tau^{-1/2}\) 収束（係数 \(c = 512/21\)）、および反ヤコビ
+2 ブロック平坦族のフィボナッチ分類といった数学的現象を単一の 3
+次縮約から生むことを示した。
+
+本速報の目的は 2 つである。第 1
+に、単なる添字並べ替えである行列サンドイッチ表示式 (2) を導入し、速報
+A〜F で個別に見つかった構造を 1 本の原理へ整理すること。第 2
+に、この表示を用いて総括論文 {[}S-AF{]} §7.1 および速報 B {[}B{]} §7
+の未解決課題（\(SU(2)\) 唯一性の全単純リー代数への一般化、\(c = 512/21\)
+の厳密導出、216 変種中の \(\mathbb{O}\) 残存 10
+変種の特徴づけと脚置換類数の整理）を進め、その過程で見つかった双子演算子
+\(S(T)\) の性質を調べることである。
+
+本稿は純粋数学・力学系の範囲に徹し、物理的解釈は切り離す。また、代数的証明・厳密算術による結果【確立】、有限全数照合による結果【全数照合】、浮動小数による結果【数値で確認】、および未検証の事項【見通し・未確認】を明確に区別する。本稿の計算と草稿は、筆者の指示のもとで
+Claude（Anthropic：claude.ai および Claude Code）と Antigravity（Google
+Gemini）を並行して用いて行った。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 行列サンドイッチ表示と Clifford 関係による Hurwitz
+選別【確立】}\label{ux884cux5217ux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux8868ux793aux3068-clifford-ux95a2ux4fc2ux306bux3088ux308b-hurwitz-ux9078ux5225ux78baux7acb}
+
+\subsubsection{2.1 恒等式と 3
+つの即座の帰結}\label{ux6052ux7b49ux5f0fux3068-3-ux3064ux306eux5373ux5ea7ux306eux5e30ux7d50}
+
+任意の \(N\times N\times N\) 実テンソル \(T\) に対し、第 2
+添字をラベルとする \(N\) 個の \(N\times N\) 行列
+\((M_j)_{ik} := T_{ijk}\) を定める。このとき添字の並べ替えだけで
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk} = \sum_p (M_p\, M_j\, M_p)_{ik} \tag{4}\]
+が恒等的に成り立つ（一般の決定論的 \(5\times 5\times 5\)
+テンソルでの最大差
+\(2.1\times 10^{-14}\)、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sandwich\_\allowbreak{}clifford\_\allowbreak{}vogel\_\allowbreak{}check\_\allowbreak{}v0.py}）。状態
+\(\{M_j\}\) が自ら構成する線形写像 \(\Phi_T(X) := \sum_p M_p X M_p\)
+を自分自身に作用させ、結晶条件 \(\mathrm{Tri}(T) = \lambda T\)
+は「自分が作る作用 \(\Phi_T\) の固有作用素になっている行列族」と読める。
+
+式 (4) から、速報 A〜F の 3 つの性質が直ちに従う： 1.
+\textbf{\(GL(N)\times O(N)\) 対称性（速報 E {[}E{]} 命題
+1）}：\(X \in GL(N)\) はすべての \(M_j\) の同時共役
+\(M_j \mapsto X M_j X^{-1}\)、\(Y \in O(N)\) はラベルの直交回転
+\(M_j \mapsto \sum_b Y_{jb} M_b\) として作用する。式 (4)
+は同時共役と可換であり、\(\sum_p\)
+は直交回転で不変であるため、\(GL(N)\times O(N)\) 共変性が 1 行で従う。
+2.
+\textbf{リー代数結晶＝色因子恒等式}：コンパクト単純リー代数の随伴表現行列
+\((T_a)_{bc} = -f_{abc}\)
+に対し、\(\sum_p T_p T_j T_p = (-C_2(\mathrm{adj}) + h^\vee/2) T_j = -(h^\vee/2) T_j\)
+となる。これは量子色力学等で既知の色因子恒等式
+\(T^a T^b T^a = (C_F - C_A/2) T^b\) と同一であり、速報 F {[}F{]} 定理 1
+の証明も表現 \(V\) 上の同じ恒等式である。 3. \textbf{階数 1
+固定点}：すべての \(M_j\) が同じ階数 1 行列の定数倍
+\(M_j = y_j\, x z^{\mathsf T}\)
+のとき、\(\sum_p M_p M_j M_p = (y\cdot y)(z\cdot x)^2 M_j\) となる。速報
+E {[}E{]} §6 の融解落下先はこの形である。
+
+\subsubsection{2.2 Clifford 関係からの Hurwitz 選別の 3
+行証明}\label{clifford-ux95a2ux4fc2ux304bux3089ux306e-hurwitz-ux9078ux5225ux306e-3-ux884cux8a3cux660e}
+
+\(M_0 = I_n\)、および \(M_a\)（\(a = 1,\dots,n-1\)）が Clifford 関係
+\[M_a M_b + M_b M_a = -2\delta_{ab} I_n \tag{5}\]
+を満たすとする（合成代数の右乗法行列の転置 \(M_j = R_j^{\mathsf T}\)
+がこれにあたる）。式 (4) に代入すると、 -
+\(j = 0\)：\(\sum_p M_p^2 = I_n - (n-1)I_n = (2 - n) M_0\) -
+\(j = a\)：\(M_0 M_a M_0 + M_a^3 + \sum_{p\ne 0,a} M_p M_a M_p = M_a - M_a + (n-2) M_a = (n-2) M_a\)
+
+よって
+\[\mathrm{Tri}:\ (M_0,\ M_a) \longmapsto \big((2-n)M_0,\ (n-2)M_a\big),\qquad \cos(T, \mathrm{Tri}\,T) = \frac{n-2}{n} \tag{6}\]
+が 3 行で従う。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2632}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+代数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+式 (6) の帰結
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\cos(T,\mathrm{Tri}\,T)\) \(=(n-2)/n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+検算誤差
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbb{R}\) & 1 & 不動（\(+1\) 倍） & \(1\) & \(0\) \\
+\(\mathbb{C}\) & 2 & \(\mathrm{Tri}=0\)（1 回で消滅） & --- & \(0\) \\
+\(\mathbb{H}\) & 4 & 実単位のみ符号反転（周期 2） & \(1/2\) & \(0\) \\
+\(\mathbb{O}\) & 8 & 実単位のみ符号反転（周期 2） & \(3/4\) & \(0\) \\
+\(\mathbb{S}\) & 16 & 式 (5) が破れる（欠陥 2）\(\to\) 崩壊 & --- & 差
+\(8\) \\
+\end{longtable}}
+}
+
+この導出は式 (5)
+のみを用い、八元数の非結合性は一切使っていない。\(\mathbb{R}^n\) 上に
+\(n-1\) 個の反可換な直交複素構造が存在する次元は Hurwitz--Radon の定理
+{[}E4, E5{]} により \(n = 1, 2, 4, 8\) に限られる。速報 E {[}E{]} の
+\(\cos(O_8, \mathrm{Tri}\,O_8) = +3/4\) も \((n-2)/n\) の \(n=8\)
+である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. Vogel 普遍分解と全単純リー代数における
+\(SU(2)\)
+唯一性定理【確立】}{3. Vogel 普遍分解と全単純リー代数における SU(2) 唯一性定理【確立】}}\label{vogel-ux666eux904dux5206ux89e3ux3068ux5168ux5358ux7d14ux30eaux30fcux4ee3ux6570ux306bux304aux3051ux308b-su2-ux552fux4e00ux6027ux5b9aux7406ux78baux7acb}
+
+\subsubsection{3.1 Vogel 普遍分解による Tri
+独自帯の一般定理化}\label{vogel-ux666eux904dux5206ux89e3ux306bux3088ux308b-tri-ux72ecux81eaux5e2fux306eux4e00ux822cux5b9aux7406ux5316}
+
+単純リー代数 \(\mathfrak{g}\) の随伴表現の対称 2 乗は、Vogel の普遍分解
+{[}E1, E2, E3{]} により Vogel パラメータ
+\((\alpha,\beta,\gamma)\)（\(\alpha = -2,\ \alpha+\beta+\gamma = h^\vee\)）で
+\[\mathrm{Sym}^2(\mathfrak{g}) = \mathbf{1} \oplus Y_2(\alpha) \oplus Y_2(\beta) \oplus Y_2(\gamma) \tag{7}\]
+と分解し、規格化 \(C_2(\mathrm{adj}) = h^\vee\) で 2 次カシミールは
+\(C_2 \in \{0,\ 2h^\vee+2,\ 2h^\vee-\beta,\ 2h^\vee-\gamma\}\)
+をとる（次元 0 の成分は現れない）。これを速報 A {[}A{]}
+のシュア・カシミール安定性定理 \(\mu(R) = 3 - C_2(R)/h^\vee\)
+に代入すると、
+\[\mu\big(Y_2(\alpha)\big) = 1 - \frac{2}{h^\vee} < 1,\qquad \mu\big(Y_2(\beta)\big) = 1 + \frac{\beta}{h^\vee} > 1,\qquad \mu\big(Y_2(\gamma)\big) = 1 + \frac{\gamma}{h^\vee} > 1 \tag{8}\]
+が得られる。すなわち、\textbf{カルタン二乗 \(Y_2(\alpha) = 2\theta\)
+は常に安定、それ以外の非自明成分は常に Tri 不安定}である。特に Deligne
+の例外系列 {[}E2{]} では \(\beta = (h^\vee + 6)/3\) より
+\(\mu = 4/3 + 2/h^\vee\) の 1
+本の曲線（\(E_8: 7/5,\ E_7: 13/9,\ E_6: 3/2,\ F_4: 14/9,\ G_2: 11/6\)）にすべて乗る。
+
+さらに、Tri 独自不安定帯
+\(h^\vee \le C_2 < 2h^\vee\)（\(1 < \mu \le 2\)）に入る条件は
+\(0 < \beta,\gamma \le h^\vee\) であり、\(\beta + \gamma = h^\vee + 2\)
+から \(Sp(n)\) 系（\(\gamma = n + 2 > h^\vee\)、すなわち
+\(C_2 = h^\vee - 1\)
+でリッチ流でも不安定）を除く全単純リー代数で成り立つ。したがって、\textbf{速報
+C {[}C{]} の「大統一カスケード全 6 段が Tri
+独自帯に入る」という事実は、カスケードに固有の性質ではなく、Vogel 分解
+{[}E1--E3{]} から従う \(Sp(n)\)
+系を除く全単純リー代数での一般定理の系である}（図 1(a)）。なお、式 (8)
+の一般形および「\(Sp(n)\) 系を除く全単純リー代数で帯に入る」という主張は
+Vogel の分解 {[}E1--E3{]} に依っており、本稿で直接計算したのは次節の 35
+代数である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={(a) Vogel の普遍分解から出る Sym²(g) 計量変形の乗数と全単純リー代数での SU(2) 唯一性。(b) 反ヤコビ平坦族＝su(N+k) の切り詰めの厳密固有値。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidG/figs_ja/fig_sandwich_vogel_ja.png}
+\caption{(a) Vogel の普遍分解から出る Sym²(g)
+計量変形の乗数と全単純リー代数での SU(2) 唯一性。(b)
+反ヤコビ平坦族＝su(N+k) の切り詰めの厳密固有値。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{3.2 全単純リー代数における \(SU(2)\)
+唯一性定理の直接証明}{3.2 全単純リー代数における SU(2) 唯一性定理の直接証明}}\label{ux5168ux5358ux7d14ux30eaux30fcux4ee3ux6570ux306bux304aux3051ux308b-su2-ux552fux4e00ux6027ux5b9aux7406ux306eux76f4ux63a5ux8a3cux660e}
+
+速報 C {[}C{]} および総括論文 {[}S-AF{]} では「調べた範囲で
+\(\Lambda^3\) 計量変形の絶対安定終着点は \(SU(2)\)
+のみ」に留めていた。本節では、Vogel
+文献の式に頼らず、直接の厳密計算と古典系列の明示的成分により全単純リー代数でこれを証明する（\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym2\_\allowbreak{}vogel\_\allowbreak{}all\_\allowbreak{}simple\_\allowbreak{}v0.py}、有理数と整数のみ、約
+5 秒）。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{35 単純リー代数の厳密分解}：カルタン行列から Weyl
+  群で全ルートを生成し、\(\mathrm{Sym}^2(\mathfrak{g})\) を
+  Brauer--Klimyk の公式で重複度まで厳密に既約分解した。対象は
+  \(SU(2)\)--\(SU(11)\)（\(A_1\)--\(A_{10}\)）、\(SO(5)\)--\(SO(17)\)（\(B_2\)--\(B_8\)）、\(Sp(2)\)--\(Sp(8)\)（\(C_2\)--\(C_8\)）、\(SO(6)\)--\(SO(16)\)（\(D_3\)--\(D_8\)）、および例外型全
+  5 種（\(G_2, F_4, E_6, E_7, E_8\)）の計 35 代数である。全 35
+  代数で分解は重複なし（multiplicity-free）かつカシミールは
+  \(\{0,\ 2h^\vee+2,\ 2h^\vee-\beta,\ 2h^\vee-\gamma\}\) に一致した。
+\item
+  \textbf{全階数への一般化}：\(\mathbf{1}\) と \(2\theta\) 以外の成分が
+  \(\mathrm{Sym}^2(\mathfrak{g})\) に存在し \(\mu > 1\)
+  となる古典系列の明示成分は次のとおりである（規格化
+  \(C_2(\mathrm{adj}) = h^\vee\)）：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{\(SU(N)\)（\(N \ge 3\)）}：完全対称 \(d\) 記号
+    \(d_{abc} = 2\mathrm{Tr}(\{T_a, T_b\}T_c)\) が
+    \(\mathrm{Sym}^2(\mathfrak{g}) \to \mathfrak{g}\)
+    の非ゼロ不変写像を与えるため随伴表現 \(\mathrm{adj}\) が
+    \(\mathrm{Sym}^2(\mathfrak{g})\)
+    に入る。\(C_2(\mathrm{adj}) = N = h^\vee\) より
+    \(\mu = 3 - 1 = 2 > 1\)。
+  \item
+    \textbf{\(SO(N)\)（\(N \ge 7\)）}：\(\mathfrak{so}(N) \cong \Lambda^2 V\)
+    上の外積写像 \(\Lambda^2 V \otimes \Lambda^2 V \to \Lambda^4 V\) は
+    2 形式どうしの交換で対称なので
+    \(\Lambda^4 V \subset \mathrm{Sym}^2(\mathfrak{so}(N))\)
+    に入る。最高ウェイト（\(N=7\) で \(2\omega_3\)、\(N=8\) で
+    \(2\omega_3\) と \(2\omega_4\)、\(N=9\) で
+    \(2\omega_4\)、\(N \ge 10\) で \(\omega_4\)）のカシミールは
+    \(C_2(\Lambda^4 V) = 2(N-4) = 2h^\vee - 4\)
+    であり、\(\mu = 3 - (2h^\vee - 4)/h^\vee = 1 + 4/(N-2) > 1\)（\(SO(5)\cong Sp(2)\)、\(SO(6)\cong SU(4)\)
+    は直接計算済み）。
+  \item
+    \textbf{\(Sp(n)\)（\(n \ge 2\)）}：\(\mathfrak{sp}(n) \cong \mathrm{Sym}^2 V\)
+    上で、シンプレクティック形式 \(\Omega\) による 1
+    脚縮約の反対称部分（トレース除去）が
+    \(\mathrm{Sym}^2(\mathrm{Sym}^2 V) \to \Lambda^2_0 V\)
+    の非ゼロ不変写像を与え、\(\Lambda^2_0 V \subset \mathrm{Sym}^2(\mathfrak{sp}(n))\)
+    に入る。最高ウェイト \(\omega_2\) のカシミールは
+    \(C_2(\Lambda^2_0 V) = n = h^\vee - 1\)
+    であり、\(\mu = 3 - (h^\vee - 1)/h^\vee = 2 + 1/(n+1) > 1\)（\(C_2 < h^\vee\)
+    のためリッチ流でも不安定だが \(\mu > 1\)）。 例外型 5
+    種はすべて直接計算済みであり、いずれも \(\mu > 1\) の成分を 1
+    個持つ（\(G_2: \mathbf{27}\ (11/6)\)、\(F_4: \mathbf{324}\ (14/9)\)、\(E_6: \mathbf{650}\ (3/2)\)、\(E_7: \mathbf{1539}\ (13/9)\)、\(E_8: \mathbf{3875}\ (7/5)\)）。
+  \end{itemize}
+\item
+  \textbf{定理（\(SU(2)\)
+  唯一性）}：\(\mathrm{Sym}^2(\mathfrak{g}) = \mathbf{1} \oplus (2\theta)\)
+  に退化し \(\mu > 1\) の計量変形を一切持たない単純リー代数は
+  \textbf{\(SU(2)\)（\(\mathrm{Sym}^2(\mathbf{3}) = \mathbf{1}\oplus\mathbf{5},\ \mu = 0\)）だけ}である。
+\end{enumerate}
+
+なお、この主張は「単純リー代数結晶まわりの \(\Lambda^3\)
+内計量変形」に関するものであり、直積（半単純）結晶のブロック勝者総取り
+{[}C{]} は別問題である。また、全 \(N^3\) 空間では逆に \(SU(2)\)
+が最大乗数 \(3.701562\) で最も不安定である {[}C{]}。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4. 反ヤコビ平坦族の正体：\(su(N+k)\)
+の切り詰めと \(\mathbb{Z}[\phi]\) ノルム 1
+方程式【確立】}{4. 反ヤコビ平坦族の正体：su(N+k) の切り詰めと \textbackslash mathbb\{Z\}{[}\textbackslash phi{]} ノルム 1 方程式【確立】}}\label{ux53cdux30e4ux30b3ux30d3ux5e73ux5766ux65cfux306eux6b63ux4f53sunk-ux306eux5207ux308aux8a70ux3081ux3068-mathbbzphi-ux30ceux30ebux30e0-1-ux65b9ux7a0bux5f0fux78baux7acb}
+
+速報 F {[}F{]} で発見された平坦グラム結晶の無限族
+\(SU(N)\oplus k\cdot(\mathbf{N}\oplus\bar{\mathbf{N}})\)（\(k^2 + Nk - (N^2 - 1) = 0\)）は、親リー代数
+\(su(N+k)\) のグラスマン型分解
+\[su(N+k) \supset su(N) \oplus su(k) \oplus u(1),\qquad \text{余空間 } V = (\mathbf{N},\bar{\mathbf{k}})\oplus\mathrm{c.c.} \cong k\cdot(\mathbf{N}\oplus\bar{\mathbf{N}}) \tag{9}\]
+から、\(su(k)\oplus u(1)\) の添字をすべて落とし、\(su(N)^3\) ブロックに
+\(r = -k/N\) を掛け、\(su(N)\wedge V\wedge V\)
+ブロックをそのまま残した切り詰めとして統一的に構成される（親の中で
+\(I_V = (N+k) - N = k,\ h^\vee = N\) が自動的に決まる）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0882}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1176}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1176}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2353}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1324}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1618}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\((N,k)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+親リー代数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+次元 \(d=k(k+3N)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+数値 \(\lambda\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+理論値 \(\lambda_{\mathrm{flat}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+結晶残差
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+グラム固有値（最小＝最大）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((2,1)\) & \(su(3)\) & \(7\) & \texttt{0.071428571429} & \(1/14\) &
+\(0\) & \(1/7\) \\
+\((5,3)\) & \(su(8)\) & \(54\) & \texttt{0.006172839506} & \(1/162\) &
+\(1.3\times 10^{-18}\) & \(1/54\) \\
+\end{longtable}}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \((2,1)\) は \(su(3)\) から \(u(1)\) を落とした 7 次元が \(G_2\) 3
+  形式 \(\varphi\) そのものであり、速報 D {[}D{]} の「\(su(3)\) 近傍から
+  \(\varphi\) への浮上」の代数的正体である。
+\item
+  フィボナッチ族は
+  \(su(F_{2m+2})\)（\(su(3), su(8), su(21), su(55), su(144),\dots\)）の切り詰め列（次元
+  \(7, 54, 376, 2583, 17710,\dots\)）であり（図 1(b)）、平坦条件
+  \(N^2 - Nk - k^2 = 1\) は黄金整数環 \(\mathbb{Z}[(1+\sqrt{5})/2]\)
+  のノルム 1 方程式である。
+\item
+  \(E_8\) の 3 分解（\(E_7\times SU(2)\)
+  等）も同じ「親リー代数から片方の因子を落として符号を反転する」構成であり、ヤコビ相（\(\lambda < 0\)）と反ヤコビ相（\(\lambda > 0\)）は親リー代数の切り詰めで一続きに結ばれている。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. 中心多様体係数 \(c = 512/21\)
+の厳密導出【確立】}{5. 中心多様体係数 c = 512/21 の厳密導出【確立】}}\label{ux4e2dux5fc3ux591aux69d8ux4f53ux4fc2ux6570-c-51221-ux306eux53b3ux5bc6ux5c0eux51faux78baux7acb}
+
+\subsubsection{\texorpdfstring{5.1 写像 \(\Phi\) の Clifford
+次数固有値}{5.1 写像 \textbackslash Phi の Clifford 次数固有値}}\label{ux5199ux50cf-phi-ux306e-clifford-ux6b21ux6570ux56faux6709ux5024}
+
+八元数の \(M_p\) による写像 \(\Phi(X) = \sum_p M_p X M_p\) を
+\(\mathrm{End}(\mathbb{R}^8)\)（64 次元）上で対角化すると、\(X\) が
+\(M_a\) の \(k\) 個の積（\(k = 0, 1, 2, 3\)）のとき
+\(\Phi(X) = (1 - (-1)^k(7 - 2k))X\) となり、固有値は
+\[-6\ (\times 1),\qquad +6\ (\times 7),\qquad -2\ (\times 21),\qquad +2\ (\times 35) \tag{10}\]
+である（\(1 + 7 + 21 + 35 = 64\)）。結晶の固有値 \(6\) との比は
+\(\mp 1,\ \pm 1/3\) であり、2 ステップ写像 \(F^2\) の乗数
+\(1/9 = (1/3)^2\) の出所を与える。
+
+\subsubsection{\texorpdfstring{5.2 \(V_5\) の厳密 14 単項式と
+\(c = 512/21\) の導出（総括論文 {[}S-AF{]} §7.1 課題 3
+の解決）}{5.2 V\_5 の厳密 14 単項式と c = 512/21 の導出（総括論文 {[}S-AF{]} §7.1 課題 3 の解決）}}\label{v_5-ux306eux53b3ux5bc6-14-ux5358ux9805ux5f0fux3068-c-51221-ux306eux5c0eux51faux7dcfux62ecux8ad6ux6587-s-af-7.1-ux8ab2ux984c-3-ux306eux89e3ux6c7a}
+
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}c512\_\allowbreak{}21\_\allowbreak{}exact\_\allowbreak{}v0.py}（SymPy の有理数と
+\(\sqrt{7}, \sqrt{42}\) のみ、浮動小数・数値微分・反復なし、約 1
+秒）により、行列サンドイッチ表示式 (2) を \(G_2\) 不変 5 次元空間
+\(V_5\) の基底 \(B_0,\dots,B_4\) {[}E{]} に厳密適用した。\(V_5\)
+の外への漏れは恒等的に \(0\) であり、3 次写像は次の 14 単項式で閉じる：
+\[\begin{aligned}
+x_0' &= x_0^3 + \tfrac{1}{\sqrt{7}}x_1 x_2 x_3,\\
+x_1' &= \tfrac{1}{\sqrt{7}}x_0 x_1 x_2 + \tfrac{1}{7}x_1^2 x_3 + \tfrac{1}{7}x_1 x_4^2,\\
+x_2' &= \tfrac{1}{\sqrt{7}}x_0 x_1 x_3 + \tfrac{1}{7}x_2^3 - \tfrac{1}{7}x_2 x_4^2,\\
+x_3' &= \tfrac{1}{\sqrt{7}}x_0 x_2 x_3 + \tfrac{1}{7}x_1 x_3^2 + \tfrac{1}{7}x_3 x_4^2,\\
+x_4' &= -\tfrac{2}{7}x_1 x_3 x_4 + \tfrac{1}{7}x_2^2 x_4 + \tfrac{1}{14}x_4^3.
+\end{aligned} \tag{11}\] （注：速報 E {[}E{]} §5.1 の「0 でない係数は 15
+個」は添字順序を区別した数え方であり、\(x_4'\) の \(-\tfrac{1}{7}\) の 2
+項が単項式 \(-\tfrac{2}{7}x_1 x_3 x_4\) にまとまって 14 単項式となる。）
+
+\(\mathrm{Tri}(\mathrm{Tri}(x_{\mathbb{O}})) = \tfrac{81}{1048576}\,x_{\mathbb{O}}\)、\(\cos(x_{\mathbb{O}}, \mathrm{Tri}\,x_{\mathbb{O}}) = 3/4\)
+を厳密に確認したうえで、直線 \(L\)（\(x_1 = x_2 = -x_3\)）を含む 3
+次元部分空間内で \(x_{\mathbb{O}}\) を中心とするグノモン座標 \((a, b)\)
+を取り、\(F^2\) を 3 次まで厳密展開した。 - 線形部分は
+\(\begin{pmatrix} 19/27 & 8\sqrt{2}/27 \\ 8\sqrt{2}/27 & 11/27 \end{pmatrix}\)、固有値は厳密に
+\(1\) と \(1/9\)。中立単位ベクトルは \(V_5\) 座標で
+\(v = (\sqrt{42}/8,\ -\sqrt{6}/8,\ -\sqrt{6}/8,\ \sqrt{6}/8,\ 1/4)\)。 -
+固有座標 \((u, w)\) での展開
+\(u' = u + a_{uu} u^2 + a_{uw} u w + a_{uuu} u^3 + \cdots\)、\(w' = w/9 + b_{uu} u^2 + \cdots\)
+の係数は厳密に
+\[a_{uu} = 0,\qquad a_{uuu} = -\frac{4}{3},\qquad a_{uw} = -\frac{44\sqrt{14}}{21},\qquad b_{uu} = \frac{44\sqrt{14}}{63}. \tag{12}\]
+- 中心多様体 \(w = h_2 u^2 + \cdots\) は
+\(h_2 = b_{uu}/(1 - 1/9) = 11\sqrt{14}/14\) となり、縮約写像
+\(u' = u - c u^3 + O(u^4)\) の 3 次係数は
+\[c = -(a_{uuu} + a_{uw}h_2) = \frac{4}{3} + \frac{484}{21} = \frac{512}{21},\qquad \frac{1}{\sqrt{c}} = \frac{\sqrt{42}}{32} \tag{13}\]
+となる。\(4/3\) は中立方向に沿う直接 3 次項、\(484/21\) は \(1/9\)
+方向との結合と中心多様体の曲がりの積である。グノモン座標と球面弧長は 3
+次で異なる（\(\delta = \arctan u\)）が、\(a_{uu} = 0\)
+のため線形部分を保つ座標変換で 3 次係数 \(c\) は厳密に不変であり、速報 E
+{[}E{]} の 80 桁数値結果（差 \(3.3\times 10^{-18}\)）と一致する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. 216
+変種のサンドイッチ型分類と対称サンドイッチ型 \(S(T)\)
+の発見}{6. 216 変種のサンドイッチ型分類と対称サンドイッチ型 S(T) の発見}}\label{ux5909ux7a2eux306eux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux578bux5206ux985eux3068ux5bfeux79f0ux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux578b-st-ux306eux767aux898b}
+
+\subsubsection{\texorpdfstring{6.1 216 変種から \(\mathbb{O}\) 残存 10
+変種を切り出す条件
+(C)【全数照合】}{6.1 216 変種から \textbackslash mathbb\{O\} 残存 10 変種を切り出す条件 (C)【全数照合】}}\label{ux5909ux7a2eux304bux3089-mathbbo-ux6b8bux5b58-10-ux5909ux7a2eux3092ux5207ux308aux51faux3059ux6761ux4ef6-cux5168ux6570ux7167ux5408}
+
+三角形ループ族 216 変種 \texttt{A,B,C-\textgreater{}ijk}（速報 B
+{[}B{]}）は、和の変数 \(p \in \{z, x, y\}\) の選び方により各変種が 3
+通りの一般化行列サンドイッチ表示
+\[\big(\mathrm{Op}(T)^{(\mathrm{out})}\big)^{t_{\mathrm{out}}} = \sum_p \big(M^{(s_L)}_p\big)^{t_L}\,\big(M^{(s_C)}_\ell\big)^{t_C}\,\big(M^{(s_R)}_p\big)^{t_R} \tag{14}\]
+を持つ（決定論的 \(4^3\) テンソル上の全 \(216\times 3 = 648\)
+表示で最大差
+\(3.03\times 10^{-14}\)、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}216\_\allowbreak{}sandwich\_\allowbreak{}classification\_\allowbreak{}v0.py}）。ここで
+\((M^{(s)}_p)_{uv}\) は軸 \(s \in \{0, 1, 2\}\)
+をラベルとするスライス行列、\(t \in \{\mathrm{N}, \mathrm{T}\}\)
+は転置の有無である。合成代数（\(\mathbb{H}, \mathbb{O}\)）では、左乗法
+\(L_p\)、右乗法 \(R_p\)、共役行列
+\(J = \mathrm{diag}(1, -1, \dots, -1)\) により
+\[M^{(0)}_p = L_p^{\mathsf T},\qquad M^{(1)}_p = R_p^{\mathsf T},\qquad M^{(2)}_p = L_p J = J R_p^{\mathsf T} \tag{15}\]
+が誤差 \(0\) で成り立つため、軸 \(0, 1\) が Clifford 軸である。
+
+全 216 変種の全数照合により、\(\mathbb{O}\) を結晶（周期 1 または
+2）として残す 10 変種は、次の代数的条件 \textbf{(C)}
+と過不足なく一致することを確認した（10 = 10、漏れ 0・余剰
+0、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}216\_\allowbreak{}sandwich\_\allowbreak{}theorem\_\allowbreak{}v0.py}）：
+
+\begin{quote}
+\textbf{条件 (C)：} ある和の変数 \(p \in \{x, y, z\}\) に対して、 1.
+\textbf{Clifford
+軸の同軸・左右同転置}：\(s_L = s_C = s_R = s \in \{0, 1\}\) かつ
+\(t_L = t_R\)（216 \(\to\) \textbf{18 変種}。すべて 1 ステップ目で
+\(\mathbb{O}\) を漏れ 0 で \(\pm 6\) 倍にする）。 2. \textbf{出力軸も
+Clifford 軸}：\(\mathrm{out\_axis} \in \{0, 1\}\)（18 \(\to\) \textbf{14
+変種}）。 3.
+\textbf{出力軸切替時の反自己同型整合}：\(\mathrm{out\_axis} \ne s\)
+のとき \(t_C \ne t_{\mathrm{out}}\)（14 \(\to\) \textbf{10 変種}）。
+\end{quote}
+
+周期とリー代数固有値の符号も全 10
+変種で一致した：\(\mathrm{out\_axis} = s\) かつ
+\(t_C \ne t_{\mathrm{out}}\) の 3 変種は周期
+1（\(\mathrm{Op}(T_{\mathbb{O}}) = -6 T_{\mathbb{O}}\)、リー代数固有値
+\(+h^\vee/2\)）、残り 7 変種は周期 2（リー代数固有値
+\(-h^\vee/2\)）である。
+
+\subsubsection{6.2 2 基本演算子と脚の置換について独立な 6
+類【全数照合・数値で確認】}\label{ux57faux672cux6f14ux7b97ux5b50ux3068ux811aux306eux7f6eux63dbux306bux3064ux3044ux3066ux72ecux7acbux306a-6-ux985eux5168ux6570ux7167ux5408ux6570ux5024ux3067ux78baux8a8d}
+
+決定論的一般 \(4^3\) テンソル上で入力\(\times\)出力の脚置換
+\(S_3\times S_3\)（\(\mathrm{Op}_2(T) = \pi_{\mathrm{out}}(\mathrm{Op}_1(\pi_{\mathrm{in}}(T)))\)）を全照合すると、10
+変種は \textbf{2 つの基本演算子} に畳まれる： - \textbf{基本型 I（Tri
+型、6
+変種）}：\(\mathrm{Tri}(T)_j = \sum_p M_p M_j M_p\)（左右と中央の転置が揃う）。
+- \textbf{基本型 II（対称サンドイッチ型、4 変種）}：
+\[S(T)_j = \sum_p M_p\, M_j^{\mathsf T}\, M_p \qquad (\texttt{izx,yjx,yzk->ijk}) \tag{16}\]
+（中央のみ転置が反転。代表 \texttt{izx,yjx,yzk-\textgreater{}ijk} は 3
+軸すべてで純粋同軸サンドイッチであり、4
+変種すべてが出力脚置換のみで互いに移る）。
+
+反復力学系として、入力と出力に同時に作用する脚の置換（入力 2 脚交換
+\(\mathbb{Z}_2\)）について独立なのは速報 B {[}B{]} の \textbf{6 つの
+\(\mathbb{Z}_2\) 類} である。全 10 変種について \(O_8\) まわりの 2
+ステップ写像 \(F^2\) の 512 次元ヤコビアンを数値対角化すると、6 類は次の
+3
+つのスペクトル型に分かれる（乗数は数値固有値を有理数として読んだ値【数値で確認】）：
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1739}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2174}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\(\mathbb{Z}_2\) 類（サイズ）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代表変種
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+基本型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+周期
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(F^2\) の \(O_8\) まわり数値乗数（重複度）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+類 1（2） & \texttt{izx,xjy,yzk} (\textbf{Tri}) & I (Tri) & 2 & \(25/9\)
+(\(\times 28\)), \(1\) (\(\times 210\)), \(1/9\) (\(\times 273\)), \(0\)
+(\(\times 1\)) \\
+類 4（2） & \texttt{izx,yxj,ykz} & I (Tri) & 1 & \(25/9\)
+(\(\times 28\)), \(1\) (\(\times 210\)), \(1/9\) (\(\times 273\)), \(0\)
+(\(\times 1\)) \\
+類 2（2） & \texttt{ixz,yxj,ykz} & II (\(S\)) & 2 & \(1\)
+(\(\times 406\)), \(1/9\) (\(\times 105\)), \(0\)
+(\(\times 1\))（\textbf{不安定 0 方向}） \\
+類 3（1） & \texttt{izx,yjx,yzk} (\textbf{\(S\)}) & II (\(S\)) & 1 &
+\(1\) (\(\times 406\)), \(1/9\) (\(\times 105\)), \(0\)
+(\(\times 1\))（\textbf{不安定 0 方向}） \\
+類 5（1） & \texttt{zix,jyx,zyk} & II (\(S\)) & 2 & \(1\)
+(\(\times 406\)), \(1/9\) (\(\times 105\)), \(0\)
+(\(\times 1\))（\textbf{不安定 0 方向}） \\
+類 6（2） & \texttt{zix,xyj,kyz} & I (巡回出力) & 2 &
+複素固有値あり（\(\max|\mathrm{Im}| \approx 1.50\)） \\
+\end{longtable}}
+}
+
+類 1 と 4、および類 3 と類 2・5
+は周期が異なるため力学系として区別される。一方、\textbf{類 2 と類 5
+は周期（2）もスペクトルも同じであり、脚の置換以外の変換（\(O(N)\)
+回転や転置等）で互いに共役になるかは未確認}である。したがって本節の範囲は「脚の置換について独立なのは
+6 類」である（速報 B {[}B{]} §7 課題 1 への部分的回答）。
+
+\subsubsection{\texorpdfstring{6.3 対称サンドイッチ型 \(S(T)\)
+の対称性・\(\mathrm{Spin}(8)\) 分解・\(\Lambda^3\) 一致・\(O_8\)
+欠陥挙動}{6.3 対称サンドイッチ型 S(T) の対称性・\textbackslash mathrm\{Spin\}(8) 分解・\textbackslash Lambda\^{}3 一致・O\_8 欠陥挙動}}\label{ux5bfeux79f0ux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux578b-st-ux306eux5bfeux79f0ux6027mathrmspin8-ux5206ux89e3lambda3-ux4e00ux81f4o_8-ux6b20ux9665ux6319ux52d5}
+
+基本型 II（\(S(T)_j = \sum_p M_p M_j^{\mathsf T} M_p\)）の性質を
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym\_\allowbreak{}sandwich\_\allowbreak{}analysis\_\allowbreak{}v0.py}（乱数なし、約 2
+分）で調べた（図 2）：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{連続対称群 \(O(N)^3\)【数値で確認（\(N=3, 4\)）】}：\(N=3, 4\)
+  の一般テンソルで無限小対称性を解くと、自明なスカラー 2 方向を除き
+  \(so(N)^3\)（次元 \(9, 18\)）に一致した。行列では
+  \(M_j \mapsto X M_j Y^{\mathsf T}\)（\(X, Y \in O(N)\)）とラベル回転
+  \(O(N)\) であり、メロン型 D と同じ \(O(N)^3\) 共変性を持つ（Tri の
+  \(GL(N)\times O(N)\) は第 1・第 3 脚を独立に回せない）。
+\item
+  \textbf{\(O_8\) の安定化部分代数＝三対性 \(\mathrm{Spin}(8)\) と
+  406・105 の正体【分解は確立、乗数は数値で確認】}：\(O(8)^3\) 内で
+  \(O_8\) を固定する部分代数は 28 次元の三対性 \(\mathrm{Spin}(8)\)（3
+  脚に \(\mathbf{8}_v, \mathbf{8}_s, \mathbf{8}_c\)）である。\(D_4\) の
+  Brauer--Klimyk 厳密分解と 512 次元カシミール数値対角化（比
+  \(0 : 12/7 : 16/7 : 24/7\)）により
+  \[\mathbf{8}_v \otimes \mathbf{8}_s \otimes \mathbf{8}_c = \mathbf{1} \oplus 2\cdot\mathbf{28} \oplus \mathbf{35}_v \oplus \mathbf{35}_s \oplus \mathbf{35}_c \oplus \mathbf{350} \tag{17}\]
+  が得られる。\(S\) とメロン型 D の \(D(F^2)\) はともにこの
+  \(\mathrm{Spin}(8)\) と可換（交換子
+  \(10^{-15}\)）であるため各塊でスカラーになり、速報 B {[}B{]} §4.5
+  のメロン型
+  \(\{25/9\ (\times 105),\ 1\ (\times 406),\ 0\ (\times 1)\}\)
+  と重複度が一致する：\textbf{\(406 = 56\,(O(8)^3\text{軌道 }2\cdot\mathbf{28}) + 350\)}、\textbf{\(105 = \mathbf{35}_v \oplus \mathbf{35}_s \oplus \mathbf{35}_c\)}（数値乗数は
+  \(S\) で \(1/9\)、メロン型で \(25/9\)）。
+\item
+  \textbf{なぜ \(S\) では Tri の不安定 28
+  方向が消えるのか【数値で確認】}：Tri の \(O_8\) 安定化部分代数は 21
+  次元であり、カシミール比 \(6:10:12:14:18:20\) と重複度の照合から
+  \(\mathrm{Spin}(7)\)（\(B_3\) の
+  \(\mathbf{8}\otimes(\mathbf{1}\oplus\mathbf{7})\otimes\mathbf{8}\)）と同定される。Tri
+  の不安定 28 方向（\(25/9\)）は \(\mathrm{Spin}(7)\) で
+  \(\mathbf{7}\oplus\mathbf{21}\) に分かれ、このうち \textbf{21 方向は
+  \(O(8)^3\) 軌道接空間（56 次元）に入る}（特異値 \(1\)）。\(S\)
+  では対称性により中立（乗数 \(1\)）となる方向が、第 1・第 3
+  脚を独立に回せない Tri では \(25/9\) へ不安定化している。
+\item
+  \textbf{\(\Lambda^3\) 上では \(S = -\mathrm{Tri}\)
+  が恒等式【確立】}：第 1・第 3 脚反対称（\(T_{bja} = -T_{ajb}\)）なら
+  \[S(T)_{ijk} = \sum_{p,a,b} T_{ipa} T_{bja} T_{bpk} = -\sum_{p,a,b} T_{ipa} T_{ajb} T_{bpk} = -\mathrm{Tri}(T)_{ijk} \tag{18}\]
+  が恒等的に成り立つ（\(\Lambda^3\) での数値差
+  \(2.2\times 10^{-16}\)）。したがって、\textbf{リー代数結晶、\(E_8\) の
+  \(\Lambda^3\) スペクトル、Vogel 分解、および \(SU(2)\) 唯一性定理は
+  \(S\) にもそのまま当てはまる}（固有値符号のみ反転して
+  \(+h^\vee/2\)）。なお全 \(N^3\) 空間での 1 ステップ最大 \(|\mu|\) は
+  \(S\) では \(SU(2), SU(3)\) ともに \(3.000000\) であり、\(\Lambda^3\)
+  外の不安定性自体は \(S\) にも残る。
+\item
+  \textbf{\(O_8\) の 1 マス欠陥での挙動【数値で確認】}：速報 B {[}B{]}
+  §4.2 と同条件（512 マス各々に \(+10^{-4}\)、150
+  ステップ）で比較すると、対照の Tri では 448 通りが \(O_8\)
+  から離脱し、64 通りが 150 ステップ時点で距離 \(10^{-3}\)
+  以内にあった（速報 B {[}B{]} §4.2 では 512
+  通りすべてが元の結晶とは別の状態へ移っている）。一方、\textbf{\(S\)
+  では 512/512 すべてが 150 ステップ時点で \(O_8\) から射影距離
+  \(9.0\times 10^{-5}\) 以内に留まった}（融解 0・消滅 0）。変位を式 (17)
+  に分解すると、56 成分（\(O(8)^3\)
+  軌道）は保存されて回転した八元数表として残り、105 成分は
+  \(4\times 10^{-4}\text{–}6\times 10^{-4}\) 倍へ急速収縮し、350
+  成分は長時間反復（\(\varepsilon = 10^{-2},\ 10^5\) ステップ）で
+  \(8.29\times 10^{-3} \to 9.28\times 10^{-4}\)（局所べき指数
+  \(-0.433\)）とゆっくり減衰した。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={(a) O\_8 まわり 512 次元 F² 線形化スペクトル比較（Tri vs 対称サンドイッチ S vs メロン型）。(b) 216 変種の条件 (C) 絞り込み、Spin(8) 512 次元分解、および O\_8 1 マス欠陥（512 通り・150 ステップ）の比較。図中の各数値は §8 の計算ログより転記。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidG/figs_ja/fig_rapidG_tri_vs_sym_sandwich_ja.png}
+\caption{(a) \(O_8\) まわり 512 次元 F² 線形化スペクトル比較（Tri vs
+対称サンドイッチ S vs メロン型）。(b) 216 変種の条件 (C)
+絞り込み、Spin(8) 512 次元分解、および \(O_8\) 1 マス欠陥（512 通り・150
+ステップ）の比較。図中の各数値は §8 の計算ログより転記。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+未確認事項・見通し・残る課題}\label{ux672aux78baux8a8dux4e8bux9805ux898bux901aux3057ux6b8bux308bux8ab2ux984c}
+
+確立・確認済みの結果と厳密に区別し、未確認事項と今後の課題を以下に記録する。
+
+\subsubsection{7.1
+外部理論との対応【見通し・未確認】}\label{ux5916ux90e8ux7406ux8ad6ux3068ux306eux5bfeux5fdcux898bux901aux3057ux672aux78baux8a8d}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{ジョルダン 2 次表現と \(J_3(\mathbb{O})\)}：式 (2)
+  はジョルダン 2 次表現 \(U_a(b) = aba\) の和 \(\sum_p U_{M_p}(M_j)\)
+  の形をとる。例外ジョルダン代数 \(J_3(\mathbb{O})\) や既存の Part X
+  との正確な対応は未確認である。
+\item
+  \textbf{クラウス表示との類似}：量子チャネルのクラウス表示
+  \(\sum_p K_p X K_p^\dagger\)
+  とは片側の転置・随伴の有無が異なる（\(S(T)\) の
+  \(\sum_p M_p M_j^{\mathsf T} M_p\) は中央のみ転置）。
+\item
+  \textbf{Lauret のブラケット流 {[}E7{]} との式の対応}：構造定数について
+  3 次であるブラケット流と \(\mathrm{Tri}\)
+  の直接的な式比較は未導出である。
+\item
+  \textbf{コンパクト型／分裂型 \(G_2\)
+  符号}：\(\varphi = e^{123} + \sum_i e^i\wedge\omega_i\) における 2
+  ブロック相対符号と反ヤコビ符号の対応は、Bryant
+  {[}E8{]}・Harvey--Lawson {[}E6{]} の本文と未照合である。
+\end{enumerate}
+
+\subsubsection{7.2
+計算上の未解決課題【未確認】}\label{ux8a08ux7b97ux4e0aux306eux672aux89e3ux6c7aux8ab2ux984cux672aux78baux8a8d}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(S\) における \(\mathbf{350}\) の中立性と \(\tau^{-1/2}\)
+  則}：\(\mathbf{350}\) が \(S\) とメロン型 D の両方で乗数ちょうど \(1\)
+  になる代数的理由、および \(\mathbf{350}\) 方向の 3 次係数と
+  \(\tau^{-1/2}\) 収束の厳密な確認。
+\item
+  \textbf{Tri の軌道外不安定 7 方向}：Tri の不安定 28
+  方向（\(\mathbf{7}\oplus\mathbf{21}\)）のうち \(O(8)^3\)
+  軌道に直交する 7 方向の由来。
+\item
+  \textbf{類 2 と類 5 の共役性}：脚の置換以外の変換（\(O(N)\)
+  回転や転置等）で類 2 と類 5 が互いに移るかの検証。
+\item
+  \textbf{\(c = 512/21\) の Clifford 次数読み解き}：\(484/21\) の項が式
+  (10) の Clifford
+  次数固有値（\(\pm 6, \pm 2\)）のどの組合せから来るかの手計算表現。
+\item
+  \textbf{次期速報（速報 H 候補）への切り分け}：54
+  次元平坦結晶（\((5,3)\)）の親 \(su(8)\)
+  表現論による安定性解析（{[}S-AF{]} §7.1 課題
+  4）、および八元数まわり対称性外中立 140 方向の 3 次係数（{[}S-AF{]}
+  §7.1 課題 1）。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8.
+再現手順と公開ファイル}\label{ux518dux73feux624bux9806ux3068ux516cux958bux30d5ux30a1ux30a4ux30eb}
+
+本速報のすべての計算は決定論的である（一般テンソルの恒等式確認のみ固定シードまたは決定論的三角関数テンソルを使用）。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_sandwich\_clifford\_vogel\_check\_v0.py }\OperatorTok{\textgreater{}}\NormalTok{ results/cmp\_ops\_sandwich\_clifford\_vogel\_check\_v0.txt}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_c512\_21\_exact\_v0.py}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_sym2\_vogel\_all\_simple\_v0.py}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_216\_sandwich\_classification\_v0.py}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_216\_sandwich\_theorem\_v0.py}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_sym\_sandwich\_analysis\_v0.py}
+\ExtensionTok{python3}\NormalTok{ plot\_sandwich\_vogel\_figures\_v0.py results}
+\ExtensionTok{python3}\NormalTok{ plot\_rapidG\_figures\_v0.py}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ファイル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+所要時間
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sandwich\_\allowbreak{}clifford\_\allowbreak{}vogel\_\allowbreak{}check\_\allowbreak{}v0.py} & 式 (2)
+恒等式、Clifford 選別、\(so(5)\)、\(su(N+k)\) 切り詰め、\(\Phi\)
+固有値、\(O_8\) 重み分布 & 約 1 分 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}c512\_\allowbreak{}21\_\allowbreak{}exact\_\allowbreak{}v0.py} & SymPy 厳密算術による \(V_5\)
+14 単項式と \(c = 512/21\) の導出 & 約 1 秒 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym2\_\allowbreak{}vogel\_\allowbreak{}all\_\allowbreak{}simple\_\allowbreak{}v0.py} & 35 単純リー代数の
+Brauer--Klimyk 厳密分解と \(SU(2)\) 唯一性 & 約 5 秒 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}216\_\allowbreak{}sandwich\_\allowbreak{}classification\_\allowbreak{}v0.py} & 全 216 変種
+648 サンドイッチ表示、\(S_3\times S_3\) 2 基本型、10 変種の \(O_8\) 512D
+スペクトル & 約 15 秒 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}216\_\allowbreak{}sandwich\_\allowbreak{}theorem\_\allowbreak{}v0.py} & 条件 (C) の 10 = 10
+全数照合、周期・リー代数符号の確認 & 約 5 秒 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym\_\allowbreak{}sandwich\_\allowbreak{}analysis\_\allowbreak{}v0.py} & \(S(T)\) の
+\(O(N)^3\) 対称性、\(\mathrm{Spin}(8)\)・\(\mathrm{Spin}(7)\)
+分解、\(\Lambda^3\) 恒等式、\(O_8\) 欠陥・長時間反復 & 約 2 分 \\
+\texttt{plot\_\allowbreak{}sandwich\_\allowbreak{}vogel\_\allowbreak{}figures\_\allowbreak{}v0.py} & 図 1（日英、PNG・SVG）
+& 約 1 秒 \\
+\texttt{plot\_\allowbreak{}rapidG\_\allowbreak{}figures\_\allowbreak{}v0.py} & 図
+2（日英、PNG・SVG。各数値は上記ログより転記） & 約 1 秒 \\
+\end{longtable}}
+}
+
+各出力ログは \texttt{results/\textless{}script\_stem\textgreater{}.txt}
+に保存されている。依存モジュール：\texttt{bm\_\allowbreak{}product\_\allowbreak{}algebra\_\allowbreak{}tables\_\allowbreak{}v0.py}、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}common\_\allowbreak{}v0.py}、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}prepub\_\allowbreak{}checks\_\allowbreak{}v0.py}、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}steps123\_\allowbreak{}v0.py}、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}step4\_\allowbreak{}e8\_\allowbreak{}mel\_\allowbreak{}v0.py}、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part11\_\allowbreak{}e8\_\allowbreak{}crystal\_\allowbreak{}and\_\allowbreak{}lock\_\allowbreak{}v0.py}（\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym\_\allowbreak{}sandwich\_\allowbreak{}analysis\_\allowbreak{}v0.py}
+は \texttt{cmp\_\allowbreak{}ops\_\allowbreak{}sym2\_\allowbreak{}vogel\_\allowbreak{}all\_\allowbreak{}simple\_\allowbreak{}v0.py}
+も読み込む）。公開した zip
+だけを空のフォルダに展開して全プログラムを実行し、ログ 6 本と図 4
+枚が一致することを確かめた（図はピクセル単位）。ただし、丸め誤差の大きさの値（§2.1
+の \(2.1\times 10^{-14}\)、§4 の結晶残差 \(1.3\times 10^{-18}\) など）は
+Python と NumPy の版によって変わる（Python 3.9.6・NumPy 2.0.2 では §4
+の残差が \(1.9\times 10^{-18}\)）。本文の値は Python 3.11.0・NumPy 2.4.4
+での結果である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A.
+本研究シリーズ（木原範昭）}\label{a.-ux672cux7814ux7a76ux30b7ux30eaux30fcux30baux6728ux539fux7bc4ux662d}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24667653} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+  \(E_8\) の直積分裂（速報 A）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672927} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672928}.
+\item
+  \textbf{{[}B{]}} 木原範昭, \emph{三角形ループ積と別の 3
+  次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+  変種（速報 B）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672929} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672930}.
+\item
+  \textbf{{[}C{]}} 木原範昭, \emph{大統一カスケード全 6 段の Tri
+  独自不安定帯、非線形勝者総取り、および \(\Lambda^3\)
+  外の反対称性崩壊と角度 3 倍写像（速報 C）}, Zenodo (2026-11-30),
+  Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24675249} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24675250}.
+\item
+  \textbf{{[}D{]}} 木原範昭, \emph{\(E_8\) 結晶の \(\Lambda^3\)
+  内最大乗数 \(7/5\) の確定と全空間の単位元方向不安定性、\(\kappa\)
+  結合の符号規約と \(G_2\) 3 形式（\(\lambda = +1/14\)）の浮上（速報
+  D）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688105} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688106}.
+\item
+  \textbf{{[}E{]}} 木原範昭, \emph{\(G_2\) 3 形式 \(\varphi\)
+  から八元数の積表への \(\tau^{-1/2}\) 収束、\(\mathrm{Tri}\) の
+  \(GL(N)\times O(N)\) 対称性、および全空間での八元数の鞍点性（速報
+  E）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704977} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704978}.
+\item
+  \textbf{{[}F{]}} 木原範昭, \emph{反ヤコビ 2
+  ブロック正固有値結晶の普遍定理：\(G_2\) 3 形式と \(E_8\) 分解
+  \(\lambda > 0\) 結晶の統一および平坦グラム行列のフィボナッチ分類（速報
+  F）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704979} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704980}.
+\item
+  \textbf{{[}S-AF{]}} 木原範昭, \emph{三角形ループ積 \(\mathrm{Tri}(T)\)
+  が生む純粋数学的統一構造（速報 A〜F 総括論文）}, Zenodo (2026-12-01),
+  Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24706118} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24706119}.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+（注：以下の外部文献は出版社ページ・arXiv・書誌目録で書誌を確認済みである。本稿の結論のうち、\(SU(2)\)
+唯一性（§3.2：35 代数の直接計算と古典系列の明示成分）、\(su(N+k)\)
+切り詰め（§4）、\(c = 512/21\) の導出（§5）、および 216 変種・\(S(T)\)
+の解析（§6）は §8 の直接計算と明示的構成による。一方、§3.1 の式 (8)
+の一般形および「\(Sp(n)\)
+系を除く全単純リー代数で帯に入る」という一般論は Vogel の普遍分解
+{[}E1--E3{]} に依っている。）
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} P. Vogel, \emph{The universal Lie algebra},
+  preprint, preliminary version (June 1999).
+\item
+  \textbf{{[}E2{]}} P. Deligne, \emph{La série exceptionnelle de groupes
+  de Lie}, C. R. Acad. Sci. Paris Sér. I Math. \textbf{322}(4), 321--326
+  (1996).
+\item
+  \textbf{{[}E3{]}} J. M. Landsberg and L. Manivel, \emph{A universal
+  dimension formula for complex simple Lie algebras}, Adv. Math.
+  \textbf{201}(2), 379--407 (2006), DOI:
+  \texttt{10.1016/\allowbreak{}j.aim.2005.02.007}, arXiv:math/0401296.
+\item
+  \textbf{{[}E4{]}} A. Hurwitz, \emph{Über die Komposition der
+  quadratischen Formen}, Math. Ann. \textbf{88}, 1--25 (1923).
+\item
+  \textbf{{[}E5{]}} J. Radon, \emph{Lineare Scharen orthogonaler
+  Matrizen}, Abh. Math. Sem. Univ. Hamburg \textbf{1}, 1--14 (1922),
+  DOI: \texttt{10.1007/\allowbreak{}BF02940576}.
+\item
+  \textbf{{[}E6{]}} R. Harvey and H. B. Lawson, \emph{Calibrated
+  geometries}, Acta Math. \textbf{148}, 47--157 (1982), DOI:
+  \texttt{10.1007/\allowbreak{}BF02392726}.
+\item
+  \textbf{{[}E7{]}} J. Lauret, \emph{Ricci flow of homogeneous
+  manifolds}, Math. Z. \textbf{274}(1--2), 373--403 (2013), DOI:
+  \texttt{10.1007/\allowbreak{}s00209-012-1075-z}, arXiv:1112.5900.
+\item
+  \textbf{{[}E8{]}} R. L. Bryant, \emph{Some remarks on
+  \(G_2\)-structures}, Proc. Gökova Geometry-Topology Conference 2005,
+  International Press, 75--109 (2006), arXiv:math/0305124.
+\end{itemize}
+
+\end{document}

@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 194**
+**Papers: 195**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -693,6 +693,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    三次元正方配列の三角形ループ積 $\mathrm{Tri}(T)$ が生む純粋数学的統一構造（速報 A〜F 総括論文）  
    DOI [10.5281/zenodo.24706119](https://doi.org/10.5281/zenodo.24706119) · Concept [10.5281/zenodo.24706118](https://doi.org/10.5281/zenodo.24706118) · 2026-12-01 · [PDF en](https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf) [PDF ja](https://zenodo.org/records/24706119/files/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf)  
    folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_synthesis_AF_20261201_v1.md)
+79. **Matrix-Sandwich Representation and Vogel's Universal Decomposition of the Triangle-Loop Product: SU(2) Uniqueness Across All Simple Lie Algebras, Exact Derivation of c = 512/21, Characterization of the 216 Variants, and the O(N)^3-Symmetric Sandwich Operator (Rapid Report G)**  
+   三角形ループ積の行列サンドイッチ表示と Vogel 普遍分解：全単純リー代数での $SU(2)$ 唯一性、$c = 512/21$ の厳密導出、216 変種の特徴づけ、および $O(N)^3$ 対称サンドイッチ型の発見（速報 G）  
+   DOI [10.5281/zenodo.24714533](https://doi.org/10.5281/zenodo.24714533) · Concept [10.5281/zenodo.24714296](https://doi.org/10.5281/zenodo.24714296) · 2026-12-01 · v1.1 · [PDF en](https://zenodo.org/records/24714533/files/triangle_loop_matrix_sandwich_vogel_su2_c512_sym_sandwich_rapidG_en.pdf) [PDF ja](https://zenodo.org/records/24714533/files/%E8%A1%8C%E5%88%97%E3%82%B5%E3%83%B3%E3%83%89%E3%82%A4%E3%83%83%E3%83%81%E8%A1%A8%E7%A4%BA%E3%81%A8Vogel%E6%99%AE%E9%81%8D%E5%88%86%E8%A7%A3%E3%81%AB%E3%82%88%E3%82%8B%E9%80%9F%E5%A0%B1A-F%E7%B5%B1%E4%B8%80%E3%83%BBSU2%E5%94%AF%E4%B8%80%E6%80%A7%E3%83%BBc512_21%E5%8E%B3%E5%AF%86%E5%B0%8E%E5%87%BA%E3%83%BB%E5%AF%BE%E7%A7%B0%E3%82%B5%E3%83%B3%E3%83%89%E3%82%A4%E3%83%83%E3%83%81%E5%9E%8B%E3%81%AE%E7%99%BA%E8%A6%8B_%E9%80%9F%E5%A0%B1G_20261201.pdf)  
+   folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidG_matrix_sandwich_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 
