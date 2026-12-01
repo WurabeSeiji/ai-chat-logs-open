@@ -2,7 +2,7 @@
 
 *(Japanese version on note: https://note.com/kiharanoriaki/n/nfb9099bf9f48)*
 
-Up through our previous "[2nd Synthesis & A0 Poster (Physics Edition)](https://doi.org/10.5281/zenodo.24667654)", I had been exploring how to connect general relativity and theoretical physics using only relationships between states (octonions), without assuming any background spacetime.
+Up through our previous "[2nd Synthesis & A0 Poster (Physics Edition)](https://note.com/kiharanoriaki/n/n1bd14df58df2)", I had been exploring how to connect general relativity and theoretical physics using only relationships between states (octonions), without assuming any background spacetime.
 
 Toward the end of that work, however, the results began leaning much more toward mathematics than physics—to the point where, honestly, **even I was struggling to keep up**.
 
@@ -13,19 +13,14 @@ While searching for a theory that might explain physics, I somehow stumbled onto
 To make the whole picture accessible without getting lost in jargon, we created a second **conference-style A0 portrait poster (Pure Mathematics Edition, JA/EN)**. Feel free to start by taking a look at this single sheet.
 
 ![A0 Portrait Poster Vol. 2 (English): Unified Pure-Mathematical Structures of the 3D Triangle-Loop Product Tri(T) (Rapid Reports A–F)](results/preview_poster_math_AF_A0_20261201_en.png)
-*(Image for note upload: `results/preview_poster_math_AF_A0_20261201_en.png`)*
 
-### Direct PDF Links (Zenodo CC BY 4.0 — High-Res Zoom & A0/A3 Print Ready)
-- **Zenodo Record (Bilingual Paper PDFs + Bilingual A0 Posters + Full Code ZIP)**:
-  https://doi.org/10.5281/zenodo.24706119 (Concept DOI: `10.5281/zenodo.24706118`)
-- **English A0 Poster PDF (Direct Link)**:
+### Direct PDF Links (High-Res Zoom & A0/A3 Print Ready)
+- **A0 Poster Vol. 2 (English PDF)**:
   https://zenodo.org/records/24706119/files/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
-- **Japanese A0 Poster PDF (Direct Link)**:
-  https://zenodo.org/records/24706119/files/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf
-- **English Synthesis Paper PDF (Direct Link)**:
+- **Synthesis Paper (English PDF)**:
   https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf
-- **Japanese Synthesis Paper PDF (Direct Link)**:
-  https://zenodo.org/records/24706119/files/%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E7%9A%84%E7%B5%B1%E4%B8%80%E6%A7%8B%E9%80%A0_%E9%80%9F%E5%A0%B1A-F%E7%B7%8F%E6%8B%AC%E8%AB%96%E6%96%87_20261201.pdf
+- **Zenodo (bilingual papers, A0 posters, full code)**:
+  https://doi.org/10.5281/zenodo.24706118
 
 ---
 
@@ -145,22 +140,23 @@ I seem to have wandered much deeper into pure mathematics than I ever expected. 
 Every result can be reproduced with **zero-randomness Python scripts**.
 
 ### Pure-Math Synthesis Paper & A0 Poster Vol. 2 (Zenodo CC BY 4.0)
-- **Zenodo Record (Version DOI)**: https://doi.org/10.5281/zenodo.24706119 (Concept DOI: `10.5281/zenodo.24706118`)
-- **Synthesis Paper (English PDF)**: https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf
-- **Synthesis Paper (Japanese PDF)**: https://zenodo.org/records/24706119/files/%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E7%9A%84%E7%B5%B1%E4%B8%80%E6%A7%8B%E9%80%A0_%E9%80%9F%E5%A0%B1A-F%E7%B7%8F%E6%8B%AC%E8%AB%96%E6%96%87_20261201.pdf
-- **A0 Poster Vol. 2 (English PDF)**: https://zenodo.org/records/24706119/files/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
-- **A0 Poster Vol. 2 (Japanese PDF)**: https://zenodo.org/records/24706119/files/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf
+- **Zenodo**: https://doi.org/10.5281/zenodo.24706118 (Version DOI: 10.5281/zenodo.24706119)
+- **Synthesis Paper (English PDF)**:
+  https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf
+- **A0 Poster Vol. 2 (English PDF)**:
+  https://zenodo.org/records/24706119/files/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
 
 ### The Six Underlying Rapid Reports (All Zenodo CC BY 4.0, with Code)
-- **Rapid A** (Schur–Casimir stability theorem, E₈ splitting, 2× Ricci-flow gap): https://doi.org/10.5281/zenodo.24672928
-- **Rapid B** (Tetrahedral gradient identity, melonic control, 216 variants): https://doi.org/10.5281/zenodo.24672930
-- **Rapid C** (6-step GUT band, nonlinear winner-take-all, angle tripling): https://doi.org/10.5281/zenodo.24675250
-- **Rapid D** (E₈ full-space spectrum, unit-element instability, κ conventions, G₂ 3-form): https://doi.org/10.5281/zenodo.24688106
-- **Rapid E** (τ⁻¹/² approach φ → O, GL(N)×O(N) symmetry, octonion saddle): https://doi.org/10.5281/zenodo.24704978
-- **Rapid F** (Universal anti-Jacobi cubic, 54D Fibonacci flat family): https://doi.org/10.5281/zenodo.24704980
+- **Rapid A** (Schur–Casimir stability theorem, E₈ splitting, 2× Ricci-flow gap): https://doi.org/10.5281/zenodo.24672927
+- **Rapid B** (Tetrahedral gradient identity, melonic control, 216 variants): https://doi.org/10.5281/zenodo.24672929
+- **Rapid C** (6-step GUT band, nonlinear winner-take-all, angle tripling): https://doi.org/10.5281/zenodo.24675249
+- **Rapid D** (E₈ full-space spectrum, unit-element instability, κ conventions, G₂ 3-form): https://doi.org/10.5281/zenodo.24688105
+- **Rapid E** (τ⁻¹/² approach φ → O, GL(N)×O(N) symmetry, octonion saddle): https://doi.org/10.5281/zenodo.24704977
+- **Rapid F** (Universal anti-Jacobi cubic, 54D Fibonacci flat family): https://doi.org/10.5281/zenodo.24704979
 
 ### Previous Synthesis & Full Repository
-- **2nd Synthesis (Physics Edition & 18-Paper Self-Review)**: https://doi.org/10.5281/zenodo.24667654
+- **Previous article (2nd Synthesis & A0 Poster, Physics Edition)**: https://note.com/kiharanoriaki/n/n1bd14df58df2
+- **2nd Synthesis paper (Zenodo)**: https://doi.org/10.5281/zenodo.24667653
 - **GitHub Repository (All scripts, logs, and figures)**: https://github.com/WurabeSeiji/ai-chat-logs-open
 
 #Mathematics #MathematicalPhysics #Octonions #LieAlgebra #E8 #Fibonacci #G2 #IndependentResearch #TheoreticalPhysics
