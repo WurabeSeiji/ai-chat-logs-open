@@ -25,6 +25,14 @@ ALG = [("SU(3)",3,[(3,"8")]),("SU(4)",4,[(2,"20'"),(4,"15")]),("SU(5)",5,[(2,"75
        ("SO(5)",3,[(4,"5"),(1,"14")]),("SO(7)",5,[(4,"35"),(3,"27")]),("SO(8)",6,[(4,"35×3")]),
        ("SO(10)",8,[(4,"210"),(6,"54")]),("G2",4,[(10/3,"27")]),("F4",9,[(5,"324")]),
        ("E6",12,[(6,"650")]),("E7",18,[(8,"1539")]),("E8",30,[(12,"3875")])]
+# ラベルの位置（重なり・枠外を避ける）：(dx, dy [points], ha, va)。指定のないものは右上 (4, 4)
+OFFSET = {"SO(10):210": (5, -3, "left", "top"),      # F4:324・SU(5):75 と重ならないよう右下へ
+          "F4:324": (4, 5, "left", "bottom"),
+          "SO(7):27": (6, 0, "left", "center"),       # SU(5):75・SU(4):20' と重ならないよう右横へ
+          "SO(8):35×3": (-4, 5, "right", "bottom"),   # SO(10):54 の点に掛からないよう左上へ
+          "SU(4):15": (0, 7, "center", "bottom"),     # SU(5):24 と接しないよう真上へ
+          "SU(3):8": (-4, 5, "right", "bottom"),      # SU(4):15 と接しないよう左上へ
+          "E8:3875": (-4, 5, "right", "bottom")}      # 右端の枠外に出ないよう左上へ
 TXT = {"ja":dict(font="Noto Sans CJK JP",
         ta="(a) Sym²(g) 計量変形の乗数（Vogel の普遍分解）",
         xa="双対コクセター数 h∨", ya="乗数 μ = 3 − $C_2$/h∨",
@@ -55,7 +63,8 @@ for lang,t in TXT.items():
         for p,lab in comps:
             mu=1+p/h
             a.plot([h],[mu],"s",color="#c0392b",ms=5,label=t["un"] if first else None); first=False
-            a.annotate(f"{name}:{lab}",(h,mu),textcoords="offset points",xytext=(4,4),fontsize=7)
+            dx,dy,ha,va = OFFSET.get(f"{name}:{lab}",(4,4,"left","bottom"))
+            a.annotate(f"{name}:{lab}",(h,mu),textcoords="offset points",xytext=(dx,dy),ha=ha,va=va,fontsize=7)
     a.set_xscale("log"); a.set_xticks([2,3,4,5,6,8,9,12,18,30]); a.set_xticklabels([2,3,4,5,6,8,9,12,18,30]); a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     a.set_xlabel(t["xa"]); a.set_ylabel(t["ya"]); a.set_title(t["ta"],fontsize=11); a.legend(fontsize=8,loc="center right",bbox_to_anchor=(1,0.22)); a.set_ylim(0,2.6)
     b = ax[1]; pairs=[(2,1),(5,3),(13,8),(34,21),(89,55)]
@@ -64,7 +73,7 @@ for lang,t in TXT.items():
     for x,(N,k),y in zip(xs,pairs,ys):
         d=k*(k+3*N)
         b.annotate(f"(N,k)=({N},{k})\ndim {d}\nλ={y:.3e}",(x,y),textcoords="offset points",xytext=(8,2),fontsize=8)
-    b.set_xticks(list(xs)); b.set_xticklabels([f"su({N+k})" for N,k in pairs]); b.set_xlim(-0.3,5.0)
+    b.set_xticks(list(xs)); b.set_xticklabels([f"su({N+k})" for N,k in pairs]); b.set_xlim(-0.3,5.0); b.set_ylim(1e-5,0.6)  # 最初の点のラベルが題に掛からないよう上に余白
     b.set_xlabel(t["xb"]); b.set_ylabel(t["yb"]); b.set_title(t["tb"],fontsize=11)
     fig.tight_layout()
     for ext in ("png","svg"):
