@@ -6,6 +6,8 @@
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24706118`（https://doi.org/10.5281/zenodo.24706118）
 - **Version DOI（v1）**：`10.5281/zenodo.24706119`（https://doi.org/10.5281/zenodo.24706119）
 - **Zenn 記事**：`articles/triangle-loop-pure-math-synthesis-AF.md`
+- **note 記事（日本語版）**：https://note.com/kiharanoriaki/n/nfb9099bf9f48 （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/note_triangle_loop_math_AF_synthesis_ja_20261201.md`）
+- **note 記事（英語版）**：https://note.com/kiharanoriaki/n/ncd88139353ee （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/note_triangle_loop_math_AF_synthesis_en_20261201.md`）
 - **統合した速報**：A（`24672927`）、B（`24672929`）、C（`24675249`）、D（`24688105`）、E（`24704977`）、F（`24704979`）（いずれも Concept DOI）
 - **前の総括**：第 2 次総括論文 `10.5281/zenodo.24667653`
 
