@@ -1,0 +1,1376 @@
+################ 63: Test the claim gradient of I_K4 equals 4 Tri for symmetric and antisymmetric tensors
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import numpy as np, itertools
+from cmp_ops_common_v0 import op_tri, op_tet
+rng=np.random.default_rng(1)
+N=5
+G=rng.standard_normal((N,N,N))
+perms=list(itertools.permutations(range(3)))
+sgn=lambda p: np.sign(np.linalg.det(np.eye(3)[list(p)]))
+Sy=sum(G.transpose(p) for p in perms)/6
+An=sum(sgn(p)*G.transpose(p) for p in perms)/6
+A13=(G-G.transpose(2,1,0))/2
+for nm,T in [('symmetric',Sy),('antisymmetric',An),('antisym legs1-3 only',A13),('general',G)]:
+    g=4*op_tet(T)   # op_tet = (1/4) grad I
+    d=np.max(np.abs(g-4*op_tri(T)))/np.max(np.abs(op_tri(T)))
+    print(f'{nm:22s} max|gradI - 4Tri|/max|Tri| = {d:.2e}')
+EOF
+--- OUT ---
+symmetric              max|gradI - 4Tri|/max|Tri| = 2.89e-16
+antisymmetric          max|gradI - 4Tri|/max|Tri| = 1.22e-15
+antisym legs1-3 only   max|gradI - 4Tri|/max|Tri| = 5.97e-16
+general                max|gradI - 4Tri|/max|Tri| = 3.50e+00
+
+################ 64: Exactly test invariance of W under Tri and Tri², and check Table 2 values
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import sympy as sp
+s7=sp.sqrt(7)
+x=sp.symbols('x0:5')
+def tri(x):
+    x0,x1,x2,x3,x4=x
+    return [x0**3+x1*x2*x3/s7, x0*x1*x2/s7+x1**2*x3/7+x1*x4**2/7, x0*x1*x3/s7+x2**3/7-x2*x4**2/7,
+            x0*x2*x3/s7+x1*x3**2/7+x3*x4**2/7, -sp.Rational(2,7)*x1*x3*x4+x2**2*x4/7+x4**3/14]
+a,t,b=sp.symbols('a t b')
+w=[a,t,t,-t,b]   # general point of W
+y=tri(w); z=[sp.expand(e) for e in tri(y)]
+print('Tri(W) in W? x1-x2 =',sp.simplify(y[1]-y[2]),' x1+x3 =',sp.simplify(y[1]+y[3]))
+print('Tri^2(W) in W? x1-x2 =',sp.simplify(z[1]-z[2]),' x1+x3 =',sp.simplify(z[1]+z[3]))
+EOF
+grep -E '^(F4|E6|E7) ' -A5 results/cmp_ops_sym2_vogel_all_simple_v0.txt | grep -E 'rank|λ' | cut -c1-110
+--- OUT ---
+Tri(W) in W? x1-x2 = 2*t*(sqrt(7)*a*t + b**2 - t**2)/7  x1+x3 = 0
+Tri^2(W) in W? x1-x2 = 0  x1+x3 = 0
+F4       rank  4  dim g =   52  h∨ =   9  Sym² dim = 1378
+    λ = (0, 0, 0, 0)  mult 1  dim      1  C2 =      0  μ = 3 − C2/h∨ =      3  trivial        
+    λ = (0, 0, 0, 2)  mult 1  dim    324  C2 =     13  μ = 3 − C2/h∨ =   14/9  Y2(β)          band h∨≤C2<2h∨
+    λ = (2, 0, 0, 0)  mult 1  dim   1053  C2 =     20  μ = 3 − C2/h∨ =    7/9  Cartan square 2θ 
+E6       rank  6  dim g =   78  h∨ =  12  Sym² dim = 3081
+    λ = (0, 0, 0, 0, 0, 0)  mult 1  dim      1  C2 =      0  μ = 3 − C2/h∨ =      3  trivial        
+    λ = (1, 0, 0, 0, 0, 1)  mult 1  dim    650  C2 =     18  μ = 3 − C2/h∨ =    3/2  Y2(β)          band h∨≤C2
+    λ = (0, 2, 0, 0, 0, 0)  mult 1  dim   2430  C2 =     26  μ = 3 − C2/h∨ =    5/6  Cartan square 2θ 
+E7       rank  7  dim g =  133  h∨ =  18  Sym² dim = 8911
+    λ = (0, 0, 0, 0, 0, 0, 0)  mult 1  dim      1  C2 =      0  μ = 3 − C2/h∨ =      3  trivial        
+    λ = (0, 0, 0, 0, 0, 1, 0)  mult 1  dim   1539  C2 =     28  μ = 3 − C2/h∨ =   13/9  Y2(β)          band h∨
+    λ = (2, 0, 0, 0, 0, 0, 0)  mult 1  dim   7371  C2 =     38  μ = 3 − C2/h∨ =    8/9  Cartan square 2θ
+
+################ 65: Numerically test the key identity (**) on several simple Lie algebras
+--- CMD ---
+mkdir -p /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/thm42 && cd /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/thm42 && cat > lie.py <<'EOF'
+import numpy as np, itertools
+def from_basis(B):
+    """B: list of real antisymmetric/antihermitian-as-real matrices spanning a compact Lie algebra (orthonormalized here).
+    returns f with sum_bc f_abc f_dbc = h delta (h computed) and h."""
+    d=len(B)
+    G=np.array([[np.trace(a.T@b) for b in B] for a in B]); w,U=np.linalg.eigh(G)
+    B=[sum(U[k,m]*B[k] for k in range(d))/np.sqrt(w[m]) for m in range(d)]
+    f=np.zeros((d,d,d))
+    for a in range(d):
+        for b in range(d):
+            C=B[a]@B[b]-B[b]@B[a]
+            for c in range(d): f[a,b,c]=np.trace(B[c].T@C)
+    K=np.einsum('abc,dbc->ad',f,f); h=K[0,0]
+    assert np.allclose(K,h*np.eye(d))
+    return f
+def so(n):
+    B=[]
+    for i,j in itertools.combinations(range(n),2):
+        E=np.zeros((n,n));E[i,j]=1;E[j,i]=-1;B.append(E)
+    return from_basis(B)
+def su(n):
+    # realify su(n) acting on C^n=R^{2n}
+    B=[]
+    def real(M): return np.block([[M.real,-M.imag],[M.imag,M.real]])
+    for i,j in itertools.combinations(range(n),2):
+        E=np.zeros((n,n),complex);E[i,j]=1;E[j,i]=-1;B.append(real(E))
+        E=np.zeros((n,n),complex);E[i,j]=1j;E[j,i]=1j;B.append(real(E))
+    for k in range(1,n):
+        E=np.zeros((n,n),complex)
+        for i in range(k):E[i,i]=1j
+        E[k,k]=-1j*k;B.append(real(E))
+    return from_basis(B)
+def sp(n):
+    B=[]
+    J=np.block([[np.zeros((n,n)),np.eye(n)],[-np.eye(n),np.zeros((n,n))]])
+    # sp(n) compact = u(2n) ∩ sp(2n,C): realified via quaternionic; use matrices X in so(4n) commuting with complex+quaternionic structure: simpler: sample basis by solving
+    m=2*n
+    def real(M): return np.block([[M.real,-M.imag],[M.imag,M.real]])
+    cand=[]
+    for i,j in itertools.product(range(m),repeat=2):
+        for z in (1,1j):
+            E=np.zeros((m,m),complex);E[i,j]=z;cand.append(E)
+    # conditions: X^dagger=-X, X^T J + J X=0
+    rows=[]
+    vecs=[]
+    for E in cand: vecs.append(np.concatenate([(E+E.conj().T).ravel(),(E.T@J+J@E).ravel()]))
+    M=np.array(vecs).T; M=np.vstack([M.real,M.imag])
+    u,s,vt=np.linalg.svd(M); null=vt[(s>1e-9).sum():]
+    B=[real(sum(c*E for c,E in zip(v,cand))) for v in null]
+    return from_basis(B)
+EOF
+python3 - <<'EOF'
+import numpy as np
+from l
+--- OUT ---
+su2    d=  3 h=2.000  (**) symmetric A rel.err 3.39e-16   nonsymmetric A rel.err 1.63e+00
+su3    d=  8 h=3.000  (**) symmetric A rel.err 1.88e-15   nonsymmetric A rel.err 3.58e+00
+su4    d= 15 h=4.000  (**) symmetric A rel.err 1.87e-15   nonsymmetric A rel.err 2.71e+00
+so5    d= 10 h=3.000  (**) symmetric A rel.err 1.34e-15   nonsymmetric A rel.err 3.12e+00
+so7    d= 21 h=5.000  (**) symmetric A rel.err 1.67e-15   nonsymmetric A rel.err 3.97e+00
+so8    d= 28 h=6.000  (**) symmetric A rel.err 1.38e-15   nonsymmetric A rel.err 3.57e+00
+sp2    d= 10 h=3.000  (**) symmetric A rel.err 6.08e-15   nonsymmetric A rel.err 4.76e+00
+sp3    d= 21 h=4.000  (**) symmetric A rel.err 8.90e-15   nonsymmetric A rel.err 5.01e+00
+
+################ 67: Run exact integer experiment 1 and cross-check tables
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && time python3 hexagon_exp1_composition_tables_exact_v0.py; python3 -c "
+from bm_product_algebra_tables_v0 import make_mult_table
+from hexagon_exp1_composition_tables_exact_v0 import table
+import numpy as np
+for n in (2,4,8,16): print(n, (np.array(make_mult_table(n))==np.array(table(n))).all())"
+--- OUT ---
+Experiment 1: Tri on Cayley–Dickson multiplication tables (exact integer arithmetic)
+
+[R] N = 1: nonzero entries 1, entries in [1]
+   (a) Clifford relation on slices M_j = T[:,j,:]: M_0 = I holds; M_aM_b+M_bM_a = -2δI fails for 0 of 0 pairs (a<=b)
+   (b) Tri(T): nonzero entries 1, values [1]; slice j=0 is 1 x T (expected 2-N = 1); slices j>=1 are None x T (expected N-2 = -1)
+   (c) Tri(Tri(T)) = c T with c = 1
+   (d) <T,TriT> = 1, cos^2(T,TriT) = 1  (((N-2)/N)^2 = 1: equal); sign of <T,TriT>: +
+
+[C] N = 2: nonzero entries 4, entries in [-1, 0, 1]
+   (a) Clifford relation on slices M_j = T[:,j,:]: M_0 = I holds; M_aM_b+M_bM_a = -2δI fails for 0 of 1 pairs (a<=b)
+   (b) Tri(T) = 0 exactly (annihilated in one step)
+
+[H] N = 4: nonzero entries 16, entries in [-1, 0, 1]
+   (a) Clifford relation on slices M_j = T[:,j,:]: M_0 = I holds; M_aM_b+M_bM_a = -2δI fails for 0 of 6 pairs (a<=b)
+   (b) Tri(T): nonzero entries 16, values [-2, 0, 2]; slice j=0 is -2 x T (expected 2-N = -2); slices j>=1 are 2 x T (expected N-2 = 2)
+   (c) Tri(Tri(T)) = c T with c = 16
+   (d) <T,TriT> = 16, cos^2(T,TriT) = 1/4  (((N-2)/N)^2 = 1/4: equal); sign of <T,TriT>: +
+
+[O] N = 8: nonzero entries 64, entries in [-1, 0, 1]
+   (a) Clifford relation on slices M_j = T[:,j,:]: M_0 = I holds; M_aM_b+M_bM_a = -2δI fails for 0 of 28 pairs (a<=b)
+   (b) Tri(T): nonzero entries 64, values [-6, 0, 6]; slice j=0 is -6 x T (expected 2-N = -6); slices j>=1 are 6 x T (expected N-2 = 6)
+   (c) Tri(Tri(T)) = c T with c = 1296
+   (d) <T,TriT> = 288, cos^2(T,TriT) = 9/16  (((N-2)/N)^2 = 9/16: equal); sign of <T,TriT>: +
+
+[S] N = 16: nonzero entries 256, entries in [-1, 0, 1]
+   (a) Clifford relation on slices M_j = T[:,j,:]: M_0 = I holds; M_aM_b+M_bM_a = -2δI fails for 42 of 120 pairs (a<=b)
+   (b) Tri(T): nonzero entries 256, values [-14, -6, 0, 6, 14]; slice j=0 is -14 x T (expected 2-N = -14); slices j>=1 are None x T (expected N-2 = 14)
+   (c) Tri(Tri(T)) = c T with c = None  -> NOT proportional to T (no period 2)
+   (d) <T,TriT> = 1792, cos^2(T,TriT) = 7/13  (((N-2)/N)^2 = 49/64: different); sign of <T,TriT>: +
+
+python3 hexagon_exp1_composition_tables_exact_v0.py  0.26s user 0.01s system 95% cpu 0.273 total
+2 True
+4 True
+8 True
+16 True
+
+################ 68: Probe O8 single-cell defects with an orbit-membership test
+--- CMD ---
+mkdir -p /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2 && cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && cat > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/probe.py <<'EOF'
+import numpy as np, sys
+sys.path.insert(0,'.')
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8),dtype=float); U0=O/np.linalg.norm(O)
+def tri(T): return np.einsum('ipq,qjr,rpk->ijk',T,T,T,optimize=True)
+def F(T): P=tri(T); return P/np.linalg.norm(P)
+def orbit_res(U):
+    M=[U[:,j,:] for j in range(8)]
+    G=np.array([[np.trace(M[a]@M[b]) for b in range(8)] for a in range(8)]); G=(G+G.T)/2
+    w,Q=np.linalg.eigh(G)
+    # one eigenvalue of sign opposite to the other seven
+    pos=np.sum(w>0)
+    if pos==1: i0=np.argmax(w)
+    elif pos==7: i0=np.argmin(w)
+    else: return 9.9,w
+    Mr=[sum(Q[b,j]*M[b] for b in range(8)) for j in range(8)]
+    m0=np.trace(Mr[i0])/8
+    if abs(m0)<1e-14: return 9.9,w
+    r0=np.linalg.norm(Mr[i0]-m0*np.eye(8))/np.linalg.norm(Mr[i0])
+    N=[Mr[j]/m0 for j in range(8) if j!=i0]
+    r1=0
+    for a in range(7):
+        for b in range(a,7):
+            C=N[a]@N[b]+N[b]@N[a]+(2*np.eye(8) if a==b else 0)
+            r1=max(r1,np.max(np.abs(C)))
+    return max(r0,r1),w
+print('orbit residual of O8:',orbit_res(U0)[0])
+# a symmetry-moved O8: X random-ish GL, Y orthogonal
+X=np.eye(8)+0.3*np.sin(np.arange(64).reshape(8,8)); Y,_=np.linalg.qr(np.cos(np.arange(64).reshape(8,8)+1))
+g=np.einsum('ia,jb,ck,abc->ijk',X,Y,np.linalg.inv(X),O); g/=np.linalg.norm(g)
+print('orbit residual of g.O8:',orbit_res(g)[0], ' period2 resid', np.linalg.norm(F(F(g))-g))
+nz=[tuple(x) for x in np.argwhere(O!=0)]; zc=[tuple(x) for x in np.argwhere(O==0)]
+for cell,label in [(nz[5],'nonzero'),(zc[7],'zero')]:
+  for eps in [1e-6,1e-3,1e-2,0.1,0.3]:
+    U=U0.copy(); U[cell]+=eps; U/=np.linalg.norm(U)
+    out=[]
+    for n in range(1,4001):
+        U=F(U)
+        if n in (10,100,1000,4000):
+            r2=np.linalg.norm(F(F(U))-U); ro=orbit_res(U)[0]
+            out.append(f'n{n}: r2={r2:.1e} orb={ro:.1e}')
+    print(label,cell,eps,' | '.join(out))
+EOF
+python3 /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/probe.py
+--- OUT ---
+orbit residual of O8: 0.0
+orbit residual of g.O8: 3.9968028886505635e-15  period2 resid 9.928277000035958e-16
+nonzero (np.int64(0), np.int64(5), np.int64(5)) 1e-06 n10: r2=1.1e-11 orb=9.0e-06 | n100: r2=1.9e-16 orb=9.0e-06 | n1000: r2=1.4e-16 orb=9.0e-06 | n4000: r2=1.9e-16 orb=9.0e-06
+nonzero (np.int64(0), np.int64(5), np.int64(5)) 0.001 n10: r2=1.2e-08 orb=9.0e-03 | n100: r2=2.2e-09 orb=9.0e-03 | n1000: r2=2.2e-09 orb=9.0e-03 | n4000: r2=2.2e-09 orb=8.9e-03
+nonzero (np.int64(0), np.int64(5), np.int64(5)) 0.01 n10: r2=2.3e-06 orb=9.1e-02 | n100: r2=2.2e-06 orb=8.9e-02 | n1000: r2=1.3e-06 orb=7.7e-02 | n4000: r2=4.9e-07 orb=5.7e-02
+nonzero (np.int64(0), np.int64(5), np.int64(5)) 0.1 n10: r2=2.0e-03 orb=7.7e-01 | n100: r2=1.9e-04 orb=4.2e-01 | n1000: r2=6.8e-06 orb=2.0e-01 | n4000: r2=3.8e-08 orb=1.7e-01
+nonzero (np.int64(0), np.int64(5), np.int64(5)) 0.3 n10: r2=4.5e-03 orb=1.0e+00 | n100: r2=9.6e-05 orb=7.6e-01 | n1000: r2=1.0e-15 orb=7.4e-01 | n4000: r2=6.0e-09 orb=7.4e-01
+zero (np.int64(0), np.int64(1), np.int64(0)) 1e-06 n10: r2=1.0e-04 orb=6.6e-04 | n100: r2=7.8e-01 orb=2.0e+00 | n1000: r2=3.2e-15 orb=9.9e+00 | n4000: r2=1.7e-15 orb=9.9e+00
+zero (np.int64(0), np.int64(1), np.int64(0)) 0.001 n10: r2=1.0e-01 orb=6.5e-01 | n100: r2=0.0e+00 orb=2.0e+00 | n1000: r2=0.0e+00 orb=2.0e+00 | n4000: r2=0.0e+00 orb=2.0e+00
+zero (np.int64(0), np.int64(1), np.int64(0)) 0.01 n10: r2=1.5e+00 orb=1.8e+01 | n100: r2=2.0e+00 orb=2.0e+00 | n1000: r2=1.6e-17 orb=9.9e+00 | n4000: r2=1.6e-17 orb=9.9e+00
+zero (np.int64(0), np.int64(1), np.int64(0)) 0.1 n10: r2=1.9e+00 orb=1.1e+02 | n100: r2=2.0e+00 orb=2.0e+00 | n1000: r2=5.9e-01 orb=3.2e+02 | n4000: r2=0.0e+00 orb=2.0e+00
+zero (np.int64(0), np.int64(1), np.int64(0)) 0.3 n10: r2=1.2e+00 orb=6.6e+01 | n100: r2=1.5e-16 orb=2.0e+00 | n1000: r2=1.7e-16 orb=2.0e+00 | n4000: r2=3.5e-16 orb=2.0e+00
+
+################ 69: Launch exploratory window scan for O8 single-cell defects
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && cat > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/scan.py <<'EOF'
+import numpy as np, sys, json, time
+sys.path.insert(0,'.')
+sys.path.insert(0,'/private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2')
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8),dtype=float); U0=O/np.linalg.norm(O)
+path=np.einsum_path('ipq,qjr,rpk->ijk',U0,U0,U0,optimize='optimal')[0]
+def tri(T): return np.einsum('ipq,qjr,rpk->ijk',T,T,T,optimize=path)
+def F(T): P=tri(T); n=np.linalg.norm(P); return P/n if n>0 else P
+exec(open('/private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/probe.py').read().split("print('orbit residual of O8:'")[0].split("def orbit_res")[1].join(["def orbit_res",""])) if False else None
+def orbit_res(U):
+    M=[U[:,j,:] for j in range(8)]
+    G=np.array([[np.trace(M[a]@M[b]) for b in range(8)] for a in range(8)]); G=(G+G.T)/2
+    w,Q=np.linalg.eigh(G); pos=np.sum(w>0)
+    if pos==1: i0=np.argmax(w)
+    elif pos==7: i0=np.argmin(w)
+    else: return 9.9
+    Mr=[sum(Q[b,j]*M[b] for b in range(8)) for j in range(8)]
+    m0=np.trace(Mr[i0])/8
+    if abs(m0)<1e-14: return 9.9
+    r0=np.linalg.norm(Mr[i0]-m0*np.eye(8))/np.linalg.norm(Mr[i0])
+    N=[Mr[j]/m0 for j in range(8) if j!=i0]; r1=0
+    for a in range(7):
+        for b in range(a,7):
+            C=N[a]@N[b]+N[b]@N[a]+(2*np.eye(8) if a==b else 0); r1=max(r1,np.max(np.abs(C)))
+    return max(r0,r1)
+K=3000
+nz=[tuple(int(v) for v in x) for x in np.argwhere(O!=0)]; zc=[tuple(int(v) for v in x) for x in np.argwhere(O==0)]
+epss=[10**(-8+0.5*i) for i in range(17)]
+res=[]
+t=time.time()
+for cell in nz:
+    for sg in (1,-1):
+        for e in epss:
+            U=U0.copy(); U[cell]+=sg*e; U/=np.linalg.norm(U)
+            for n in range(K): U=F(U)
+            r2=float(np.linalg.norm(F(F(U))-U)); ro=float(orbit_res(U))
+            res.append(dict(kind='nz',cell=cell,sign=sg,eps=e,r2=r2,orb=ro))
+print('nz done',time.time()-t,flush=True)
+for cell in zc:
+    U=U0.copy(); U[cell]+=1e-8; U/=np.linalg.norm(U)
+    dep=None
+    for n in range(K):
+        U=F(U)
+        if dep is None and n%10==9 and orbit_res(U)>0.5: dep=n+1
+    res.append(dict(kind='zc',cell=cell,sign=1,eps=1e-8,r2=float(np.linalg.nor
+--- OUT ---
+started
+
+################ 70: Scan the phi–O8 great circle in V5 to locate the attraction window
+--- CMD ---
+cat > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/v5probe.py <<'EOF'
+import numpy as np
+s7=np.sqrt(7); s42=np.sqrt(42)
+def tri(x):
+    x0,x1,x2,x3,x4=x
+    return np.array([x0**3+x1*x2*x3/s7, x0*x1*x2/s7+x1**2*x3/7+x1*x4**2/7, x0*x1*x3/s7+x2**3/7-x2*x4**2/7,
+            x0*x2*x3/s7+x1*x3**2/7+x3*x4**2/7, -2/7*x1*x3*x4+x2**2*x4/7+x4**3/14])
+def F(x): y=tri(x); return y/np.linalg.norm(y)
+xO=np.array([1,s7,s7,-s7,s42])/8; xOt=F(xO)
+xphi=np.array([0,0,0,0,1.]); u=np.array([1,s7,s7,-s7,0])/np.sqrt(22)
+e000=np.array([1.,0,0,0,0])
+def d(a,b): return min(np.linalg.norm(a-b),np.linalg.norm(a+b))
+def classify(x,N=20000):
+    for n in range(N): x=F(x)
+    dO=min(d(x,xO),d(x,xOt)); de=d(x,e000); dp=d(x,xphi)
+    return dO,de,dp,x
+for deg in np.arange(-90,91,5):
+    th=np.radians(deg); x=np.cos(th)*xphi+np.sin(th)*u
+    dO,de,dp,xe=classify(x)
+    tag='O' if dO<0.02 else ('e000' if de<1e-6 else ('phi' if dp<1e-6 else 'other'))
+    print(f'theta={deg:4d}  eps=tan={np.tan(th) if abs(deg)<90 else np.inf:9.3g}  dO={dO:.2e} de000={de:.2e} dphi={dp:.2e}  -> {tag}  end={np.round(xe,4)}')
+EOF
+cd /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2 && python3 v5probe.py
+--- OUT ---
+theta= -90  eps=tan=      inf  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -85  eps=tan=    -11.4  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -80  eps=tan=    -5.67  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -75  eps=tan=    -3.73  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -70  eps=tan=    -2.75  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -65  eps=tan=    -2.14  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -60  eps=tan=    -1.73  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -55  eps=tan=    -1.43  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -50  eps=tan=    -1.19  dO=1.32e+00 de000=0.00e+00 dphi=1.41e+00  -> e000  end=[1. 0. 0. 0. 0.]
+theta= -45  eps=tan=       -1  dO=9.36e-01 de000=1.32e+00 dphi=6.17e-01  -> other  end=[-0.1238 -0.3312 -0.3312  0.3312  0.8097]
+theta= -40  eps=tan=   -0.839  dO=9.36e-01 de000=1.32e+00 dphi=6.17e-01  -> other  end=[-0.1238 -0.3312 -0.3312  0.3312  0.8097]
+theta= -35  eps=tan=     -0.7  dO=9.35e-01 de000=1.32e+00 dphi=6.16e-01  -> other  end=[-0.1261 -0.3303 -0.3303  0.3303  0.8104]
+theta= -30  eps=tan=   -0.577  dO=9.35e-01 de000=1.32e+00 dphi=6.16e-01  -> other  end=[-0.1262 -0.3303 -0.3303  0.3303  0.8105]
+theta= -25  eps=tan=   -0.466  dO=9.35e-01 de000=1.32e+00 dphi=6.16e-01  -> other  end=[-0.1262 -0.3303 -0.3303  0.3303  0.8105]
+theta= -20  eps=tan=   -0.364  dO=9.35e-01 de000=1.32e+00 dphi=6.16e-01  -> other  end=[-0.1261 -0.3303 -0.3303  0.3303  0.8104]
+theta= -15  eps=tan=   -0.268  dO=9.36e-01 de000=1.32e+00 dphi=6.17e-01  -> other  end=[-0.1239 -0.3311 -0.3311  0.3311  0.8098]
+theta= -10  eps=tan=   -0.176  dO=9.35e-01 de000=1.32e+00 dphi=6.16e-01  -> other  end=[-0.126  -0.3303 -0.3303  0.3303  0.8104]
+theta=  -5  eps=tan=  -0.0875  dO=9.36e-01 de000=1.32e+00 dphi=6.17e-01  -> other  end=[-0.1239 -0.3311 -0.3311  0.3311  0.8098]
+theta=   0  eps=tan=        0  dO=6.16e-01 de000=1.41e+00 dphi=0.00e+00  -> phi  end=[0. 0. 0. 0. 1.]
+theta=   5  eps=tan=   0.0875  dO=1.30e-03 de000=1.32e+00 dphi=6.17e-01  -> O  end=[ 0.1239  0.3311  0.3311 -0.3311  0.8098]
+theta=  10  eps=tan=    0.176  dO=1.26e-03 de000=1.32e+00 dphi=6.16e-01  -> O  end=[ 0.126   0.3303  0.3303 -0.3303  0.8104]
+theta=  15  eps=tan=    0.268  dO=1.34e-03 de000=1.32e+00 dphi=6.17e-01  -> O  end=[ 0.1239  0.3311  0.3311 -0.3311  0.8098]
+theta=  20  eps=tan=    0.364  dO=1.34e-03 de000=1.32e+00 dphi=6.16e-01  -> O  end=[ 0.1261  0.3303  0.3303 -0.3303  0.8104]
+theta=  25  eps=tan=    0.466  dO=1.43e-03 de000=1.32e+00 dphi=6.16e-01  -> O  end=[ 0.1262  0.3303  0.3303 -0.3303  0.8105]
+theta=  30  eps=tan=    0.577  dO=1.43e-03 de000=1.32e+00 dphi=6.16e-01  -> O  end=[ 0.1262  0.3303  0.3303 -0.3303  0.8105]
+theta=  35  eps=tan=      0.7  dO=1.39e-03 de000=1.32e+00 dp
+
+################ 71: Run experiment 3 in background and show first output
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && nohup python3 hexagon_exp3_v5_window_v0.py > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/exp3.log 2>&1 & sleep 60; cat /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/exp3.log | head -60
+--- OUT ---
+Experiment 3: attraction window of the phi -> O8 flow inside V5 (no random numbers)
+
+1. Tri(x_phi) = [0, 0, 0, 0, 1/14]  (= x_phi/14)
+   eigenvalues of DTri(x_phi)/(1/14) on R^5: {0: 1, 2: 2, -2: 1, 3: 1}  (the radial direction x_phi has 3 = cubic homogeneity)
+   -> tangent multipliers of F at phi (excluding the radial 3): the remaining eigenvalues above
+
+2. coarse scan on the great circle (float64), theta in degrees, eps = tan(theta)
+   theta =  -85  eps =    -11.43  -> e000      after 3 steps
+   theta =  -80  eps =    -5.671  -> e000      after 4 steps
+   theta =  -75  eps =    -3.732  -> e000      after 4 steps
+   theta =  -70  eps =    -2.747  -> e000      after 4 steps
+   theta =  -65  eps =    -2.145  -> e000      after 5 steps
+   theta =  -60  eps =    -1.732  -> e000      after 5 steps
+   theta =  -55  eps =    -1.428  -> e000      after 5 steps
+   theta =  -50  eps =    -1.192  -> e000      after 8 steps
+   theta =  -45  eps =        -1  -> captured  after 95 steps
+   theta =  -40  eps =   -0.8391  -> captured  after 81 steps
+   theta =  -35  eps =   -0.7002  -> captured  after 1 steps
+   theta =  -30  eps =   -0.5774  -> captured  after 24 steps
+   theta =  -25  eps =   -0.4663  -> captured  after 4 steps
+   theta =  -20  eps =    -0.364  -> captured  after 4 steps
+   theta =  -15  eps =   -0.2679  -> captured  after 4 steps
+   theta =  -10  eps =   -0.1763  -> captured  after 5 steps
+   theta =   -5  eps =  -0.08749  -> captured  after 6 steps
+   theta =   -1  eps =  -0.01746  -> captured  after 8 steps
+   theta =   0: phi itself (fixed point)
+   theta =    1  eps =   0.01746  -> captured  after 8 steps
+   theta =    5  eps =   0.08749  -> captured  after 6 steps
+   theta =   10  eps =    0.1763  -> captured  after 5 steps
+   theta =   15  eps =    0.2679  -> captured  after 4 steps
+   theta =   20  eps =     0.364  -> captured  after 4 steps
+   theta =   25  eps =    0.4663  -> captured  after 4 steps
+   theta =   30  eps =    0.5774  -> captured  after 24 steps
+   theta =   35  eps =    0.7002  -> captured  after 1 steps
+   theta =   40  eps =    0.8391  -> captured  after 81 steps
+   theta =   45  eps =         1  -> captured  after 95 steps
+   theta =   50  eps =     1.192  -> e000      after 8 steps
+   theta =   55  eps =     1.428  -> e000      after 5 steps
+   theta =   60  eps =     1.732  -> e000      after 5 steps
+   theta =   65  eps =     2.145  -> e000      after 5 steps
+   theta =   70  eps =     2.747  -> e000      after 4 steps
+   theta =   75  eps =     3.732  -> e000      after 4 steps
+   theta =   80  eps =     5.671  -> e000      after 4 steps
+   theta =   85  eps =     11.43  -> e000      after 3 steps
+   classification changes between: [(-50, -49), (49, 50)]
+
+3. window edges by bisection (float64: 40 halvings from the 1-degree bracket;
+   mpmath 50 digits: 12 halvings starting from the float64 bracket widened to +-1e-6 degree)
+   edge in (-50, -49) deg: float64 theta in [-49.182596717646, -49.182596717645]  (e000 
+
+################ 72: Estimate scan run time
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 -c "
+import numpy as np,time
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8),dtype=float);U=O/np.linalg.norm(O)
+path=np.einsum_path('ipq,qjr,rpk->ijk',U,U,U,optimize='optimal')[0]
+t=time.time()
+for _ in range(3000): P=np.einsum('ipq,qjr,rpk->ijk',U,U,U,optimize=path); U=P/np.linalg.norm(P)
+print('sec per run',time.time()-t, ' total runs 2176 ->', (time.time()-t)*2176/60,'min')
+"
+--- OUT ---
+sec per run 0.9133689403533936  total runs 2176 -> 33.124846903483075 min
+
+################ 73: Run experiment 4a exact multipliers
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && timeout 1500 python3 hexagon_exp4a_lie_multipliers_exact_v0.py 2>&1 | tail -20
+--- OUT ---
+(eval):1: command not found: timeout
+
+################ 74: Run experiment 4a exact multipliers
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && time python3 hexagon_exp4a_lie_multipliers_exact_v0.py 2>&1 | tail -20
+--- OUT ---
+Experiment 4a: Lie-algebra crystals f and exact multipliers along chosen Sym^2(g) components
+
+[su(2) = so(3)] dim = 3, h_unnormalized = 2.0, Tri(f) = lambda0 f with lambda0 = -1  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 5 (Cartan square) (C2 = 6): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 0)
+
+[su(3)] dim = 8, h_unnormalized = 3, Tri(f) = lambda0 f with lambda0 = -3/2  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 8 (d-symbol) (C2 = 3): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 2   (3 - C2/h = 2)
+   component 27 (Cartan square) (C2 = 8): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 1/3   (3 - C2/h = 1/3)
+
+[so(8)] dim = 28, h_unnormalized = 12.0, Tri(f) = lambda0 f with lambda0 = -6  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 35v+35s+35c (C2 = 8): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = None   (3 - C2/h = 5/3)
+   component 300 (Cartan square) (C2 = 14): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = None   (3 - C2/h = 2/3)
+
+python3 hexagon_exp4a_lie_multipliers_exact_v0.py 2>&1  28.71s user 0.12s system 99% cpu 28.964 total
+tail -20  0.00s user 0.00s system 0% cpu 28.964 total
+
+################ 75: Fix exactness (fractions) and rerun experiment 4a
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp4a_lie_multipliers_exact_v0.py'
+s=open(p,encoding='utf-8').read()
+old='''    hun = simp(sum(f[a][b][c] ** 2 for a in range(d) for b in range(d) for c in range(d))) / d'''
+new='''    tot = sum(f[a][b][c] ** 2 for a in range(d) for b in range(d) for c in range(d))
+    hun = Fraction(tot, d) if isinstance(tot, int) else simp(tot / d)  # 整数のときは分数のまま（浮動小数を入れない）'''
+assert old in s; s=s.replace(old,new)
+old2='''    scale = simp(hun / h_norm)  # 未正規化カシミール = scale × 正規化カシミール
+    values = [simp(scale * c) for _, c in comps]'''
+new2='''    if isinstance(hun, Fraction):
+        scale = hun / h_norm  # 未正規化カシミール = scale × 正規化カシミール（分数）
+        values = [scale * Fraction(c) for _, c in comps]
+    else:
+        scale = simp(hun / h_norm)
+        values = [simp(scale * c) for _, c in comps]'''
+assert old2 in s; s=s.replace(old2,new2)
+old3='''        P = mscale(Fraction(1) if not isinstance(c, sp.Basic) else 1, madd(C, mscale(-c, P)))
+        P = [[simp(x) / (keep - c) if isinstance(x, sp.Basic) or isinstance(keep, sp.Basic) else Fraction(x) / (keep - c)
+              for x in row] for row in P]'''
+new3='''        P = madd(C, mscale(-c, P))
+        P = [[simp(x / (keep - c)) if isinstance(keep, sp.Basic) else Fraction(x) / (keep - c) for x in row] for row in P]'''
+assert old3 in s; s=s.replace(old3,new3)
+old4='''        q = simp(sp.Rational(x, y) if isinstance(x, int) and isinstance(y, int) else x / y)'''
+new4='''        if isinstance(x, (int, Fraction)) and isinstance(y, (int, Fraction)):
+            q = Fraction(x) / Fraction(y)
+        else:
+            q = simp(x / y)'''
+assert old4 in s; s=s.replace(old4,new4)
+s=s.replace('''        elif simp(q - r) != 0:''','''        elif (q != r) if isinstance(q, Fraction) and isinstance(r, Fraction) else simp(q - r) != 0:''')
+s=s.replace('''        mu = simp(r / lam0) if r is not None else None
+        pred = 3 - sp.Rational(c2) / h_norm if not isinstance(c2, sp.Basic) else 3 - c2 / h_norm''','''        mu = (Fraction(r) / Fraction(lam0) if isinstance(r, Fraction) and isinstance(lam0, Fraction) else simp(r / lam0)) if r is not None else None
+        pred = 3 - Fraction(c2) / h_norm''')
+s=s.replace('''f"  (lambda0 / h_unnormalized = {simp(lam0 / hun)}; expected -1/2)")''','''f"  (lambda0 / h_unnormalized = {Fraction(lam0) / hun if isinstance(hun, Fraction) else simp(lam0 / hun)}; expected -1/2)")''')
+open(p,'w',enc
+--- OUT ---
+Experiment 4a: Lie-algebra crystals f and exact multipliers along chosen Sym^2(g) components
+
+[su(2) = so(3)] dim = 3, h_unnormalized = 2, Tri(f) = lambda0 f with lambda0 = -1  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 5 (Cartan square) (C2 = 6): delta_A f = 0 identically
+
+[su(3)] dim = 8, h_unnormalized = 3, Tri(f) = lambda0 f with lambda0 = -3/2  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 8 (d-symbol) (C2 = 3): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 2   (3 - C2/h = 2)
+   component 27 (Cartan square) (C2 = 8): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 1/3   (3 - C2/h = 1/3)
+
+[so(8)] dim = 28, h_unnormalized = 12, Tri(f) = lambda0 f with lambda0 = -6  (lambda0 / h_unnormalized = -1/2; expected -1/2)
+   component 1 (C2 = 0): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 3   (3 - C2/h = 3)
+   component 35v+35s+35c (C2 = 8): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 5/3   (3 - C2/h = 5/3)
+   component 300 (Cartan square) (C2 = 14): DTri(delta_A f) = lambda0 * mu * delta_A f exactly with mu = 2/3   (3 - C2/h = 2/3)
+
+python3 hexagon_exp4a_lie_multipliers_exact_v0.py 2>&1  104.02s user 0.34s system 99% cpu 1:44.50 total
+tail -16  0.00s user 0.00s system 0% cpu 1:44.50 total
+
+################ 76: Analyze the O8 defect scan results
+--- CMD ---
+cd /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2 && cat scan.log && python3 - <<'EOF'
+import json, collections, numpy as np
+R=json.load(open('scan.json'))
+nz=[r for r in R if r['kind']=='nz']; zc=[r for r in R if r['kind']=='zc']
+epss=sorted(set(r['eps'] for r in nz))
+print('nz: per eps: count with r2<1e-12 ; orb quantiles (min/median/max)')
+for e in epss:
+    rs=[r for r in nz if r['eps']==e]
+    o=np.array([r['orb'] for r in rs]); c=sum(r['r2']<1e-12 for r in rs)
+    print(f'eps={e:8.1e} n={len(rs)} r2<1e-12: {c:3d}  orb min {o.min():.2e} med {np.median(o):.2e} max {o.max():.2e}  orb/eps med {np.median(o)/e:.2f}')
+print('zc: orb at end quantiles', np.quantile([r['orb'] for r in zc],[0,.5,1]), ' depart steps', collections.Counter((r['depart_step'] or -1)//10*10 for r in zc).most_common(8))
+print('zc depart None count', sum(r['depart_step'] is None for r in zc))
+EOF
+--- OUT ---
+nz done 1972.5982089042664
+done 2392.930886745453
+nz: per eps: count with r2<1e-12 ; orb quantiles (min/median/max)
+eps= 1.0e-08 n=128 r2<1e-12: 128  orb min 3.00e-08 med 9.00e-08 max 9.00e-08  orb/eps med 9.00
+eps= 3.2e-08 n=128 r2<1e-12: 128  orb min 9.49e-08 med 2.85e-07 max 2.85e-07  orb/eps med 9.00
+eps= 1.0e-07 n=128 r2<1e-12: 128  orb min 3.00e-07 med 9.00e-07 max 9.00e-07  orb/eps med 9.00
+eps= 3.2e-07 n=128 r2<1e-12: 128  orb min 9.49e-07 med 2.85e-06 max 2.85e-06  orb/eps med 9.00
+eps= 1.0e-06 n=128 r2<1e-12: 128  orb min 3.00e-06 med 9.00e-06 max 9.00e-06  orb/eps med 9.00
+eps= 3.2e-06 n=128 r2<1e-12: 128  orb min 9.49e-06 med 2.85e-05 max 2.85e-05  orb/eps med 9.00
+eps= 1.0e-05 n=128 r2<1e-12: 128  orb min 3.00e-05 med 9.00e-05 max 9.00e-05  orb/eps med 9.00
+eps= 3.2e-05 n=128 r2<1e-12: 128  orb min 9.49e-05 med 2.85e-04 max 2.85e-04  orb/eps med 9.00
+eps= 1.0e-04 n=128 r2<1e-12:   0  orb min 3.00e-04 med 9.00e-04 max 9.00e-04  orb/eps med 9.00
+eps= 3.2e-04 n=128 r2<1e-12:   0  orb min 9.46e-04 med 2.84e-03 max 2.85e-03  orb/eps med 8.99
+eps= 1.0e-03 n=128 r2<1e-12:   0  orb min 2.92e-03 med 8.94e-03 max 8.95e-03  orb/eps med 8.94
+eps= 3.2e-03 n=128 r2<1e-12:   0  orb min 7.76e-03 med 2.68e-02 max 2.70e-02  orb/eps med 8.49
+eps= 1.0e-02 n=128 r2<1e-12:   0  orb min 1.24e-02 med 6.16e-02 max 6.20e-02  orb/eps med 6.16
+eps= 3.2e-02 n=128 r2<1e-12:   0  orb min 1.34e-02 med 9.05e-02 max 9.13e-02  orb/eps med 2.86
+eps= 1.0e-01 n=128 r2<1e-12:   0  orb min 1.35e-02 med 1.55e-01 max 1.72e-01  orb/eps med 1.55
+eps= 3.2e-01 n=128 r2<1e-12:  64  orb min 1.38e-02 med 6.38e-01 max 2.00e+00  orb/eps med 2.02
+eps= 1.0e+00 n=128 r2<1e-12: 128  orb min 2.00e+00 med 5.95e+00 max 9.90e+00  orb/eps med 5.95
+zc: orb at end quantiles [2.00000000e+00 9.90000000e+00 9.82928946e+09]  depart steps [(40, 448)]
+zc depart None count 0
+
+################ 78: Inspect orbit-residual distribution near the window edge
+--- CMD ---
+cd /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2 && python3 - <<'EOF'
+import json, numpy as np, collections
+R=json.load(open('scan.json'))
+for e in (0.1, 10**-0.5, 1.0):
+    rs=[r for r in R if r['kind']=='nz' and abs(r['eps']-e)/e<1e-9]
+    o=sorted(round(r['orb'],3) for r in rs)
+    print(f'eps={e:.3g}: orb values histogram', collections.Counter(np.round(np.log10(o),1)).most_common())
+# cell classes: group cells by (orb at eps=1e-6) ratio
+rs=[r for r in R if r['kind']=='nz' and abs(r['eps']-1e-6)<1e-12]
+print(collections.Counter((tuple(1 if c>0 else 0 for c in r['cell']), round(r['orb']/1e-6,2)) for r in rs))
+EOF
+--- OUT ---
+eps=0.1: orb values histogram [(np.float64(-0.8), 112), (np.float64(-1.9), 16)]
+eps=0.316: orb values histogram [(np.float64(-0.3), 56), (np.float64(-0.1), 56), (np.float64(-1.9), 8), (np.float64(0.3), 8)]
+eps=1: orb values histogram [(np.float64(0.3), 64), (np.float64(1.0), 64)]
+Counter({((1, 1, 1), 9.0): 84, ((0, 1, 1), 9.0): 14, ((1, 0, 1), 3.0): 14, ((1, 1, 0), 9.0): 14, ((0, 0, 0), 3.0): 2})
+
+################ 80: Group defect outcomes by cell class and defect sign
+--- CMD ---
+cd /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2 && python3 - <<'EOF'
+import json, numpy as np, collections, sys
+sys.path.insert(0,'/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127')
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8))
+R=json.load(open('scan.json'))
+def cls(c):
+    i,j,k=c
+    t='imag' if min(c)>0 else ('000' if c==(0,0,0) or list(c)==[0,0,0] else ['0aa','a0a','aa0'][[i,j,k].index(0)])
+    return t
+for e in (0.1,10**-0.5):
+    d=collections.defaultdict(list)
+    for r in R:
+        if r['kind']=='nz' and abs(r['eps']-e)/e<1e-9:
+            rel=r['sign']*O[tuple(r['cell'])]   # +1: defect increases |entry|, -1: decreases
+            d[(cls(tuple(r['cell'])),int(rel))].append(round(np.log10(r['orb']),2))
+    print('eps',round(e,3)); [print('  ',k,len(v),sorted(set(v))) for k,v in sorted(d.items())]
+EOF
+--- OUT ---
+eps 0.1
+   ('000', -1) 1 [np.float64(-1.86)]
+   ('000', 1) 1 [np.float64(-1.87)]
+   ('0aa', -1) 7 [np.float64(-0.81)]
+   ('0aa', 1) 7 [np.float64(-0.76)]
+   ('a0a', -1) 7 [np.float64(-1.86)]
+   ('a0a', 1) 7 [np.float64(-1.87)]
+   ('aa0', -1) 7 [np.float64(-0.81)]
+   ('aa0', 1) 7 [np.float64(-0.76)]
+   ('imag', -1) 42 [np.float64(-0.81)]
+   ('imag', 1) 42 [np.float64(-0.76)]
+eps 0.316
+   ('000', -1) 1 [np.float64(-1.86)]
+   ('000', 1) 1 [np.float64(0.3)]
+   ('0aa', -1) 7 [np.float64(-0.35)]
+   ('0aa', 1) 7 [np.float64(-0.08)]
+   ('a0a', -1) 7 [np.float64(-1.86)]
+   ('a0a', 1) 7 [np.float64(0.3)]
+   ('aa0', -1) 7 [np.float64(-0.35)]
+   ('aa0', 1) 7 [np.float64(-0.08)]
+   ('imag', -1) 42 [np.float64(-0.35)]
+   ('imag', 1) 42 [np.float64(-0.08)]
+
+################ 81: Relax capture criterion and time float64 vs longdouble steps
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp2_o8_defect_window_v0.py'
+s=open(p,encoding='utf-8').read()
+old='''            if end < 0.5 and (end < half or (end < 1e-6 and half < 1e-6)):'''
+new='''            if end < 0.5 and end <= half * (1 + 1e-6):'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''  captured：orbit_residual が K/2 ステップ目から K ステップ目にかけて減っている、または両方とも 1e-6 未満で
+            ほとんど変わらない（引き込まれて、O8 の軌道へゆっくり近づいている）。かつ K ステップ目で 0.5 未満。''','''  captured：orbit_residual が K/2 ステップ目から K ステップ目にかけて増えていない（相対 1e-6 まで許す）、
+            かつ K ステップ目で 0.5 未満（引き込まれて、O8 の軌道へゆっくり近づくか、ε 程度の距離にとどまっている）。''')
+open(p,'w',encoding='utf-8').write(s)
+EOF
+python3 -c "
+import numpy as np,time,sys
+sys.argv=['x']
+from hexagon_exp2_o8_defect_window_v0 import Dyn
+for dt in (np.float64,np.longdouble):
+    d=Dyn(dt); U=d.start((1,0,1),1,0.1); t=time.time()
+    for _ in range(1000): U=d.F(U)
+    print(dt.__name__, 'sec/1000 steps', round(time.time()-t,3))
+"
+--- OUT ---
+float64 sec/1000 steps 0.298
+longdouble sec/1000 steps 0.302
+
+################ 82: Check whether longdouble is extended precision here
+--- CMD ---
+python3 -c "
+import numpy as np
+print('float64 eps', np.finfo(np.float64).eps, ' longdouble eps', np.finfo(np.longdouble).eps, ' bits', np.finfo(np.longdouble).bits)
+"; python3 -c "import mpmath, gmpy2; print('gmpy2 ok')" 2>&1 | tail -1; python3 -c "import flint; print('python-flint ok')" 2>&1 | tail -1
+--- OUT ---
+float64 eps 2.220446049250313e-16  longdouble eps 2.220446049250313e-16  bits 64
+ModuleNotFoundError: No module named 'gmpy2'
+ModuleNotFoundError: No module named 'flint'
+
+################ 83: Check that the 64-cell support is invariant under Tri
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 -c "
+import numpy as np
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8)); S=(O!=0)
+# structural closure: generic tensor supported on S -> Tri supported on S ?
+T=np.where(S, np.sin(np.arange(512).reshape(8,8,8)+1.3), 0.0)
+P=np.einsum('ipq,qjr,rpk->ijk',T,T,T)
+print('max |Tri| outside support:', np.abs(P[~S]).max(), '  inside nonzero count', (np.abs(P[S])>0).sum())
+# terms per output entry
+cnt=0
+for i in range(8):
+  for j in range(8):
+    for k in range(8):
+      if S[i,j,k]:
+        n=sum(1 for p in range(8) for q in range(8) for r in range(8) if S[i,p,q] and S[q,j,r] and S[r,p,k])
+        cnt=max(cnt,n)
+print('max terms per entry', cnt)
+"
+--- OUT ---
+max |Tri| outside support: 0.0   inside nonzero count 64
+max terms per entry 8
+
+################ 84: Add a sparse 64-cell dynamics class to experiment 2
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp2_o8_defect_window_v0.py'
+s=open(p,encoding='utf-8').read()
+# 1. docstring precision line
+s=s.replace('''  精度：倍精度（float64）と拡張精度（numpy.longdouble）で境目を求め、両者が一致する桁を誤差の幅とする。''','''  精度：元が 0 でないマスの欠陥では、軌道は 0 でない 64 マスの部分空間から出ない（この部分空間は Tri で
+        構造的に不変で、各成分は 8 項の積の和）。そこで境目は 64 次元の写像を倍精度で二分法にかけて求め、
+        得られた区間の両端の分類を mpmath 40 桁で計算し直して一致を確かめる（誤差の幅＝区間の幅）。
+        （この計算機では numpy.longdouble は float64 と同じ 64 ビットなので使わない。）''')
+# 2. add sparse dynamics class after Dyn class definition (before def cell_class)
+sparse='''
+
+class Sparse64:
+    """0 でない 64 マスの部分空間上の写像（float64 または mpmath）。"""
+
+    def __init__(self, mode):
+        import mpmath as mp
+        self.mode = mode
+        S = O_INT != 0
+        self.cells = [tuple(int(v) for v in x) for x in np.argwhere(S)]
+        pos = {c: n for n, c in enumerate(self.cells)}
+        self.terms = []
+        for (i, j, k) in self.cells:
+            t = []
+            for p_ in range(8):
+                q = int(np.nonzero(S[i, p_])[0][0])
+                r = int(np.nonzero(S[q, j])[0][0])
+                if S[r, p_, k]:
+                    t.append((pos[(i, p_, q)], pos[(q, j, r)], pos[(r, p_, k)]))
+            self.terms.append(t)
+        if mode == "mp":
+            mp.mp.dps = 40
+            self.mp = mp
+            self.x0 = [mp.mpf(int(O_INT[c])) / 8 for c in self.cells]
+        else:
+            self.A = np.array([[a for a, b, c in t] for t in self.terms])
+            self.B = np.array([[b for a, b, c in t] for t in self.terms])
+            self.C = np.array([[c for a, b, c in t] for t in self.terms])
+            self.x0 = np.array([O_INT[c] for c in self.cells], dtype=float) / 8
+
+    def F(self, x):
+        if self.mode == "mp":
+            y = [sum(x[a] * x[b] * x[c] for a, b, c in t) for t in self.terms]
+            n = self.mp.sqrt(sum(v * v for v in y))
+            return [v / n for v in y]
+        y = (x[self.A] * x[self.B] * x[self.C]).sum(axis=1)
+        return y / np.sqrt((y * y).sum())
+
+    def start(self, cell, s, eps):
+        n = self.cells.index(cell)
+        if self.mode == "mp":
+            x = list(self.x0)
+            x[n] += s * self.mp.mpf(eps)
+            nr = self.mp.sqrt(sum(v * v for v in x))
+            return [v / nr for v in x]
+        x = self.x0.copy()
+        x[n] += s * eps
+        return x / np.sqrt((x * x).sum())
+
+    def full(self, x):
+        U = np.zeros((8, 8, 8))
+--- OUT ---
+112:class Sparse64:
+166:def cell_class(c):
+175:def main():
+
+################ 85: Rewrite experiment 2 main to use the sparse map and time it
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp2_o8_defect_window_v0.py'
+s=open(p,encoding='utf-8').read()
+i0=s.index('def main():'); i1=s.index('if __name__ == "__main__":')
+main='''def sparse_run(sp_, d64, cell, s, eps, K):
+    x = sp_.start(cell, s, eps)
+    half = None
+    for n in range(1, K + 1):
+        x = sp_.F(x)
+        if n == K // 2:
+            half = d64.orbit_residual(sp_.full(x))
+    return half, d64.orbit_residual(sp_.full(x))
+
+
+def decide(half, end):
+    if end > 1.5:
+        return "departed"
+    if end < 0.5 and end <= half * (1 + 1e-6):
+        return "captured"
+    return "undecided"
+
+
+def sparse_classify(sp_, d64, cell, s, eps, K=20000, Kmax=160000):
+    while True:
+        half, end = sparse_run(sp_, d64, cell, s, eps, K)
+        cl = decide(half, end)
+        if cl != "undecided" or K >= Kmax:
+            return cl, half, end, K
+        K *= 2
+
+
+def main():
+    log("Experiment 2: single-entry defects of the octonion table O8 under Tri (no random numbers)")
+    log("")
+    d64 = Dyn(np.float64)
+    log(f"orbit_residual(O8) = {d64.orbit_residual(d64.U0):.1e}")
+    nz = [tuple(int(v) for v in x) for x in np.argwhere(O_INT != 0)]
+    zc = [tuple(int(v) for v in x) for x in np.argwhere(O_INT == 0)]
+    log(f"nonzero cells: {len(nz)}, zero cells: {len(zc)}")
+    log("")
+    # (1) 元が 0 のマス
+    log("(1) zero cells (448): departure from the O8 orbit (orbit_residual > 0.5), full 512-dim tensor, float64")
+    for eps in (1e-8, 1e-12):
+        steps = []
+        for c in zc:
+            U = d64.start(c, 1, eps)
+            n_dep = None
+            for n in range(1, 400):
+                U = d64.F(U)
+                if n % 2 == 0 and d64.orbit_residual(U) > 0.5:
+                    n_dep = n
+                    break
+            steps.append(n_dep)
+        ok = [t for t in steps if t is not None]
+        log(f"   eps = {eps:g}: departed within 400 steps: {len(ok)} / {len(zc)}; departure step min {min(ok)}, max {max(ok)}")
+    log("")
+    sp64 = Sparse64("f64")
+    spmp = Sparse64("mp")
+    # 64 マスの写像が全テンソルの Tri と一致することの確認
+    x = sp64.start(nz[5], 1, 0.1)
+    U = d64.start(nz[5], 1, 0.1)
+    for _ in range(50):
+        x = sp64.F(x)
+        U = d64.F(U)
+    log(f"check: 64-cell map vs full 512-dim Tri after 50 steps: max diff {np.max(np.abs(sp64.full(x) - U)):.1e}")
+    log("")
+    log("(2a) nonzero cells (64): class equivalence, 64-cell map float64, K = 3000, orbit_resid
+--- OUT ---
+ok
+mp sec/step 0.0010060203075408936
+f64 sec/20000 0.06994199752807617
+
+################ 86: Run experiment 2 in the background
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 hexagon_exp2_o8_defect_window_v0.py > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/exp2.log 2>&1; tail -40 /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/exp2.log
+--- OUT ---
+Command running in background with ID: bnf5h0vlq. Output is being written to: /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/tasks/bnf5h0vlq.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127; directory changes made by the backgrounded command do not apply to subsequent commands.
+
+################ 87: Quick test of experiment 4b classification
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 -c "
+import time,numpy as np
+import hexagon_exp4b_su3_window_v0 as m
+f=m.su3_f(); fh=f/np.linalg.norm(f)
+for name,c2 in (('27',8.0),('8',3.0)):
+    v=m.direction(f,c2)
+    # check multiplier numerically along v
+    t=time.time()
+    for deg in (-60,-30,-5,5,30,60,85):
+        print(name,deg,m.classify(m.start(fh,v,deg)))
+    print('time',time.time()-t)
+"
+--- OUT ---
+27 -60 ('departed', -0.1666666666666667, np.float64(1.421375402497896e-16))
+27 -30 ('departed', -0.16666666666666663, np.float64(2.219156331727999e-16))
+27 -5 ('departed', -0.16666666666666666, np.float64(2.0479026429439318e-16))
+27 5 ('departed', -0.16666666666666663, np.float64(2.2185902715960785e-16))
+27 30 ('departed', -0.16666666666666669, np.float64(2.3342429786029715e-16))
+27 60 ('departed', -0.16666666666666663, np.float64(1.426992223810044e-16))
+27 85 ('departed', -0.16666666666666669, np.float64(2.9336419236429466e-16))
+time 6.777029037475586
+8 -60 ('departed', -0.1666666666666667, np.float64(1.953837904352527e-16))
+8 -30 ('departed', -0.16666666666666674, np.float64(1.8453044533558646e-16))
+8 -5 ('departed', -0.16666666666666669, np.float64(9.927598297416309e-17))
+8 5 ('departed', -0.16666666666666669, np.float64(2.2144706620288259e-16))
+8 30 ('departed', -0.16666666666666666, np.float64(2.335222485067342e-16))
+8 60 ('departed', -0.16666666666666677, np.float64(2.8442029254243336e-16))
+8 85 ('departed', -0.16666666666666669, np.float64(3.1879124487345667e-16))
+time 6.765460014343262
+
+################ 88: Reframe experiment 4b as endpoint classification and run
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp4b_su3_window_v0.py'
+s=open(p,encoding='utf-8').read()
+s=s.replace('''判定：  su(3) 結晶 = Tri(U) = λ U, λ = −1/16（正規化した su(3) の値）。固定点への収束を |F(U) + U| で、
+        λ = <Tri U, U> を見る。captured：|F(U)+U| < 1e-12 かつ |λ + 1/16| < 1e-10。
+        departed：別の値の λ の結晶に着く（|F(U) ± U| < 1e-12 かつ |λ + 1/16| > 1e-3）。
+窓の端：θ の走査で切り替わる区間を二分法で詰める（倍精度）。区間の両端を mpmath 30 桁で計算し直して確かめる。''','''判定：  K ステップ後に固定点（|F(U) ± U| < 1e-12）に着いたか、そのときの λ = <Tri U, U> で行き先を分類する。
+        su(3) 結晶なら λ = −1/16、su(2) 結晶なら λ = −1/6（正規化した値）。
+        行き先が切り替わる θ があれば、二分法で詰め、両端を mpmath 30 桁で計算し直して確かめる。''')
+old_cls='''    if res < 1e-12 and abs(lam + 1 / 16) < 1e-10:
+        return "captured", lam, res
+    if res < 1e-12 and abs(lam + 1 / 16) > 1e-3:
+        return "departed", lam, res
+    return "undecided", lam, res'''
+new_cls='''    if res >= 1e-12:
+        return "undecided", lam, res
+    for name, val in (("su3", -1 / 16), ("su2", -1 / 6)):
+        if abs(lam - val) < 1e-10:
+            return name, lam, res
+    return f"other({lam:+.6f})", lam, res'''
+assert old_cls in s; s=s.replace(old_cls,new_cls)
+s=s.replace('''    return ("captured" if abs(lam + 1 / 16) < 1e-6 else "departed"), lam''','''    for name, val in (("su3", -1 / 16), ("su2", -1 / 6)):
+        if abs(lam - val) < 1e-6:
+            return name, lam
+    return "other", lam''')
+s=s.replace('''        for deg in (1e-3, 1e-6):''','''        import collections
+        log(f"   endpoints over the 178 starting angles: {dict(collections.Counter(cl for _, cl, _ in rows))}")
+        ca, la = classify_mp(start(fh, v, 5.0), 300)
+        log(f"   mp30 check at theta = 5 deg (300 steps): {ca} (lambda {la:+.6f})")
+        for deg in (1e-3, 1e-6):''')
+open(p,'w',encoding='utf-8').write(s)
+EOF
+python3 hexagon_exp4b_su3_window_v0.py 2>&1 | grep -v '^   theta = .*deg (eps' | tail -30
+--- OUT ---
+Experiment 4b: attraction window of the su(3) structure-constant crystal inside Lambda^3 (no random numbers)
+
+normalized su(3) crystal: Tri(f^) = lambda f^ with lambda = -0.062500000000000 (-1/16 = -0.0625)
+
+direction R = 27 (Cartan square, multiplier 1/3):  <v, f^> = -8.7e-18
+   changes between: []
+   endpoints over the 178 starting angles: {'su2': 178}
+   mp30 check at theta = 5 deg (300 steps): su2 (lambda -0.166667)
+   theta = +0.001 deg: su2 (lambda -0.166667)
+   theta = -0.001 deg: su2 (lambda -0.166667)
+   theta = +1e-06 deg: su2 (lambda -0.166667)
+   theta = -1e-06 deg: su2 (lambda -0.166667)
+
+direction R = 8 (d-symbol, multiplier 2):  <v, f^> = 2.8e-16
+   changes between: []
+   endpoints over the 178 starting angles: {'su2': 178}
+   mp30 check at theta = 5 deg (300 steps): su2 (lambda -0.166667)
+   theta = +0.001 deg: su2 (lambda -0.166667)
+   theta = -0.001 deg: su2 (lambda -0.166667)
+   theta = +1e-06 deg: su2 (lambda -0.166667)
+   theta = -1e-06 deg: su2 (lambda -0.166667)
+
+################ 89: Run edge-sensitivity check comparing float64 and mp40
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && cat > hexagon_exp2b_edge_sensitivity_v0.py <<'PYEOF'
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Hexagon 論文 実験 2b：実験 2 の窓の上端で、倍精度と mpmath 40 桁の判定が食い違った種類について、
+境目からの距離を変えて両者の判定を比べ、精度によらず判定が一致する範囲と、精度に敏感な帯の幅を求める（乱数なし）。
+対象：元が 0 でないマスの種類 0aa（= aa0 と同じ値）と imag、欠陥の向き rel = ±1。
+"""
+import sys
+
+import numpy as np
+
+from hexagon_exp2_o8_defect_window_v0 import Dyn, O_INT, Sparse64, decide, sparse_run
+
+OUT = "results/hexagon_exp2b_edge_sensitivity_v0.txt"
+_lines = []
+
+
+def log(s=""):
+    print(s, flush=True)
+    _lines.append(str(s))
+
+
+EDGES = {("0aa", (0, 1, 1), +1): (0.19109530, 0.19109865), ("0aa", (0, 1, 1), -1): (0.21319702, 0.21320076),
+         ("imag", (1, 2, 3), +1): (0.18859072, 0.18859404), ("imag", (1, 2, 3), -1): (0.20744826, 0.20745190)}
+
+
+def main():
+    d64 = Dyn(np.float64)
+    s64, smp = Sparse64("f64"), Sparse64("mp")
+    log("Experiment 2b: precision sensitivity near the upper window edge (float64 vs mpmath 40 digits), K = 40000 steps")
+    for (cls, c, rel), (a, b) in EDGES.items():
+        s = int(rel * O_INT[c])
+        log(f"[{cls} rel{rel:+d}] float64 bisection bracket [{a}, {b}]")
+        for off in (-1e-2, -1e-3, -1e-4, 1e-5, 1e-4, 1e-3, 3e-3, 1e-2, 3e-2):
+            eps = (a if off < 0 else b) + off
+            h1, e1 = sparse_run(s64, d64, c, s, eps, 40000)
+            h2, e2 = sparse_run(smp, d64, c, s, eps, 40000)
+            c1, c2 = decide(h1, e1), decide(h2, e2)
+            log(f"   eps = {eps:.6f}: float64 {c1:9s} (res {e1:.3e})  mp40 {c2:9s} (res {e2:.3e})  {'agree' if c1 == c2 else 'DIFFER'}")
+    with open(OUT, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(_lines) + "\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+PYEOF
+python3 hexagon_exp2b_edge_sensitivity_v0.py > /dev/null 2>&1; cat results/hexagon_exp2b_edge_sensitivity_v0.txt
+--- OUT ---
+Command running in background with ID: bfyckx7xx. Output is being written to: /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/tasks/bfyckx7xx.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127; directory changes made by the backgrounded command do not apply to subsequent commands.
+
+################ 90: Exactly compute Tri of the G2 3-form phi with integers
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import itertools, sympy as sp
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=table(8)
+phi={(a-1,b-1,c-1):O[a][b][c] for a in range(1,8) for b in range(1,8) for c in range(1,8) if O[a][b][c]!=0 and len({a,b,c})==3}
+print('nonzero phi entries',len(phi))
+lines=sorted({tuple(sorted(k)) for k in phi})
+print('lines',lines)
+def tri(T,N=7):
+    R={}
+    for (i,p,q),v1 in T.items():
+        for (q2,j,r),v2 in T.items():
+            if q2!=q: continue
+            for (r2,p2,k),v3 in T.items():
+                if r2==r and p2==p:
+                    R[(i,j,k)]=R.get((i,j,k),0)+v1*v2*v3
+    return {k:v for k,v in R.items() if v!=0}
+P=tri(phi)
+ratios={sp.Rational(P.get(k,0),v) for k,v in phi.items()}
+print('Tri(phi) = c phi, c set:',ratios, ' extra keys:', set(P)-set(phi))
+EOF
+--- OUT ---
+nonzero phi entries 42
+lines [(0, 1, 2), (0, 3, 4), (0, 5, 6), (1, 3, 5), (1, 4, 6), (2, 3, 6), (2, 4, 5)]
+Tri(phi) = c phi, c set: {3}  extra keys: set()
+
+################ 91: Derive the exact two-block polynomials and the ratio map for phi
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import sympy as sp
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=table(8)
+phi={(a-1,b-1,c-1):O[a][b][c] for a in range(1,8) for b in range(1,8) for c in range(1,8) if O[a][b][c]!=0 and len({a,b,c})==3}
+h={0,1,2}
+A={k:v for k,v in phi.items() if set(k)<=h}; B={k:v for k,v in phi.items() if not set(k)<=h}
+print(len(A),len(B))
+x,y=sp.symbols('x y')
+T={k:(x*v if k in A else y*v) for k,v in phi.items()}
+R={}
+for (i,p,q),v1 in T.items():
+    for (q2,j,r),v2 in T.items():
+        if q2!=q: continue
+        for (r2,p2,k),v3 in T.items():
+            if r2==r and p2==p: R[(i,j,k)]=sp.expand(R.get((i,j,k),0)+v1*v2*v3)
+P0={sp.simplify(R[k]/v) for k,v in A.items()}; P1={sp.simplify(R[k]/v) for k,v in B.items()}
+print('P0 set',P0); print('P1 set',P1); print('extra',set(R)-set(phi))
+p0=list(P0)[0]; p1=list(P1)[0]; r=sp.symbols('r')
+g=sp.simplify((p0/p1).subs({x:r,y:1}))
+print('g(r)=',g)
+fp=sp.solve(sp.Eq(p0.subs({x:r,y:1}), r*p1.subs({x:r,y:1})),r); print('fixed points',fp)
+for f in fp:
+    print(' r*=',f,' g\'=',sp.simplify(sp.diff(g,r).subs(r,f)), ' lambda_raw=P1=',p1.subs({x:f,y:1}))
+print('pure A: Tri(A)=c A ; c=', sp.simplify(p0.subs({x:1,y:0})))
+EOF
+--- OUT ---
+6 36
+P0 set {-x**3 + 4*y**3}
+P1 set {y**2*(2*x + y)}
+extra set()
+g(r)= (4 - r**3)/(2*r + 1)
+fixed points [1, -3/2 - sqrt(7)*I/2, -3/2 + sqrt(7)*I/2]
+ r*= 1  g'= -5/3  lambda_raw=P1= 3
+ r*= -3/2 - sqrt(7)*I/2  g'= 11*(sqrt(7) + 5*I)/(2*(4*sqrt(7) + 3*I))  lambda_raw=P1= -2 - sqrt(7)*I
+ r*= -3/2 + sqrt(7)*I/2  g'= 11*(sqrt(7) - 5*I)/(2*(4*sqrt(7) - 3*I))  lambda_raw=P1= -2 + sqrt(7)*I
+pure A: Tri(A)=c A ; c= -1
+
+################ 92: Iterate the exact ratio map near phi with 50-digit precision
+--- CMD ---
+python3 - <<'EOF'
+import mpmath as mp
+mp.mp.dps=50
+g=lambda r: (4-r**3)/(2*r+1)
+def run(r0,n=200):
+    r=mp.mpf(r0)
+    for i in range(n):
+        d=2*r+1
+        if abs(r)>mp.mpf(10)**30 or d==0: return 'inf (su2)',i
+        r=g(r)
+    return mp.nstr(r,8),n
+for r0 in ['1.000001','0.999999','1.01','0.99','0.5','2','-1','-0.4','-0.6','10','-10','0.0']:
+    print(r0, run(r0))
+EOF
+--- OUT ---
+1.000001 ('inf (su2)', 35)
+0.999999 ('inf (su2)', 36)
+1.01 ('inf (su2)', 17)
+0.99 ('inf (su2)', 18)
+0.5 ('inf (su2)', 9)
+2 ('inf (su2)', 8)
+-1 ('inf (su2)', 8)
+-0.4 ('inf (su2)', 6)
+-0.6 ('inf (su2)', 6)
+10 ('inf (su2)', 6)
+-10 ('inf (su2)', 6)
+0.0 ('inf (su2)', 8)
+
+################ 93: Compute the ratio-map multiplier at the anti-Jacobi fixed point for the Fibonacci family
+--- CMD ---
+python3 - <<'EOF'
+import sympy as sp
+r=sp.symbols('r')
+def mult(N,k):
+    h=sp.Integer(N); I=sp.Integer(k); C2=sp.Rational(N*N-1,2*N)
+    P0=-h/2*r**3 - I/2; P1=-h/2*r + (h/2-C2)
+    g=P0/P1; rs=sp.Rational(-k,N)
+    assert sp.simplify(P0.subs(r,rs)-rs*P1.subs(r,rs))==0
+    return sp.simplify(sp.diff(g,r).subs(r,rs)), sp.simplify(P1.subs(r,rs))
+for N,k in [(2,1),(5,3),(13,8),(34,21)]:
+    print((N,k), 'g\'(r*) =', mult(N,k))
+EOF
+--- OUT ---
+(2, 1) g'(r*) = (-5/3, 3/4)
+(5, 3) g'(r*) = (-21/8, 8/5)
+(13, 8) g'(r*) = (-296/105, 105/26)
+(34, 21) g'(r*) = (-2037/715, 715/68)
+
+################ 94: Time Tri and its derivative on the 54-dim tensor
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 -c "
+import time,numpy as np
+import hexagon_exp6_54d_kappa_v0 as m
+U=m.build_54(); t=time.time(); P=m.tri(U); print('tri sec',time.time()-t, 'lam',np.vdot(P,U), 1/162)
+t=time.time(); m.dtri(U,U); print('dtri sec',time.time()-t)
+"
+--- OUT ---
+tri sec 11.915594100952148 lam 0.006172839506172843 0.006172839506172839
+dtri sec 37.06575083732605
+
+################ 95: Rewrite Tri as batched sandwich matmuls and time it
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+p='hexagon_exp6_54d_kappa_v0.py'
+s=open(p,encoding='utf-8').read()
+old_tri='''def tri(T):
+    return np.einsum("ipq,qjr,rpk->ijk", T, T, T, optimize=True)
+
+
+def dtri(U, V):
+    return (np.einsum("ipq,qjr,rpk->ijk", V, U, U, optimize=True) + np.einsum("ipq,qjr,rpk->ijk", U, V, U, optimize=True)
+            + np.einsum("ipq,qjr,rpk->ijk", U, U, V, optimize=True))'''
+new_tri='''def sandwich(A, B, C):
+    """Σ_p A_p B_j C_p をスライス（M_j = T[:, j, :]）で計算し、テンソルで返す（BLAS の行列積）。"""
+    Am, Bm, Cm = (X.transpose(1, 0, 2) for X in (A, B, C))   # (j, i, k)
+    BC = np.matmul(Bm[:, None], Cm[None, :])                   # (j, p, i, k) = B_j C_p
+    out = np.einsum("pil,jplk->jik", Am, BC, optimize=True)    # Σ_p A_p (B_j C_p)
+    return out.transpose(1, 0, 2)
+
+
+def tri(T):
+    return sandwich(T, T, T)
+
+
+def dtri(U, V):
+    return sandwich(V, U, U) + sandwich(U, V, U) + sandwich(U, U, V)'''
+assert old_tri in s; s=s.replace(old_tri,new_tri)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+python3 -c "
+import time,numpy as np
+import hexagon_exp6_54d_kappa_v0 as m
+U=m.build_54()
+t=time.time(); P=m.tri(U); print('tri sec',round(time.time()-t,2),'lam',np.vdot(P,U))
+ref=np.einsum('ipq,qjr,rpk->ijk',U,U,U,optimize=True); print('max diff vs einsum',np.abs(P-ref).max())
+V=m.antisym(np.sin(np.arange(U.size)*0.3).reshape(U.shape))
+t=time.time(); D=m.dtri(U,V); print('dtri sec',round(time.time()-t,2))
+"
+--- OUT ---
+tri sec 0.02 lam 0.006172839506172843
+max diff vs einsum 2.710505431213761e-20
+dtri sec 0.05
+
+################ 96: Run the Lambda^3 stability analysis of the 54-dim crystal
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && time python3 hexagon_exp6_54d_kappa_v0.py
+--- OUT ---
+Experiment 6a: linear stability of the 54-dim anti-Jacobi flat crystal SU(5)+3(5+5bar) (no random numbers)
+   antisymmetry error 6.9e-18; Tri(U*) = lambda U*, lambda = 0.006172839506173 (1/162 = 0.006172839506173), residual 1.8e-18
+   Lambda^3 tangent multipliers mu of pure Tri, LA (8): [1.875, 1.875, 2.0625, 2.0625, 2.0625, 2.179655047, 2.179655047, 2.179655047]
+   Lambda^3 tangent multipliers mu of pure Tri, SA (8): [-2.625, -2.125, -2.125, -2.125, -2.100042096, -2.100042096, -2.100042096, -1.680975393]
+   mu_max = 2.179655047, mu_min = -2.625000000
+   -> mu_max > 1: unstable for every kappa
+   elapsed 15 s
+python3 hexagon_exp6_54d_kappa_v0.py  17.17s user 0.12s system 113% cpu 15.230 total
+
+################ 97: Validate the method on phi (should reproduce 0, +1 x7, -5/3 x27)
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import numpy as np, collections
+import hexagon_exp6_54d_kappa_v0 as m
+from hexagon_exp1_composition_tables_exact_v0 import table
+O=np.array(table(8),dtype=float)
+phi=O[1:,1:,1:].copy()
+for a in range(7):
+    for b in range(7):
+        for c in range(7):
+            if len({a,b,c})<3: phi[a,b,c]=0
+U=phi/np.linalg.norm(phi)
+P=m.tri(U); lam=np.vdot(P,U); print('phi lambda',lam,1/14,'antisym err',np.abs(U-m.antisym(U)).max())
+n=U.size; B=np.zeros((n,n))
+for i in range(n):
+    e=np.zeros(n); e[i]=1
+    V=m.antisym(e.reshape(U.shape)); V=V-np.vdot(V,U)*U
+    W=m.antisym(m.dtri(U,V))/lam; W=W-np.vdot(W,U)*U
+    B[:,i]=W.ravel()
+w=np.linalg.eigvalsh((B+B.T)/2)
+print('asym of B', np.abs(B-B.T).max())
+print(collections.Counter(np.round(w[np.abs(w)>1e-9],6)))
+EOF
+--- OUT ---
+phi lambda 0.07142857142857145 0.07142857142857142 antisym err 0.0
+asym of B 5.551115123125783e-17
+Counter({np.float64(-1.666667): 27, np.float64(1.0): 7})
+
+################ 98: Identify the unstable directions of the 54-dim crystal by sector
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import numpy as np
+from scipy.sparse.linalg import LinearOperator, eigsh
+import hexagon_exp6_54d_kappa_v0 as m
+U=m.build_54(); P=m.tri(U); lam=np.vdot(P,U); n=U.size
+def L(v):
+    V=m.antisym(v.reshape(U.shape)); V=V-np.vdot(V,U)*U
+    W=m.antisym(m.dtri(U,V))/lam; W=W-np.vdot(W,U)*U; return W.ravel()
+op=LinearOperator((n,n),matvec=L,dtype=float)
+v0=m.antisym(np.sin(np.arange(n)*0.7+0.3).reshape(U.shape)).ravel()
+w,X=eigsh(op,k=8,which='LA',v0=v0,tol=1e-10)
+# block decomposition of each eigenvector: weight in sectors
+blk=[range(0,24)]+[range(24+10*c,34+10*c) for c in range(3)]
+names=['h','V1','V2','V3']
+def sector_weights(T):
+    out={}
+    lab=np.zeros(54,int)
+    for b,r in enumerate(blk): lab[list(r)]=b
+    L3=lab[:,None,None]*100+lab[None,:,None]*10+lab[None,None,:]
+    tot=np.sum(T*T)
+    for key in np.unique(L3):
+        s=np.sum(T[L3==key]**2)/tot
+        if s>1e-6:
+            k=''.join(names[int(d)] if i==0 else ','+names[int(d)] for i,d in enumerate(f'{key:03d}'))
+            out[k]=round(s,4)
+    return out
+for i in np.argsort(-w):
+    T=X[:,i].reshape(U.shape)
+    sw=sector_weights(T)
+    # group by type
+    agg={}
+    for k,v in sw.items():
+        parts=k.split(','); typ='hhh' if all(p=='h' for p in parts) else ('h,V,V same copy' if len(set(p for p in parts if p!='h'))==1 and parts.count('h')==1 else ('h,V,V different copies' if parts.count('h')==1 else ('VVV' if parts.count('h')==0 else 'hhV')))
+        agg[typ]=round(agg.get(typ,0)+v,4)
+    print(f'mu={w[i]:.6f}', agg)
+# copy-weight subspace overlap
+D=[]
+for c in range(3):
+    T=np.zeros_like(U); r=blk[c+1]
+    lab=np.zeros(54,bool); lab[list(r)]=True; h=np.zeros(54,bool); h[:24]=True
+    mask=(h[:,None,None]&lab[None,:,None]&lab[None,None,:])|(lab[:,None,None]&h[None,:,None]&lab[None,None,:])|(lab[:,None,None]&lab[None,:,None]&h[None,None,:])
+    T[mask]=U[mask]; D.append(T.ravel()/np.linalg.norm(T))
+D=np.array(D).T; Q,_=np.linalg.qr(D)
+print('overlap of top eigvecs with copy-weight subspace:', np.round(np.linalg.norm(Q.T@X,axis=0),4))
+EOF
+--- OUT ---
+mu=2.179655 {'hhh': np.float64(0.2096), 'h,V,V same copy': np.float64(0.7902)}
+mu=2.179655 {'hhh': np.float64(0.2096), 'h,V,V same copy': np.float64(0.7902)}
+mu=2.179655 {'hhh': np.float64(0.2096), 'h,V,V same copy': np.float64(0.7902)}
+mu=2.062500 {'h,V,V same copy': np.float64(0.6705), 'h,V,V different copies': np.float64(0.33)}
+mu=2.062500 {'h,V,V same copy': np.float64(0.2964), 'h,V,V different copies': np.float64(0.7032)}
+mu=2.062500 {'h,V,V same copy': np.float64(0.5787), 'h,V,V different copies': np.float64(0.4212)}
+mu=1.875000 {'h,V,V different copies': np.float64(0.9996)}
+mu=1.875000 {'h,V,V different copies': np.float64(0.9996)}
+overlap of top eigvecs with copy-weight subspace: [0.     0.     0.7608 0.8188 0.5446 0.     0.     0.    ]
+
+################ 99: Iterate the kappa-coupled map from a generation-imbalance perturbation
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import numpy as np
+import hexagon_exp6_54d_kappa_v0 as m
+U0=m.build_54()
+h=np.zeros(54,bool); h[:24]=True
+cp=[np.zeros(54,bool) for _ in range(3)]
+for c in range(3): cp[c][24+10*c:34+10*c]=True
+def mask(A,B,C): return A[:,None,None]&B[None,:,None]&C[None,None,:]
+hhh=mask(h,h,h)
+same=[mask(h,c,c)|mask(c,h,c)|mask(c,c,h) for c in cp]
+def report(U):
+    tot=np.sum(U*U); w=[np.sum(U[s]**2)/tot for s in same]; wh=np.sum(U[hhh]**2)/tot
+    other=1-sum(w)-wh
+    lam=np.vdot(m.tri(U),U)
+    return f'weights hhh {wh:.4f} copies {np.round(w,4).tolist()} other {other:.2e} lambda {lam:+.6f}'
+def Fk(U,k):
+    P=m.tri(U); F=P/np.linalg.norm(P); W=(1-k)*U+k*F; return W/np.linalg.norm(W)
+for kap in (0.3,):
+    for name in ('copy1 weight +','copy1 weight -'):
+        U=U0.copy(); sgn=1 if '+' in name else -1
+        U[same[0]]*=1+sgn*1e-3; U/=np.linalg.norm(U)
+        for n in range(1,3001):
+            U=m.antisym(Fk(U,kap))
+            if n in (100,500,3000): print(kap,name,n,report(U))
+EOF
+--- OUT ---
+0.3 copy1 weight + 100 weights hhh 0.1842 copies [0.8158, 0.0, 0.0] other -1.39e-16 lambda +0.011559
+0.3 copy1 weight + 500 weights hhh 0.1429 copies [0.8571, 0.0, 0.0] other -8.33e-17 lambda +0.071429
+0.3 copy1 weight + 3000 weights hhh 0.1429 copies [0.8571, 0.0, 0.0] other -8.33e-17 lambda +0.071429
+0.3 copy1 weight - 100 weights hhh 0.1740 copies [0.0, 0.413, 0.413] other 0.00e+00 lambda +0.007784
+0.3 copy1 weight - 500 weights hhh 0.1395 copies [0.0, 0.4302, 0.4302] other 0.00e+00 lambda +0.045292
+0.3 copy1 weight - 3000 weights hhh 0.1395 copies [0.0, 0.4302, 0.4302] other 0.00e+00 lambda +0.045292
+
+################ 100: Check endpoints, their stability, and kappa dependence for the 54-dim crystal
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && cat > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/k54.py <<'EOF'
+import numpy as np, sys
+sys.path.insert(0,'.')
+from scipy.sparse.linalg import LinearOperator, eigsh
+import hexagon_exp6_54d_kappa_v0 as m
+U0=m.build_54()
+h=np.zeros(54,bool); h[:24]=True
+cp=[np.zeros(54,bool) for _ in range(3)]
+for c in range(3): cp[c][24+10*c:34+10*c]=True
+def mask(A,B,C): return A[:,None,None]&B[None,:,None]&C[None,None,:]
+hhh=mask(h,h,h); same=[mask(h,c,c)|mask(c,h,c)|mask(c,c,h) for c in cp]
+def gram_rank(U):
+    G=np.einsum('acd,bcd->ab',U,U); w=np.linalg.eigvalsh(G); nz=w[w>1e-10*w.max()]
+    return len(nz), np.round(nz.min()/nz.max(),6)
+def report(U):
+    tot=np.sum(U*U); w=[np.sum(U[s]**2)/tot for s in same]; wh=np.sum(U[hhh]**2)/tot
+    return f'hhh {wh:.4f} copies {np.round(w,4).tolist()} lambda {np.vdot(m.tri(U),U):+.6f} gram(rank,min/max) {gram_rank(U)}'
+def G(U,k):
+    P=m.tri(U); F=P/np.linalg.norm(P); W=(1-k)*U+k*F; return m.antisym(W/np.linalg.norm(W))
+def run(U,k,N=3000):
+    for _ in range(N): U=G(U,k)
+    return U
+def mu_extremes(U):
+    P=m.tri(U); lam=np.vdot(P,U); n=U.size
+    def L(v):
+        V=m.antisym(v.reshape(U.shape)); V=V-np.vdot(V,U)*U
+        W=m.antisym(m.dtri(U,V))/lam; W=W-np.vdot(W,U)*U; return W.ravel()
+    op=LinearOperator((n,n),matvec=L,dtype=float); v0=m.antisym(np.sin(np.arange(n)*0.7+0.3).reshape(U.shape)).ravel()
+    a=eigsh(op,k=4,which='LA',v0=v0,tol=1e-9,return_eigenvectors=False); b=eigsh(op,k=4,which='SA',v0=v0,tol=1e-9,return_eigenvectors=False)
+    return np.max(a), np.min(b)
+for k in (0.1,0.3,0.5,1.0):
+    for sg in (1,-1):
+        U=U0.copy(); U[same[0]]*=1+sg*1e-3; U/=np.linalg.norm(U)
+        E=run(U,k)
+        print(f'kappa {k} copy1 {"+" if sg>0 else "-"}1e-3 -> {report(E)}', flush=True)
+        if k==0.3:
+            mx,mn=mu_extremes(E); print(f'    endpoint pure-Tri multipliers in Lambda^3: mu_max {mx:.6f} mu_min {mn:.6f} -> kappa-stable range: {"none" if mx>1+1e-8 else f"kappa < {2/(1-mn):.6f}"}', flush=True)
+EOF
+python3 /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/k54.py
+--- OUT ---
+kappa 0.1 copy1 +1e-3 -> hhh 0.1429 copies [0.8571, 0.0, 0.0] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.1 copy1 -1e-3 -> hhh 0.1395 copies [0.0, 0.4302, 0.4302] lambda +0.045292 gram(rank,min/max) (11, np.float64(0.504572))
+kappa 0.3 copy1 +1e-3 -> hhh 0.1429 copies [0.8571, 0.0, 0.0] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+    endpoint pure-Tri multipliers in Lambda^3: mu_max 1.000000 mu_min -1.666667 -> kappa-stable range: kappa < 0.750000
+kappa 0.3 copy1 -1e-3 -> hhh 0.1395 copies [0.0, 0.4302, 0.4302] lambda +0.045292 gram(rank,min/max) (11, np.float64(0.504572))
+    endpoint pure-Tri multipliers in Lambda^3: mu_max 2.263872 mu_min -2.276320 -> kappa-stable range: none
+kappa 0.5 copy1 +1e-3 -> hhh 0.1429 copies [0.8571, 0.0, 0.0] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.5 copy1 -1e-3 -> hhh 0.1395 copies [0.0, 0.4302, 0.4302] lambda +0.045292 gram(rank,min/max) (11, np.float64(0.504572))
+kappa 1.0 copy1 +1e-3 -> hhh 1.0000 copies [0.0, 0.0, 0.0] lambda -0.166667 gram(rank,min/max) (3, np.float64(1.0))
+kappa 1.0 copy1 -1e-3 -> hhh 1.0000 copies [0.0, 0.0, 0.0] lambda -0.166667 gram(rank,min/max) (3, np.float64(1.0))
+
+################ 101: Break the copy-2/3 symmetry and test generic perturbations under kappa=0.3
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 - <<'EOF'
+import numpy as np, sys
+exec(open('/private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/k54.py').read().split('for k in (0.1')[0])
+for k in (0.3,):
+    U=U0.copy(); U[same[0]]*=1-1e-3; U[same[1]]*=1+1e-6; U/=np.linalg.norm(U)
+    for N in (3000,6000):
+        E=run(U,k,N); print(f'kappa {k}, copy1 -1e-3, copy2 +1e-6, {N} steps -> {report(E)}',flush=True)
+    # generic deterministic perturbation (all directions) of size 1e-6
+    V=m.antisym(np.sin(np.arange(U0.size)*1.7+0.4).reshape(U0.shape)); V-=np.vdot(V,U0)*U0; V/=np.linalg.norm(V)
+    for eps in (1e-6,1e-3,1e-1):
+        E=run((U0+eps*V)/np.linalg.norm(U0+eps*V),k,6000); print(f'kappa {k}, generic perturbation eps {eps} -> {report(E)}',flush=True)
+EOF
+--- OUT ---
+kappa 0.3, copy1 -1e-3, copy2 +1e-6, 3000 steps -> hhh 0.1429 copies [0.0, 0.8571, 0.0] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.3, copy1 -1e-3, copy2 +1e-6, 6000 steps -> hhh 0.1429 copies [0.0, 0.8571, 0.0] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.3, generic perturbation eps 1e-06 -> hhh 0.1429 copies [0.4711, 0.0011, 0.0428] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.3, generic perturbation eps 0.001 -> hhh 0.1428 copies [0.4294, 0.007, 0.0348] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+kappa 0.3, generic perturbation eps 0.1 -> hhh 0.1319 copies [0.2429, 0.0264, 0.0532] lambda +0.071429 gram(rank,min/max) (7, np.float64(1.0))
+
+################ 102: Distinguish rounding artefact from symmetry-protected capture
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && cat > /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/symtest.py <<'EOF'
+import numpy as np, sys, mpmath as mp
+sys.path.insert(0,'.')
+from hexagon_exp2_o8_defect_window_v0 import Dyn, O_INT, Sparse64
+d64=Dyn(np.float64); s64=Sparse64('f64'); smp=Sparse64('mp')
+c=(1,2,3); s=int(O_INT[c])
+def series(sp_, x, Ks):
+    out=[]; n=0
+    for K in Ks:
+        while n<K: x=sp_.F(x); n+=1
+        out.append((K, d64.orbit_residual(sp_.full(x))))
+    return out
+# (a) float64, small eps, long run
+for eps in (1e-3,1e-1):
+    x=s64.start(c,s,eps)
+    print('f64 eps',eps,[f'{K}:{r:.3e}' for K,r in series(s64,x,(20000,40000,80000,160000,320000))],flush=True)
+# (b) mp, eps=0.1, with and without symmetry-breaking eta on all 64 cells
+for eta in (0,'1e-20','1e-12'):
+    x=smp.start(c,s,0.1)
+    if eta:
+        x=[v+mp.mpf(eta)*mp.sin(n+1) for n,v in enumerate(x)]
+        nr=mp.sqrt(sum(v*v for v in x)); x=[v/nr for v in x]
+    print('mp40 eps 0.1 eta',eta,[f'{K}:{r:.3e}' for K,r in series(smp,x,(10000,20000,40000,80000))],flush=True)
+EOF
+python3 /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/scratchpad/exp2/symtest.py
+--- OUT ---
+Command running in background with ID: b5la6183h. Output is being written to: /private/tmp/claude-501/-Users-kiharahanakira-GitHub-ai-chat-logs-open/ae93e6c8-5a9c-403d-8dfe-10c7bd513302/tasks/b5la6183h.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127; directory changes made by the backgrounded command do not apply to subsequent commands.
+
+################ 107: Test whether 27-direction plane is invariant
+--- CMD ---
+cd "/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127" && python3 -c "
+import numpy as np, hexagon_exp4b_su3_window_v0 as m
+f=m.su3_f(); fh=f/np.linalg.norm(f)
+for c2,name in ((8.0,'27'),(3.0,'8')):
+  v=m.direction(f,c2)
+  for deg in (0.001,1,5,20):
+    U=m.start(fh,v,deg); U/=np.linalg.norm(U)
+    W=m.F(U); B=np.stack([fh.ravel(),v.ravel()]); c=B@W.ravel(); r=W.ravel()-c@B
+    print(name,deg,'out-of-plane after 1 step',f'{np.linalg.norm(r):.2e}', 'eps^2',f'{np.tan(np.radians(deg))**2:.2e}')
+"
+--- OUT ---
+27 0.001 out-of-plane after 1 step 4.68e-10 eps^2 3.05e-10
+27 1 out-of-plane after 1 step 4.69e-04 eps^2 3.05e-04
+27 5 out-of-plane after 1 step 1.18e-02 eps^2 7.65e-03
+27 20 out-of-plane after 1 step 1.98e-01 eps^2 1.32e-01
+8 0.001 out-of-plane after 1 step 5.02e-10 eps^2 3.05e-10
+8 1 out-of-plane after 1 step 5.01e-04 eps^2 3.05e-04
+8 5 out-of-plane after 1 step 1.22e-02 eps^2 7.65e-03
+8 20 out-of-plane after 1 step 1.46e-01 eps^2 1.32e-01
+
