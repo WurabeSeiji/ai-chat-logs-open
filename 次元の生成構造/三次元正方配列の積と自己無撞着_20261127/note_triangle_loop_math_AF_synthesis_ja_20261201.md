@@ -13,12 +13,17 @@
 ![A0縦パネル第2弾（日本語版）：三次元正方配列の三角形ループ積 Tri(T) が生む純粋数学的統一構造（速報 A〜F 総括）](results/preview_poster_math_AF_A0_20261201_ja.png)
 *（note 投稿用画像：`results/preview_poster_math_AF_A0_20261201_ja.png`）*
 
-### パネル用 PDF ダイレクトリンク（拡大閲覧・A0/A3 印刷対応）
+### パネル・総括論文 PDF ダイレクトリンク（Zenodo CC BY 4.0・拡大閲覧・A0/A3 印刷対応）
+- **Zenodo レコード（日英論文＋A0 パネル＋全コード zip 同梱）**：
+  https://doi.org/10.5281/zenodo.24706119 （Concept DOI: `10.5281/zenodo.24706118`）
 - **日本語版 A0 パネル PDF（ダイレクトリンク）**：
-  https://raw.githubusercontent.com/WurabeSeiji/ai-chat-logs-open/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf
+  https://zenodo.org/records/24706119/files/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf
 - **英語版 A0 パネル PDF（ダイレクトリンク）**：
-  https://raw.githubusercontent.com/WurabeSeiji/ai-chat-logs-open/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
-- **総括論文（Zenodo・日英 PDF）**：（公開完了後に DOI リンクを記入）
+  https://zenodo.org/records/24706119/files/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
+- **日本語版 総括論文 PDF（ダイレクトリンク）**：
+  https://zenodo.org/records/24706119/files/%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E7%9A%84%E7%B5%B1%E4%B8%80%E6%A7%8B%E9%80%A0_%E9%80%9F%E5%A0%B1A-F%E7%B7%8F%E6%8B%AC%E8%AB%96%E6%96%87_20261201.pdf
+- **英語版 総括論文 PDF（ダイレクトリンク）**：
+  https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf
 
 ---
 
@@ -140,10 +145,12 @@ k² + N·k - (N² - 1) = 0
 
 すべての計算は **乱数ゼロの Python スクリプト** で再現できます。
 
-### 総括論文・A0 パネル第 2 弾（純粋数学・速報 A〜F 総括）
-- **総括論文（Zenodo・日英 PDF＋A0 パネル同梱）**：（公開完了後に DOI リンクを記入）
-- **A0 パネル第 2 弾（日本語 PDF）**：[GitHub Raw PDF](https://raw.githubusercontent.com/WurabeSeiji/ai-chat-logs-open/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf)
-- **A0 パネル第 2 弾（英語 PDF）**：[GitHub Raw PDF](https://raw.githubusercontent.com/WurabeSeiji/ai-chat-logs-open/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf)
+### 総括論文・A0 パネル第 2 弾（純粋数学・速報 A〜F 総括 / Zenodo CC BY 4.0）
+- **Zenodo レコード（Version DOI）**：https://doi.org/10.5281/zenodo.24706119 （Concept DOI: `10.5281/zenodo.24706118`）
+- **総括論文 日本語 PDF**：https://zenodo.org/records/24706119/files/%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E7%9A%84%E7%B5%B1%E4%B8%80%E6%A7%8B%E9%80%A0_%E9%80%9F%E5%A0%B1A-F%E7%B7%8F%E6%8B%AC%E8%AB%96%E6%96%87_20261201.pdf
+- **総括論文 英語 PDF**：https://zenodo.org/records/24706119/files/triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.pdf
+- **A0 パネル第 2 弾（日本語 PDF）**：https://zenodo.org/records/24706119/files/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%B4%94%E7%B2%8B%E6%95%B0%E5%AD%A6%E6%A7%8B%E9%80%A0A-F%E7%B7%8F%E6%8B%AC_A0%E7%B8%A6_20261201_ja.pdf
+- **A0 パネル第 2 弾（英語 PDF）**：https://zenodo.org/records/24706119/files/poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf
 
 ### 元になった 6 本の速報（すべて Zenodo CC BY 4.0・再現コード付）
 - **速報 A**（シュア・カシミール安定性定理・E₈ 直積分裂・リッチ流 2 倍差）：https://doi.org/10.5281/zenodo.24672928
