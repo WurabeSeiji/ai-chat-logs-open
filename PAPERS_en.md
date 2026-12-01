@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 191**
+**Papers: 192**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -681,6 +681,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    $E_8$ 結晶の $\Lambda^3$ 内最大乗数 $7/5$ の確定と全空間の単位元方向不安定性、$\kappa$ 結合の符号規約と $G_2$ 3 形式（$\lambda = +1/14$）の浮上（速報 D）  
    DOI [10.5281/zenodo.24688106](https://doi.org/10.5281/zenodo.24688106) · Concept [10.5281/zenodo.24688105](https://doi.org/10.5281/zenodo.24688105) · 2026-12-01 · [PDF en](https://zenodo.org/records/24688106/files/triangle_loop_e8_unit_element_kappa_g2_3form_rapidD_en.pdf) [PDF ja](https://zenodo.org/records/24688106/files/E8%E5%85%A8%E7%A9%BA%E9%96%93%E3%82%B9%E3%83%9A%E3%82%AF%E3%83%88%E3%83%AB%E3%81%A8%E5%8D%98%E4%BD%8D%E5%85%83%E6%96%B9%E5%90%91%E3%81%AE%E4%B8%8D%E5%AE%89%E5%AE%9A%E6%80%A7%E3%80%81%CE%BA%E7%AC%A6%E5%8F%B7%E8%A6%8F%E7%B4%84%E3%81%A8G2%E4%B8%89%E5%BD%A2%E5%BC%8F%E3%81%AE%E6%B5%AE%E4%B8%8A_%E9%80%9F%E5%A0%B1D_20261201.pdf)  
    folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidD_e8_unit_element_g2_v1.md)
+76. **tau^(-1/2) Convergence from the G2 3-Form phi to the Octonion Table, the GL(N) x O(N) Symmetry of Tri, and the Octonion Table as a Saddle in the Full Tensor Space (Rapid Report E)**  
+   $G_2$ 3 形式 $\varphi$ から八元数の積表への $\tau^{-1/2}$ 収束、$\mathrm{Tri}$ の $GL(N)\times O(N)$ 対称性、および全空間での八元数の鞍点性（速報 E）  
+   DOI [10.5281/zenodo.24704978](https://doi.org/10.5281/zenodo.24704978) · Concept [10.5281/zenodo.24704977](https://doi.org/10.5281/zenodo.24704977) · 2026-12-01 · [PDF en](https://zenodo.org/records/24704978/files/triangle_loop_phi_octonion_power_law_gl_symmetry_rapidE_en.pdf) [PDF ja](https://zenodo.org/records/24704978/files/%CF%86%E3%81%8B%E3%82%89%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E7%A9%8D%E8%A1%A8%E3%81%B8%E3%81%AE%E3%81%B9%E3%81%8D%E4%B9%97%E5%8F%8E%E6%9D%9F%E3%81%A8Tri%E3%81%AEGL%E5%AF%BE%E7%A7%B0%E6%80%A7%E3%80%81%E5%85%A8%E7%A9%BA%E9%96%93%E3%81%A7%E3%81%AE%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E9%9E%8D%E7%82%B9%E6%80%A7_%E9%80%9F%E5%A0%B1E_20261201.pdf)  
+   folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidE_phi_octonion_gl_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 

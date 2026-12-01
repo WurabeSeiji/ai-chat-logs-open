@@ -1,0 +1,765 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={G\_2 3 形式 \textbackslash varphi から八元数の積表への \textbackslash tau\^{}\{-1/2\} 収束、\textbackslash mathrm\{Tri\} の GL(N)\textbackslash times O(N) 対称性、および全空間での八元数の鞍点性（速報 E）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\(G_2\) 3 形式 \(\varphi\) から八元数の積表への \(\tau^{-1/2}\)
+収束、\(\mathrm{Tri}\) の \(GL(N)\times O(N)\)
+対称性、および全空間での八元数の鞍点性（速報 E）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{―
+八元数の積表には近づき続けるが有限ステップではロックせず、\(G_2\)
+を破る揺らぎがあれば実数の結晶へ落ちる ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月1日　Version DOI 10.5281/zenodo.24704978}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月1日\\
+\textbf{Version DOI：} 10.5281/zenodo.24704978\\
+\textbf{Concept DOI：} 10.5281/zenodo.24704977\\
+\textbf{位置づけ：} 速報 A〜D に続く速報第 5 弾。速報 D
+で残した「\(\varphi\) に実単位 \(e_0\)
+の成分を足すと八元数の積表の近くへ流れるが、3200
+ステップの時点でまだゆっくり近づいている」という観測について、流れが積表に着くのか、どの速さで近づくのか、テンソル全体で見ても積表が行き先になるのかを、決定論的な計算で確定する。同時に進めた速報
+F {[}F{]}（反ヤコビ 2 ブロック結晶）とは対をなす。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+実数 3 階テンソルの三角形ループ積と、その規格化つき反復
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = F(T(\tau)) := \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+について、八元数の積表 \(\mathbb{O}\)（\(F\) の周期 2
+軌道）のまわりの力学を調べた。乱数は使わず、すべて解析的に与えた値から計算した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(\mathrm{Tri}\) の対称性は
+  \(GL(N)\times O(N)\)【確立】}：\(T \mapsto (X\otimes Y\otimes X^{-\mathsf{T}})\,T\)（\(X \in GL(N)\)、\(Y \in O(N)\)）は
+  \(\mathrm{Tri}\) と可換である。縮約の相手が「第 3 添字と第 1
+  添字」「第 2 添字どうし」であることから従う。第 1 と第 3
+  の添字はベクトルと双対の組、第 2
+  の添字だけが計量（直交群）の添字である。
+\item
+  \textbf{八元数の周期 2 軌道の接写像の乗数はすべて有理数【確立】}：2
+  ステップ写像 \(F^2\) の乗数は、\(25/9\) が 28 個（\(G_2\) の表現で
+  \(2\cdot\mathbf{7}+\mathbf{14}\)）、\(1\) が 210 個、\(1/9\) が 273
+  個、\(0\) が 1 個である。中立の 210 個のうち 70
+  個は上の対称性の軌道の方向で、残り 140
+  個は対称性によらない。テンソル全体では、八元数の積表は \(G_2\) を破る
+  28 方向に不安定な鞍点である。
+\item
+  \textbf{\(\varphi\) からの流れは八元数の積表に厳密に \(\tau^{-1/2}\)
+  で近づく【確立】}：\(G_2\) 不変な 5 次元部分空間 \(V_5\)
+  では、\(\mathrm{Tri}\) は係数がすべて
+  \(\pm1, \pm1/\sqrt{7}, \pm1/7, 1/14\) の 3 次写像になる。\(\varphi\)
+  からの流れが通る直線上の中心多様体の 3 次係数は \(c = 512/21\)（80
+  桁計算で差 \(3\times10^{-18}\)）で、積表の周期 2 軌道への距離は
+  \[d(\tau) \simeq \frac{\sqrt{42}}{32}\,\tau^{-1/2} = 0.2025231\ldots\,\tau^{-1/2} \tag{2}\]
+  となる。\(10^7\) ステップの反復で、局所べき指数 \(-0.500\)、振幅
+  \(0.2025\) を確認した（初期値の \(\varepsilon\)
+  によらない）。指数関数的な収束ではないので、有限のステップ数で積表にロックすることはない。
+\item
+  \textbf{中立方向の一つは対称性の族
+  \(\mathbb{O}_s\)【確立】}：\(\mathbb{O}_s = (D_s\otimes 1\otimes D_s^{-1})\,\mathbb{O}\)、\(D_s = \mathrm{diag}(s,1,\dots,1)\)（成分では
+  \(e_0 e_a = s\,e_a\)、\(e_a e_a = -e_0/s\)）は、すべて厳密な周期 2
+  点である。\(V_5\) の一般の初期値からの流れは、同じ \(\tau^{-1/2}\)
+  でこの族のどれか（\(s \ne 1\) もある）に着く。\(\varphi\) からの流れが
+  \(\mathbb{O}\) そのもの（\(s=1\)）に着くのは、出発点が第 1・第 2
+  添字の入れ替えで対称だからである。
+\item
+  \textbf{\(G_2\)
+  を破る揺らぎがあると、積表の近くで離れて実数の結晶（階数
+  1）へ落ちる【確立】}：大きさ \(\eta = 10^{-14}\)〜\(10^{-6}\) の
+  \(G_2\) を破る揺らぎを 3 種類加えた 9
+  例すべてで、流れは積表の近くに来たあと 1 ステップ \(5/3\)
+  倍で離れ、階数 1 のテンソル（\(GL(8)\times O(8)\) で実数
+  \(\mathbb{R}\) の積表 \(e_{000}\)
+  と同じもの）に着いた。積表の近くにとどまる時間は
+  \(\tau^* \approx \ln(1/\eta)/\ln(5/3)\) で伸びる（傾きの実測
+  \(1.954\)、理論 \(1.958\)）。
+\end{enumerate}
+
+速報 D の「リー代数の結晶 \(\to\) \(G_2\) 3 形式 \(\to\)
+八元数の積表」という流れのうち、最後の矢印は \(G_2\)
+不変部分空間の中では厳密に成り立つ（ただしべき乗の収束）。テンソル全体では、八元数の積表は行き着く先ではなく、一時的にとどまる鞍点である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入}\label{ux5c0eux5165}
+
+速報 D {[}D{]} では、\(G_2\) 3 形式 \(\varphi\)（八元数の虚部の積表）を
+8 次元に埋め込み、実単位 \(e_0\) を含む成分を \(\varepsilon\)
+だけ足して純粋な \(\mathrm{Tri}\) で反復すると、10〜20
+ステップで八元数の積表 \(\mathbb{O}\) の周期 2 軌道の近く（距離
+\(10^{-3}\)
+程度）に着き、その後もゆっくり近づき続けることを報告した。3200
+ステップの時点では、積表に着くのか、近くにとどまるのかは分からなかった。
+
+本速報では次の 3 点に答える。
+
+\begin{itemize}
+\tightlist
+\item
+  積表まわりの 2 ステップ写像 \(F^2\) の接写像の乗数（とくに乗数 1
+  の中立方向の有無と正体）。
+\item
+  長時間反復での近づき方（べき乗・指数・振動）と、その厳密な係数。
+\item
+  \(G_2\)
+  不変部分空間の外まで含めたテンソル全体で、積表が行き先になるかどうか。
+\end{itemize}
+
+途中で、\(\mathrm{Tri}\) の対称性がこれまで用いてきた \(O(N)\)
+より大きい \(GL(N)\times O(N)\)
+であることが分かった。これが中立方向の半分を説明する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 設定}\label{ux8a2dux5b9a}
+
+八元数 {[}E1{]} の積表を
+\(\mathbb{O}_{ijk}\)（\(e_i e_j = \sum_k \mathbb{O}_{ijk} e_k\)、\(i,j,k = 0,\dots,7\)、\(e_0\)
+が実単位）とする。\(\|\mathbb{O}\|_F = 8\) である。\(\mathbb{O}\) は
+\(F\) の周期 2 軌道（第 1 速報 {[}S1{]} の厳密周期 2 結晶）で、
+\[\cos(\mathbb{O}, \mathrm{Tri}(\mathbb{O})) = +\tfrac{3}{4}, \qquad F^2(\mathbb{O}) = \mathbb{O} \tag{3}\]
+が成り立つ（数値で差 0）。
+
+\(G_2\) で不変な 3
+階テンソル（\(\mathbb{R}^8 = \mathbf{1}\oplus\mathbf{7}\)、\(\varphi\)
+は \(G_2\) の 3 形式 {[}E2{]}）の空間 \(V_5\) は 5
+次元で、正規直交基底を
+\[B_0 = e_{000},\quad B_1 = \tfrac{1}{\sqrt7}\sum_a e_{0aa},\quad B_2 = \tfrac{1}{\sqrt7}\sum_a e_{a0a},\quad B_3 = \tfrac{1}{\sqrt7}\sum_a e_{aa0},\quad B_4 = \varphi/\sqrt{42} \tag{4}\]
+と取る（\(a = 1,\dots,7\)）。\(\mathbb{O}/8\) の座標は
+\(x_{\mathbb{O}} = (1/8,\ \sqrt7/8,\ \sqrt7/8,\ -\sqrt7/8,\ \sqrt{42}/8)\)
+である。速報 D の初期値
+\(\varphi_8/\|\varphi_8\| + \varepsilon\,(\mathbb{O}-\varphi_8)/\|\mathbb{O}-\varphi_8\|\)
+は \(V_5\) に入り、\(\mathrm{Tri}\) は \(G_2\) と可換なので、流れは
+\(V_5\) から出ない（\(10^5\) ステップで \(V_5\) の外の成分は
+\(10^{-13}\) 以下）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. \(\mathrm{Tri}\) の対称性は
+\(GL(N)\times O(N)\)【確立】}{3. \textbackslash mathrm\{Tri\} の対称性は GL(N)\textbackslash times O(N)【確立】}}\label{mathrmtri-ux306eux5bfeux79f0ux6027ux306f-glntimes-onux78baux7acb}
+
+\textbf{命題 1}：\(X \in GL(N)\)、\(Y \in O(N)\) に対し
+\(g = X\otimes Y\otimes X^{-\mathsf{T}}\) とすると、すべての \(T\)
+について \(\mathrm{Tri}(gT) = g\,\mathrm{Tri}(T)\)。
+
+\textbf{証明}：\((gT)_{ijk} = X_{ia}Y_{jb}Z_{kc}T_{abc}\)、\(Z = X^{-\mathsf{T}}\)
+とする。\(\mathrm{Tri}(gT)_{ijk} = (gT)_{ipq}(gT)_{qjr}(gT)_{rpk}\)
+の縮約は、
+
+\begin{itemize}
+\tightlist
+\item
+  \(q\)：第 1 因子の第 3 添字と第 2 因子の第 1 添字 \(\to\)
+  \(Z^{\mathsf{T}}X = 1\)
+\item
+  \(r\)：第 2 因子の第 3 添字と第 3 因子の第 1 添字 \(\to\)
+  \(Z^{\mathsf{T}}X = 1\)
+\item
+  \(p\)：第 1 因子の第 2 添字と第 3 因子の第 2 添字 \(\to\)
+  \(Y^{\mathsf{T}}Y = 1\)
+\end{itemize}
+
+で消え、自由添字 \(i, j, k\) にそれぞれ \(X, Y, Z\) が残る。\(\square\)
+
+数値でも、解析的なテンソル \(\sin(1+i+2j+3k) + \tfrac12 f_{su(3)}\)
+と対角でない \(X\) で相対誤差 \(1.7\times10^{-15}\) を確認した。\(Y\)
+を直交でない行列にすると 0.15、第 3 添字に \(X^{-\mathsf{T}}\)
+の代わりに \(X\) を掛けると 0.72 の差が出る。
+
+第 1 と第 3 の添字は、ベクトルと双対ベクトルの組として振る舞う。第 2
+の添字だけが計量の添字である。完全反対称テンソル \(\Lambda^3\)
+を保つのは、3 つの添字に同じ行列が掛かるとき、すなわち \(X\) が \(Y\) の
+0 でない定数倍（\(X = cY\)、このとき \(X^{-\mathsf{T}} = Y/c\) で
+\(g = Y\otimes Y\otimes Y\)）のときだけなので、\(\Lambda^3\)
+の中の議論（速報 A〜D の多く、速報 F）では対称性は \(O(N)\)
+に戻る。テンソル全体の議論では、この大きな対称性の軌道がすべて乗数
+1（中立）の方向として現れる。
+
+なお、規格化後の固有値 \(\langle \mathrm{Tri}(U), U\rangle\)
+は、この対称性で同じとみなせるテンソルの間でも値が変わる。たとえば
+\(\mathbb{O}_s\)（§5.2）では \(\|\mathrm{Tri}(T)\|/\|T\|^3\) が \(s=1\)
+で \(0.09375\)、\(s=2\) で \(0.0752\)
+になる。結晶を比べるときは、展開行列の階数や第 2
+添字のグラム行列のように、対称性で変わらない量を使う必要がある。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. 八元数の周期 2
+軌道の接写像【確立】}\label{ux516bux5143ux6570ux306eux5468ux671f-2-ux8eccux9053ux306eux63a5ux5199ux50cfux78baux7acb}
+
+\(F\) のヤコビアン（\(512\times512\)）を \(\mathbb{O}/8\) と
+\(F(\mathbb{O}/8)\) で厳密な方向微分から組み、その積 \(D(F^2)\)
+の固有値を求めた。値はすべて有理数で、ジョルダン塊はない（\(\dim\ker(D(F^2)-1) = \dim\ker(D(F^2)-1)^2 = 210\)）。
+
+\(G_2\) のカシミール（\(\mathbf{7}\) で 2
+に規格化：\(\mathbf{1}{:}0,\ \mathbf{7}{:}2,\ \mathbf{14}{:}4,\ \mathbf{27}{:}14/3,\ \mathbf{64}{:}7,\ \mathbf{77}{:}8\)）を各固有空間に作用させて、既約表現に分けた。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3571}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3571}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+乗数 \(\mu\)（\(F^2\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+個数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(G_2\) 表現の内訳
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(25/9 = (5/3)^2\) & 28 & \(2\cdot\mathbf{7} + \mathbf{14}\) \\
+\(1\) & 210 &
+\(2\cdot\mathbf{1} + 5\cdot\mathbf{7} + 2\cdot\mathbf{14} + 3\cdot\mathbf{27} + \mathbf{64}\) \\
+\(1/9 = (1/3)^2\) & 273 &
+\(2\cdot\mathbf{1} + 3\cdot\mathbf{7} + 2\cdot\mathbf{14} + 3\cdot\mathbf{27} + \mathbf{64} + \mathbf{77}\) \\
+\(0\) & 1 & \(\mathbf{1}\)（大きさの方向） \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{不安定な 28 方向}は \(G_2\)
+  の非自明な表現だけからなり、\(G_2\) 不変な成分を含まない。したがって
+  \(V_5\)
+  の中の流れには効かないが、テンソル全体では八元数の積表は鞍点である。
+\item
+  \textbf{中立の 210 方向}のうち 70 方向は、\(GL(8)\times O(8)\)
+  の軌道の接方向（射影的）である（この 70 次元上で
+  \(|D(F^2)u - u| \le 7\times10^{-16}\)）。残る 140
+  方向は対称性によらない中立方向で、そのうち \(G_2\) 不変なものは 1
+  方向（§5.3）である。
+\item
+  \(V_5\) に制限した乗数は \(1, 1, 1/9, 1/9, 0\) である。
+\end{itemize}
+
+\textbf{第 1 速報 {[}S1{]} との整合}：不安定な 28
+方向は、八元数の積表の非ゼロの 64 マスの上に成分をまったく持たない（重み
+\(0.000000\)）。64 マスが張る部分空間は \(D(F^2)\)
+で閉じていて（外へ出る成分 0）、その中の乗数は
+\(0\,(\times1)\)、\(1/9\,(\times35)\)、\(1\,(\times28)\) だけである。第
+1 速報 {[}S1{]} は、元の非ゼロのマスに入れた 1
+マスの欠陥はすべて八元数の結晶へ自己修復し、元がゼロのマスに入れた欠陥はすべて別の状態へ移ることを報告した。これは、不安定な方向がゼロのマスにだけあるという本速報の結果と整合する。
+
+\(5/3\) は、速報 D の \(\varphi\) の \(\Lambda^3\) スペクトルに現れた
+\(-5/3\)（\(\mathbf{27}\)）と同じ数である。両者のつながりは確かめていない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. \(G_2\) 不変部分空間 \(V_5\)
+の中の流れ【確立】}{5. G\_2 不変部分空間 V\_5 の中の流れ【確立】}}\label{g_2-ux4e0dux5909ux90e8ux5206ux7a7aux9593-v_5-ux306eux4e2dux306eux6d41ux308cux78baux7acb}
+
+\subsubsection{5.1 3
+次写像への縮約}\label{ux6b21ux5199ux50cfux3078ux306eux7e2eux7d04}
+
+\(V_5\) の上で \(\mathrm{Tri}\) は 3 次の多項式写像
+\(x_d \mapsto \sum C_{abcd}\,x_a x_b x_c\) になる。0 でない係数は 15
+個で、値はすべて \(\pm1,\ \pm1/\sqrt7,\ \pm1/7,\ 1/14\)
+のどれかである。この縮約写像とテンソル全体の \(\mathrm{Tri}\)
+は、\(10^5\) ステップの反復の後でも \(3\times10^{-13}\) の差で一致した。
+
+\subsubsection{\texorpdfstring{5.2 中立方向の一つ：対称性の族
+\(\mathbb{O}_s\)}{5.2 中立方向の一つ：対称性の族 \textbackslash mathbb\{O\}\_s}}\label{ux4e2dux7acbux65b9ux5411ux306eux4e00ux3064ux5bfeux79f0ux6027ux306eux65cf-mathbbo_s}
+
+\(V_5\) の中で \(\mathbb{O}\) を通る周期 2 点の曲線が見つかった。Newton
+法で磨いた点の成分は、\(s\) を媒介変数として
+\[e_0 e_0 = e_0,\quad e_0 e_a = s\,e_a,\quad e_a e_0 = e_a,\quad e_a e_a = -\tfrac{1}{s}\,e_0,\quad e_a e_b = \varphi_{abc}\,e_c \tag{5}\]
+であった（\(e_{0aa}\cdot e_{aa0} = -1\) が全点で成り立つ）。これは
+\(\mathbb{O}_s = (D_s\otimes 1\otimes D_s^{-1})\,\mathbb{O}\)、\(D_s = \mathrm{diag}(s,1,\dots,1)\)
+で、§3 の対称性の軌道である。\(s = 0.1, 0.5, 2, 10, -1, -3\) で
+\(F^2(\mathbb{O}_s) = \mathbb{O}_s\) をテンソル全体で確認した（差は
+\(s=0.1\) で \(1.5\times10^{-8}\)、それ以外は 0）。\(\mathbb{O}_s\)
+は、第 1 と第 3 の添字で \(e_0\)
+の目盛りを互いに逆に取り直しただけの、同じ八元数である。
+
+\subsubsection{5.3
+もう一つの中立方向と、収束の厳密な係数}\label{ux3082ux3046ux4e00ux3064ux306eux4e2dux7acbux65b9ux5411ux3068ux53ceux675fux306eux53b3ux5bc6ux306aux4fc2ux6570}
+
+\(\varphi\) からの流れは、偶数ステップで直線
+\(L\)：\(x_1 = x_2 = -x_3\)（第 1・第 2
+添字の入れ替えで不変）の上にある（奇数ステップでは
+\(\mathrm{Tri}(\mathbb{O})\) 側の直線の上にある）。\(L\) と族
+\(\{\mathbb{O}_s\}\) は \(s=1\)、つまり \(\mathbb{O}\)
+だけで交わる（\(\mathbb{O}_s\) では \(x_1/x_2 = s\)）。
+
+\(L\) に制限した \(D(F^2)\) の乗数は \(1,\ 1/9,\ 0\) である。乗数 1
+の方向 \(v\) に沿う座標を \(\delta\) とし、\(1/9\) の方向を \(9^{-90}\)
+まで減衰させて中心多様体に乗せてから \(F^2\) を 1 回かけると、
+\[\delta_{n+1} = \delta_n - c\,\delta_n^3 + O(\delta_n^5), \qquad c = \frac{512}{21} \tag{6}\]
+となった（80 桁計算、\(\delta = \pm10^{-10}\) の平均で \(512/21\) との差
+\(3.3\times10^{-18}\)）。2
+次の項はない（\((\delta_n-\delta_{n+1})/\delta_n^2 \to 0\)）。中心多様体への縮約は標準的な手法
+{[}E3{]} による。\(\delta_n^2 \simeq 1/(2cn)\)、\(\tau = 2n\) から式 (2)
+が出る：
+\[d(\tau) \simeq (c\,\tau)^{-1/2} = \sqrt{\tfrac{21}{512}}\;\tau^{-1/2} = \frac{\sqrt{42}}{32}\,\tau^{-1/2}.\]
+\(c > 0\) は \(\delta\) の正負どちらの側でも同じなので、\(\mathbb{O}\)
+には両側から近づく。\(\sqrt{42}\) は \(\|\varphi\|_F\) に等しい。
+
+\subsubsection{5.4 長時間反復}\label{ux9577ux6642ux9593ux53cdux5fa9}
+
+\(\varepsilon = 0.001,\ 0.1,\ 0.5\) で、テンソル全体では \(10^5\)
+ステップ、\(V_5\) の 3 次写像では \(10^7\) ステップまで反復した（図
+1）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\(\varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(d(10^3)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(d(10^5)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(d(10^7)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+局所べき指数（\(3\times10^6 \to 10^7\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(d\sqrt{\tau}\)（\(10^7\)）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.001 & \(2.81\times10^{-3}\) & \(6.28\times10^{-4}\) &
+\(6.403\times10^{-5}\) & \(-0.500\) & \(0.2025\) \\
+0.1 & \(9.43\times10^{-4}\) & \(5.32\times10^{-4}\) &
+\(6.390\times10^{-5}\) & \(-0.496\) & \(0.2021\) \\
+0.5 & \(6.09\times10^{-3}\) & \(6.40\times10^{-4}\) &
+\(6.404\times10^{-5}\) & \(-0.500\) & \(0.2025\) \\
+\end{longtable}
+}
+
+\(\varepsilon = 0.001\) と \(0.1\) は \(\mathbb{O}\)
+の一方の側から（\(x_0 < 1/8\)）、\(\varepsilon = 0.5\)
+は反対側から（\(x_0 > 1/8\)）近づく。\(\varepsilon = 0.1\)
+は出発点が中立方向にほぼ乗っているため、漸近形に入るのが遅い。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={\textbackslash varphi に実単位 e\_0 を含む成分を \textbackslash varepsilon だけ足して純粋な \textbackslash mathrm\{Tri\} で反復したときの、八元数の積表の周期 2 軌道への距離（両対数、10\^{}7 ステップまで）。破線は厳密な漸近形 (\textbackslash sqrt\{42\}/32)\textbackslash,\textbackslash tau\^{}\{-1/2\}。3 つの \textbackslash varepsilon がすべて同じ漸近形に乗る。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidE/figs_ja/fig_rapidE_power_law_ja.png}
+\caption{\(\varphi\) に実単位 \(e_0\) を含む成分を \(\varepsilon\)
+だけ足して純粋な \(\mathrm{Tri}\) で反復したときの、八元数の積表の周期 2
+軌道への距離（両対数、\(10^7\) ステップまで）。破線は厳密な漸近形
+\((\sqrt{42}/32)\,\tau^{-1/2}\)。3 つの \(\varepsilon\)
+がすべて同じ漸近形に乗る。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{5.5 一般の初期値（\(L\)
+の外）}{5.5 一般の初期値（L の外）}}\label{ux4e00ux822cux306eux521dux671fux5024l-ux306eux5916}
+
+\(V_5\) の中立面上で、\(\mathbb{O}\) のまわりの半径 0.02 の円から 5°
+おきに 72 方向に出発して、\(4\times10^5\) ステップ反復した（図 2）。
+
+\begin{itemize}
+\tightlist
+\item
+  乗数 \(1/9\) の方向は \(\tau = 100\) までに \(9^{-50}\)
+  まで消える。その時点の族 \(\{\mathbb{O}_s\}\) への距離
+  \(\delta_{100}\) から、式 (6) の \(\tau^{-1/2}\) 則
+  \(\delta(\tau) = \delta_{100}/\sqrt{1 + c(\tau-100)\delta_{100}^2}\)
+  で予測した \(4\times10^5\) ステップ後の距離は、72 方向すべてで実測と
+  \(0.06\%\) 以内で一致した。
+\item
+  66 方向では \(\delta_{100}\) が十分大きく、族への距離は式 (2) の値
+  \(0.2025/\sqrt{4\times10^5} = 3.20\times10^{-4}\) の \(1\%\)
+  以内になった。残る 6 方向（\(105^\circ\)、\(285^\circ\)
+  の付近）では、\(\tau = 100\)
+  の時点ですでに族に近く（\(\delta_{100} = 6.6\times10^{-5}\)
+  など）、予測どおりそれより小さい距離にとどまった。
+\item
+  \(\mathbb{O}\) 自身への距離は方向によって
+  \(4.1\times10^{-4}\)〜\(1.5\times10^{-2}\) と異なる。Newton
+  法で磨いた着地点は、\(s = 0.969\)〜\(1.030\) の \(\mathbb{O}_s\)（残差
+  \(10^{-11}\) 以下）だった。
+\end{itemize}
+
+\(V_5\) の中では、族 \(\{\mathbb{O}_s\}\) が同じ \(\tau^{-1/2}\)
+則で流れを引き込み、どの \(s\) に着くかは出発点で決まる。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={V\_5 の中立面上で \textbackslash mathbb\{O\} のまわりの円の 72 方向から出発し、4\textbackslash times10\^{}5 ステップ反復した終点。左：\textbackslash mathbb\{O\} そのものへの距離（青）と族 \textbackslash\{\textbackslash mathbb\{O\}\_s\textbackslash\} への距離（橙の点）。橙の線は \textbackslash tau = 100 の値からの \textbackslash tau\^{}\{-1/2\} 則の予測、破線は (\textbackslash sqrt\{42\}/32)/\textbackslash sqrt\{\textbackslash tau\}。右：着地した \textbackslash mathbb\{O\}\_s の s。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidE/figs_ja/fig_rapidE_ring_family_ja.png}
+\caption{\(V_5\) の中立面上で \(\mathbb{O}\) のまわりの円の 72
+方向から出発し、\(4\times10^5\) ステップ反復した終点。左：\(\mathbb{O}\)
+そのものへの距離（青）と族 \(\{\mathbb{O}_s\}\)
+への距離（橙の点）。橙の線は \(\tau = 100\) の値からの \(\tau^{-1/2}\)
+則の予測、破線は \((\sqrt{42}/32)/\sqrt{\tau}\)。右：着地した
+\(\mathbb{O}_s\) の \(s\)。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. \(G_2\)
+を破る揺らぎ：テンソル全体での行き先【確立】}{6. G\_2 を破る揺らぎ：テンソル全体での行き先【確立】}}\label{g_2-ux3092ux7834ux308bux63faux3089ux304eux30c6ux30f3ux30bdux30ebux5168ux4f53ux3067ux306eux884cux304dux5148ux78baux7acb}
+
+\(\varepsilon = 0.1\) の流れに、\(G_2\) を破る揺らぎ \(\eta P\)
+を加えた。\(P\) は解析的に固定した 3
+種類（\(\sin(1+i+2j+3k)\)、\(\cos(1+ij+k)\)、\(e_{124}\) の 1
+成分だけ）を \(V_5\) の外へ射影し、ノルム 1
+にしたものである。\(\eta = 10^{-14},\ 10^{-10},\ 10^{-6}\) で 4000
+ステップ反復した。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{9 例すべて}で、流れはいったん積表の近く（距離
+  \(9.5\times10^{-4}\)）に来たあと離れ、展開行列の階数が \((1,1,1)\)
+  のテンソル、すなわち \(x\otimes y\otimes z\) の形の固定点に着いた。
+\item
+  \(\mathrm{Tri}(x\otimes y\otimes z) = (y\cdot y)(z\cdot x)^2\,x\otimes y\otimes z\)
+  なので、\(z\cdot x \ne 0\) のとき固定点になる。\(z\cdot x\) は
+  \(GL(8)\times O(8)\) で変わらないので、この固定点はすべて実数
+  \(\mathbb{R}\) の積表 \(e_{000}\)（1 個の冪等元）と同じものである。
+\item
+  離れる速さは 1 ステップあたり \(5/3\) 倍で、§4 の乗数 \(25/9\)
+  と一致する。
+\item
+  積表の近くにとどまる時間（距離が \(10^{-2}\)
+  を超える最初のステップ）\(\tau^*\)
+  は、\(\eta = 10^{-6}, 10^{-8}, \dots, 10^{-14}\) で
+  \(22, 31, 40, 49, 58\) だった。\(\tau^* = a\ln(1/\eta) + b\) の傾き
+  \(a = 1.954\) は \(1/\ln(5/3) = 1.958\) と一致する。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={\textbackslash varepsilon = 0.1 の流れに大きさ \textbackslash eta の G\_2 を破る揺らぎを加えたときの、八元数の積表の周期 2 軌道への距離（片対数）。揺らぎがない場合（灰色）は積表の近くに残り続けるが、揺らぎがあると \textbackslash ln(1/\textbackslash eta)/\textbackslash ln(5/3) 程度のステップだけ積表の近くにとどまったあと離れ、実数の結晶（階数 1）に落ちる。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_rapidE/figs_ja/fig_rapidE_g2_breaking_ja.png}
+\caption{\(\varepsilon = 0.1\) の流れに大きさ \(\eta\) の \(G_2\)
+を破る揺らぎを加えたときの、八元数の積表の周期 2
+軌道への距離（片対数）。揺らぎがない場合（灰色）は積表の近くに残り続けるが、揺らぎがあると
+\(\ln(1/\eta)/\ln(5/3)\)
+程度のステップだけ積表の近くにとどまったあと離れ、実数の結晶（階数
+1）に落ちる。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. 議論}\label{ux8b70ux8ad6}
+
+\subsubsection{7.1 速報 D
+の流れの最後の矢印}\label{ux901fux5831-d-ux306eux6d41ux308cux306eux6700ux5f8cux306eux77e2ux5370}
+
+速報 D の「リー代数の結晶 \(\to\)（\(\kappa\)）\(\to\) \(G_2\) 3 形式
+\(\varphi\) \(\to\)（単位元型の不安定性）\(\to\)
+八元数の積表」のうち、最後の矢印について次のことが確定した。
+
+\begin{itemize}
+\tightlist
+\item
+  \(G_2\) 不変部分空間の中では、\(\varphi\)
+  からの流れは八元数の積表に着く。近づき方は、厳密な係数をもつ
+  \(\tau^{-1/2}\) のべき乗である。
+\item
+  収束は指数関数的ではないので、有限のステップ数で積表にロックすることはない。どのステップでも距離
+  \((\sqrt{42}/32)\,\tau^{-1/2}\) が残る。
+\item
+  テンソル全体では、八元数の積表は \(G_2\) を破る
+  \(2\cdot\mathbf{7}+\mathbf{14}\) の方向に不安定な鞍点である。\(G_2\)
+  対称性が厳密でなければ、流れは積表に \(\ln(1/\eta)/\ln(5/3)\)
+  ステップほどとどまったあと、実数の結晶へ落ちる。
+\end{itemize}
+
+\subsubsection{7.2
+「近いがロックしない」との関係【仮説】}\label{ux8fd1ux3044ux304cux30edux30c3ux30afux3057ux306aux3044ux3068ux306eux95a2ux4fc2ux4eeeux8aac}
+
+本研究では、完全にロックする固定点よりも、近くにとどまりながらロックしない状態の方に、離散性や定数の起源を探してきた。八元数の積表は、本速報の結果から、二つの意味でこの型にあたると考える。一つは、\(G_2\)
+不変な流れの中で \(\tau^{-1/2}\)
+でしか近づかず、有限時間ではロックしないこと。もう一つは、テンソル全体で鞍点として、揺らぎの大きさの対数に比例する時間だけ滞在することである。滞在時間の係数
+\(1/\ln(5/3)\) と振幅 \(\sqrt{42}/32\)
+は、どちらも代数的に決まった数である。これらが物理的な定数の読出しにつながるかどうかは、【仮説・検証待ち】である。
+
+\subsubsection{\texorpdfstring{7.3 \(GL(N)\times O(N)\)
+対称性が意味すること}{7.3 GL(N)\textbackslash times O(N) 対称性が意味すること}}\label{glntimes-on-ux5bfeux79f0ux6027ux304cux610fux5473ux3059ux308bux3053ux3068}
+
+\(\mathrm{Tri}\) の第 1 と第 3
+の添字はベクトルと双対の組なので、規格化後の固有値 \(\lambda\)
+は対称性で同じとみなせる結晶の間でも値が変わる。\(\Lambda^3\)
+の中の結果（速報 A {[}A{]} のシュア・カシミール定理、速報 D {[}D{]} の
+\(E_8\) の \(\Lambda^3\) スペクトル、速報 F {[}F{]} の反ヤコビ結晶）は
+\(O(N)\)
+だけが関わるので影響を受けない。テンソル全体の接空間スペクトルでは、軌道の方向が乗数の絶対値
+1 として加わる。これまでの全空間スペクトルの最大乗数（速報 D の
+\(2.120867\) など）は 1 ではないので、この点の影響を受けない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 残る課題}\label{ux6b8bux308bux8ab2ux984c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  対称性によらない中立 140 方向（\(G_2\) 不変な 1
+  方向を除く）が、非線形の次数でどう振る舞うか。\(G_2\)
+  を破る中立方向に沿った、\(\mathbb{O}\) の族以外の周期 2 点の有無。
+\item
+  \(25/9\) と、速報 D の \(\varphi\) の \(-5/3\) のつながり。
+\item
+  実数の結晶（階数 1）に落ちる過程と、速報 D
+  の単位元型不安定性との関係。リー代数の結晶から実数の結晶まで、どの経路が
+  \(G_2\) を破る揺らぎの下で実際に通られるか。
+\item
+  振幅 \(\sqrt{42}/32\) と係数 \(c = 512/21\) を、記号計算（中心多様体の
+  3 次の展開）で導くこと。本速報では 80 桁の数値で確定した。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9.
+再現手順と公開ファイル}\label{ux518dux73feux624bux9806ux3068ux516cux958bux30d5ux30a1ux30a4ux30eb}
+
+作業ディレクトリ：\texttt{次元の生成構造/\allowbreak{}三次元正方配列の積と自己無撞着\_\allowbreak{}20261127/\allowbreak{}}（乱数なし）
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# §4 の乗数、§5.4 の長時間反復（約 10 分）}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_phi\_to\_octonion\_flow\_E\_v0.py}
+\CommentTok{\# §3 の対称性、§4 の軌道 70 次元、§5.2 の族と曲線、§5.5 の円（約 3 分）}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_phi\_to\_octonion\_family\_E\_v0.py}
+\CommentTok{\# §5.3 の c = 512/21、§4 の G2 分解と 64 マス、§6 の揺らぎ（約 3 分）}
+\ExtensionTok{python3}\NormalTok{ cmp\_ops\_phi\_to\_octonion\_rapidE\_extra\_v0.py}
+\CommentTok{\# 図 1〜3（日英 6 枚）。上の結果ファイルを読む}
+\ExtensionTok{python3}\NormalTok{ plot\_rapidE\_figures\_v0.py}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ファイル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}flow\_\allowbreak{}E\_\allowbreak{}v0.py} & 周期 2
+軌道の確認、\(V_5\) への縮約、\(D(F^2)\) の固有値、\(10^5\)／\(10^7\)
+ステップの反復 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}family\_\allowbreak{}E\_\allowbreak{}v0.py} &
+\(GL(N)\times O(N)\) 対称性の検証、中立方向の内訳、族 \(\mathbb{O}_s\)
+と周期 2 点の曲線、\(V_5\) の円の初期値と \(\tau^{-1/2}\) 則の予測 \\
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}rapidE\_\allowbreak{}extra\_\allowbreak{}v0.py} & 80 桁での 3
+次係数、直線 \(L\) の確認、\(G_2\) 表現への分解、64
+マスとの関係、\(G_2\) を破る揺らぎ、滞在時間 \\
+\texttt{plot\_\allowbreak{}rapidE\_\allowbreak{}figures\_\allowbreak{}v0.py} & 図 1〜3 の作図（日英） \\
+\texttt{results/\allowbreak{}cmp\_\allowbreak{}ops\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}*\_\allowbreak{}v0.txt} &
+上記の出力ログ（3 本） \\
+\texttt{results/\allowbreak{}fig\_\allowbreak{}rapidE\_\allowbreak{}power\_\allowbreak{}law\_\allowbreak{}\{ja,en\}.png} & 図 1 \\
+\texttt{results/\allowbreak{}fig\_\allowbreak{}rapidE\_\allowbreak{}ring\_\allowbreak{}family\_\allowbreak{}\{ja,en\}.png} & 図 2 \\
+\texttt{results/\allowbreak{}fig\_\allowbreak{}rapidE\_\allowbreak{}g2\_\allowbreak{}breaking\_\allowbreak{}\{ja,en\}.png} & 図 3 \\
+\end{longtable}
+}
+
+依存モジュール：\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}common\_\allowbreak{}v0.py}、\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}g2\_\allowbreak{}phi\_\allowbreak{}spectrum\_\allowbreak{}v0.py}、\texttt{bm\_\allowbreak{}product\_\allowbreak{}algebra\_\allowbreak{}tables\_\allowbreak{}v0.py}（八元数の積表）。外部ライブラリ：NumPy、SciPy、mpmath、Matplotlib。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（速報）},
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24614040} /
+  Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24614041}.
+\item
+  \textbf{{[}A{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+  \(E_8\) の直積分裂（速報 A）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672927} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672928}.
+\item
+  \textbf{{[}D{]}} 木原範昭, \emph{\(E_8\) 結晶の \(\Lambda^3\)
+  内最大乗数 \(7/5\) の確定と全空間の単位元方向不安定性、\(\kappa\)
+  結合の符号規約と \(G_2\) 3 形式（\(\lambda = +1/14\)）の浮上（速報
+  D）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688105} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688106}.
+\item
+  \textbf{{[}F{]}} 木原範昭, \emph{反ヤコビ 2
+  ブロック正固有値結晶の普遍定理：\(G_2\) 3 形式と \(E_8\) 分解
+  \(\lambda > 0\) 結晶の統一および平坦グラム行列のフィボナッチ分類（速報
+  F）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704979} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704980}.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}, 145--205 (2002).
+\item
+  \textbf{{[}E2{]}} R. L. Bryant, \emph{Some remarks on
+  \(G_2\)-structures}, Proceedings of Gökova Geometry-Topology
+  Conference 2005, 75--109 (2006).
+\item
+  \textbf{{[}E3{]}} J. Carr, \emph{Applications of Centre Manifold
+  Theory}, Applied Mathematical Sciences \textbf{35}, Springer, New York
+  (1981), DOI: \texttt{10.1007/\allowbreak{}978-1-4612-5929-9}.
+\end{itemize}
+
+\end{document}
