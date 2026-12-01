@@ -4,7 +4,7 @@
 全論文は Zenodo で CC BY 4.0 公開。各行：題名（日本語 / 英語）・Version DOI・Concept DOI・公開日・版・PDF・リポジトリ内フォルダ・リリースノート。
 本ファイルは `tools/gen_paper_index.py` により Zenodo API から自動生成。English: [PAPERS_en.md](PAPERS_en.md) / Scholar 用ページ: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**論文数: 192**
+**論文数: 193**
 
 ## グノモン正写像による4次元時空の幾何学的定式化 / Central Projection Framework (Gnomonic Spacetime Geometry)
 
@@ -684,6 +684,10 @@
 76. **$G_2$ 3 形式 $\varphi$ から八元数の積表への $\tau^{-1/2}$ 収束、$\mathrm{Tri}$ の $GL(N)\times O(N)$ 対称性、および全空間での八元数の鞍点性（速報 E）**  
    tau^(-1/2) Convergence from the G2 3-Form phi to the Octonion Table, the GL(N) x O(N) Symmetry of Tri, and the Octonion Table as a Saddle in the Full Tensor Space (Rapid Report E)  
    DOI [10.5281/zenodo.24704978](https://doi.org/10.5281/zenodo.24704978) · Concept [10.5281/zenodo.24704977](https://doi.org/10.5281/zenodo.24704977) · 2026-12-01 · [PDF en](https://zenodo.org/records/24704978/files/triangle_loop_phi_octonion_power_law_gl_symmetry_rapidE_en.pdf) [PDF ja](https://zenodo.org/records/24704978/files/%CF%86%E3%81%8B%E3%82%89%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E7%A9%8D%E8%A1%A8%E3%81%B8%E3%81%AE%E3%81%B9%E3%81%8D%E4%B9%97%E5%8F%8E%E6%9D%9F%E3%81%A8Tri%E3%81%AEGL%E5%AF%BE%E7%A7%B0%E6%80%A7%E3%80%81%E5%85%A8%E7%A9%BA%E9%96%93%E3%81%A7%E3%81%AE%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E9%9E%8D%E7%82%B9%E6%80%A7_%E9%80%9F%E5%A0%B1E_20261201.pdf)  
+   フォルダ: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidE_phi_octonion_gl_v1.md)
+77. **反ヤコビ 2 ブロック正固有値結晶の普遍定理：$G_2$ 3 形式と $E_8$ 分解 $\lambda > 0$ 結晶の統一および平坦グラム行列のフィボナッチ分類（速報 F）**  
+   Universal Theorem for Anti-Jacobi Two-Block Positive-Eigenvalue Crystals: Unification of the G2 3-Form and the lambda > 0 Crystals of E8 Decompositions, and the Fibonacci Classification of Flat Gram Matrices (Rapid Report F)  
+   DOI [10.5281/zenodo.24704980](https://doi.org/10.5281/zenodo.24704980) · Concept [10.5281/zenodo.24704979](https://doi.org/10.5281/zenodo.24704979) · 2026-12-01 · [PDF en](https://zenodo.org/records/24704980/files/triangle_loop_anti_jacobi_two_block_crystals_rapidF_en.pdf) [PDF ja](https://zenodo.org/records/24704980/files/%E5%8F%8D%E3%83%A4%E3%82%B3%E3%83%932%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E6%AD%A3%E5%9B%BA%E6%9C%89%E5%80%A4%E7%B5%90%E6%99%B6%E3%81%AE%E6%99%AE%E9%81%8D%E5%AE%9A%E7%90%86%E3%81%A8G2%E4%B8%89%E5%BD%A2%E5%BC%8F%E3%83%BBE8%E5%88%86%E8%A7%A3%E3%81%AE%E7%B5%B1%E4%B8%80_%E9%80%9F%E5%A0%B1F_20261201.pdf)  
    フォルダ: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidE_phi_octonion_gl_v1.md)
 
 ## 時間軸Q軸とフェルミオンの生成構造 / Time Axis, Q Axis, and Fermion Generation
