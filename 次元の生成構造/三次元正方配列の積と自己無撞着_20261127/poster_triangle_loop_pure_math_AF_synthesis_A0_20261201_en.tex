@@ -1,0 +1,186 @@
+\documentclass[10pt]{article}\usepackage{luatexja}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=16mm]{geometry}
+\usepackage{luatexja-fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{setspace}
+
+\setmainjfont[BoldFont=HaranoAjiGothic-Bold]{HaranoAjiGothic-Regular}
+\setsansjfont[BoldFont=HaranoAjiGothic-Bold]{HaranoAjiGothic-Regular}
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{Navy}{HTML}{102A43}
+\definecolor{Steel}{HTML}{1B4965}
+\definecolor{Indigo}{HTML}{2E3A87}
+\definecolor{Teal}{HTML}{0F766E}
+\definecolor{AmberDark}{HTML}{9A3412}
+\definecolor{AmberBg}{HTML}{FFF7ED}
+\definecolor{LightBg}{HTML}{F7FAFC}
+\definecolor{IndigoBg}{HTML}{F5F7FF}
+\definecolor{TealBg}{HTML}{F0FDFA}
+\definecolor{Gold}{HTML}{F0B429}
+\definecolor{DarkText}{HTML}{102A43}
+\definecolor{MutedText}{HTML}{486581}
+
+\tcbset{
+  posterbox/.style={
+    enhanced,
+    colback=LightBg,
+    colframe=Steel,
+    boxrule=2.2pt,
+    arc=5mm,
+    left=6.5mm,right=6.5mm,top=5.5mm,bottom=5.5mm,
+    toptitle=4.2mm,bottomtitle=4.2mm,
+    coltitle=white,
+    colbacktitle=Steel,
+    fonttitle=\fontsize{25}{30}\selectfont\bfseries,
+    before skip=0mm,
+    after skip=8.5mm,
+  },
+  indigobox/.style={posterbox,colback=IndigoBg,colframe=Indigo,colbacktitle=Indigo},
+  tealbox/.style={posterbox,colback=TealBg,colframe=Teal,colbacktitle=Teal},
+  amberbox/.style={posterbox,colback=AmberBg,colframe=AmberDark,colbacktitle=AmberDark},
+  navybox/.style={posterbox,colback=white,colframe=Navy,colbacktitle=Navy},
+}
+
+\newcommand{\bodyfont}{\fontsize{20.8}{29.5}\selectfont}
+\newcommand{\smallfont}{\fontsize{18.2}{25.2}\selectfont}
+\newcommand{\eqfont}{\fontsize{23.5}{30}\selectfont}
+\newcommand{\badge}[2]{\tcbox[on line,arc=2.5mm,colback=#1,colframe=#1,left=3.5mm,right=3.5mm,top=1.2mm,bottom=1.2mm,boxrule=0pt]{\textcolor{white}{\fontsize{18}{22}\selectfont\bfseries #2}}}
+
+\begin{document}
+\color{DarkText}
+
+% ==================== HEADER ====================
+\begin{tcolorbox}[enhanced,colback=Navy,colframe=Navy,arc=6mm,left=12mm,right=12mm,top=10mm,bottom=10mm,after skip=10mm]
+{\fontsize{38}{48}\selectfont\bfseries\color{white}
+Unified Pure-Mathematical Structures of the 3D Triangle-Loop Product $\mathrm{Tri}(T)$}\\[4mm]
+{\fontsize{23.5}{32}\selectfont\color{Gold}\bfseries
+--- Schur--Casimir Theorem, $2\times$ Ricci-Flow Gap, Tetrahedral Gradient, Unit-Element Instability, $GL(N)\times O(N)$, Anti-Jacobi Crystals \& Fibonacci Flat Family (Rapid Reports A--F) ---}\\[6mm]
+{\fontsize{20.5}{27}\selectfont\color{white}
+\textbf{Noriaki Kihara} (WF System Co., Ltd.) \quad ORCID: 0009-0004-6753-4020 \quad Dec 1, 2026 \quad
+\badge{Teal}{Pure Math \& Exact Theorems} \ \badge{Steel}{Zero Randomness, Residuals $10^{-17}$--$0$}}
+\end{tcolorbox}
+
+% ==================== TOP FULL-WIDTH UNIFIED MAP ====================
+\begin{tcolorbox}[navybox,title={0. Global Map: Three Phases Unified by the Single Cubic Self-Contraction $\mathrm{Tri}(T)_{ijk}=\sum_{p,q,r}T_{ipq}T_{qjr}T_{rpk}$},after skip=11mm]
+\centering
+\includegraphics[width=0.99\linewidth]{fig_poster_math_AF_unified_map_en.png}
+\end{tcolorbox}
+
+% ==================== TWO COLUMNS ====================
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\vspace{0pt}\bodyfont
+
+% ---- L1 ----
+\begin{tcolorbox}[posterbox,title={1. Definition, Tetrahedral Gradient Identity \& $GL(N)\times O(N)$ Symmetry [B, E]}]
+\begin{center}
+{\eqfont $\displaystyle \mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F}$}
+\end{center}
+\begin{itemize}[leftmargin=1.1em,itemsep=3pt]
+  \item \textbf{Exact Symmetry [Prop. 1, E]}: For any $X \in GL(N)$ and $Y \in O(N)$, $g = X \otimes Y \otimes X^{-\mathsf{T}}$ commutes with $\mathrm{Tri}$ (indices 1 \& 3 form a dual pair; only index 2 is metric). Preserving $\Lambda^3$ restricts to $X = cY$ ($g = Y^{\otimes 3}$), reducing symmetry to $O(N)$ inside $\Lambda^3$.
+  \item \textbf{Tetrahedral Tensor Model Identity [B]}: On $\Lambda^3$, $\nabla I_{K_4}(T) = 4\,\mathrm{Tri}(T)$ identically (Klebanov--Tarnopolsky / Carrozza--Tanasa quartic invariant). Yet on octonions $\mathbb{O}$, $\nabla I_{K_4}$ breaks $\mathbb{O}$, whereas only 10 of 216 triangle-loop variants (6 equivalence classes, including $\mathrm{Tri}$) preserve $\mathbb{O}$ as a period-2 crystal.
+\end{itemize}
+\end{tcolorbox}
+
+% ---- L2 ----
+\begin{tcolorbox}[indigobox,title={2. $\Lambda^3$ Jacobi Phase ($\lambda < 0$): Schur--Casimir Theorem \& 6-Step Cascade [A, C, D]}]
+For metric deformations $S \in R \subset \mathrm{Sym}^2(\mathfrak{g})$ around any simple Lie-algebra crystal $\mathrm{Tri}(f) = -\frac{h^\vee}{2}f$ ($\lambda = -\frac{1}{2d} < 0$ on unit sphere),
+\begin{center}
+{\eqfont $\displaystyle \mu(R) = 3 - \frac{C_2(R)}{h^\vee(\mathfrak{g})}, \qquad \text{instability: } C_2(R) < 2\,h^\vee(\mathfrak{g})$}
+\end{center}
+\begin{itemize}[leftmargin=1.1em,itemsep=3pt]
+  \item \textbf{Factor-of-Two Gap with Ricci Flow [A, C]}: Homogeneous Ricci flow (Lauret bracket flow) is unstable for $C_2 < h^\vee$; $\mathrm{Tri}$ doubles the threshold. All \textbf{six cascade steps} $E_8 \to E_7 \to E_6 \to SO(10) \to SU(5) \to SU(3)\times SU(2)\times U(1) \to SU(2)$ lie in the Tri-only band $h^\vee \le C_2 < 2h^\vee$.
+  \item \textbf{$E_8\,\Lambda^3$ (2.51M dim) Maximum Proven [D]}: ARPACK confirms all top-8 multipliers in $\Lambda^3(\mathfrak{e}_8)$ equal $7/5$ ($\mathbf{3875}$). Block-closure nonlinear evolution yields 100\% winner-take-all to single factors [C].
+\end{itemize}
+\end{tcolorbox}
+
+% ---- L3 ----
+\begin{tcolorbox}[tealbox,title={3. $\Lambda^3$ Anti-Jacobi Phase ($\lambda > 0$): Universal Cubic \& Fibonacci Flat Family [F]}]
+For any simple $\mathfrak{h}$ with real representation $V$ and 2-block 3-form $T(x,y) = x\,f_{\mathfrak{h}^3} + y\,T_{\mathfrak{h}\wedge V\wedge V}$,
+\begin{center}
+{\smallfont $\displaystyle P_0 = -\frac{h^\vee}{2}x^3 - \frac{I_V}{2}y^3,\quad P_1 = -\frac{h^\vee}{2}xy^2 + \Big(\frac{h^\vee}{2}-C_2(V)\Big)y^3,\quad \frac{h^\vee}{2}r^3 - \frac{h^\vee}{2}r^2 + \Big(\frac{h^\vee}{2}-C_2\Big)r + \frac{I_V}{2} = 0$}
+\end{center}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+  \item \textbf{Unification of $G_2$ 3-Form \& $E_8$ Crystals}: Negative root $r=x/y<0$ gives $\lambda > 0$ iff $h^\vee r_0^3 + I_V > 0$ ($r_0=1-2C_2/h^\vee$). $G_2$ 3-form $\varphi$ ($k=1, +1/14$) and $E_8$ decompositions ($k=28, 27, 10$) match this single cubic to 8 digits (residuals $10^{-18}$--$0$).
+  \item \textbf{1-Leg Flat (Isometric) Classification}: Flat Gram matrix requires $r=-I_V/h^\vee$ and $C_2 = I_V(I_V+h^\vee)/(2h^\vee)$. For $SU(N)\oplus k(\mathbf{N}+\bar{\mathbf{N}})$, $k^2+Nk-(N^2-1)=0$, solved exclusively by Fibonacci pairs $(N,k)=(F_{2m+1},F_{2m})=(2,1),(5,3),(13,8),\dots$ (Gessel 1972). The 54D crystal $(5,3)$ ($\lambda=+1/162$) is verified directly (residual $\sim 10^{-18}$, flatness $1.000000000000$).
+\end{itemize}
+\vspace{2mm}
+\centering
+\includegraphics[width=0.84\linewidth]{fig_rapidF_universal_curve_en.png}\\[1.5mm]
+\includegraphics[width=0.84\linewidth]{fig_rapidF_fibonacci_flat_en.png}
+\end{tcolorbox}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\vspace{0pt}\bodyfont
+
+% ---- R1 ----
+\begin{tcolorbox}[amberbox,title={4. Full Space $\mathbb{R}^{N^3}$: Strongest Mode = Unit-Element Direction $v_a\delta_{bc}$ [D]}]
+Outside $\Lambda^3$, both Lie-algebra crystals and $G_2$ 3-form $\varphi$ are most unstable toward acquiring a real unit element $v_a\delta_{bc}$.
+\begin{itemize}[leftmargin=1.1em,itemsep=3pt]
+  \item \textbf{$E_8$ Full Space (15.25M dim)}: Top multiplier $+2.120867$ (81.3\% unit-element span), second $-2.014540$ (99.8\%). For $G_2$ 3-form $\varphi$, both top modes ($-2.621820, +2.288487$) lie \textbf{100\%} in the unit-element span.
+  \item \textbf{$\kappa$-Coupling Sign Conventions}: Under non-aligned Conv.\ A, $\mu_\kappa = (1-\kappa-\kappa\mu)/(1-2\kappa)$ swaps stability across $\mu=1$, driving $su(3) \to G_2$ 3-form ($+1/14$) and $E_8$ blocks to $\lambda>0$ crystals. No coexistence window of two simple factors opens under Conv.\ A, B, or C.
+\end{itemize}
+\vspace{2mm}
+\centering
+\includegraphics[width=0.74\linewidth]{fig_rapidD_unit_element_share_en.png}
+\end{tcolorbox}
+
+% ---- R2 ----
+\begin{tcolorbox}[indigobox,title={5. $\tau^{-1/2}$ Flow $\varphi \to \mathbb{O}$ and Full-Space Saddle Nature of $\mathbb{O}$ [E]}]
+\begin{itemize}[leftmargin=1.1em,itemsep=3pt]
+  \item \textbf{Rational Spectrum}: Around the period-2 orbit of $\mathbb{O}$, $D(F^2)$ (512D) has exact rational multipliers $25/9\,(\times 28: 2\cdot\mathbf{7}+\mathbf{14})$, $1\,(\times 210)$, $1/9\,(\times 273)$, $0\,(\times 1)$. Of 210 neutral modes, 70 span the $GL(8)\times O(8)$ orbit (including family $\mathbb{O}_s$). Unstable 28 modes have zero weight on the 64 nonzero entries of $\mathbb{O}$ (consistent with Rapid Report 1).
+  \item \textbf{Exact Power-Law Approach (No Finite Lock)}: On the $G_2$-invariant $V_5$ centre manifold, cubic coefficient $c = 512/21$ (80-digit match) yields
+  \begin{center}
+  {\eqfont $\displaystyle d(\tau) \simeq \frac{\sqrt{42}}{32}\,\tau^{-1/2} = 0.2025231\ldots\,\tau^{-1/2}$}
+  \end{center}
+  verified to $10^7$ steps (exponent $-0.500$). No locking occurs in finite steps.
+  \item \textbf{Full-Space Saddle}: Any $G_2$-breaking perturbation $\eta$ (all 9 cases) stays near $\mathbb{O}$ for $\tau^* \approx \ln(1/\eta)/\ln(5/3)$ (slope $1.954$ vs $1.958$), then drops to a rank-1 crystal ($e_{000}$, reals $\mathbb{R}$).
+\end{itemize}
+\vspace{2mm}
+\centering
+\includegraphics[width=0.485\linewidth]{fig_rapidE_power_law_en.png}\hfill
+\includegraphics[width=0.485\linewidth]{fig_rapidE_g2_breaking_en.png}
+\end{tcolorbox}
+
+% ---- R3 ----
+\begin{tcolorbox}[navybox,title={6. Open Mathematical Questions \& Published Rapid Reports A--F},after skip=0mm]
+\smallfont
+\textbf{Open Questions}: (1) Nonlinear fate of the 140 non-symmetry neutral modes around $\mathbb{O}$; (2) algebraic link between $25/9$ and $-5/3$ of $\varphi$; (3) symbolic proof of $c=512/21$; (4) full-space spectrum of the 54D flat crystal; (5) physical interpretations (spacetime, multi-gauge coexistence) remain strictly separated as [Hypothesis / Pending].\\[4mm]
+\noindent
+\begin{minipage}[c]{0.76\linewidth}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Report} & \textbf{Zenodo Version DOI (CC BY 4.0)} \\
+\midrule
+\textbf{Rapid A} (Schur--Casimir Theorem, $E_8$) & \texttt{10.5281/zenodo.24672928} \\
+\textbf{Rapid B} (Tetrahedral $K_4$, Melonic, 216 Variants) & \texttt{10.5281/zenodo.24672930} \\
+\textbf{Rapid C} (6-Step GUT Band, Winner-Take-All) & \texttt{10.5281/zenodo.24675250} \\
+\textbf{Rapid D} ($E_8$ Full Space, Unit Element, $G_2\,\varphi$) & \texttt{10.5281/zenodo.24688106} \\
+\textbf{Rapid E} ($\varphi\to\mathbb{O}$ $\tau^{-1/2}$, $GL\times O$, Saddle) & \texttt{10.5281/zenodo.24704978} \\
+\textbf{Rapid F} (Anti-Jacobi Cubic, Fibonacci Flat) & \texttt{10.5281/zenodo.24704980} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.21\linewidth}
+\centering
+\includegraphics[width=0.92\linewidth]{qr_github_repo.png}\\
+{\fontsize{15}{19}\selectfont\color{MutedText} GitHub Code}
+\end{minipage}
+\end{tcolorbox}
+
+\end{minipage}
+\end{document}
