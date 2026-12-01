@@ -149,8 +149,12 @@ def resolve(h, idx, nidx):
     while d:
         rns = sorted(x for x in os.listdir(d) if x.startswith("RELEASE_NOTES") and x.endswith(".md"))
         rns_hit = [x for x in rns if any(rid in l for l in open(os.path.join(d, x), encoding="utf-8", errors="ignore"))]
-        if rns_hit:
-            rn = os.path.join(d, rns_hit[0]); break
+        # 先行論文として他の記録の DOI を挙げるリリースノートもあるので、
+        # 「Zenodo URL」「Version DOI」の行にこの記録の ID があるもの（＝その記録自身のノート）を優先する
+        rns_own = [x for x in rns_hit if any(rid in l and ("Zenodo URL" in l or "Version DOI" in l)
+                                             for l in open(os.path.join(d, x), encoding="utf-8", errors="ignore"))]
+        if rns_own or rns_hit:
+            rn = os.path.join(d, (rns_own or rns_hit)[0]); break
         if len(rns) == 1 and d == series:
             rn = os.path.join(d, rns[0]); break
         d = os.path.dirname(d)

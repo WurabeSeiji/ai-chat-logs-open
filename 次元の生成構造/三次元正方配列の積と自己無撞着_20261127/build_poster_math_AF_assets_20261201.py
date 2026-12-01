@@ -149,6 +149,8 @@ def main() -> None:
     make_unified_map("ja")
     make_unified_map("en")
     make_qr("https://github.com/WurabeSeiji/ai-chat-logs-open", "qr_github_repo.png")
+    # 総括論文の Concept DOI（Zenodo、2026-12-01 予約）
+    make_qr("https://doi.org/10.5281/zenodo.24706118", "qr_zenodo_24706118.png")
 
 
 if __name__ == "__main__":

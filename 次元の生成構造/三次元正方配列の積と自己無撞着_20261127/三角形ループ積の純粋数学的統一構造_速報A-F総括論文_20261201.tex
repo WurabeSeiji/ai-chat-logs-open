@@ -1,0 +1,1035 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積 \textbackslash mathrm\{Tri\}(T) が生む純粋数学的統一構造（速報 A〜F 総括論文）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積 \(\mathrm{Tri}(T)\)
+が生む純粋数学的統一構造（速報 A〜F 総括論文）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― \(GL(N)\times O(N)\)
+対称性・四面体勾配流・シュア・カシミール安定性定理・反ヤコビ結晶のフィボナッチ平坦族・単位元方向不安定性および八元数の
+\(\tau^{-1/2}\) 鞍点力学 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月1日　Version DOI 10.5281/zenodo.24706119}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月1日\\
+\textbf{Version DOI：} 10.5281/zenodo.24706119\\
+\textbf{Concept DOI：} 10.5281/zenodo.24706118\\
+\textbf{位置づけ：} 第 2 次総括論文 {[}S{]}（物理的統一構造の総括と既存
+18 論文の自己再査読）に続いて発表された 6 本の速報 A〜F {[}A--F{]}
+を、\textbf{物理的仮説を一切切り離した純粋数学・数理物理の厳密定理集}として
+1
+本の体系に統合する総括論文。全結果は乱数を一切用いない解析的証明と決定論的数値計算（結晶残差
+\(10^{-17}\)--\(0\)）に基づく。対応する姉妹ポスターとして、A0
+縦型ポスター（純粋数学編・日英）を本 Zenodo 記録に同梱している。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+実数 3 階テンソル \(T \in (\mathbb{R}^N)^{\otimes 3}\) に対する単一の 3
+次自己縮約（三角形ループ積）と、その規格化つき反復写像
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r=1}^{N} T_{ipq} T_{qjr} T_{rpk}, \qquad T(\tau+1) = F(T(\tau)) := \frac{\mathrm{Tri}(T(\tau))}{\|\mathrm{Tri}(T(\tau))\|_F} \tag{1}\]
+の固定点・周期軌道・接空間スペクトル・非線形力学を、完全反対称部分空間
+\(\Lambda^3(\mathbb{R}^N)\) とテンソル全空間 \(\mathbb{R}^{N^3}\)
+の双方で体系的に解析した（速報 A〜F {[}A--F{]}
+の統合）。本論文で確立する純粋数学的構造は、大きく \textbf{3 つの相} と
+\textbf{4 つの厳密定理} に整理される（図 1）。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{真の対称性と四面体勾配流との一致【確立；速報 B,
+  E】}：\(\mathrm{Tri}\) は \(O(N)\) より真に大きい対称群
+  \(GL(N)\times O(N)\) の作用
+  \(T \mapsto (X\otimes Y\otimes X^{-\mathsf{T}})\,T\)（\(X\in GL(N),\; Y\in O(N)\)）と厳密に可換である（命題
+  1）。完全反対称空間 \(\Lambda^3\) を保つのは
+  \(X = cY\)（\(g = Y^{\otimes 3}\)）に限られ、\(\Lambda^3\)
+  内では対称性は \(O(N)\) に帰着する。また \(\Lambda^3\)（および
+  \(\mathrm{Sym}^3\)）上では四面体テンソル模型（Klebanov--Tarnopolsky /
+  Carrozza--Tanasa 型）の 4 次不変量 \(I_{K_4}\) の勾配と
+  \(\nabla I_{K_4} = 4\,\mathrm{Tri}(T)\) で恒等的に一致する一方、八元数
+  \(\mathbb{O}\) の領域では 216 通りの三角形ループ変種のうち
+  \(\mathbb{O}\) を結晶として残すのは 10 変種（6
+  同値類）のみであり、\(\mathrm{Tri}\) はその一つである。
+\item
+  \textbf{\(\Lambda^3\)
+  ヤコビ相（\(\lambda < 0\)）：シュア・カシミール安定性定理とリッチ流 2
+  倍差【確立；速報 A, C, D】}：任意のコンパクト単純リー代数
+  \(\mathfrak{g}\) の構造定数結晶
+  \(\mathrm{Tri}(f) = -\frac{h^\vee}{2}f\)（単位球面上で
+  \(\lambda = -\frac{1}{2d} < 0\)）まわりの計量変形
+  \(S \in R \subset \mathrm{Sym}^2(\mathfrak{g})\) の接空間乗数は
+  \(\mu(R) = 3 - C_2(R)/h^\vee(\mathfrak{g})\)（不安定条件
+  \(C_2(R) < 2h^\vee(\mathfrak{g})\)）で厳密に与えられる（定理
+  2）。これは速報 A {[}A{]} が等質リッチ流を直接線形化して得た閾値
+  \(C_2 < h^\vee\) のちょうど 2
+  倍であり、\(E_8 \to E_7 \to E_6 \to SO(10) \to SU(5) \to SU(3)\times SU(2)\times U(1) \to SU(2)\)
+  の全 6 段が「リッチ流安定／中立・\(\mathrm{Tri}\) 不安定」の Tri
+  独自不安定帯（\(h^\vee \le C_2 < 2h^\vee\)）に入る。\(E_8\) の
+  \(\Lambda^3(\mathfrak{e}_8)\)（約 251 万次元）全体でも最大乗数は
+  \(\mu = 7/5\)（\(\mathbf{3875}\) 表現）であることが ARPACK
+  により確定した。ブロック閉包部分空間での非線形発展では、単一単純因子へ
+  100\% 勝者総取りする。
+\item
+  \textbf{\(\Lambda^3\) 反ヤコビ相（\(\lambda > 0\)）：普遍 2
+  ブロック定理とフィボナッチ平坦族【確立；速報 D,
+  F】}：任意のコンパクト単純リー代数 \(\mathfrak{h}\)
+  と実既約（または同型直和）表現 \(V\) 上の 2 ブロック完全反対称 3 形式
+  \(T(x,y) = x\,f_{\mathfrak{h}^3} + y\,T_{\mathfrak{h}\wedge V\wedge V}\)
+  は \(\mathrm{Tri}\) のもとで厳密に閉じ、比率 \(r = x/y\) の 3 次方程式
+  \(\frac{h^\vee}{2}r^3 - \frac{h^\vee}{2}r^2 + (\frac{h^\vee}{2}-C_2(V))r + \frac{I_V}{2} = 0\)
+  の負実根 \(r < 0\) が条件
+  \(h^\vee r_0^3 + I_V > 0\)（\(r_0 = 1-2C_2(V)/h^\vee\)）のもとで正固有値
+  \(\lambda > 0\) の結晶を与える（定理 3）。\(G_2\) 3 形式
+  \(\varphi\)（\(\mathfrak{su}(2)\oplus 1\cdot\mathbb{R}^4,\; \lambda=+1/14\)）と、規約
+  A の \(\kappa\) 結合で現れた \(E_8\) の 3
+  分解（\(k=28, 27, 10\)）はこの単一の方程式に 8 桁で一致する。さらに 1
+  脚グラム行列が平坦（等長写像）となる必要十分条件
+  \(r=-I_V/h^\vee,\; C_2 = I_V(I_V+h^\vee)/(2h^\vee)\) を
+  \(SU(N)\oplus k(\mathbf{N}+\bar{\mathbf{N}})\) に課すと
+  \(k^2+Nk-(N^2-1)=0\) となり、Gessel (1972) の定理によりフィボナッチ対
+  \((N,k)=(F_{2m+1},F_{2m})=(2,1),(5,3),(13,8),\dots\)
+  が平坦結晶の無限族を与える（定理 4）。第 2 項の 54
+  次元結晶（\(\lambda=+1/162\)）は実テンソルで直接検証された（残差
+  \(\sim 10^{-18}\)、平坦度 \texttt{1.000000000000}）。
+\item
+  \textbf{全空間 \(\mathbb{R}^{N^3}\)
+  の力学：単位元方向不安定性・\(\tau^{-1/2}\)
+  収束・八元数の鞍点性【確立；速報 D, E】}：\(\Lambda^3\)
+  の外へ解放すると、単純リー代数も \(G_2\) 3
+  形式も「単位元を獲得する方向
+  \(v_a\delta_{bc}\)」へ最も強く不安定になる（\(E_8\) 1,525 万次元で
+  \(+2.120867\) の 81.3\%、\(-2.014540\) の 99.8\%；\(G_2\,\varphi\) で
+  100\%）。\(G_2\) 不変 5 次元空間 \(V_5\) では、\(\varphi\) に実単位
+  \(e_0\) 成分を足した流れが中心多様体（3 次係数 \(c=512/21\)、80
+  桁一致）に沿って八元数 \(\mathbb{O}\) の周期 2 軌道へ
+  \(d(\tau) \simeq (\sqrt{42}/32)\,\tau^{-1/2}\)
+  で厳密べき乗収束し、有限ステップではロックしない。一方、テンソル全空間（512
+  次元）では \(\mathbb{O}\) の \(D(F^2)\) 乗数は
+  \(25/9\,(\times 28),\; 1\,(\times 210),\; 1/9\,(\times 273),\; 0\,(\times 1)\)
+  とすべて有理数であり、\(G_2\) を破る揺らぎ \(\eta\) が入ると滞在時間
+  \(\tau^* \approx \ln(1/\eta)/\ln(5/3)\) ののちに階数 1 の固定点（実数
+  \(\mathbb{R}\) 型 \(e_{000}\)）へ落下する鞍点である。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1.
+導入と統一力学マップ}\label{ux5c0eux5165ux3068ux7d71ux4e00ux529bux5b66ux30deux30c3ux30d7}
+
+実数 3 階テンソル \(T_{ijk}\) の空間 \((\mathbb{R}^N)^{\otimes 3}\)
+は、乗積表として見れば任意の有限次元（非結合的・非可換を含む）代数を表し、完全反対称部分空間
+\(\Lambda^3(\mathbb{R}^N)\) に制限すればリー代数の構造定数や \(G_2\)
+の連想 3 形式を含む。式 (1) の三角形ループ積 \(\mathrm{Tri}(T)\)
+は、パラメータや背景構造を一切仮定しない 1 行の 3 次自己縮約である。
+
+第 2 次総括論文 {[}S{]}
+では、この演算から現れる構造の物理的解釈（ゲージ内蔵・カラー閉じ込め・\(J_3(\mathbb{O})\)
+3 世代など）と、時空座標読出しの撤回を含む 18
+論文の自己再査読を行った。その直後に実施された速報 A〜F {[}A--F{]}
+の決定論的検証により、物理的解釈とは独立に、\textbf{リー代数・等質リッチ流・四面体テンソル模型・\(G_2\)
+3
+形式・フィボナッチ平坦族・八元数・実数}という、従来の数学・数理物理では別々の分野に属していた対象が、単一の力学系
+(1) の固定点・鞍点・転移経路として 1
+枚の地図に収まることが明らかになった（図 1）。
+
+本論文は、この純粋数学的成果を物理的仮説から厳格に分離し、1
+本の自己完結した論文として統合記録するものである。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={単一の 3 次自己縮約 \textbackslash mathrm\{Tri\}(T) が結ぶ代数的力学系の統一地図（\textbackslash Lambda\^{}3 ヤコビ相、\textbackslash Lambda\^{}3 反ヤコビ相、および全空間 \textbackslash mathbb\{R\}\^{}\{N\^{}3\} の単位元獲得・八元数鞍点・実数への落下）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_poster_math_AF_unified_map_ja.png}
+\caption{単一の 3 次自己縮約 \(\mathrm{Tri}(T)\)
+が結ぶ代数的力学系の統一地図（\(\Lambda^3\) ヤコビ相、\(\Lambda^3\)
+反ヤコビ相、および全空間 \(\mathbb{R}^{N^3}\)
+の単位元獲得・八元数鞍点・実数への落下）。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. 定義・真の対称性
+\(GL(N)\times O(N)\)・四面体勾配流との比較【確立】}{2. 定義・真の対称性 GL(N)\textbackslash times O(N)・四面体勾配流との比較【確立】}}\label{ux5b9aux7fa9ux771fux306eux5bfeux79f0ux6027-glntimes-onux56dbux9762ux4f53ux52feux914dux6d41ux3068ux306eux6bd4ux8f03ux78baux7acb}
+
+\subsubsection{\texorpdfstring{2.1 真の対称性 \(GL(N)\times O(N)\)（速報
+E）}{2.1 真の対称性 GL(N)\textbackslash times O(N)（速報 E）}}\label{ux771fux306eux5bfeux79f0ux6027-glntimes-onux901fux5831-e}
+
+従来の議論では \(\mathrm{Tri}\) の対称性は直交群 \(O(N)\)
+と考えられていたが、縮約の添字構造からより大きい対称群が厳密に従う
+{[}E{]}。
+
+\textbf{命題 1（\(GL(N)\times O(N)\) 共変性）}：任意の \(X \in GL(N)\)
+および \(Y \in O(N)\) に対し \(g = X \otimes Y \otimes X^{-\mathsf{T}}\)
+とおくと、すべての \(T \in (\mathbb{R}^N)^{\otimes 3}\) について
+\[\mathrm{Tri}(gT) = g\,\mathrm{Tri}(T) \tag{2}\] が成り立つ。
+
+\textbf{証明}：\((gT)_{ijk} = X_{ia} Y_{jb} Z_{kc} T_{abc}\)（\(Z = X^{-\mathsf{T}}\)）とする。\(\mathrm{Tri}(gT)_{ijk} = \sum_{p,q,r} (gT)_{ipq}(gT)_{qjr}(gT)_{rpk}\)
+の内部縮約は、\(q\)（第 1 因子の第 3 添字と第 2 因子の第 1 添字）で
+\(Z^{\mathsf{T}} X = I\)、\(r\)（第 2 因子の第 3 添字と第 3 因子の第 1
+添字）で \(Z^{\mathsf{T}} X = I\)、\(p\)（第 1 因子の第 2 添字と第 3
+因子の第 2 添字）で \(Y^{\mathsf{T}} Y = I\)
+となってすべて消え、自由添字 \(i, j, k\) にそれぞれ \(X, Y, Z\)
+が残る。\(\square\)
+
+\begin{itemize}
+\tightlist
+\item
+  第 1・第 3 添字はベクトルと双対ベクトルの組であり、第 2
+  添字のみが直交群（計量）の添字である。
+\item
+  完全反対称空間 \(\Lambda^3(\mathbb{R}^N)\) を保つのは 3
+  つの添字に同一の行列が掛かるとき、すなわち
+  \(X = cY\)（\(c \in \mathbb{R}^\times\)、このとき
+  \(X^{-\mathsf{T}} = Y/c\) で
+  \(g = Y\otimes Y\otimes Y\)）に限られる。したがって
+  \textbf{\(\Lambda^3\) の中では対称性は \(O(N)\) に帰着する}。
+\item
+  一方、全空間では規格化後の固有値 \(\langle \mathrm{Tri}(U), U\rangle\)
+  は \(GL(N)\times O(N)\)
+  の軌道上で変化し得るため、全空間での結晶の同値判定には展開行列の階数や第
+  2 添字のグラム行列などの不変量を用いる必要がある {[}E{]}。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{2.2
+四面体テンソル模型（\(K_4\)）・メロン型・216 変種との比較（速報
+B）}{2.2 四面体テンソル模型（K\_4）・メロン型・216 変種との比較（速報 B）}}\label{ux56dbux9762ux4f53ux30c6ux30f3ux30bdux30ebux6a21ux578bk_4ux30e1ux30edux30f3ux578b216-ux5909ux7a2eux3068ux306eux6bd4ux8f03ux901fux5831-b}
+
+3 階テンソルの 4 次不変量のうち、四面体（Klebanov--Tarnopolsky /
+Carrozza--Tanasa {[}E5, E6{]}）不変量
+\(I_{K_4}(T) = \sum T_{ipq} T_{qjr} T_{rpk} T_{ijk}\)
+およびメロン型不変量との比較により、次が確立している {[}B{]}：
+
+\textbf{定理 1（\(\Lambda^3\) 上の四面体勾配恒等式と変種選別）}： 1.
+任意の完全反対称テンソル
+\(T \in \Lambda^3(\mathbb{R}^N)\)（および完全対称テンソル）に対し、
+\[\nabla I_{K_4}(T) = 4\,\mathrm{Tri}(T) \tag{3}\]
+が恒等的に成り立つ。したがって \(\Lambda^3\)
+上のリー代数結晶の固定点・固有値・\(E_8\)
+安定性スペクトルは四面体テンソル模型の勾配流と完全に一致する。 2.
+一方、非反対称な八元数 \(\mathbb{O}\) の積表上では、四面体勾配
+\(\nabla I_{K_4}\) は \(\mathbb{O}\)
+を破壊し、メロン型勾配はすべての構造を区別しない。三角形ループ型の 216
+通りの添字縮約変種のうち、\(\mathbb{O}\) を結晶として残すのは \textbf{10
+変種（6 同値類）} に限られ（うち 3 変種は周期 1 不動、7 変種は周期
+2）、\(\mathrm{Tri}\) はその一つである。 3.
+対照実験としてメロン型勾配流を \(E_8\)
+結晶へ適用すると、すべての部分群方向（\(29/15,\; 73/45,\; 1\)）で不安定となり、単純部分群と直積部分群を区別しない。ゆえに
+\(\mathrm{Tri}\)（＝\(\Lambda^3\)
+上の四面体勾配）による選別は非自明である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. \(\Lambda^3\)
+ヤコビ相（\(\lambda < 0\)）：シュア・カシミール安定性定理と大統一カスケード【確立】}{3. \textbackslash Lambda\^{}3 ヤコビ相（\textbackslash lambda \textless{} 0）：シュア・カシミール安定性定理と大統一カスケード【確立】}}\label{lambda3-ux30e4ux30b3ux30d3ux76f8lambda-0ux30b7ux30e5ux30a2ux30abux30b7ux30dfux30fcux30ebux5b89ux5b9aux6027ux5b9aux7406ux3068ux5927ux7d71ux4e00ux30abux30b9ux30b1ux30fcux30c9ux78baux7acb}
+
+\subsubsection{3.1 シュア・カシミール安定性定理とリッチ流 2 倍差（速報
+A）}\label{ux30b7ux30e5ux30a2ux30abux30b7ux30dfux30fcux30ebux5b89ux5b9aux6027ux5b9aux7406ux3068ux30eaux30c3ux30c1ux6d41-2-ux500dux5deeux901fux5831-a}
+
+任意のコンパクト単純リー代数 \(\mathfrak{g}\)（次元
+\(d\)、双対コクセター数 \(h^\vee\)）の正規直交基底における構造定数
+\(f_{abc}\)（\(\|f\|_F^2 = d h^\vee\)）は、ヤコビ恒等式により
+\(\mathrm{Tri}(f) = -\frac{h^\vee}{2} f\) を満たす。単位球面
+\(U = f / \|f\|_F\) 上では、規格化からの帰結として固有値は
+\(\lambda_{\mathfrak{g}} = -\frac{1}{2d} < 0\) となる {[}A, C{]}。
+
+\textbf{定理 2（シュア・カシミール安定性定理
+{[}A{]}）}：単純リー代数結晶 \(U\) まわりの計量変形（対称 2 階テンソル
+\(S \in R \subset \mathrm{Sym}^2(\mathfrak{g})\) による
+\(f \mapsto S\cdot f\)）に対する接空間写像 \(DF_U\)
+の固有値（乗数）は、既約表現 \(R\) の 2 次カシミール \(C_2(R)\)
+だけで決まり、
+\[\mu(R) = 3 - \frac{C_2(R)}{h^\vee(\mathfrak{g})}, \qquad \text{不安定条件：} C_2(R) < 2\,h^\vee(\mathfrak{g}) \tag{4}\]
+が厳密に成り立つ。
+
+速報 A {[}A{]}
+が等質空間上のリッチ流を直接線形化して得た線形不安定条件（\(D\,\mathrm{Ric}[h]/\Lambda = C_2/h^\vee\)；等質リッチ流および等質アインシュタイン多様体の安定性の背景は
+Lauret {[}E7, E8{]} を参照）は \(C_2(R) < h^\vee(\mathfrak{g})\)
+である。したがって \(\mathrm{Tri}\)
+の不安定閾値は\textbf{リッチ流のちょうど 2 倍}であり、帯域
+\[h^\vee(\mathfrak{g}) \le C_2(R) < 2\,h^\vee(\mathfrak{g}) \qquad \text{（Tri 独自不安定帯）} \tag{5}\]
+にある表現 \(R\)
+は、リッチ流では安定または中立であるにもかかわらず、\(\mathrm{Tri}\)
+のもとでは不安定となる {[}A, C{]}。
+
+\subsubsection{\texorpdfstring{3.2 大統一カスケード全 6 段と
+\(E_8\,\Lambda^3\) 最大乗数 \(7/5\) の確定（速報 C,
+D）}{3.2 大統一カスケード全 6 段と E\_8\textbackslash,\textbackslash Lambda\^{}3 最大乗数 7/5 の確定（速報 C, D）}}\label{ux5927ux7d71ux4e00ux30abux30b9ux30b1ux30fcux30c9ux5168-6-ux6bb5ux3068-e_8lambda3-ux6700ux5927ux4e57ux6570-75-ux306eux78baux5b9aux901fux5831-c-d}
+
+定理 2 を \(E_8\) から \(SU(2)\)
+までの標準的な部分代数カスケードへ適用した結果、\textbf{全 6
+段が例外なく Tri 独自不安定帯 (5) に入る}ことが決定論的に確認された
+{[}C{]}：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3143}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1286}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1286}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+段
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+分裂ステップ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+駆動表現 \(R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)/h^\vee\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\mu(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+リッチ流判定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\mathrm{Tri}\) 判定（\(\Lambda^3\) 内）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 &
+\(E_8 \to E_7\times SU(2)\)、\(E_6\times SU(3)\)、\(SU(5)^2\)、\(G_2\times F_4\)
+& \(\mathbf{3875}\) & \(8/5\) & \(7/5\) & 安定 & \textbf{不安定} \\
+2 & \(E_7 \to E_6\times U(1)\) & \(\mathbf{1539}\) & \(14/9\) & \(13/9\)
+& 安定 & \textbf{不安定} \\
+3 & \(E_6 \to SO(10)\times U(1)\) & \(\mathbf{650}\) & \(3/2\) & \(3/2\)
+& 安定 & \textbf{不安定} \\
+4 & \(SO(10) \to SU(5)\times U(1)\) & \(\mathbf{210}\) & \(3/2\) &
+\(3/2\) & 安定 & \textbf{不安定} \\
+5 & \(SU(5) \to SU(3)\times SU(2)\times U(1)\) &
+\(\mathbf{24}\; / \;\mathbf{75}\) & \(1\; / \;8/5\) & \(2\; / \;7/5\) &
+中立／安定 & \textbf{不安定} \\
+6 & \(SU(3) \to SU(2)\times U(1)\) & \(\mathbf{8}\) & \(1\) & \(2\) &
+中立 & \textbf{不安定} \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{調べた範囲における \(\Lambda^3\) 内の絶対安定終着点}：速報 C
+  {[}C{]}
+  で検証した大統一カスケードおよび代表的な単純リー代数の範囲において、\(\Lambda^3\)
+  内の計量変形に対してすべての非自明表現が \(|\mu| < 1\) となる終着点は
+  \textbf{\(SU(2)\)（\(\dim=3\)）のみ}である {[}C{]}。
+\item
+  \textbf{\(E_8\,\Lambda^3\) 全体（約 251
+  万次元）の最大乗数確定}：疎行列 \(W_1, W_2, W_3\) と ARPACK
+  による直接固有値計算で、計量型以外の反対称方向を含めた
+  \(\Lambda^3(\mathfrak{e}_8)\) 全体でも、絶対値上位 8 個の乗数すべてが
+  \(\mu = +7/5 = +1.400000\)（反対称 100\%）であることを確定した
+  {[}D{]}。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{3.3 ブロック閉包の勝者総取りと
+\(\Lambda^3\) 外の角度 3 倍写像（速報
+C）}{3.3 ブロック閉包の勝者総取りと \textbackslash Lambda\^{}3 外の角度 3 倍写像（速報 C）}}\label{ux30d6ux30edux30c3ux30afux9589ux5305ux306eux52ddux8005ux7dcfux53d6ux308aux3068-lambda3-ux5916ux306eux89d2ux5ea6-3-ux500dux5199ux50cfux901fux5831-c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{ブロック閉包部分空間での非線形勝者総取り}：\(E_8\) の 3
+  つの正則直積（\(E_7\times SU(2),\; E_6\times SU(3),\; SU(5)\times SU(5)\)）の厳密
+  3 次閉包（残差 \(\sim 10^{-14}\)）で \(\mathbf{3875}\)
+  モード（\(\mu=7/5\)）へ \(\pm\epsilon\)
+  を与えて反復すると、余空間が消滅して単一の単純因子へ 100\%
+  勝者総取りする。2 次非線形自己結合係数 \(\alpha_2\) には
+  \(E_7\times SU(2)\;(-0.238) \to E_6\times SU(3)\;(-0.121) \to SU(5)\times SU(5)\;(0.000)\)
+  の序列がある {[}C{]}。
+\item
+  \textbf{全空間での反対称性崩壊と角度 3
+  倍写像}：ブロック拘束を外したフルテンソル直接反復（\(8^3, 24^3, 45^3\)）では、\(\Lambda^3\)
+  外のより強い不安定モードが成長して完全反対称性が崩壊する。テストした初期条件で到達した
+  2 成分回転子
+  \(U_{abc} = -U_{cba} = \pm 1/\sqrt{2}\)（\(|\lambda|=1/2\)）は吸引子ではなく、中央添字固定の
+  \(2\times 2\) スライスにおける行列 3 乗 \(M \mapsto M^3\)（回転角の 3
+  倍写像 \(\theta \mapsto 3\theta\)）の \(\theta = \pi/2\)
+  における不安定周期点（対角方向に \(|\mu|=3\)）である {[}C{]}。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4. \(\Lambda^3\)
+反ヤコビ相（\(\lambda > 0\)）：普遍 2
+ブロック定理とフィボナッチ平坦族【確立】}{4. \textbackslash Lambda\^{}3 反ヤコビ相（\textbackslash lambda \textgreater{} 0）：普遍 2 ブロック定理とフィボナッチ平坦族【確立】}}\label{lambda3-ux53cdux30e4ux30b3ux30d3ux76f8lambda-0ux666eux904d-2-ux30d6ux30edux30c3ux30afux5b9aux7406ux3068ux30d5ux30a3ux30dcux30caux30c3ux30c1ux5e73ux5766ux65cfux78baux7acb}
+
+\subsubsection{\texorpdfstring{4.1 普遍 2 ブロック \(\mathrm{Tri}\)
+方程式（速報
+F）}{4.1 普遍 2 ブロック \textbackslash mathrm\{Tri\} 方程式（速報 F）}}\label{ux666eux904d-2-ux30d6ux30edux30c3ux30af-mathrmtri-ux65b9ux7a0bux5f0fux901fux5831-f}
+
+単純リー代数 \(\mathfrak{h}\)（次元 \(d_h\)、双対コクセター数
+\(h^\vee\)）と、その実既約（または同型直和）表現空間 \(V\)（次元
+\(d_v\)、直交表現行列
+\(T_a^T = -T_a,\; [T_a,T_b]=f_{abc}T_c\)、ディンキン指数
+\(I_V = -\mathrm{Tr}_V(T_a^2)\)、2 次カシミール
+\(C_2(V) = d_h I_V / d_v\)）を考え、完全反対称 3 形式
+\[T(x, y) = x\,f_{\mathfrak{h}^3} + y\,T_{\mathfrak{h}\wedge V\wedge V} \in \Lambda^3(\mathfrak{h}\oplus V), \qquad (T_{\mathfrak{h}\wedge V\wedge V})_{apq} = -(T_a)_{pq} \tag{6}\]
+を構成する（ノルム二乗 \(N_0 = d_h h^\vee,\; N_1 = 3 d_h I_V\)）。
+
+\textbf{定理 3（反ヤコビ 2 ブロック \(\mathrm{Tri}\) 方程式
+{[}F{]}）}：\(T(x, y)\) は \(\mathrm{Tri}\) のもとで厳密に閉じ、
+\[\mathrm{Tri}(T(x, y)) = P_0(x, y)\,f_{\mathfrak{h}^3} + P_1(x, y)\,T_{\mathfrak{h}\wedge V\wedge V}\]
+の係数は次式で与えられる：
+\[P_0(x, y) = -\frac{h^\vee}{2} x^3 - \frac{I_V}{2} y^3, \qquad P_1(x, y) = -\frac{h^\vee}{2} x y^2 + \left(\frac{h^\vee}{2} - C_2(V)\right) y^3. \tag{7}\]
+比率 \(r = x/y\) の固有値方程式は
+\[Q(r) := \frac{h^\vee}{2} r^3 - \frac{h^\vee}{2} r^2 + \left(\frac{h^\vee}{2} - C_2(V)\right) r + \frac{I_V}{2} = 0 \tag{8}\]
+であり、任意の \(I_V > 0\) で負の実根 \(r < 0\)
+が存在する。単位球面上の固有値は
+\[\lambda(r) = \frac{-\frac{h^\vee}{2} r + \left(\frac{h^\vee}{2} - C_2(V)\right)}{d_h h^\vee r^2 + 3 d_h I_V} \tag{9}\]
+で与えられる。\(r_0 := 1 - 2C_2(V)/h^\vee\) とおくと
+\(Q(r_0) = \frac{1}{2}(h^\vee r_0^3 + I_V)\) より、実根が 1 個の場合に
+\(\lambda > 0\) となる必要十分条件は \[h^\vee r_0^3 + I_V > 0 \tag{10}\]
+である（\(C_2(V)\) が大きい \(su(2)\) スピン \(3/2, 5/2\)
+の実表現では条件 (10) が破れ、\(r < 0\) でも
+\(\lambda = -0.00783,\; -0.01218 < 0\)
+となることを実テンソルで直接確認済み {[}F{]}）。
+
+\subsubsection{\texorpdfstring{4.2 \(G_2\) 3 形式と \(E_8\) 3
+分解の統一（速報 D,
+F）}{4.2 G\_2 3 形式と E\_8 3 分解の統一（速報 D, F）}}\label{g_2-3-ux5f62ux5f0fux3068-e_8-3-ux5206ux89e3ux306eux7d71ux4e00ux901fux5831-d-f}
+
+\(G_2\) 3 形式 \(\varphi\)（7 次元八元数虚部構造定数 {[}E1, E2{]}）を
+\(\mathfrak{su}(2) \oplus \mathbb{R}^4\) へ分解したものと、速報 D §4.2
+で規約 A の \(\kappa\) 結合により \(E_8\) の 3
+分解から出現した正固有値結晶は、すべて単一の方程式 (8)--(9) に \textbf{8
+桁で一致}する（結晶残差 \(10^{-18}\)--\(0\)、図 2）{[}F{]}：
+
+（a）対とパラメータ
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2258}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4194}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3548}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+結晶
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+対 \((\mathfrak{h}, V)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\((d_h, h^\vee, d_v, I_V, C_2)\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(G_2\) 3 形式 \(\varphi\)} &
+\(\mathfrak{su}(2) \oplus 1\cdot\mathbb{R}^4\) &
+\((3, 2, 4, 1, 3/4)\) \\
+\textbf{\(E_7\times SU(2)\) 結晶} &
+\(\mathfrak{su}(2) \oplus 28\cdot\mathbb{R}^4\) &
+\((3, 2, 112, 28, 3/4)\) \\
+\textbf{\(E_6\times SU(3)\) 結晶} &
+\(\mathfrak{su}(3) \oplus 27\cdot(\mathbf{3}\oplus\bar{\mathbf{3}})\) &
+\((8, 3, 162, 27, 4/3)\) \\
+\textbf{\(SU(5)\times SU(5)\) 結晶} &
+\(\mathfrak{su}(5) \oplus 10\cdot(\mathbf{5}\oplus\bar{\mathbf{5}})\) &
+\((24, 5, 100, 10, 12/5)\) \\
+\end{longtable}
+}
+
+（b）解と数値
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2745}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2157}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2157}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2941}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+結晶
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+厳密比 \(r = x/y\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+固有値 \(\lambda\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Gram 階数 / 比 \(g_h/g_v\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\(G_2\) 3 形式 \(\varphi\)} & \(-1/2\) & \textbf{\(+1/14\)} &
+\(7\) / \textbf{\texttt{1.000000}} \\
+\textbf{\(E_7\times SU(2)\) 結晶} & \(-2.08886289\) & \(+0.00840773\) &
+\(115\) / \texttt{24.484465} \\
+\textbf{\(E_6\times SU(3)\) 結晶} & \(-1.77954987\) & \(+0.00391710\) &
+\(170\) / \texttt{13.687630} \\
+\textbf{\(SU(5)\times SU(5)\) 結晶} & \(-0.99201296\) & \(+0.00307846\)
+& \(124\) / \texttt{3.108427} \\
+\end{longtable}
+}
+
+とくに \(E_7\times SU(2)\) の結晶は \(G_2\) 3
+形式（\(k=1\)）の表現コピー数を \(k = 28\) へ増やした同一族である。また
+\(SU(5)\times SU(5)\) の余空間 200 次元では、規約 A の反復により
+\(\mathbf{10}+\overline{\mathbf{10}}\) 側（単独での理論値
+\(\lambda=+0.00160571\)）が消滅し、基本表現
+\(\mathbf{5}+\bar{\mathbf{5}}\) 側（100 次元）だけが残ることが観測された
+{[}F{]}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={(a) 無次元化固有値 \textbackslash lambda\textbackslash,d\_h の理論曲線と条件 (10) の正負境界（\textbackslash lambda\textgreater0 領域と su(2) 高スピン反例の \textbackslash lambda\textless0 領域；反復で消滅する SU(5)\^{}2 の \textbackslash mathbf\{10\}+\textbackslash overline\{\textbackslash mathbf\{10\}\} 側は理論値のみを白抜き表示）、(b) 実測 7 例の理論値 \textbar\textbackslash lambda\_\{\textbackslash mathrm\{th\}\}\textbar{} と実測値 \textbar\textbackslash lambda\_\{\textbackslash mathrm\{num\}\}\textbar{} の 8 桁一致（結晶残差 10\^{}\{-17\}--10\^{}\{-19\}）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_rapidF_universal_curve_ja.png}
+\caption{(a) 無次元化固有値 \(\lambda\,d_h\) の理論曲線と条件 (10)
+の正負境界（\(\lambda>0\) 領域と \(su(2)\) 高スピン反例の \(\lambda<0\)
+領域；反復で消滅する \(SU(5)^2\) の
+\(\mathbf{10}+\overline{\mathbf{10}}\) 側は理論値のみを白抜き表示）、(b)
+実測 7 例の理論値 \(|\lambda_{\mathrm{th}}|\) と実測値
+\(|\lambda_{\mathrm{num}}|\) の 8 桁一致（結晶残差
+\(10^{-17}\)--\(10^{-19}\)）。}
+\end{figure}
+
+\subsubsection{4.3 1 脚平坦グラム行列の分類とフィボナッチ無限族（速報
+F）}\label{ux811aux5e73ux5766ux30b0ux30e9ux30e0ux884cux5217ux306eux5206ux985eux3068ux30d5ux30a3ux30dcux30caux30c3ux30c1ux7121ux9650ux65cfux901fux5831-f}
+
+1 脚グラム行列 \(G_{ab} = \sum_{c,d} U_{acd} U_{bcd}\) は一般に
+\(\mathfrak{h}\) 上と \(V\) 上で 2 値（非規格化で
+\(g_h = h^\vee r^2 + I_V,\; g_v = 2C_2(V)\)）をとる。これが全次元で平坦（\(g_h = g_v\)、1
+脚等長写像）となる条件を式 (8) と連立すると、\((r-1)\)
+が因数分解され、反ヤコビ側（\(r < 0\)）で次の一意解が得られる {[}F{]}：
+
+\textbf{定理 4（1 脚平坦条件とフィボナッチ無限族 {[}F{]}）}： 1.
+反ヤコビ 2 ブロック結晶が 1 脚平坦となる必要十分条件は
+\[r = -\frac{I_V}{h^\vee}, \qquad C_2(V) = \frac{I_V(I_V + h^\vee)}{2 h^\vee}, \qquad \lambda_{\mathrm{flat}} = \frac{(h^\vee + I_V)(h^\vee - I_V)}{2 d_h I_V (I_V + 3 h^\vee)} \tag{11}\]
+である（\(I_V < h^\vee\) で \(\lambda_{\mathrm{flat}} > 0\)）。 2.
+調べた範囲（12 の単純リー代数の低次元表現 \(k \le 4\) および
+\(SU, SO, Sp\) 基本表現系列）において、既約 1
+コピー（\(k=1\)）の基本表現で \(\lambda > 0\) かつ 1 脚平坦となるのは
+\textbf{\(G_2\) 3 形式
+\(\varphi\)（\(\mathfrak{su}(2)\oplus 1\cdot\mathbb{R}^4\)）}
+のみである。 3.
+\(SU(N) \oplus k\cdot(\mathbf{N}\oplus\bar{\mathbf{N}})\)
+で多重コピーを許すと式 (11) は \(k^2 + Nk - (N^2 - 1) = 0\)
+に帰着し、正整数 \(N\) に対し \(5N^2 - 4\)
+が平方数となるのは奇数番目のフィボナッチ数 \(N = F_{2m+1}\)
+に限られる（Gessel 1972
+{[}E4{]}）。ゆえに正整数解は\textbf{フィボナッチ対}
+\[(N, k) = (F_{2m+1},\, F_{2m}) = (2, 1),\ (5, 3),\ (13, 8),\ (34, 21),\ \dots \tag{12}\]
+で尽くされる（図 3）。第 2 項 \((N, k) = (5, 3)\)（54
+次元、\(\lambda_{\mathrm{flat}} = +1/162\)）は
+54\$\times\(54\)\times\$54 実テンソルで直接構成され、完全反対称（誤差
+0）、結晶残差 \(\sim 10^{-18}\)、グラム行列
+\(G = \frac{1}{54} I_{54}\)（平坦度
+\texttt{1.000000000000}）が検証された {[}F{]}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={(a) 平坦グラム条件 k\^{}2 + Nk - (N\^{}2-1) = 0 のフィボナッチ整数解と k/N \textbackslash to 1/\textbackslash phi\_\{\textbackslash mathrm\{gold\}\} への収束、(b) 厳密固有値 \textbackslash lambda\_\{\textbackslash mathrm\{flat\}\}（式 (11)）および 1 脚 Gram 比 g\_h/g\_v の対比。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_rapidF_fibonacci_flat_ja.png}
+\caption{(a) 平坦グラム条件 \(k^2 + Nk - (N^2-1) = 0\)
+のフィボナッチ整数解と \(k/N \to 1/\phi_{\mathrm{gold}}\) への収束、(b)
+厳密固有値 \(\lambda_{\mathrm{flat}}\)（式 (11)）および 1 脚 Gram 比
+\(g_h/g_v\) の対比。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. 全空間 \(\mathbb{R}^{N^3}\)
+の力学：単位元方向・\(\kappa\) 規約・\(\varphi \to \mathbb{O}\)
+べき乗収束・八元数の鞍点性【確立】}{5. 全空間 \textbackslash mathbb\{R\}\^{}\{N\^{}3\} の力学：単位元方向・\textbackslash kappa 規約・\textbackslash varphi \textbackslash to \textbackslash mathbb\{O\} べき乗収束・八元数の鞍点性【確立】}}\label{ux5168ux7a7aux9593-mathbbrn3-ux306eux529bux5b66ux5358ux4f4dux5143ux65b9ux5411kappa-ux898fux7d04varphi-to-mathbbo-ux3079ux304dux4e57ux53ceux675fux516bux5143ux6570ux306eux978dux70b9ux6027ux78baux7acb}
+
+\subsubsection{\texorpdfstring{5.1 全空間最強不安定モード＝単位元方向
+\(v_a\delta_{bc}\)（速報
+D）}{5.1 全空間最強不安定モード＝単位元方向 v\_a\textbackslash delta\_\{bc\}（速報 D）}}\label{ux5168ux7a7aux9593ux6700ux5f37ux4e0dux5b89ux5b9aux30e2ux30fcux30c9ux5358ux4f4dux5143ux65b9ux5411-v_adelta_bcux901fux5831-d}
+
+\(\Lambda^3\) の外を含めた全テンソル空間 \(\mathbb{R}^{N^3}\)
+で単純リー代数結晶および \(G_2\) 3
+形式の接空間スペクトルを計算すると、絶対値最大の不安定モードはすべて反対称成分
+0\% であり、\textbf{「単位元型」の部分空間
+\(\mathrm{span}\{v_a\delta_{bc},\; v_b\delta_{ac},\; v_c\delta_{ab}\}\)（\(3N\)
+次元）}に強く集中する（図 4）{[}D{]}：
+
+\begin{itemize}
+\tightlist
+\item
+  \(su(2)\)：\(\mu = +3.701562\,(\times 3)\)（占有率
+  \textbf{100\%}）、\(-2.701562\,(\times 3)\)（100\%）
+\item
+  \(su(3)\)：\(\mu = +3.118846\,(\times 8)\)（74.2\%）、\(-2.358496\,(\times 8)\)（97.1\%）
+\item
+  \(so(5)\)：\(\mu = +3.111141\,(\times 10)\)（62.5\%）、\(-2.327081\,(\times 10)\)（93.7\%）
+\item
+  \(su(4)\)：\(\mu = +2.833155\,(\times 15)\)（67.1\%）、\(-2.217073\,(\times 15)\)（97.3\%）
+\item
+  \textbf{\(E_8\)（1,525
+  万次元、ARPACK）}：\(\mu = +2.120867\)（\textbf{81.3\%}）、\(-2.014540\)（\textbf{99.8\%}）
+\item
+  \textbf{\(G_2\) 3 形式 \(\varphi\)（343
+  次元）}：\(\mu = -2.621820\,(\times 7)\)（\textbf{100\%}）、\(+2.288487\,(\times 7)\)（\textbf{100\%}）
+\end{itemize}
+
+すなわち、単位元を持たない完全反対称結晶（リー代数・\(G_2\) 3
+形式）は、全テンソル空間において\textbf{「実単位 \(e_0\)
+を獲得する方向」に最も強く不安定}である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={全テンソル空間で絶対値最大の 2 つの不安定モードが、単位元型部分空間 v\_a\textbackslash delta\_\{bc\} に占める割合（速報 D）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_rapidD_unit_element_share_ja.png}
+\caption{全テンソル空間で絶対値最大の 2
+つの不安定モードが、単位元型部分空間 \(v_a\delta_{bc}\)
+に占める割合（速報 D）。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{5.2 \(\kappa\) 結合の 2
+つの符号規約と共存窓の不在（速報
+D）}{5.2 \textbackslash kappa 結合の 2 つの符号規約と共存窓の不在（速報 D）}}\label{kappa-ux7d50ux5408ux306e-2-ux3064ux306eux7b26ux53f7ux898fux7d04ux3068ux5171ux5b58ux7a93ux306eux4e0dux5728ux901fux5831-d}
+
+2 作用結合について、\(\mathrm{Tri}\) の出力符号をそろえない \textbf{規約
+A}
+\(T' = \mathrm{Norm}((1-\kappa)T + \kappa\,\widehat{\mathrm{Tri}}(T))\)
+と、符号をそろえる \textbf{規約 B}
+\(T' = \mathrm{Norm}((1-\kappa)T + \kappa\,\mathrm{sgn}(\langle T,\mathrm{Tri}(T)\rangle)\,\widehat{\mathrm{Tri}}(T))\)
+を分離すると、\(\lambda_0 < 0\) の結晶まわりの線形乗数は
+\[\mu_\kappa^{(A)} = \frac{1 - (1+\mu)\kappa}{1 - 2\kappa} \quad (0 < \kappa < 1/2), \qquad \mu_\kappa^{(B)} = 1 - \kappa + \kappa\mu \tag{13}\]
+となる {[}D{]}。 - 規約 A では \(\mu > 1\) の不安定モードが
+\(0 < \kappa < 2/(3+\mu)\) で安定化する一方、\(\mu < 1\)
+の安定モードが逆に不安定化する（安定性反転）。実際、規約 A の反復では
+\(\Lambda^3(\mathbb{R}^8)\) で \(\kappa \le 0.55\) のとき \(su(3)\)
+の近傍から \(G_2\) 3
+形式（\(\lambda=+1/14\)）へ到達することが観測されており、\(E_8\) 3
+分解のブロック閉包でも §4.2 の \(\lambda > 0\)
+結晶が到達点として観測された {[}D, F{]}。 - 一方、Part VIII の \(O_8\)
+結晶は \(\cos(O_8, \mathrm{Tri}(O_8)) = +3/4 > 0\) のため、\(O_8\)
+まわりでは規約 A と規約 B が一致する。 - \(E_8\)
+ブロック閉包内では、規約 A・規約 B・背景結晶 \(U_{E_8}\) 混合（規約
+C）のいずれでも、二つの単純因子が同時に残る共存窓は開かなかった
+{[}D{]}。
+
+\subsubsection{\texorpdfstring{5.3
+八元数の有理数スペクトル、\(\varphi \to \mathbb{O}\) の \(\tau^{-1/2}\)
+収束、および全空間の鞍点性（速報
+E）}{5.3 八元数の有理数スペクトル、\textbackslash varphi \textbackslash to \textbackslash mathbb\{O\} の \textbackslash tau\^{}\{-1/2\} 収束、および全空間の鞍点性（速報 E）}}\label{ux516bux5143ux6570ux306eux6709ux7406ux6570ux30b9ux30daux30afux30c8ux30ebvarphi-to-mathbbo-ux306e-tau-12-ux53ceux675fux304aux3088ux3073ux5168ux7a7aux9593ux306eux978dux70b9ux6027ux901fux5831-e}
+
+八元数の積表
+\(\mathbb{O}\)（\(\|\mathbb{O}\|_F = 8\)、\(\cos(\mathbb{O},\mathrm{Tri}(\mathbb{O})) = +3/4\)、\(F^2(\mathbb{O}) = \mathbb{O}\)）の周期
+2 軌道まわりの 2 ステップ接写像
+\(D(F^2)\)（\(512\times 512\)）の固有値は、ジョルダン塊なしの\textbf{完全な有理数スペクトル}となる
+{[}E{]}：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+乗数 \(\mu\)（\(F^2\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+重複度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(G_2\) 既約表現分解
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+構造的意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(25/9 = (5/3)^2\) & 28 & \(2\cdot\mathbf{7} + \mathbf{14}\) & \(G_2\)
+を破る不安定方向（非ゼロ 64 マス上で重み 0；{[}S1{]}
+の欠陥自己修復と整合） \\
+\(1\) & 210 &
+\(2\cdot\mathbf{1}+5\cdot\mathbf{7}+2\cdot\mathbf{14}+3\cdot\mathbf{27}+\mathbf{64}\)
+& うち 70 方向が \(GL(8)\times O(8)\) 軌道（族 \(\mathbb{O}_s\)
+を含む）、残り 140 方向は対称性外 \\
+\(1/9 = (1/3)^2\) & 273 &
+\(2\cdot\mathbf{1}+3\cdot\mathbf{7}+2\cdot\mathbf{14}+3\cdot\mathbf{27}+\mathbf{64}+\mathbf{77}\)
+& 収縮方向 \\
+\(0\) & 1 & \(\mathbf{1}\) & 動径（ノルム）方向 \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(G_2\) 不変 5 次元空間 \(V_5\) での厳密 \(\tau^{-1/2}\)
+  収束（図 5）}：8 次元に埋め込んだ \(\varphi\) に実単位 \(e_0\) 成分を
+  \(\varepsilon\) 加えて純粋 \(\mathrm{Tri}\) で反復すると、中心多様体
+  {[}E3{]} 上の 1 次元縮約写像
+  \(\delta_{n+1} = \delta_n - c\,\delta_n^3 + O(\delta_n^5)\) の 3
+  次係数が \(c = 512/21\)（80 桁計算で差
+  \(3.3\times 10^{-18}\)）となり、
+  \[d(\tau) \simeq (c\,\tau)^{-1/2} = \frac{\sqrt{42}}{32}\,\tau^{-1/2} = 0.2025231\ldots\,\tau^{-1/2} \tag{14}\]
+  で \(\mathbb{O}\) の周期 2 軌道へ近づき続ける（\(10^7\)
+  ステップで局所べき指数 \(-0.500\)、振幅 \(0.2025\)
+  を確認）。べき乗収束のため、\textbf{有限ステップではロックしない}。また
+  \(V_5\) の一般の初期値（72 方向）は対称性の族
+  \(\mathbb{O}_s = (D_s\otimes 1\otimes D_s^{-1})\mathbb{O}\) へ同一の
+  \(\tau^{-1/2}\) 則で収束する {[}E{]}。
+\item
+  \textbf{全空間での八元数の鞍点性と実数 \(\mathbb{R}\) への落下（図
+  6）}：\(G_2\) を破る微小揺らぎ \(\eta P\)（3 種類 \(\times\) 3 振幅の
+  9 例すべて）を加えると、流れはいったん \(\mathbb{O}\)
+  の近傍に滞在したのち 1 ステップ \(5/3\) 倍で離脱し、展開行列の階数が
+  \((1,1,1)\) のランク 1 固定点
+  \(x\otimes y\otimes z\)（\(z\cdot x \neq 0\)、\(GL(8)\times O(8)\)
+  で実数 \(\mathbb{R}\) の積表 \(e_{000}\)
+  と同値）へ落下する。滞在時間は \(\tau^* \approx \ln(1/\eta)/\ln(5/3)\)
+  に従う（実測傾き \(1.954\) vs 理論 \(1/\ln(5/3) = 1.958\)）{[}E{]}。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={\textbackslash varphi に e\_0 成分を足した純粋 \textbackslash mathrm\{Tri\} 反復の 10\^{}7 ステップ挙動。3 つの \textbackslash varepsilon がすべて厳密漸近形 (\textbackslash sqrt\{42\}/32)\textbackslash,\textbackslash tau\^{}\{-1/2\} に乗る（速報 E）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_rapidE_power_law_ja.png}
+\caption{\(\varphi\) に \(e_0\) 成分を足した純粋 \(\mathrm{Tri}\) 反復の
+\(10^7\) ステップ挙動。3 つの \(\varepsilon\) がすべて厳密漸近形
+\((\sqrt{42}/32)\,\tau^{-1/2}\) に乗る（速報 E）。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={G\_2 を破る微小揺らぎ \textbackslash eta を加えたときの八元数周期 2 軌道への距離。\textbackslash tau\^{}* \textbackslash approx \textbackslash ln(1/\textbackslash eta)/\textbackslash ln(5/3) だけ滞在したのち、階数 1 の実数結晶へ落下する（速報 E）。}]{/Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/三次元正方配列の積と自己無撞着_20261127/build_synthAF/figs_ja/fig_rapidE_g2_breaking_ja.png}
+\caption{\(G_2\) を破る微小揺らぎ \(\eta\) を加えたときの八元数周期 2
+軌道への距離。\(\tau^* \approx \ln(1/\eta)/\ln(5/3)\)
+だけ滞在したのち、階数 1 の実数結晶へ落下する（速報 E）。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.
+既知の数学・数理物理分野との位置づけ}\label{ux65e2ux77e5ux306eux6570ux5b66ux6570ux7406ux7269ux7406ux5206ux91ceux3068ux306eux4f4dux7f6eux3065ux3051}
+
+本論文の結果は、従来は別々に研究されてきた以下の 4
+つの既知の分野と同じ言葉で記述・接続できる：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{四面体テンソル模型（Carrozza--Tanasa--Klebanov--Tarnopolsky
+  {[}E5, E6{]}）}：\(\Lambda^3\) 上で
+  \(\nabla I_{K_4} = 4\,\mathrm{Tri}\) が成り立つため、速報 A・C・F
+  で見出した \(\Lambda^3\) 固定点（リー代数・反ヤコビ
+  \((\mathfrak{h}, V)\) 結晶・フィボナッチ平坦族）は、そのまま実四面体 4
+  次不変量 \(I_{K_4}\)
+  の単位球面上の臨界点である（ここで見出した結晶は臨界点の一部であり、完全な分類ではない）。
+\item
+  \textbf{等質リッチ流・ブラケット流（Lauret {[}E7, E8{]}）}：速報 A
+  {[}A{]} で等質リッチ流を直接線形化して得た不安定閾値 \(C_2 < h^\vee\)
+  に対し、四面体勾配流 \(\mathrm{Tri}\) は正確に 2 倍の閾値
+  \(C_2 < 2h^\vee\) をもち、大統一カスケード全 6
+  段がその差分帯域に収まる。
+\item
+  \textbf{\(G_2\) 3 形式と特殊ホロノミー幾何（Baez {[}E1{]}, Bryant
+  {[}E2{]}）}：7 次元の例外的 3 形式 \(\varphi\) が、反ヤコビ 2
+  ブロック普遍方程式 (8) の最小平坦解 \((N,k)=(2,1)\)
+  として一般のリー代数表現論と 1 本の式で結ばれた。
+\item
+  \textbf{数論・フィボナッチ判定定理（Gessel {[}E4{]}）}：1
+  脚グラム行列の平坦条件が \(5N^2 - 4 = \square\) を導き、平坦
+  \(\lambda > 0\) 結晶の無限族をフィボナッチ対 \((F_{2m+1}, F_{2m})\)
+  で特徴づける。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+未解決の数学的課題と物理的解釈の分離}\label{ux672aux89e3ux6c7aux306eux6570ux5b66ux7684ux8ab2ux984cux3068ux7269ux7406ux7684ux89e3ux91c8ux306eux5206ux96e2}
+
+\subsubsection{7.1
+純粋数学としての未解決問題}\label{ux7d14ux7c8bux6570ux5b66ux3068ux3057ux3066ux306eux672aux89e3ux6c7aux554fux984c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(\mathbb{O}\) まわり対称性外の中立 140 方向}：\(G_2\) 不変な
+  1 方向を除く残り 139 方向の高次非線形安定性と、\(\{\mathbb{O}_s\}\)
+  以外の周期 2 点族の有無 {[}E{]}。
+\item
+  \textbf{乗数 \(25/9 = (5/3)^2\) と \(\varphi\) の \(-5/3\)
+  の代数的関係}：\(\mathbb{O}\) の不安定 28
+  方向（\(2\cdot\mathbf{7}+\mathbf{14}\)）と \(\varphi\) の
+  \(\Lambda^3\) 乗数 \(-5/3\)（\(\mathbf{27}\)）に同じ有理数 \(5/3\)
+  が現れる理由の解明 {[}D, E{]}。
+\item
+  \textbf{中心多様体係数 \(c = 512/21\) の記号証明}：80 桁数値で確定した
+  \(c = 512/21\)（および振幅 \(\sqrt{42}/32\)）の純代数的導出 {[}E{]}。
+\item
+  \textbf{54
+  次元平坦結晶（\((N,k)=(5,3)\)）の接空間スペクトル}：\(\Lambda^3(\mathbb{R}^{54})\)
+  内および全 \(54^3\)
+  空間での安定性、とくに単位元方向不安定性や高次元非結合代数への流れの有無
+  {[}F{]}。
+\item
+  \textbf{非基本表現・例外群を含む平坦条件 (11) の完全分類}：12
+  代数の低次元表現 \(k \le 4\) と \(SU, SO, Sp\)
+  基本表現系列を超えて、すべての半単純リー代数・任意表現における式 (11)
+  の解の完全列挙 {[}F{]}。
+\item
+  \textbf{\(SU(5)\times SU(5)\) における \(\mathbf{5}+\bar{\mathbf{5}}\)
+  選択の非線形機構}：規約 A 反復で
+  \(\mathbf{10}+\overline{\mathbf{10}}\) 側が消滅する厳密な力学証明
+  {[}F{]}。
+\end{enumerate}
+
+\subsubsection{7.2
+物理的解釈の厳格な分離【仮説・検証待ち】}\label{ux7269ux7406ux7684ux89e3ux91c8ux306eux53b3ux683cux306aux5206ux96e2ux4eeeux8aacux691cux8a3cux5f85ux3061}
+
+本論文の確立結果はすべて純粋数学的定理および決定論的数値事実である。これらと現実の物理構造（標準模型の複数ゲージ群の同時共存、3
+世代構造、時空計量や物理定数の読出し、あるいは「近いがロックしない」状態
+{[}E §7.2{]}
+の物理的意味）との対応は、本論文では一切主張せず【仮説・検証待ち】として別報に委ねる。なお速報
+E が示したように、テンソル全体では八元数の積表は鞍点であり、単純な純粋
+\(\mathrm{Tri}\)
+だけでは流れが八元数に閉じないことも、今後の物理モデル構築における厳密な制約条件となる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 再現手順と速報 A〜F
+対応一覧}\label{ux518dux73feux624bux9806ux3068ux901fux5831-af-ux5bfeux5fdcux4e00ux89a7}
+
+すべての検証スクリプト・出力ログ・図・依存モジュールはリポジトリ
+\texttt{次元の生成構造/\allowbreak{}三次元正方配列の積と自己無撞着\_\allowbreak{}20261127/\allowbreak{}}
+に保存されており、乱数なしで完全再現可能である。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2941}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+速報
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主な確立結果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Concept DOI / Version DOI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代表プログラム
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{速報 A} & シュア・カシミール定理、\(E_8\) 直積分裂、リッチ流 2
+倍差 & \texttt{24672927} / \texttt{24672928} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part11\_\allowbreak{}e8\_\allowbreak{}schur\_\allowbreak{}casimir\_\allowbreak{}theorem\_\allowbreak{}v0.py} \\
+\textbf{速報 B} & \(\nabla I_{K_4}=4\mathrm{Tri}\)、メロン型対照、216
+変種中 10 変種 & \texttt{24672929} / \texttt{24672930} &
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}tet\_\allowbreak{}gradient\_\allowbreak{}identity\_\allowbreak{}v0.py},
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}steps123\_\allowbreak{}v0.py},
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}step4\_\allowbreak{}e8\_\allowbreak{}mel\_\allowbreak{}v0.py} \\
+\textbf{速報 C} & 大統一 6 段の Tri 独自帯、ブロック勝者総取り、3
+倍角写像 & \texttt{24675249} / \texttt{24675250} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part12\_\allowbreak{}\{cascade\_\allowbreak{}stability\_\allowbreak{}map,e8\_\allowbreak{}nonlinear\_\allowbreak{}competition,su5\_\allowbreak{}sm\_\allowbreak{}nonlinear\}\_\allowbreak{}v0.py},
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}rotor\_\allowbreak{}tripling\_\allowbreak{}check\_\allowbreak{}v0.py} \\
+\textbf{速報 D} & \(E_8\) \(\Lambda^3\) 最大 7/5・全空間
+2.12、単位元方向、\(\kappa\) 規約、\(G_2\,\varphi\) & \texttt{24688105}
+/ \texttt{24688106} & \texttt{cmp\_\allowbreak{}ops\_\allowbreak{}e8\_\allowbreak{}fullspace\_\allowbreak{}spectrum\_\allowbreak{}v0.py},
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}unit\_\allowbreak{}element\_\allowbreak{}share\_\allowbreak{}v0.py},
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}g2\_\allowbreak{}phi\_\allowbreak{}spectrum\_\allowbreak{}v0.py},
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part13\_\allowbreak{}kappa\_\allowbreak{}coexistence\_\allowbreak{}window\_\allowbreak{}v0.py} \\
+\textbf{速報 E} & \(GL(N)\times O(N)\)、\(\mathbb{O}\)
+有理数スペクトル、\((\sqrt{42}/32)\tau^{-1/2}\)、鞍点性 &
+\texttt{24704977} / \texttt{24704978} &
+\texttt{cmp\_\allowbreak{}ops\_\allowbreak{}phi\_\allowbreak{}to\_\allowbreak{}octonion\_\allowbreak{}\{flow\_\allowbreak{}E,family\_\allowbreak{}E,rapidE\_\allowbreak{}extra\}\_\allowbreak{}v0.py} \\
+\textbf{速報 F} & 反ヤコビ 2 ブロック普遍定理、\(G_2\)・\(E_8\)
+統一、フィボナッチ平坦族 54D & \texttt{24704979} / \texttt{24704980} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}part14\_\allowbreak{}\{e8\_\allowbreak{}pos\_\allowbreak{}crystal\_\allowbreak{}F,su5\_\allowbreak{}flat\_\allowbreak{}54d\_\allowbreak{}check,spin\_\allowbreak{}counterexamples\}\_\allowbreak{}v0.py} \\
+\end{longtable}
+}
+
+（※本総括論文用の図 1 および A0 縦型ポスター日英は
+\texttt{build\_\allowbreak{}poster\_\allowbreak{}math\_\allowbreak{}AF\_\allowbreak{}assets\_\allowbreak{}20261201.py} および
+\texttt{build\_\allowbreak{}poster\_\allowbreak{}math\_\allowbreak{}AF\_\allowbreak{}20261201.py} により再現可能。）
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A.
+本研究シリーズ（木原範昭）}\label{a.-ux672cux7814ux7a76ux30b7ux30eaux30fcux30baux6728ux539fux7bc4ux662d}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（速報）},
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24614040} /
+  Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24614041}.
+\item
+  \textbf{{[}S{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24667653} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるシュア・カシミール安定性定理と
+  \(E_8\) の直積分裂（速報 A）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672927} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672928}.
+\item
+  \textbf{{[}B{]}} 木原範昭, \emph{三角形ループ積と別の 3
+  次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+  変種（速報 B）}, Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672929} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24672930}.
+\item
+  \textbf{{[}C{]}} 木原範昭, \emph{大統一カスケード全 6 段の Tri
+  独自不安定帯、非線形勝者総取り、および \(\Lambda^3\)
+  外の反対称性崩壊と角度 3 倍写像（速報 C）}, Zenodo (2026-11-30),
+  Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24675249} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24675250}.
+\item
+  \textbf{{[}D{]}} 木原範昭, \emph{\(E_8\) 結晶の \(\Lambda^3\)
+  内最大乗数 \(7/5\) の確定と全空間の単位元方向不安定性、\(\kappa\)
+  結合の符号規約と \(G_2\) 3 形式（\(\lambda = +1/14\)）の浮上（速報
+  D）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688105} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24688106}.
+\item
+  \textbf{{[}E{]}} 木原範昭, \emph{\(G_2\) 3 形式 \(\varphi\)
+  から八元数の積表への \(\tau^{-1/2}\) 収束、\(\mathrm{Tri}\) の
+  \(GL(N)\times O(N)\) 対称性、および全空間での八元数の鞍点性（速報
+  E）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704977} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704978}.
+\item
+  \textbf{{[}F{]}} 木原範昭, \emph{反ヤコビ 2
+  ブロック正固有値結晶の普遍定理：\(G_2\) 3 形式と \(E_8\) 分解
+  \(\lambda > 0\) 結晶の統一および平坦グラム行列のフィボナッチ分類（速報
+  F）}, Zenodo (2026-12-01), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704979} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24704980}.
+\end{itemize}
+
+\subsubsection{B. 外部文献}\label{b.-ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}, 145--205 (2002).
+\item
+  \textbf{{[}E2{]}} R. L. Bryant, \emph{Some remarks on
+  \(G_2\)-structures}, Proceedings of Gökova Geometry-Topology
+  Conference 2005, 75--109 (2006).
+\item
+  \textbf{{[}E3{]}} J. Carr, \emph{Applications of Centre Manifold
+  Theory}, Applied Mathematical Sciences \textbf{35}, Springer, New York
+  (1981), DOI: \texttt{10.1007/\allowbreak{}978-1-4612-5929-9}.
+\item
+  \textbf{{[}E4{]}} I. Gessel, \emph{Fibonacci is a Square} (Problem
+  H-187), The Fibonacci Quarterly \textbf{10}(4), 417--419 (1972).
+\item
+  \textbf{{[}E5{]}} S. Carrozza and A. Tanasa, \emph{\(O(N)\) Random
+  Tensor Models}, Lett. Math. Phys. \textbf{106}, 1531--1559 (2016).
+\item
+  \textbf{{[}E6{]}} I. R. Klebanov and G. Tarnopolsky, \emph{Uncolored
+  random tensors, melon diagrams, and the Sachdev-Ye-Kitaev models},
+  Phys. Rev.~D \textbf{95}, 046004 (2017).
+\item
+  \textbf{{[}E7{]}} J. Lauret, \emph{Ricci flow of homogeneous
+  manifolds}, Math. Z. \textbf{274}, 373--403 (2013).
+\item
+  \textbf{{[}E8{]}} J. Lauret, \emph{On the stability of homogeneous
+  Einstein manifolds}, arXiv:2105.06336 (2021).
+\end{itemize}
+
+\end{document}

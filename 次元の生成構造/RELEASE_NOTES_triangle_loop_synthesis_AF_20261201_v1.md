@@ -1,0 +1,41 @@
+# リリースノート：三次元正方配列の三角形ループ積 $\mathrm{Tri}(T)$ が生む純粋数学的統一構造（速報 A〜F 総括論文 v1）と A0 ポスター（純粋数学編）
+
+- **公開日**：2026-12-01
+- **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
+- **Zenodo URL**：https://zenodo.org/records/24706119
+- **Concept DOI（全版共通）**：`10.5281/zenodo.24706118`（https://doi.org/10.5281/zenodo.24706118）
+- **Version DOI（v1）**：`10.5281/zenodo.24706119`（https://doi.org/10.5281/zenodo.24706119）
+- **Zenn 記事**：`articles/triangle-loop-pure-math-synthesis-AF.md`
+- **統合した速報**：A（`24672927`）、B（`24672929`）、C（`24675249`）、D（`24688105`）、E（`24704977`）、F（`24704979`）（いずれも Concept DOI）
+- **前の総括**：第 2 次総括論文 `10.5281/zenodo.24667653`
+
+## 概要
+
+速報 A〜F の結果を、物理的な仮説を切り離した純粋数学・数理物理の結果として 1 本にまとめた総括論文。草稿・ポスターは Antigravity、精読（2 回）・英訳・公開は Claude Code が担当した。
+
+1. **対称性と四面体勾配流**：$GL(N)\times O(N)$ 対称性（$\Lambda^3$ では $O(N)$）、$\Lambda^3$ 上の $\nabla I_{K_4} = 4\,\mathrm{Tri}$、216 変種中 $\mathbb{O}$ を結晶として残すのは 10 変種（6 類）。
+2. **$\Lambda^3$ ヤコビ相（$\lambda < 0$）**：シュア・カシミール定理、リッチ流の 2 倍の閾値、大統一カスケード 6 段、$E_8\,\Lambda^3$ 最大 7/5。
+3. **$\Lambda^3$ 反ヤコビ相（$\lambda > 0$）**：普遍 2 ブロック定理、$G_2$ 3 形式と $E_8$ 3 分解の統一、フィボナッチ平坦族。
+4. **全空間**：単位元方向の不安定性、$\varphi \to \mathbb{O}$ の $(\sqrt{42}/32)\tau^{-1/2}$ 収束、八元数の鞍点性。
+
+## 公開ファイル（全 9 点、Zenodo 登録済み）
+
+作業ディレクトリ：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/`
+
+- `三角形ループ積の純粋数学的統一構造_速報A-F総括論文_20261201.{md,tex,pdf}`（日本語版、6 図）
+- `triangle_loop_pure_math_unified_structure_synthesis_AF_20261201_en.{md,tex,pdf}`（英語版、6 図）
+- `ポスター_三角形ループ積の純粋数学構造A-F総括_A0縦_20261201_ja.pdf`、`poster_triangle_loop_pure_math_AF_synthesis_A0_20261201_en.pdf`（A0 縦ポスター、各 1 ページ、総括論文の DOI と GitHub の QR 付き）
+- `figures_and_programs_synthAF_20261201.zip`（TeX 生成・ポスター生成・素材生成スクリプト、ポスター TeX、図 14 点、QR 2 点）
+- リポジトリ付随：`build_tex_synthAF_20261201.py`、`zenodo_publish_synthAF_20261201.py`、`zenodo_metadata_synthAF_20261201.json`、`SHA256SUMS_synthAF_20261201`
+
+## 公開前の点検で直した点
+
+- §3.2 の表の 4 段目（SO(10) → SU(5)×U(1)）を、速報 C どおり駆動表現 210、$C_2/h^\vee = 3/2$、$\mu = 3/2$ に訂正。
+- リッチ流の閾値 $C_2 < h^\vee$ を、速報 A の直接線形化の結果として記述（Lauret の論文は背景文献 [E7, E8]）。
+- 216 変種の記述を「$\mathbb{O}$ を結晶として残すのは 10 変種（6 類）、うち 3 は周期 1、7 は周期 2」に訂正。
+- κ の規約 A の結果を観測として記述、SU(2) の唯一性に調べた範囲を明記、§6 の「新規」「分類」の表現を修正。
+- 公開作業で、PDF のはみ出しを避けるため §4.2 の表を 2 つに分け、カスケード表の列幅を調整。ポスターに総括論文の DOI の行と QR を追加。
+
+## 再現について
+
+総括論文の図 1・ポスターの素材は `build_poster_math_AF_assets_20261201.py`、ポスターは `build_poster_math_AF_20261201.py` で作る（qrcode ライブラリが必要。作成に使った環境は /usr/bin/python3、Python 3.9、Matplotlib 3.9.4。この環境で図 1 と GitHub の QR がバイト単位で再現することを確認）。各速報の検証プログラムは、それぞれの速報の Zenodo 記録の zip に入っている。

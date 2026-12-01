@@ -193,12 +193,16 @@ $\Lambda^3$ の外へ解放すると、単純リー代数も $G_2$ 3 形式も�
 \textbf{速報 D}（$E_8$ 全空間・単位元・$\kappa$・$G_2\,\varphi$） & \texttt{10.5281/zenodo.24688106} \\
 \textbf{速報 E}（$\varphi\to\mathbb{O}$ $\tau^{-1/2}$・$GL\times O$・鞍点） & \texttt{10.5281/zenodo.24704978} \\
 \textbf{速報 F}（反ヤコビ普遍定理・フィボナッチ平坦族） & \texttt{10.5281/zenodo.24704980} \\
+\midrule
+\textbf{本総括論文}（速報 A〜F 総括・本ポスター所収） & \texttt{10.5281/zenodo.24706119} \\
 \bottomrule
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.21\linewidth}
 \centering
-\includegraphics[width=0.92\linewidth]{qr_github_repo.png}\\
+\includegraphics[width=0.70\linewidth]{qr_zenodo_24706118.png}\\
+{\fontsize{15}{19}\selectfont\color{MutedText} 総括論文（Zenodo）}\\[2mm]
+\includegraphics[width=0.70\linewidth]{qr_github_repo.png}\\
 {\fontsize{15}{19}\selectfont\color{MutedText} GitHub 全コード}
 \end{minipage}
 \end{tcolorbox}
@@ -323,12 +327,16 @@ Outside $\Lambda^3$, both Lie-algebra crystals and $G_2$ 3-form $\varphi$ are mo
 \textbf{Rapid D} ($E_8$ Full Space, Unit Element, $G_2\,\varphi$) & \texttt{10.5281/zenodo.24688106} \\
 \textbf{Rapid E} ($\varphi\to\mathbb{O}$ $\tau^{-1/2}$, $GL\times O$, Saddle) & \texttt{10.5281/zenodo.24704978} \\
 \textbf{Rapid F} (Anti-Jacobi Cubic, Fibonacci Flat) & \texttt{10.5281/zenodo.24704980} \\
+\midrule
+\textbf{This synthesis} (Rapid A--F, incl.\ this poster) & \texttt{10.5281/zenodo.24706119} \\
 \bottomrule
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.21\linewidth}
 \centering
-\includegraphics[width=0.92\linewidth]{qr_github_repo.png}\\
+\includegraphics[width=0.70\linewidth]{qr_zenodo_24706118.png}\\
+{\fontsize{15}{19}\selectfont\color{MutedText} Synthesis (Zenodo)}\\[2mm]
+\includegraphics[width=0.70\linewidth]{qr_github_repo.png}\\
 {\fontsize{15}{19}\selectfont\color{MutedText} GitHub Code}
 \end{minipage}
 \end{tcolorbox}
@@ -386,6 +394,7 @@ def main() -> None:
         "fig_rapidF_fibonacci_flat_ja.png",
         "fig_rapidF_fibonacci_flat_en.png",
         "qr_github_repo.png",
+        "qr_zenodo_24706118.png",
     ]
     for f in figs:
         shutil.copy2(RES / f, WORK / f)
