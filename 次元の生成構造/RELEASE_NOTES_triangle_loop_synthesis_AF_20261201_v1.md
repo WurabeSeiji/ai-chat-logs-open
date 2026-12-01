@@ -10,6 +10,8 @@
 - **note 記事（英語版）**：https://note.com/kiharanoriaki/n/ncd88139353ee （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/note_triangle_loop_math_AF_synthesis_en_20261201.md`）
 - **Facebook 投稿（日本語版）**：https://www.facebook.com/kihara.noriaki/posts/pfbid095JKitVkPhY9jYS5WHfBGRKvjFm6JZixVfT37V9jyNZWDazvhDaNKXojHmWnH7nhl （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/fb_message_triangle_loop_pure_math_synthesis_AF_ja.md`）
 - **Facebook 投稿（英語版）**：https://www.facebook.com/kihara.noriaki/posts/pfbid02JJD7ELHi7acGXXu6FgYQvtw8ftCjPwdZ6aneHp7nHU9KFQ37wQKfiyWMSY5zSRTWl （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/fb_message_triangle_loop_pure_math_synthesis_AF_en.md`）
+- **X 投稿（日本語版）**：https://x.com/NoriakiKihara/status/2127636433808814465 （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/x_message_triangle_loop_pure_math_synthesis_AF_ja.md`）
+- **X 投稿（英語版）**：https://x.com/NoriakiKihara/status/2127636617666105534 （原稿：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/x_message_triangle_loop_pure_math_synthesis_AF_en.md`）
 - **統合した速報**：A（`24672927`）、B（`24672929`）、C（`24675249`）、D（`24688105`）、E（`24704977`）、F（`24704979`）（いずれも Concept DOI）
 - **前の総括**：第 2 次総括論文 `10.5281/zenodo.24667653`
 
