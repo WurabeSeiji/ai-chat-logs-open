@@ -109,7 +109,8 @@ def main():
         D = np.diag([sv] + [1.0] * 7)
         T = act(D, np.eye(8), O)
         log(f"    s = {sv:+5.1f}: dist(Tri²(O_s), O_s) = {proj_dist(op_tri(op_tri(T)), T):.1e}, "
-            f"dist(O_s, O) = {proj_dist(T, O):.4f}")
+            f"dist(O_s, O) = {proj_dist(T, O):.4f}, |Tri(O_s)|/|O_s|^3 = "
+            f"{np.linalg.norm(op_tri(T)) / np.linalg.norm(T) ** 3:.5f} (s=1: 0.09375; λ is not invariant under GL)")
 
     # (d)
     B = basis_v5()
@@ -140,19 +141,18 @@ def main():
         return x[1] / x[2]
 
     def dist_orbit(x):
-        # {O_s} への射影距離の最小（s を 1 次元で探索 → 黄金分割で磨く）
-        grid = np.exp(np.linspace(-2, 2, 401))
-        ds = [np.sqrt(max(0.0, 1 - (x @ xs(g)) ** 2)) for g in grid]
-        g0 = grid[int(np.argmin(ds))]
-        lo, hi = g0 / 1.02, g0 * 1.02
-        for _ in range(60):
-            m1, m2 = lo + 0.382 * (hi - lo), lo + 0.618 * (hi - lo)
-            if np.sqrt(max(0, 1 - (x @ xs(m1)) ** 2)) < np.sqrt(max(0, 1 - (x @ xs(m2)) ** 2)):
-                hi = m2
-            else:
-                lo = m1
-        sm = (lo + hi) / 2
-        return np.sqrt(max(0.0, 1 - (x @ xs(sm)) ** 2)), sm
+        # {O_s} への射影距離の最小。距離は |x − (x·y)y|（y = O_s の単位ベクトル）で桁落ちなく測り、
+        # log s について格子探索 → 有界 Brent 法（scipy）で磨く。
+        from scipy.optimize import minimize_scalar
+
+        def dd(ls):
+            y = xs(np.exp(ls))
+            return np.linalg.norm(x - (x @ y) * y)
+
+        grid = np.linspace(-2, 2, 401)
+        g0 = grid[int(np.argmin([dd(g) for g in grid]))]
+        r = minimize_scalar(dd, bounds=(g0 - 0.02, g0 + 0.02), method="bounded", options={"xatol": 1e-13})
+        return float(r.fun), float(np.exp(r.x))
 
     Mj = jac5(F2, xO)
     wv, Vv = np.linalg.eig(Mj)
@@ -163,10 +163,18 @@ def main():
     ang = np.arange(Kn) * 2 * np.pi / Kn
     Xr = xO[None, :] + 0.02 * (np.cos(ang)[:, None] * neu[:, 0] + np.sin(ang)[:, None] * neu[:, 1])
     Xr /= np.linalg.norm(Xr, axis=1, keepdims=True)
-    for _ in range(400000):
-        Yr = np.einsum("abcd,na,nb,nc->nd", C, Xr, Xr, Xr, optimize=True)
-        Xr = Yr / np.linalg.norm(Yr, axis=1, keepdims=True)
-    for q in range(0, Kn, 6):
+    def run(Xa, n):
+        for _ in range(n):
+            Ya = np.einsum("abcd,na,nb,nc->nd", C, Xa, Xa, Xa, optimize=True)
+            Xa = Ya / np.linalg.norm(Ya, axis=1, keepdims=True)
+        return Xa
+
+    # τ = 100 で乗数 1/9 の方向は 9^-50 まで消えている。その時点の族への距離 δ100 から
+    # τ^(-1/2) 則 δ(τ) = δ100/√(1 + c(τ−100)δ100²)（c = 512/21）で 4×10^5 ステップ後を予測する。
+    Xr = run(Xr, 100)
+    d0_orb = [dist_orbit(Xr[q])[0] for q in range(Kn)]
+    Xr = run(Xr, 400000 - 100)
+    for q in range(Kn):
         x = Xr[q].copy()
         dO = np.sqrt(max(0.0, 1 - (x @ xO) ** 2))
         dorb, sm = dist_orbit(x)
@@ -178,7 +186,10 @@ def main():
             if np.linalg.norm(dx) < 1e-14:
                 break
         dpol, spol = dist_orbit(x)
-        log(f"    angle {np.degrees(ang[q]):5.1f}°: dist to O = {dO:.3e}, dist to orbit {{O_s}} = {dorb:.2e} "
+        c_ = 512 / 21
+        pred = d0_orb[q] / np.sqrt(1 + c_ * (4e5 - 100) * d0_orb[q] ** 2)
+        log(f"    angle {np.degrees(ang[q]):5.1f}°: δ(τ=100) = {d0_orb[q]:.2e}, "
+            f"predicted δ(4e5) = {pred:.3e}; dist to O = {dO:.3e}, dist to orbit {{O_s}} = {dorb:.3e} "
             f"(s = {sm:.4f}); Newton-polished period-2 point: residual {np.linalg.norm(F2(x) - x):.0e}, "
             f"s = x1/x2 = {s_of(x):.4f}, dist to orbit = {dpol:.0e}")
 
@@ -187,6 +198,25 @@ def main():
     for sv in (0.5, 1.0, 2.0):
         x = xs(sv)
         log(f"    s = {sv}: x = {np.array2string(x, precision=6)}")
+
+    # (f) 周期 2 点の曲線を Newton 法でたどり、成分を読む（O_s の形になっているかの独立確認）
+    log("\n(f) continuation of the period-2 curve through O in V5 (Newton with constraint x1 + x3 = t)")
+    log("    entries scaled so that T_a0a = 1: [T_000, T_0aa, T_a0a, T_aa0, φ-coefficient], and T_0aa·T_aa0")
+    sc = np.array([1, 1 / np.sqrt(7), 1 / np.sqrt(7), 1 / np.sqrt(7), 1 / np.sqrt(42)])
+    for sign in (1, -1):
+        x = xO.copy()
+        for t in np.arange(0.0, 0.67, 0.12) * sign:
+            for _ in range(80):
+                rr = np.concatenate([F2(x) - x, [x @ x - 1, x[1] + x[3] - t]])
+                Jm = np.vstack([jac5(F2, x) - np.eye(5), 2 * x[None, :], np.array([[0, 1, 0, 1, 0]])])
+                dx = np.linalg.lstsq(Jm, -rr, rcond=None)[0]
+                x = x + dx
+                if np.linalg.norm(dx) < 1e-14:
+                    break
+            e = x * sc
+            e = e / e[2]
+            log(f"    t = {t:+.2f}: residual {np.linalg.norm(F2(x) - x):.0e}, entries "
+                f"{np.array2string(e, precision=6)}, T_0aa·T_aa0 = {e[1] * e[3]:+.6f}")
 
     with open(OUT, "w") as f:
         f.write("\n".join(_lines) + "\n")
