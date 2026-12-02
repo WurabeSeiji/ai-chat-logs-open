@@ -159,6 +159,10 @@ def resolve(h, idx, nidx):
             rn = os.path.join(d, rns[0]); break
         d = os.path.dirname(d)
     pdfs = [k for k in keys if k.lower().endswith(".pdf")]
+    # 論文の PDF を選ぶ：ポスター（ファイル名に poster / ポスター）は、論文の PDF があれば候補から外す
+    is_poster = lambda k: "poster" in k.lower() or "ポスター" in NFC(k)
+    if any(not is_poster(k) for k in pdfs):
+        pdfs = [k for k in pdfs if not is_poster(k)]
     ja_pdf = next((p for p in pdfs if is_ja(p)), None)
     en_pdf = next((p for p in pdfs if p != ja_pdf), None)
     pdf_url = lambda k: f"https://zenodo.org/records/{rid}/files/{urllib.parse.quote(k)}" if k else ""
