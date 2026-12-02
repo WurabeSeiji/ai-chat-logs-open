@@ -68,7 +68,7 @@ def head(f, n=40):
 
 
 def build_local_index():
-    out = subprocess.run("grep -rIl --include='*.md' 'zenodo\\.' . | grep -v '^./.git/'",
+    out = subprocess.run("grep -rIl --include='*.md' 'zenodo\\.' . | grep -v '^./.git/' | grep -v '/build_'",
                          shell=True, capture_output=True, text=True).stdout.split("\n")
     idx = {}
     for f in filter(None, out):
@@ -86,7 +86,7 @@ def strip_tags(s):
 
 
 def build_name_index():
-    out = subprocess.run("find . -name '*.md' -not -path './.git/*' -not -path './articles/*'",
+    out = subprocess.run("find . -name '*.md' -not -path './.git/*' -not -path './articles/*' -not -path '*/build_*/*'",
                          shell=True, capture_output=True, text=True).stdout.split("\n")
     idx = {}
     for f in filter(None, out):

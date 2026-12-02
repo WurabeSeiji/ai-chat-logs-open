@@ -37,7 +37,7 @@ FILES = [
     ("hexagon_exp9_54d_saddle_depth_v0", "11.2, 11.4"),
     ("hexagon_exp10_54d_symmetry_restricted_v0", "11.5"),
     ("hexagon_exp10b_copy_group_u3_v0", "11.5"),
-    ("plot_hexagon_figures_v0", "5.4, 6.4, 9 (data behind the figures; the list of all 1798 angles is abbreviated here, see the file)"),
+    ("plot_hexagon_figures_v0", "5.4, 6.4, 9; data behind the figures, the list of all 1798 angles abbreviated here, see the file"),
 ]
 ASCII = {"μ": "mu", "λ": "lambda", "√": "sqrt", "∋": " contains ", "⊗": " (x) ", "⊕": " (+) ", "−": "-",
          "×": "x", "²": "^2", "³": "^3", "∨": "v", "θ": "theta", "≤": "<=", "≥": ">=", "→": "->", "≈": "~",
@@ -89,7 +89,13 @@ def appendix(lang):
     for n, (stem, secs) in enumerate(FILES, start=1):
         text = (HERE / "results" / f"{stem}.txt").read_text(encoding="utf-8")
         text = "\n".join((l[:400] + " ... (abbreviated; full list in the file)") if len(l) > 400 else l for l in text.splitlines())
-        head = f"### D.{n} `{stem}.py` (Sections {secs})" if lang == "en" else f"### D.{n} `{stem}.py`（{secs} 節）"
+        if lang == "en":
+            plural = any(ch in secs.split(" (")[0] for ch in ",-") 
+            head = f"### D.{n} `{stem}.py` ({'Sections' if plural else 'Section'} {secs})"
+        elif stem == "plot_hexagon_figures_v0":
+            head = f"### D.{n} `{stem}.py`（5.4, 6.4, 9 節。図のもとになったデータ。1798 個の角度の一覧は省略、ファイルを参照）"
+        else:
+            head = f"### D.{n} `{stem}.py`（{secs} 節）"
         out += [head, "", "\\begingroup\\footnotesize", "", "```", block(text, lang), "```", "", "\\endgroup", ""]
     return "\n".join(out) + "\n"
 

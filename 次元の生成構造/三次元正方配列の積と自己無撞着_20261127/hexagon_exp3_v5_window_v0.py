@@ -150,9 +150,13 @@ def main():
         a64 = bisect(d64, float(lo), float(hi), 40)
         mid = (a64[0] + a64[1]) / 2
         amp = bisect(dmp, mp.mpf(mid) - mp.mpf("1e-6"), mp.mpf(mid) + mp.mpf("1e-6"), 12)
-        log(f"   edge in ({lo}, {hi}) deg: float64 theta in [{a64[0]:.12f}, {a64[1]:.12f}]  ({a64[2]} | {a64[3]})")
+        log(f"   edge in ({lo}, {hi}) deg: float64 theta in [{a64[0]:.14f}, {a64[1]:.14f}]  ({a64[2]} | {a64[3]})")
         log(f"                           mp50    theta in [{mp.nstr(amp[0], 15)}, {mp.nstr(amp[1], 15)}]  ({amp[2]} | {amp[3]})")
         log(f"                           eps = tan(theta) ~ {mp.nstr(mp.tan(mp.radians((amp[0] + amp[1]) / 2)), 12)}")
+        lo_i, hi_i = max(mp.mpf(a64[0]), amp[0]), min(mp.mpf(a64[1]), amp[1])
+        rel = "mp50 bracket contains float64 bracket" if (amp[0] <= a64[0] and a64[1] <= amp[1]) else (
+            f"brackets overlap in [{mp.nstr(lo_i, 15)}, {mp.nstr(hi_i, 15)}]" if lo_i <= hi_i else "brackets DISJOINT")
+        log(f"                           relation: {rel}")
     log("")
     # 4. 小さい ε（窓の最小値の確認）
     log("4. small eps (window minimum): float64 and mp50")

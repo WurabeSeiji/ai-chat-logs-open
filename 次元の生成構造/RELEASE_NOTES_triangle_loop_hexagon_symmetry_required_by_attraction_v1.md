@@ -1,0 +1,34 @@
+# リリースノート：引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続（v1.0）
+
+- **公開日**：2026-12-02
+- **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
+- **Zenodo URL**：https://zenodo.org/records/24734462（v1.0）
+- **Concept DOI（全版共通）**：`10.5281/zenodo.24734461`（https://doi.org/10.5281/zenodo.24734461）
+- **Version DOI（v1.0）**：`10.5281/zenodo.24734462`（https://doi.org/10.5281/zenodo.24734462）
+- **英語題**：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
+- **Zenn 記事**：`articles/symmetry-required-by-attraction-hexagon.md`
+- **Hexagon 投稿用**：`hexagon_submission_en_20261202.zip`（英語版 tex と図 6 枚。pdflatex 単体でエラー 0・Overfull 0 を確認）
+- **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
+
+## 概要
+
+英語版を基準とし、日本語版はその翻訳。主張は表題・概要・1.1 節の冒頭で言い切り、根拠の種類（証明・厳密計算・全数・2 精度の区間・数値・観察・条件付き）と限界をそれぞれ一度ずつ明記した。
+
+1. **主結果（第 11 節）**：極めて対称性の高い初期状態に極めて僅かな破れがあるとき、引き込みの条件が結果として特定の対称性を要求する。54 次元の結晶では、$\mathfrak{su}(5)$ のもとで残る乗数 $33/16$ の 8 本の向きは複製の上の $\mathfrak{su}(3)$ の随伴をなし、複製の対称性が既約なとき、かつそのときに限り、それらが除かれて $0<\kappa<16/29$ で局所的に引き込む（命題 11.1、Schur の補題）。$A_4$・$SO(3)$・$U(3)$ は足り、$S_3$ は足りない。標準理論が要請する対称性は、引き込みの条件を満たす対称性の一つに含まれる。
+2. **仕組み**：鞍型の特異点のシードの谷は試した範囲で底がなく（$\varepsilon=10^{-40}$ まで、傾き＝$1/\log_{10}\rho$）、谷はフィボナッチ比ごとに無数で、減衰の窓 $3/4$、$16/29$、$210/401$、… $\to(3\sqrt5-1)/11$ が谷を選ぶ。
+3. **三つの体系の接続**：平坦な 2 ブロック結晶＝$\mathbb Z[\phi]$ のノルム 1 の単数（証明）、その最初が八元数の $G_2$ 3 形式。
+4. **支える結果**：Clifford 選別（証明）、$\mathfrak{su}(2)$ の唯一性（核心は証明、力学は 6 代数で厳密）、八元数の積表の窓（2 精度）、$c=512/21$（厳密）。
+
+## 作業の経緯
+
+Antigravity の Hexagon 投稿計画と草稿を Claude Code が引き継ぎ、速報 A〜G を確かめ直しながら書いた。木原さんの指示で主結果を鞍型の特異点と対称性の要求に置き直し、独立した監査を繰り返した。監査で見つかった事実の誤り（「$\mathfrak{su}(5)\oplus\mathfrak{su}(3)\oplus\mathfrak u(1)$ が必要」→ 実際は既約な複製の対称性なら $A_4$ でも足りる、大円の端の 2 つの区間は包含でなく重なり、10.3 節の固有ベクトルは部分的な計算、など）はすべて直した。
+
+## 公開ファイル（全 8 点、Zenodo 登録済み・チェックサム一致を確認）
+
+作業ディレクトリ：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/`
+
+- `hexagon_tri_specific_initial_data_en_20261202.{md,tex,pdf}`（英語版、基準）
+- `hexagon_tri_specific_initial_data_ja_20261202.{md,tex,pdf}`（日本語訳）
+- `figures_and_programs_hexagon_20261202.zip`（96 ファイル：プログラム 40 本（依存モジュールを含む）、出力、日英の図 12 枚、探索記録。ZIP だけで exp3・exp7・exp10b の出力がバイト一致することを確認）
+- `hexagon_submission_en_20261202.zip`（Hexagon 投稿用）
+- リポジトリ付随：`build_tex_hexagon_20261202.py`、`make_hexagon_appendix_v0.py`、`zenodo_publish_hexagon_20261202.py`、`zenodo_metadata_hexagon_20261202.json`、`SHA256SUMS_hexagon_20261202`

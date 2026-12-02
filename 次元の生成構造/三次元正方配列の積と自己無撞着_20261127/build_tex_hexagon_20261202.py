@@ -34,12 +34,17 @@ def prep(doc, stem):
     i = 1
     while not lines[i].startswith("## "):
         i += 1
+    head = {}
+    for ln in lines[1:i]:
+        m = re.match(r"\*\*([^*：:]+)[：:]\*\*\s*(.+)", ln)
+        if m:
+            head[m.group(1).strip()] = m.group(2).strip()
     if doc["lang"] == "ja":
         author = "木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020"
-        date = "2026年12月2日（草稿）"
+        date = "%s　Version DOI %s　Concept DOI %s" % (head["日付"], head["Version DOI"], head["Concept DOI"])
     else:
         author = "Noriaki Kihara (WF System Co., Ltd.), ORCID 0009-0004-6753-4020"
-        date = "December 2, 2026 (draft)"
+        date = "%s; Version DOI %s; Concept DOI %s" % (head["Date"], head["Version DOI"], head["Concept DOI"])
     body = "\n".join(lines[i:])
     figdir = WORK / f"figs_{doc['lang']}"
     figdir.mkdir(exist_ok=True)
@@ -93,5 +98,9 @@ for doc in [d for d in DOCS if len(sys.argv) < 2 or d["lang"] in sys.argv[1:]]:
     log = (WORK / f"{stem}.log").read_text(encoding="utf-8", errors="replace")
     print(f"built {stem}.pdf  ({pathlib.Path(engine).name}); Overfull hbox: {log.count('Overfull')};"
           f" missing characters: {log.count('Missing character')}")
-    shutil.copy2(WORK / f"{stem}.tex", HERE / f"{stem}.tex")
+    # 配布する tex では、図をビルド用フォルダの絶対パスではなく、論文フォルダからの相対パス results/ で読む
+    figabs = str(WORK / f"figs_{doc['lang']}") + "/"
+    rel = tex.replace(figabs, "results/")
+    assert str(WORK) not in rel and str(HERE) not in rel, "absolute path left in tex"
+    (HERE / f"{stem}.tex").write_text(rel, encoding="utf-8")
     shutil.copy2(WORK / f"{stem}.pdf", HERE / f"{stem}.pdf")
