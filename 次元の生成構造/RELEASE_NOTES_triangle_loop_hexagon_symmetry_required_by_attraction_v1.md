@@ -2,14 +2,23 @@
 
 - **公開日**：2026-12-02
 - **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
-- **Zenodo URL**：https://zenodo.org/records/24734462（v1.0）
+- **Zenodo URL**：https://zenodo.org/records/24735447（v1.1、最新）／ https://zenodo.org/records/24734462（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24734461`（https://doi.org/10.5281/zenodo.24734461）
+- **Version DOI（v1.1）**：`10.5281/zenodo.24735447`（https://doi.org/10.5281/zenodo.24735447）
 - **Version DOI（v1.0）**：`10.5281/zenodo.24734462`（https://doi.org/10.5281/zenodo.24734462）
 - **英語題**：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
 - **Zenn 記事**：`articles/symmetry-required-by-attraction-hexagon.md`
 - **note 記事**：新しい記事は書かず、前回の速報 A〜F 総括の note 記事の冒頭に追記（要点・同じ言語の PDF への直接リンク・訂正 3 点）を加えた。日本語版：https://note.com/kiharanoriaki/n/nfb9099bf9f48 、英語版：https://note.com/kiharanoriaki/n/ncd88139353ee
 - **Hexagon 投稿用**：`hexagon_submission_en_20261202.zip`（英語版 tex と図 6 枚。pdflatex 単体でエラー 0・Overfull 0 を確認）
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
+
+## v1.1（2026-12-02）：A0 パネル（日英）を追加
+
+論文の内容を 1 枚にまとめた A0 縦パネルを、日本語版と英語版で追加した。論文のファイルと再現コードの ZIP は v1.0 と同じで、論文に印字した Version DOI は v1.0（`10.5281/zenodo.24734462`）のままである（木原さんの判断）。v1.1 の 16 ファイルはすべて手元とチェックサムで一致することを確かめた。
+
+- 構成：主張（全幅）、1. 鞍型の特異点と底のないシードの谷、2. 主結果（命題 11.1、既約な三重項、$A_4$）、3. $m/n$ 型の谷と $\kappa$ の窓、4. 三つの体系の接続（定理 8.1、系 8.2、定理 8.3、命題 8.4 と降下法、命題 8.5、$\mathbb Z[\phi]$ のノルムと単数、$\mathbb Q(\sqrt5)$ への収束、八元数の交叉積を数式つきで）、5. 支える結果、6. 限界と公開情報。
+- 新しい図 3 枚（シードの谷、複製の対称性ごとに残る不安定な向き、$\kappa$ の窓）は、`build_poster_hexagon_assets_20261202.py` が results/ の出力ファイルを読んで描く（数値を手で写さない）。
+- 追加ファイル：`ポスター_引き込みが要求する対称性_A0縦_20261202_ja.{pdf,tex}`、`poster_symmetry_required_by_attraction_A0_20261202_en.{pdf,tex}`、プレビュー PNG 2 枚、`build_poster_hexagon_20261202.py`、`build_poster_hexagon_assets_20261202.py`。
 
 ## 概要
 
