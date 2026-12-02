@@ -1,0 +1,1081 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三角形ループ積の2粒子サンドイッチ展開による3世代質量階層・Phase I/II 自動相分離・多殻自動可換化と単純統一群の不可欠性（速報 H）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三角形ループ積の2粒子サンドイッチ展開による3世代質量階層・Phase
+I/II 自動相分離・多殻自動可換化と単純統一群の不可欠性（速報 H）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― 3次作用素 \(M = H + P_1 + P_2\) の構造と多殻分解能 \(K\)
+がパラメータ追加なしで階層力学を生む仕組み ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月2日　Version DOI 10.5281/zenodo.24749427}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月2日（v1.0）\\
+\textbf{Version DOI：} 10.5281/zenodo.24749427\\
+\textbf{Concept DOI：} 10.5281/zenodo.24749426\\
+\textbf{ライセンス：} CC BY 4.0\\
+\textbf{位置づけ：} 第 2 次総括論文 {[}S{]}、速報 A〜G
+{[}A--G{]}、純粋数学総括論文 {[}S-AF{]}、Part IV・VII〜XI {[}P4,
+P7--P11{]}、および Hexagon 論文 \emph{Symmetry Required by Attraction}
+{[}H{]}（\texttt{hexagon:2612.00191v1}, Zenodo Concept DOI
+\texttt{10.5281/\allowbreak{}zenodo.24734461}）に続く速報第 8
+弾。先行論文では単体固定点とその表現比（素の
+\(\sin^2\theta_W^{\mathrm{bare}} = 3/8\)、電荷比、54次元平坦結晶
+\(U^* = \mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\)）が確立されたが、3世代質量階層や多殻での結合定数比がなぜ動的に生じるかは未解明であった。本稿では、行列サンドイッチ展開
+\(\mathrm{Tri}(H + P_1 + P_2)_j = \sum_p M_p M_j M_p\) と多殻分解能
+\(K\) から直接出発し、乱数ゼロ・新規規格化なしの決定的検証 14 本（検証
+A--N）および別実装による独立監査スクリプト（5グループ）によって、(1)
+54次元結晶上の厳密2行湯川写像と3世代質量階層の動的起源、(2) Part XI
+の三重ロック値と無調整で一致する \(A_4\) 空間上の Phase I/II 相分離、(3)
+標準模型部分空間における単純統一群不可欠性の代数的証明、(4) 外部多殻
+\(\hat{O}_8^{\otimes K}\otimes U^*\)
+における3軸セクターの自動可換化および偶奇殻の挙動分離を確立する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+3次元正方配列の三角形ループ積
+\(\mathrm{Tri}(T)_j = \sum_p M_p M_j M_p\)（\((M_j)_{ik} := T_{ijk}\)）に真空＋2粒子分解
+\(M = H + P_1 + P_2\) を代入すると、追加の仮定を一切置かずに3次作用素が
+4 層へ恒等分離する：0次（真空自己維持
+\(\mathrm{Tri}(H)\)）、1次（1体伝播
+\(D\mathrm{Tri}_H[P]\)）、2次（2体相互作用頂点 \(B_H(P_1, P_2)\)
+および自己反作用 \(\frac{1}{2}B_H(P, P)\)）、3次（直接衝突
+\(\mathrm{Tri}(P_1 + P_2)\)）。この作用素展開を多殻分解能 \(K\)
+および緩和写像
+\(G_\kappa(T) = \mathrm{normalize}((1-\kappa)T + \kappa\,\mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|_F)\)
+と組み合わせることで、以下の 4
+つの主結果を得る（すべて乱数ゼロの決定的計算であり、独立実装による監査を完了している）。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{54次元結晶 \(U^*\)
+  上の厳密2行行列写像と3異固有値固定点の非存在［確立・数値確認（相対誤差
+  \(< 10^{-15}\)）］}：\(U^* = \mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\)
+  の \(\mathfrak{su}(5)\) 不変 10 次元部分空間を
+  \((a, Y)\in\mathbb{R}\times\mathrm{Herm}(3)\)
+  で座標化すると、フロベニウスノルムは厳密に \(U(3)\) 不変な
+  \(\|T(a, Y)\|_F^2 = 120 a^2 + 8\,\mathrm{Tr}(Y^2)\)（誤差
+  \(0\)）となり、54次元全成分（\(54^3 = 157{,}464\) 成分）の縮約は
+  \[a' = -\frac{5}{2} a^3 - \frac{1}{54}\,\mathrm{Tr}(Y^3), \qquad Y' = -\frac{5}{6} a\, Y^2 + \frac{1}{90} Y^3 \tag{1}\]
+  に恒等帰着する。固定点 \(f(v)=\lambda v\) では非零の各固有値 \(y_i\)
+  が共通の 2 次方程式 \(y^2/90 - \frac{5}{6} a y - \lambda = 0\)
+  の根となるため、\textbf{純粋 \(\mathrm{Tri}\) には 3
+  つの相異なる非零世代（\(y_1 \ne y_2 \ne y_3\)）を持つ固定点は存在しない}（ゲージと物質で
+  \(\kappa_g \ne \kappa_m\) としても不変）。一方、階数 1
+  の単一重世代状態
+  \((1, 0, 0)\)（\(r = -0.12267230\)、\(\lambda_{\mathrm{unit}} = +0.01155824\)）は
+  \textbf{\(0 < \kappa < 0.690184\) で世代対称性なしに \(\bmod\, U(3)\)
+  で厳密に局所吸引的} であるのに対し、\(U^* = (1, 1, 1)\) は \(A_4\)
+  対称性の下でも \(0 < \kappa < 16/29 = 0.551724\)
+  でのみ安定な鞍点である。
+\item
+  \textbf{3世代質量階層の動的起源と Part XI 三重ロック値への無調整 Phase
+  I/II 相分離［確立・数値確認］}：鞍点軌道
+  \(U^* = (1, 1, 1) \to (1, 0, 0)\)（54次元直接反復との差
+  \(< 2\times 10^{-13}\)）の終盤で、軽い 2 世代の比 \(x_i = y_i/y_1\) は
+  \(x_i(n+1) = (1-\kappa)x_i(n) + 0.901965\,\kappa\, x_i(n)^2 + O(x_i^3)\)
+  に従う。したがって両者は \((1-\kappa)^n\)
+  で幾何級数的に減衰しつつ、\textbf{軽・中世代比
+  \(R_{32} = \lim_{n\to\infty} y_3(n)/y_2(n)\)
+  は鞍点通過窓で決まる有限定数へ凍結} し、3段質量階層
+  \(y_1 \gg y_2 \gg y_3\) を自動生成する。先行の Part XI {[}P11{]}
+  の三重ロック値
+  \(\kappa_{\mathrm{eff}}(C_2) = \kappa_1 + \kappa_2 C_2\)
+  を無調整で代入すると、\textbf{無色レプトン窓 \([0.4700, 0.4965]\)
+  は全体が Phase I（\(\kappa < 16/29\)、\(A_4\) 部分空間上で \(U^*\)
+  安定）} に、\textbf{有色クォーク窓 \([0.6400, 0.6415]\) は全体が Phase
+  II（\(16/29 < \kappa < 0.690184\)、\(A_4\) 部分空間上でも \(U^*\)
+  が不安定化し \((1,0,0)\) のみ安定）}
+  にそれぞれ完全に入る。なお、\(A_4\)
+  を破る同一の初期摂動を与えた場合はレプトン側も \(n\to\infty\) で
+  \((1,0,0)\) へ流れるが、同一有限段数 \(n=25\) における減衰率
+  \((1-\kappa)^n\) の差により、レプトンは
+  \(1 : 0.156 : 1.57\times 10^{-3}\)、クォークは
+  \(1 : 1.10\times 10^{-3} : 2.57\times 10^{-6}\)
+  と急峻さが大きく分かれる。
+\item
+  \textbf{42次元標準模型部分空間における単純統一群不可欠性の代数的証明［確立・数値確認］}：54次元結晶から重い
+  \(X/Y\) ボソン 12 成分を切り離すと、6変数の厳密閉包写像（漏れ
+  \(< 10^{-15}\)）が得られ、カラーと弱セクターが完全に分離する。双基本表現
+  \(Q_L = (\mathbf{3}, \mathbf{2})_{+1/6}\) を加えた最小 SM + \(3 Q_L\)
+  系（漏れ \(< 10^{-15}\)）では \(SU(3)_C \times SU(2)_L\)
+  共存固定点が現れるが、交差項が厳密に負（相互競合）であるため共存点はすべて不安定鞍点（最大接乗数
+  \(+7.58\)）となり、可換 \(U(1)_Y\) は \(\mu(g_1) = -2.58 < 0\)
+  で常にゼロへ潰れる。一方、54次元内で \(X/Y\) を保持した 10 変数
+  \(G_{\mathrm{SM}}\) 不変空間（漏れ \(< 10^{-15}\)）では \(U^*\)
+  に不安定方向がちょうど 2 本（\(\mu_8 = +1.8423\),
+  \(\mu_9 = +2.1797\)）生じ、微小な \(X/Y\) 抑制で初期軌道は
+  \(\alpha_3 > \alpha_2 > \alpha_1\)・\(\sin^2\theta_W < 3/8\)
+  の物理方向へ動き出す。なお、完全 3 世代 SM に対する 5
+  変数統一結合スライス（検証 J Case 2）は \(\mathrm{Tri}\)
+  の下で閉じない（漏れ \(0.534\)）ことも検証・明記する。
+\item
+  \textbf{外部多殻 \(\hat{O}_8^{\otimes K}\otimes U^*\)
+  の0--3次スケーリング、3軸セクターの自動可換化、および偶奇殻の挙動分離［確立・数値確認］}：八元数積表
+  \(O_8\) の \((1+3)+(1+3)\) 分割 \((t, xyz, R, Q)\) の下で、64
+  個の順序付きサンドイッチ \(S(e_a, e_b, e_c)\) は漏れ \(< 10^{-15}\)
+  で閉じ、誤差 \(0\) で \(C_{abcd} = \delta_{ac}\delta_{bd} M_{ab}\)
+  へ対角化する。連成真空 \(H^{(K)} = \hat{O}_8^{\otimes K}\otimes U^*\)
+  におけるコヒーレント積摂動 \(P^{\otimes K}\) の大 \(K\)
+  スケーリング底（規格化グラム行列の最大成分の平方根）は、1軸セクター（\(t, R\)）が
+  \((1, 1, 4/3, 4/3)\)、3軸セクター（\(xyz, Q\)）が
+  \((1, 1, \frac{4}{3}\sqrt{2/3}, 4/9)\) となる。ゆえに
+  \textbf{3体直接衝突 \(Q^3\) は \((4/9)^K\) で指数減衰（大 \(K\)
+  自動可換化）} し、1軸 \(R\) が臨界殻
+  \(K_c(\varepsilon) = \ln(1/\varepsilon)/\ln(4/3)\)
+  で先に2体非線形へ達すると、内部モード（検証済み 4
+  モード：\(B_f, v_p, L_3, B_{00}\)）に依らない普遍比
+  \(r(K_c) = (2/3)^{K_c/2} = \varepsilon^p\)（\(p = \frac{\ln(3/2)}{2\ln(4/3)} = 0.704710\)、前係数
+  \(C_Q = 1.000000\)）が切り出される。さらに 2 ステップ緩和
+  \(G_\kappa^{(2)}\)（\(K = 1\text{–}9\)、\(n \le 3000\)）では、\textbf{偶数殻（\(K = 2, 4, 6, 8\)）が
+  \(R^{\otimes K}\) へ凝縮}（\(n=150\) で振幅
+  \(|c_R| = 0.9939\text{–}0.9971\)、\(n=3000\) で二乗重み
+  \(|c_R|^2 = 0.9996\text{–}0.9998\)）する一方、\textbf{奇数殻（\(K = 3, 5, 7, 9\)）は
+  \(|c_Q|/|c_R| \approx \sqrt{2}\)
+  付近の長寿命準安定プラトー（\(K=3,5,7,9\) で比
+  \(1.44115, 1.41713, 1.41454, 1.41425\)）に数百段滞在したのち、丸め誤差を契機に離脱する}。
+\end{enumerate}
+
+本稿は、確立された定理・数値結果と、残る未解決課題（観測者の停止段数
+\(n\) や臨界殻 \(K_c\) を \(\mathrm{Tri}\)
+内部から一意に決定し、\(\alpha \approx 1/137.036\) や \(\alpha_G\)
+の具体値を導出する問題）を明確に分離して報告する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1.
+動機と3次作用素の2粒子サンドイッチ構造}\label{ux52d5ux6a5fux30683ux6b21ux4f5cux7528ux7d20ux306e2ux7c92ux5b50ux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux69cbux9020}
+
+先行の速報 A--G {[}A--G{]}（特に行列サンドイッチ表示を導入した速報 G
+{[}G{]} および反ヤコビ平坦結晶族を確立した速報 F {[}F{]}）と Hexagon
+論文 {[}H{]} により、パラメータを持たない単一の 3 次縮約
+\(\mathrm{Tri}(T)_j = \sum_p M_p M_j M_p\)（\((M_j)_{ik} := T_{ijk}\)）が、八元数積表
+\(O_8\)、リー代数結晶、および 54 次元反ヤコビ平坦結晶
+\(U^* = \mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\)
+を選択することが確立された。しかし中心的な問いが残っていた：\textbf{単体固定点の固有値比からは小さな有理数（電荷比や素の
+\(\sin^2\theta_W^{\mathrm{bare}} = 3/8\) {[}P7,
+GG74{]}）しか現れないのに、現実の結合定数（\(\alpha \approx 1/137.036\)
+{[}CODATA22{]}、\(\alpha_G \approx 10^{-45}\)）やフェルミオン質量比（\(m_t : m_c : m_u \sim 1 : 10^{-2} : 10^{-5}\)
+{[}PDG24{]}）はなぜ何桁にもわたる階層を示すのか？}
+
+鍵は \textbf{3次サンドイッチ作用素そのものの代数展開}
+にある。\(M = H + P_1 + P_2\) を
+\(\mathrm{Tri}(M)_j = \sum_p M_p M_j M_p\)
+に代入すると、作用素は恒等的に 4 層へ分解される：
+\[\begin{aligned}\mathrm{Tri}(H + P_1 + P_2)_j &= \underbrace{\mathrm{Tri}(H)_j}_{0\text{次：真空 }H^3} + \underbrace{D\mathrm{Tri}_H[P_1]_j + D\mathrm{Tri}_H[P_2]_j}_{1\text{次：1体 }H^2 P} \\ &\quad + \underbrace{B_H(P_1, P_2)_j + \tfrac{1}{2}B_H(P_1, P_1)_j + \tfrac{1}{2}B_H(P_2, P_2)_j}_{2\text{次：2体頂点 }HP_1P_2\text{ と自己反作用 }HP^2} + \underbrace{\mathrm{Tri}(P_1 + P_2)_j}_{3\text{次：直接衝突 }P^3}. \end{aligned}\tag{2}\]
+ここで真空媒介 2 体相互作用頂点 \(B_H(P_1, P_2)\) は
+\[B_H(P_1, P_2)_j = \sum_p \Big( H_p P_{1,j} P_{2,p} + H_p P_{2,j} P_{1,p} + P_{1,p} H_j P_{2,p} + P_{2,p} H_j P_{1,p} + P_{1,p} P_{2,j} H_p + P_{2,p} P_{1,j} H_p \Big) \tag{3}\]
+で与えられる。従来の解析では、(a) \(O_8\)（\((1+3)+(1+3)\) 分割における
+1 軸の局所時計・質量セクター \(R\) と 3 軸の電荷セクター \(Q\)）および
+54 次元結晶 \(U^*\) 上での 2 体頂点 \(B_H(P_1, P_2)\)
+の系統的計算と、(b) 殻数
+\(K\)（\(O_8^{\otimes K}\)）や鞍点軌道上の反復段数 \(n\) という
+\textbf{分解能の深さ} が 2 体/1 体比や世代固有値に与える効果の 2
+点が未調査であった。
+
+本稿の 14
+本の検証（A--N）および独立監査スクリプトはすべて解析的初期値を用い、乱数を一切使用しない。また既存の単位球面写像
+\(F(T) = \mathrm{Tri}(T)/\|\mathrm{Tri}(T)\|_F\) と緩和写像
+\(G_\kappa(T) = \mathrm{normalize}((1-\kappa)T + \kappa\,\mathrm{sgn}\cdot F(T))\)
+以外の新たな規格化や割り算は一切導入しない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{2. 内部 54 次元結晶
+\(U^*\)：2体頂点、厳密2行写像、および 3世代質量階層の動的起源（検証
+C--F）}{2. 内部 54 次元結晶 U\^{}*：2体頂点、厳密2行写像、および 3世代質量階層の動的起源（検証 C--F）}}\label{ux5185ux90e8-54-ux6b21ux5143ux7d50ux6676-u2ux4f53ux9802ux70b9ux53b3ux5bc62ux884cux5199ux50cfux304aux3088ux3073-3ux4e16ux4ee3ux8ceaux91cfux968eux5c64ux306eux52d5ux7684ux8d77ux6e90ux691cux8a3c-cf}
+
+\subsubsection{\texorpdfstring{2.1 10次元空間の 2体頂点と
+\(\mathfrak{su}(3)\) 対称 \(d\)-シンボル構造（検証
+C）}{2.1 10次元空間の 2体頂点と \textbackslash mathfrak\{su\}(3) 対称 d-シンボル構造（検証 C）}}\label{ux6b21ux5143ux7a7aux9593ux306e-2ux4f53ux9802ux70b9ux3068-mathfraksu3-ux5bfeux79f0-d-ux30b7ux30f3ux30dcux30ebux69cbux9020ux691cux8a3c-c}
+
+54 次元結晶
+\(U^* = \mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\) の
+\(\mathfrak{su}(5)\) 不変 10 次元部分空間は、正規直交固有基底
+\(\{u_0 (= U^*),\ v_p\ (\mu = -21/8),\ L_1\dots L_8\ (\mu = +33/16)\}\)
+で張られる。この空間上で 2 体頂点
+\(B_{U^*}(P_1, P_2)/\lambda\)（\(\lambda = 1/162\)）の全 55
+ペアを計算すると、空間外への漏れは最大 \(< 10^{-14}\)（実測
+\(9.37\times 10^{-15}\)、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}54d\_\allowbreak{}v0.py}）で厳密に閉じ、すべての係数が
+\(\mathbb{Q}(\sqrt{5})\) と \(\mathfrak{su}(3)\) の完全対称
+\(d\)-シンボル \(d_{abc}\) {[}GM62, MSW68{]} で表される（相対誤差
+\(< 10^{-15}\)）：
+\[\frac{B_{U^*}(v_p, v_p)}{\lambda} = -\frac{21}{4} u_0 + \frac{39\sqrt{5}}{20} v_p, \qquad \frac{B_{U^*}(v_p, L_a)}{\lambda} = -\frac{57\sqrt{5}}{40} L_a, \tag{4}\]
+\[\frac{B_{U^*}(L_a, L_b)}{\lambda} = \frac{33}{8}\delta_{ab}\, u_0 - \frac{57\sqrt{5}}{40}\delta_{ab}\, v_p + \frac{27\sqrt{5}}{20} d_{abc}\, L_c. \tag{5}\]
+式 (5) において \(v_p\)
+の係数が厳密に負（\(-\frac{57\sqrt{5}}{40} < 0\)）であるため、世代ゆらぎ
+\(X\in\mathfrak{su}(3)\) の 2
+次自己反作用は常に物質優勢方向（\(v_p < 0\)）へ系を押し出し、世代空間内ではジョルダン型反交換子
+\(\{X, Y\}_0 \leftrightarrow d_{abc}\) に従う。図 1(a) に式 (4)--(5)
+の係数構造を示す（図 1(b) は 4.2 節で述べる外部 \(O_8\) ブロック行列
+\(24 M\)）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={2粒子サンドイッチ展開の係数（内部54Dと外部O8）}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_1_ja.png}
+\caption{2粒子サンドイッチ展開の係数（内部54Dと外部O8）}
+\end{figure}
+
+\emph{図 1：2粒子サンドイッチ展開の厳密係数。(a) 内部 54 次元 \(U^*\) の
+10 次元部分空間における 2 体頂点
+\(B_{U^*}/\lambda\)（\(\lambda = 1/162\)、検証 C ログと厳密式の差
+\(< 10^{-10}\)）。(b) 外部八元数 \(O_8\) の 4 ブロック
+\((t, xyz, R, Q)\) における対角化行列 \(24M\)（式
+(12)、独立監査ログとの差 \(< 10^{-16}\)）。}
+
+\subsubsection{\texorpdfstring{2.2 \(\mathbb{R}\times\mathrm{Herm}(3)\)
+上の厳密2行行列写像と固定点分類（検証
+D）}{2.2 \textbackslash mathbb\{R\}\textbackslash times\textbackslash mathrm\{Herm\}(3) 上の厳密2行行列写像と固定点分類（検証 D）}}\label{mathbbrtimesmathrmherm3-ux4e0aux306eux53b3ux5bc62ux884cux884cux5217ux5199ux50cfux3068ux56faux5b9aux70b9ux5206ux985eux691cux8a3c-d}
+
+同じ 10 次元空間を、ゲージスカラー \(a\in\mathbb{R}\) と \(3\times 3\)
+エルミート世代行列 \(Y\in\mathrm{Herm}(3)\) で再座標化する：
+\[T(a, Y) = a B_f + \sum_{c=1}^{3} Y_{cc} B_{cc} + 2\sum_{c<d}\Big(\mathrm{Re}(Y_{cd}) B^{(0)}_{cd} + \mathrm{Im}(Y_{cd}) B^{(1)}_{cd}\Big). \tag{6}\]
+ここで基底のグラム行列は厳密に対角（\(\|B_f\|^2 = 120\)、\(\|B_{cc}\|^2 = 8\)、\(\|B^{(0)}_{cd}\|^2 = \|B^{(1)}_{cd}\|^2 = 4\)、非対角最大値
+\(0\)）であり、フロベニウスノルムは厳密に \(U(3)\) 不変な
+\(\|T(a, Y)\|_F^2 = 120 a^2 + 8\,\mathrm{Tr}(Y^2)\) を満たす。\(U(3)\)
+同変な 3
+次多項式を抽出すると（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}yukawa\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.py}）、\(Y\)
+に線形な項（\(a^2 Y\)）やトレース結合項はすべて恒等的に消え、\textbf{厳密2行行列写像（式
+(1)）} が得られる：
+\[a' = -\frac{5}{2} a^3 - \frac{1}{54}\,\mathrm{Tr}(Y^3), \qquad Y' = -\frac{5}{6} a\, Y^2 + \frac{1}{90} Y^3.\]
+一般的な非対角複素エルミート行列 \(Y\) に対し、54 次元全テンソルの直接
+\(\mathrm{Tri}(T)\) 縮約と比較した結果（検証 D および独立監査
+\texttt{map54} の 3 点照合）、相対誤差はすべて
+\textbf{\(< 10^{-15}\)}（最大 \(6.39\times 10^{-16}\)）であった。
+
+固有値座標 \((a; y_1, y_2, y_3)\) では
+\(y_i' = -\frac{5}{6} a y_i^2 + \frac{1}{90} y_i^3\) となり、相異なる 2
+つの非零世代（\(y_1 \ne y_2,\ y_1 y_2 \ne 0\)）の共存条件は
+\[y_1' y_2 - y_2' y_1 = \frac{1}{90}\, y_1 y_2 (y_1 - y_2)(y_1 + y_2 - 75 a) = 0 \tag{7}\]
+と厳密に因数分解される。
+
+\textbf{定理 1（3異世代固定点の非存在）［確立］。} \emph{54 次元結晶の
+\(\mathfrak{su}(5)\) 不変 10 次元部分空間における純粋
+\(\mathrm{Tri}\)（およびゲージと物質で異なる緩和率
+\(\kappa_g \ne \kappa_m\) を与えた写像――3 世代は同じカシミール \(C_2\)
+を共有するため――）には、3 つの相異なる非零固有値 \(y_1, y_2, y_3\)
+を持つ射影固定点は存在しない。}
+
+\emph{証明（方法 1：因数分解）。} 式 (7) より \(y_1 + y_2 = 75 a\) かつ
+\(y_2 + y_3 = 75 a\) が必要となり、\(y_1 = y_3\) が強制される。
+\emph{証明（方法 2：共通 2 次方程式）。} 任意の射影固定点
+\(f(v) = \lambda v\) において、\(y_i \ne 0\)
+を満たす各固有値はすべて同一の 2 次方程式
+\(\frac{1}{90} y^2 - \frac{5}{6} a y - \lambda = 0\)
+の根でなければならない。2 次方程式の相異なる根は高々 2
+個であるため、相異なる非零固有値は高々 2 個しか存在しえない。\(\square\)
+
+表 1 に式 (1) の射影固定点の完全分類と 9 次元接乗数
+\(\mu\)（\(\mu = +1\) は厳密な \(U(3)\) ゴールドストン方向）、図 2 に
+\(\kappa = 0.25\) での対角世代空間の位相流を示す。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+固定点パターン \((y_1, y_2, y_3)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(r = a/y_1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(\lambda_{\mathrm{unit}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+9次元接乗数 \(\mu\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(G_\kappa\) の下での安定性
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+純ゲージ \((0,0,0)\) & --- & \(-1/48\) & \(0\ (\times 9)\) &
+全物質方向に超吸引的 \\
+\textbf{1コピー階数1 \((1,0,0)\)} & \(-0.12267230\) & \(+0.01155824\) &
+\(-1.8978\), \(0\ (\times 4)\), \(+1\ (\times 4)\) &
+\textbf{対称性なしで \(\bmod\, U(3)\)
+局所吸引的（\(0 < \kappa < 0.690184\)）} \\
+2コピー等値 \((1,1,0)\) & \(-0.16759416\) & \(+0.00778362\) &
+\(-2.3235\), \(0\), \(+1\ (\times 4)\), \(+2.0737\ (\times 3)\) &
+鞍点（不安定 3 本、半径上限 \(\kappa_c = 0.601776\)） \\
+3コピー等値 \((1,1,1)\) {[}\(U^*\){]} & \(-1/5\) & \(+1/162\) &
+\(-21/8\), \(+33/16\ (\times 8)\) & 鞍点（\(A_4\) 不変空間上で
+\(0 < \kappa < 16/29 = 0.551724\) 安定） \\
+2コピー逆符号 \((1,-1,0)\) & \(0\) & \(+1/1440\) & \(-25.93\), \(0\),
+\(+1\ (\times 6)\), \(+28.93\) & 強鞍点（\(\kappa_c = 0.074274\)） \\
+非退化 \((1,1,u)\) & \(a/y_1=-0.003458\) (\(u=-1.25937\)) &
+\(+0.00048774\) & \(-31.19\), \(+1\ (\times 4)\),
+\(+2.794\ (\times 3)\), \(+34.23\) & 強鞍点（唯一の非退化 3
+世代固定点、\(\kappa_c = 0.062135\)） \\
+\end{longtable}}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={2行写像の固定点と軌道}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_2_ja.png}
+\caption{2行写像の固定点と軌道}
+\end{figure}
+
+\emph{図 2：2 行写像 (1) の固定点と軌道（\(\kappa = 0.25\)、対角
+\(Y\)、解析的初期値 98 本、独立監査 \texttt{fixed}
+出力データより作図）。3 世代等値鞍点 \(U^* = (1,1,1)\)
+の不安定多様体が、対称性なしで吸引的な階数 1 固定点 \((1,0,0)\)
+へ直接流れ込む。}
+
+\subsubsection{\texorpdfstring{2.3 鞍点から階数 1 への階層生成と
+\(R_{32}\) 凍結則（検証
+E）}{2.3 鞍点から階数 1 への階層生成と R\_\{32\} 凍結則（検証 E）}}\label{ux978dux70b9ux304bux3089ux968eux6570-1-ux3078ux306eux968eux5c64ux751fux6210ux3068-r_32-ux51cdux7d50ux5247ux691cux8a3c-e}
+
+定理 1 により静的な 3 異世代固定点が存在しないことが、逆に
+\textbf{3段質量階層の動的生成機構}
+となる（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}saddle\_\allowbreak{}hierarchy\_\allowbreak{}v0.py}）。非対角複素摂動を加えた
+\(U^*\) からの \(\kappa = 0.25\)・30 段軌道において、2 行写像 (1) は 54
+次元直接 \(\mathrm{Tri}\) 反復と最大誤差
+\textbf{\(< 2\times 10^{-13}\)}（初回実測
+\(8.19\times 10^{-14}\)、再実行 \(1.3\times 10^{-13}\)）で一致する。
+
+階数 1 アトラクタ
+\((1,0,0)\)（\(r_1 = -0.12267230\)）の近傍では、軽世代の重世代比
+\(x_i = y_i/y_1\)（\(i=2, 3\)）が厳密な漸近漸化式
+\[x_i(n+1) = (1 - \kappa)\, x_i(n) + \kappa\, C_{\mathrm{quad}}\, x_i(n)^2 + O(x_i^3), \qquad C_{\mathrm{quad}} = \frac{-\frac{5}{6}r_1}{-\frac{5}{6}r_1 + \frac{1}{90}} = 0.90196485 \tag{8}\]
+に従う。この式から 2 つの帰結が直ちに導かれる： 1. \(x_i \ll 1\)
+に入った後、軽い 2 世代はともに \((1-\kappa)^n\)
+で幾何級数的に減衰する。 2. 比の更新は
+\(\frac{x_3(n+1)}{x_2(n+1)} = \frac{x_3(n)}{x_2(n)}\bigl(1 + O(x_2(n))\bigr)\)
+となるため、\textbf{軽・中世代比
+\(R_{32}(\kappa, \phi) := \lim_{n\to\infty} y_3(n)/y_2(n)\)
+は、\(U^* \to (1,0,0)\)
+の鞍点通過窓だけで決まる有限の非零定数へ凍結する}。
+
+解析的 \(Z_3\) 調和初期摂動
+\(Y_0 = y^*\,\mathrm{diag}(1 + \varepsilon\cos(2\pi k/3 + \phi))\)
+に対し、2 重世代境界 \(\phi \to \pi/3\) に近づけると \(R_{32}\)
+は任意に小さくなり、パラメータ追加なしで 3 段階層
+\(1 : 10^{-2} : 10^{-5}\) が自然に現れる。たとえば
+\(\kappa = 0.25, \varepsilon = 10^{-3}, \phi = 0.330\pi\)
+では、\(n = 61\) で
+\(y_2/y_1 = 9.236\times 10^{-3}\)、\(y_3/y_1 = 4.299\times 10^{-5}\)（\(R_{32} = 0.004655\)）となり、\(n = 80, 120\)
+で \(R_{32} = 0.004604\) に完全凍結する（図 3(b)）。Froggatt--Nielsen
+機構 {[}FN79{]}
+のような追加フラボン場や水平対称性の手動割当なしに、単一の 3
+次作用素の鞍点通過だけで 3 世代階層が生じる点が特徴である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={鞍点軌道で生じる3世代の階層}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_3_ja.png}
+\caption{鞍点軌道で生じる3世代の階層}
+\end{figure}
+
+\emph{図 3：鞍点 \(U^*\) から \((1,0,0)\) への軌道で生じる 3 世代階層（2
+行写像、独立監査 \texttt{fixed} データより作図）。(a)
+同一の初期摂動（\(\varepsilon = 10^{-3}, \phi = 0.32\pi\)）に対するレプトン側（\(\kappa_1 = 0.4832\)）とクォーク側（\(\kappa_q = 0.6408\)）の減衰曲線。(b)
+\(\kappa = 0.25, \phi = 0.330\pi\) における \(y_2/y_1, y_3/y_1\)
+の幾何減衰と \(R_{32} = y_3/y_2 \to 0.004604\) の凍結。}
+
+\subsubsection{\texorpdfstring{2.4 \(A_4\) 不変空間上の Phase I/II
+自動相分離と Part XI 三重ロック値との整合（検証
+F）}{2.4 A\_4 不変空間上の Phase I/II 自動相分離と Part XI 三重ロック値との整合（検証 F）}}\label{a_4-ux4e0dux5909ux7a7aux9593ux4e0aux306e-phase-iii-ux81eaux52d5ux76f8ux5206ux96e2ux3068-part-xi-ux4e09ux91cdux30edux30c3ux30afux5024ux3068ux306eux6574ux5408ux691cux8a3c-f}
+
+式 (1) の半径方向安定上限 \(\kappa_c = 2/(1 - \mu_r)\) は 3
+つの厳密な閾値を形成する（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}kappa1\_\allowbreak{}kappa2\_\allowbreak{}phases\_\allowbreak{}v0.py}、および独立監査
+\texttt{fixed} の SymPy 検算）：
+\[\kappa_c(U^*) = \frac{16}{29} = 0.551724, \qquad \kappa_c(1,1,0) = 0.601776, \qquad \kappa_c(1,0,0) = 0.690184. \tag{9}\]
+ここに、先行の Part VIII・X・XI {[}P8, P10, P11{]} で導入され
+\(E_8 \cap 24\mathrm{D} \cap 64\mathrm{D}\)
+の三重拘束交差窓から独立に定まった
+\(\kappa_{\mathrm{eff}}(C_2) = \kappa_1 + \kappa_2 C_2\)（レプトン窓
+\([0.4700, 0.4965]\)・代表値 \(\kappa_1 \approx 0.4832\)、クォーク窓
+\([0.6400, 0.6415]\)・代表値 \(\kappa_q \approx 0.6408\)）を
+\textbf{無調整で代入} すると、窓全体が厳密に異なる相へ分離する（図
+4(a)）： - \textbf{Phase I（\(0 < \kappa < 16/29\)）：無色レプトン窓
+\([0.4700, 0.4965]\) の全体が入る。} 離散世代対称性 \(A_4\) {[}MR01{]}
+の不変部分空間（\(y_1 = y_2 = y_3\)）上では \(U^* = (1,1,1)\)
+が安定であり、\(r(n) \to -0.200000\) へ収束する（図 4(b)）。 -
+\textbf{Phase II（\(16/29 < \kappa < 0.690184\)）：有色クォーク窓
+\([0.6400, 0.6415]\) の全体が入る。} \(A_4\) 不変部分空間上ですら
+\(U^*\) が半径方向に不安定化して \(r(n)\) が 2
+周期振動（例：\(\kappa = 0.6408\) で
+\(r(599) = -2.157,\ r(600) = +1.379\)）へ転じ、\textbf{静的に安定な固定点は階数
+1 の単一重世代状態 \((1,0,0)\) のみ} となる。
+
+ここで重要な区別を明記する。\(A_4\) 対称性を破る
+\textbf{同一の初期摂動}（\(\varepsilon = 10^{-3}, \phi = 0.32\pi\)）を与えた場合、\(U^*\)
+は \(A_4\)
+外の世代分裂方向に不安定（\(\mu = +33/16\)）であるため、\textbf{レプトン側
+\(\kappa_1 = 0.4832\) も \(n \to \infty\) では \((1,0,0)\)
+へ流れる}（独立監査 \texttt{fixed}：\(n=50\) で
+\(y_2/y_1 = 1.410\times 10^{-8}\)、\(n=100\) で
+\(6.536\times 10^{-23}\)）。したがって、 1. \textbf{厳密な相分離} は
+\textbf{\(A_4\) 対称性が保たれた部分空間上の \(U^*\) の安定性}（Phase I
+で安定、Phase II で不安定）として成立する。 2. \(A_4\)
+を破る同一初期摂動を \textbf{同一の有限段数 \(n = 25\)}
+まで発展させた場合の階層差（図
+3(a)）――レプトン（\(\kappa_1 = 0.4832\)）：\(y_2/y_1 = 0.1559,\ y_3/y_1 = 1.570\times 10^{-3}\)
+に対し、クォーク（\(\kappa_q = 0.6408\)）：\(y_2/y_1 = 1.099\times 10^{-3},\ y_3/y_1 = 2.570\times 10^{-6}\)――は、\((1-\kappa)^n\)
+の減衰速度の差によって生じる。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Phase I/II と Part XI の窓}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_4_ja.png}
+\caption{Phase I/II と Part XI の窓}
+\end{figure}
+
+\emph{図 4：Phase I/II 相図と Part XI 窓の整合。(a) 54 次元 2
+行写像の半径方向安定上限（\(\kappa_c(U^*) = 16/29 = 0.551724\)、\(\kappa_c(1,1,0) = 0.601776\)、\(\kappa_c(1,0,0) = 0.690184\)）と
+Part XI レプトン窓・クォーク窓の位置関係。(b) \(A_4\)
+不変部分空間上（\(y_1 = y_2 = y_3\)）での \(r(n) = a/y\)
+の挙動：レプトン側 \(\kappa = 0.4832\) は \(-0.2\) に収束し、クォーク側
+\(\kappa = 0.6408\) は不安定化して 2 周期振動する。}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 標準模型部分空間と単純統一群の不可欠性（検証 H, J,
+K）}\label{ux6a19ux6e96ux6a21ux578bux90e8ux5206ux7a7aux9593ux3068ux5358ux7d14ux7d71ux4e00ux7fa4ux306eux4e0dux53efux6b20ux6027ux691cux8a3c-h-j-k}
+
+\(SU(5)\) の重い \(X/Y\) ボソン 12 成分なしで標準模型ゲージ群
+\(G_{\mathrm{SM}} = SU(3)_C \times SU(2)_L \times U(1)_Y\)
+が安定共存できるかを検証するため、3 つの厳密部分空間を解析した（図 5）。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{54次元から \(X/Y\) を切り離した 42 次元部分空間（検証
+  H、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}42d\_\allowbreak{}sm\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.py}）}：\(V_{\mathrm{SM}} = \mathfrak{su}(3)_C \oplus \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y \oplus 3(d^c\oplus\bar{d}^c\oplus L\oplus\bar{L})\)
+  上の 6 個の \(G_{\mathrm{SM}}\) 不変変数
+  \((a_3, a_2, y_{3d}, y_{1d}, y_{2L}, y_{1L})\) は漏れ
+  \(< 10^{-15}\)（実測 \(4.37\times 10^{-16}\)）で閉じ、厳密 3 次写像
+  \[\begin{aligned}
+  a_3' &= -\tfrac{3}{2}a_3^3 - \tfrac{3}{2}y_{3d}^3,\quad & y_{3d}' &= -\tfrac{3}{2}a_3 y_{3d}^2 + \tfrac{1}{6}y_{3d}^3 - \tfrac{1}{15}y_{3d}y_{1d}^2,\quad & y_{1d}' &= -\tfrac{4}{3}y_{3d}^2 y_{1d} - \tfrac{1}{15}y_{1d}^3, \\
+  a_2' &= -a_2^3 - \tfrac{3}{2}y_{2L}^3,\quad & y_{2L}' &= -a_2 y_{2L}^2 + \tfrac{1}{4}y_{2L}^3 - \tfrac{3}{20}y_{2L}y_{1L}^2,\quad & y_{1L}' &= -\tfrac{3}{4}y_{2L}^2 y_{1L} - \tfrac{3}{20}y_{1L}^3
+  \end{aligned} \tag{10}\]
+  を与える。カラーと弱セクターは完全に分離し、大域規格化の下では
+  \(\lambda\) の大きい QCD が弱セクターを駆逐し、可換 \(U(1)_Y\)
+  は負の乗数（\(\mu(y_{1d}) = -1.0580,\ \mu(y_{1L}) = -0.6894\)）でゼロへ潰れる。
+\item
+  \textbf{双基本クォーク二重項 \(Q_L = (\mathbf{3}, \mathbf{2})_{+1/6}\)
+  の追加（検証
+  J、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}sm\_\allowbreak{}QL\_\allowbreak{}coexistence\_\allowbreak{}v0.py}）}：最小 SM +
+  \(3 Q_L\) 系（Case 1）の 5 変数は漏れ \(< 10^{-15}\)（実測
+  \(3.44\times 10^{-16}\)）で厳密に閉じ、カラーと弱セクターの間に交差項
+  \(-\frac{3}{4}g_3 g_2^2\) と \(-\frac{4}{3}g_3^2 g_2\)
+  が生じる。しかし両交差項が厳密に負（相互競合的）であり、\(g_1' = -\frac{4}{3}g_3^2 g_1 - \frac{3}{4}g_2^2 g_1 - \frac{1}{60}g_1^3\)
+  も常に負であるため、\(SU(3)_C \times SU(2)_L\)
+  共存点（\(a_3/a_2 = 0.6526,\ g_3/g_2 = 0.8915\)）および 5 変数共存点は
+  \textbf{すべて不安定鞍点}（最大接乗数 \(+7.5772\) および
+  \(+1.5577\)）となり、\(U(1)_Y\) は \(\mu(g_1) = -2.5843 < 0\)
+  で常に消滅する。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{検証 J Case 2（完全 3 世代 SM の 5
+    変数統一結合スライス）に関する注記}：完全 3 世代
+    SM（\(Q_L + u^c + d^c + L + e^c\)）に対して同じ 5
+    変数の統一結合スライスを課すと、閉包の漏れが
+    \texttt{max\_\allowbreak{}leak\ =\ 5.340e-01} に達し、\textbf{この 5
+    変数部分空間は \(\mathrm{Tri}\) の下で閉じていない}（検証 J
+    スクリプトには \texttt{CLOSURE\_\allowbreak{}TOL\ =\ 1e-10}
+    の検査を組み込み、非閉包時は固定点・力学を出力せず停止するように修正済みである）。したがって本稿の厳密な代数的結論は閉包が確認された
+    \textbf{Case 1（最小 SM + \(3 Q_L\)）} に基づく。
+  \item
+    以上より、大域緩和 \(G_\kappa\) の下で 3
+    つのゲージ群が同時に吸引されるためには
+    \textbf{単純統一群（\(SU(5)/SO(10)/E_8\)）が代数的に不可欠} であり
+    {[}GG74, GQW74{]}、Hexagon 論文 {[}H{]}
+    の主命題を標準模型部分空間から直接裏付ける。
+  \end{itemize}
+\item
+  \textbf{\(X/Y\) を保持した 54 次元 \(G_{\mathrm{SM}}\) 不変 10
+  変数空間（検証
+  K、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}su5\_\allowbreak{}to\_\allowbreak{}sm\_\allowbreak{}breaking\_\allowbreak{}v0.py}）}：全 10
+  個の \(G_{\mathrm{SM}}\)
+  不変成分（\texttt{a3,\ a2,\ a3X,\ a2X,\ a1X,\ y3d,\ y1d,\ y2L,\ y1L,\ yX}）は
+  54 次元内で漏れ \(< 10^{-15}\)（実測
+  \(1.38\times 10^{-16}\)）で閉じる。\(U^*\) における 9 個の接乗数のうち
+  7 本は安定で、\textbf{不安定方向はちょうど 2
+  本}（\(\mu_8 = +1.8423\)：\(U(1)_Y\) 抑制により
+  \(\sin^2\theta_W < 3/8\)
+  へ、\(\mu_9 = +2.1797\)：\(\alpha_3 > \alpha_2\) 増幅）である。\(X/Y\)
+  を \(1 - 10^{-3}\)
+  に微小抑制すると、初期軌道は物理的に正しい方向（\(\alpha_3 > \alpha_2 > \alpha_1\)、\(\sin^2\theta_W\)
+  が \(0.375\) から \(0.368\) へ低下）へ動き出すが、1
+  層の大域規格化だけではその後純 QCD 側へ引き戻される（図
+  5(b)）。低エネルギー実測値 \(\sin^2\theta_W \approx 0.231\)
+  {[}PDG24{]} への到達には、1
+  層大域規格化を超える多殻繰り込みまたはセクター維持機構が必要である
+  {[}P4, P9{]}。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={標準模型の部分空間}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_5_ja.png}
+\caption{標準模型の部分空間}
+\end{figure}
+
+\emph{図 5：標準模型部分空間の安定性と破れ軌道（検証 H・J Case 1・K
+のログより作図）。(a) 単独固定点（H）は安定、\(X/Y\) なし最小 SM +
+\(3 Q_L\) 共存点（J Case 1）は不安定鞍点、\(X/Y\) 付き 54D
+\(U^*\)（K）は不安定 2 本。(b) \(X/Y\) を \(10^{-3}\) 弱めた \(U^*\)
+からの \(\sin^2\theta_W\) 軌道：初期には \(3/8\) より下へ動くが、1
+層大域規格化により最終的に純 QCD 側へ引き込まれる。}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4. 外部多殻
+\(\hat{O}_8^{\otimes K}\otimes U^*\)：0--3次スケーリング、自動可換化、および偶奇殻の挙動分離（検証
+A, B, G, I, L, M,
+N）}{4. 外部多殻 \textbackslash hat\{O\}\_8\^{}\{\textbackslash otimes K\}\textbackslash otimes U\^{}*：0--3次スケーリング、自動可換化、および偶奇殻の挙動分離（検証 A, B, G, I, L, M, N）}}\label{ux5916ux90e8ux591aux6bbb-hato_8otimes-kotimes-u03ux6b21ux30b9ux30b1ux30fcux30eaux30f3ux30b0ux81eaux52d5ux53efux63dbux5316ux304aux3088ux3073ux5076ux5947ux6bbbux306eux6319ux52d5ux5206ux96e2ux691cux8a3c-a-b-g-i-l-m-n}
+
+\subsubsection{4.1 厳密閉包と 0--3 次スケーリング底の定義（検証 A, B, G,
+I）}\label{ux53b3ux5bc6ux9589ux5305ux3068-03-ux6b21ux30b9ux30b1ux30fcux30eaux30f3ux30b0ux5e95ux306eux5b9aux7fa9ux691cux8a3c-a-b-g-i}
+
+八元数積表 \(O_8\) {[}Baez02{]} の \((1+3)+(1+3)\) スライス分解
+\(O_8 = P_t + P_{xyz} + P_R + P_Q\) において（検証
+A、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}o8\_\allowbreak{}v0.py}）、全 10 個の 2
+体頂点は残差 \(0\) で閉じ、内部自己反作用 \texttt{B\_\allowbreak{}H(mR,\ mR)} と
+\texttt{B\_\allowbreak{}H(mQ,\ mQ)} は \((t, xyz)\) に対してローレンツ符号
+\((-, +, +, +)\)・厳密比 \(1:3\) で作用する。
+
+連成 \(K\) 殻真空
+\(H^{(K)} = \hat{O}_8^{\otimes K}\otimes U^*\)（\(\|H^{(K)}\| = 1\)、次元
+\(8^K \times 54\)）では、1 体・2 体ノルムが外部
+\(\hat{O}_8^{\otimes K}\) と内部 \(U^*\) の \(3\times 3\)
+グラム行列の積に恒等因数分解される（検証
+G、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}coupled\_\allowbreak{}multishell\_\allowbreak{}54d\_\allowbreak{}v0.py}、自己照合誤差
+\(< 10^{-12}\)；検証 B の 64 次元直接照合誤差 \(< 10^{-14}\)）。
+
+ここで \textbf{スケーリング底 \(b_m\)（\(m=0,1,2,3\)）の定義}
+を明確にする。\(P\) を 1
+つのブロックの単位ベクトル、\(u = \hat{u}_{O_8}\)
+とし、挿入位置の異なる断片（1 体：\(S(P,u,u), S(u,P,u), S(u,u,P)\)、2
+体：\(S(P,P,u), S(P,u,P), S(u,P,P)\)、3 体：\(S(P,P,P)\)）のグラム行列
+\(G^{(m)}\) を \(\|\mathrm{Tri}(\hat{u}_{O_8})\|^2 = (3/32)^2\)
+で割って規格化する。コヒーレント積摂動 \(P^{\otimes K}\)
+では各断片が殻ごとに積に分かれるため、\(K\) 殻のグラム行列は \(G^{(m)}\)
+の成分ごとの \(K\) 乗となり、\textbf{大 \(K\) における 1
+殻あたりの伸びの底は \(b_m := \sqrt{\max_{i,j} |G^{(m)}_{ij}|}\)}
+で厳密に与えられる。これは 1 層で断片を総和したノルム（\(R\) の 2 体で
+\(1.8856\)、\(Q\) の 2 体で \(1.3333\)）とは別の量であり、大 \(K\)
+極限の漸近挙動を支配する量である（検証
+I、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}multishell\_\allowbreak{}critical\_\allowbreak{}Kc\_\allowbreak{}v0.py}、独立監査
+\texttt{blocks} で確認済み；図 6(a)）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+外部セクター
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(b_0\)（真空）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(b_1\)（1体）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(b_2\)（2体 \(HP^2\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(b_3\)（3体 \(P^3\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+大 \(K\) の物理的振る舞い
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1軸（\(t, R\)：局所時計・質量）} & \(1\) & \(1\) &
+\textbf{\(4/3 \approx 1.3333\)} & \textbf{\(4/3 \approx 1.3333\)} &
+2体・3体とも指数増大し、先に自己凝縮する \\
+\textbf{3軸（\(xyz, Q\)：電荷・ベクトル）} & \(1\) & \(1\) &
+\textbf{\(\frac{4}{3}\sqrt{2/3} \approx 1.0887\)} &
+\textbf{\(4/9 \approx 0.4444\)} & \textbf{3体直接衝突が \((4/9)^K\)
+で指数減衰（自動可換化）} \\
+\end{longtable}}
+}
+
+\textbf{定理 2（普遍的 \(Q/R\) 結合比切り出しと大 \(K\)
+自動可換化）［確立］。} 1. \emph{検証 G で 2 体/1 体結合比を算出した内部
+54 次元 4 モード \(Q\in\{B_f, v_p, L_3, B_{00}\}\)
+のすべてについて（なお \(L_8\) は単一殻 1 体・2 体ノルムが \(L_3\)
+と一致する）、3 軸対 1 軸の 2 体結合比 \(r(K) = g_Q(K)/g_R(K)\)
+は内部モード依存性を相殺し（普遍前係数
+\(C_Q = 1.000000\)）、\(K \ge 12\) で \(r(K) \to (2/3)^{K/2}\)
+へ厳密に収束する。} 2. \emph{微小なコヒーレント摂動
+\(\varepsilon \ll 1\) に対し、1 軸 \(R\) が臨界殻
+\(K_c(\varepsilon) = \ln(1/\varepsilon)/\ln(4/3)\) で先に 2
+体非線形性（\(\varepsilon (4/3)^{K_c} = 1\)）へ到達する。この臨界殻で切り出される
+\(Q/R\) 結合比は}
+\[r(K_c) = \left(\frac{2}{3}\right)^{K_c/2} = \varepsilon^p, \qquad p = \frac{\ln(3/2)}{2\ln(4/3)} = 0.70471042\dots \tag{11}\]
+\emph{となり、同時に 3 体直接自己衝突 \(Q^3\) は
+\(\varepsilon^2 (4/9)^{K_c}\) まで指数抑制される。}
+
+\emph{注記（\(\varepsilon\) の選択について）：} たとえば任意に
+\(\varepsilon = 10^{-3}\) と選ぶと
+\(K_c = 24.01\)、\(r(K_c) = 1/130.06\)、\(Q^3 \sim 3.50\times 10^{-15}\)
+となるが、\(\varepsilon = 10^{-3}\) は自由な例示値であり、微細構造定数
+\(\alpha \approx 1/137.036\) の導出ではない（検証 G ログにある
+\(r(K) = \alpha_{\mathrm{em}}\) となる \(K = 24.27\)
+も同様の数値目安にとどまる）。
+
+\subsubsection{4.2
+4ブロック・サンドイッチの厳密対角化と偶奇殻の挙動分離（検証 L, M, N
+および独立監査）}\label{ux30d6ux30edux30c3ux30afux30b5ux30f3ux30c9ux30a4ux30c3ux30c1ux306eux53b3ux5bc6ux5bfeux89d2ux5316ux3068ux5076ux5947ux6bbbux306eux6319ux52d5ux5206ux96e2ux691cux8a3c-l-m-n-ux304aux3088ux3073ux72ecux7acbux76e3ux67fb}
+
+\(O_8\) の正規直交 4 ブロック基底 \(\{e_t, e_{xyz}, e_R, e_Q\}\)
+上で、全 64 個の順序付きサンドイッチ \(S(e_a, e_b, e_c)\) は漏れ
+\(< 10^{-15}\)（実測 \(4.08\times 10^{-16}\)）で閉じ、誤差 \(0\)
+で対角化する（検証
+N、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}higherK\_\allowbreak{}dynamics\_\allowbreak{}v0.py}、および独立監査
+\texttt{blocks} の \(K=2\)・\(64^3\) 密テンソル直接照合誤差
+\(2.17\times 10^{-18}\)）：
+\[C_{abcd} = \delta_{ac}\,\delta_{bd}\, M_{ab}, \qquad M = \frac{1}{24}\begin{pmatrix} 3 & 3 & 3 & 3 \\ -3 & 1 & 3 & 3 \\ -3 & 3 & -3 & 3 \\ -3 & 3 & 3 & 1 \end{pmatrix}. \tag{12}\]
+したがって任意の殻数 \(K\) に対する多殻 \(\mathrm{Tri}\) は 1 行
+\(\mathrm{Tri}(x) = x \odot ((M^T)^{\otimes K}(x\odot x))\)
+へ帰着する。\(F^2\) の下で \(O_8^{\otimes K}\) は \(K=1\)
+で安定（\(\mu = 1/9\)）、\(K \ge 2\)
+で鞍点（\(\mu = 121/81 = (11/9)^2 \approx 1.49383\)、検証 L）となる。
+
+符号なしの 2 ステップ緩和
+\(G_\kappa^{(2)}(x) = \mathrm{normalize}((1-\kappa)x + \kappa F^2(x))\)
+を初期値
+\(\hat{u}_{O_8}^{\otimes K} + 10^{-3}(e_R^{\otimes K} + e_Q^{\otimes K})\)
+から \(K = 1\text{–}9\)・\(n \le 3000\) まで追跡すると（検証
+M・N、および独立監査
+\texttt{multishell}）、偶数殻と奇数殻の明確な構造差が現れる（図 6(b)）：
+-
+\textbf{偶数殻（\(K = 2, 4, 6, 8\)）}：\((M_{R,R})^K = (-1/8)^K > 0\)（同符号自己増幅）により、\textbf{\(R^{\otimes K}\)
+へ単調凝縮} する。振幅 \(|c_R|\) は \(n=150\) で
+\(0.9939\text{–}0.9971\)、二乗重み \(|c_R|^2\) は \(n=3000\) で
+\(0.9996\text{–}0.9998\) に達し、\(Q^{\otimes K}\) は周縁方向
+\(\mu = 1\) に沿って緩やかに減衰する。 -
+\textbf{奇数殻（\(K = 3, 5, 7, 9\)）}：\((M_{R,R})^K = (-1/8)^K < 0\)（符号反転）により純粋
+\(R^{\otimes K}\) 崩壊が阻止され、軌道は \textbf{\(R/Q\)
+共存の長寿命準安定プラトー} に数百段滞在する。滞在中の比 \(|c_Q|/|c_R|\)
+は
+\(K=3: 1.44115\)、\(K=5: 1.41713\)、\(K=7: 1.41454\)、\(K=9: 1.41425\)
+と単調に \(\sqrt{2} = 1.41421\dots\) へ近づく（逆比
+\(|c_R|/|c_Q| \to 1/\sqrt{2} = 0.7071\)）。ただしこれは永続アトラクタではなく、\(n \le 3000\)
+まで追跡すると丸め誤差を契機に離脱する（例：\(K=3, \kappa=0.4832\) では
+\(n=150\) で \(1.44115\) だが \(n=3000\) で
+\(0.0626\)、\(|c_R| = 1/(2\sqrt{2})\)、支配成分 \(xyz\cdot R\cdot R\)
+へ遷移し、\(K \ge 5\) の後半は最小成分が浮動小数点の非正規化数
+\(4.9\times 10^{-324}\) まで潰れる）。
+
+なお、検証 L で観測された \(K=3\) の 1 ステップ \(G_\kappa\) における
+\(\kappa = 0.68\text{–}0.75\) 付近の支配成分変化は \(R\cdot R\cdot xyz\)
+と \(xyz\cdot t\cdot t\) の間を行き来するため、単調な相境界ではない。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={外部多殻O8のスケーリング底と偶奇殻}]{/tmp/tex_compile_rapidH/figs_ja/fig_rapidH_6_ja.png}
+\caption{外部多殻O8のスケーリング底と偶奇殻}
+\end{figure}
+
+\emph{図 6：外部多殻 \(O_8^{\otimes K}\)
+のスケーリング底と偶奇殻ダイナミクス（独立監査
+\texttt{blocks}・\texttt{multishell} データより作図）。(a)
+コヒーレント積摂動 \(P^{\otimes K}\) の大 \(K\) スケーリング底（1 軸
+\(t, R\) は \(4/3\)、3 軸 \(xyz, Q\) の 3 体は \(4/9 < 1\)
+で指数減衰）。(b) 2 ステップ緩和
+\(G_\kappa^{(2)}\)（\(\kappa = 0.4832\)）の軌道：偶数殻（\(K=2,4,6\)）は
+\(R^{\otimes K}\) へ凝縮し、奇数殻（\(K=3,5,7\)）は
+\(|c_Q|/|c_R| \approx \sqrt{2}\)
+付近の準安定プラトーに一時滞在したのち離脱する。}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. \texttt{0.7}
+付近への数値集中と未解決課題}{5. 0.7 付近への数値集中と未解決課題}}\label{ux4ed8ux8fd1ux3078ux306eux6570ux5024ux96c6ux4e2dux3068ux672aux89e3ux6c7aux8ab2ux984c}
+
+同じ 3 次作用素 \(\mathrm{Tri}\) の独立したセクターから、3
+つの厳密な定数が \texttt{0.7} 近傍に現れる： 1. 内部 54 次元階数 1
+固定点 \((1,0,0)\) の安定上限：\(\kappa_c(1,0,0) = 0.690184\)（検証 D,
+F）。 2. 外部多殻の \(R\)
+凝縮切り出し指数：\(p = \frac{\ln(3/2)}{2\ln(4/3)} = 0.704710\)（検証
+I）。 3.
+外部奇数殻プラトー滞在中の比の極限：\(|c_R|/|c_Q| \to 1/\sqrt{2} = 0.707107\)（検証
+N、独立監査 \texttt{multishell}）。
+
+これら 3 つの定数が単一の背後定理で結ばれるかどうかは
+\textbf{未検証［未解決］} である。また、3 世代質量階層と多殻指数比の
+\textbf{動的生成機構} は本稿で確立されたが、微細構造定数
+\(\alpha \approx 1/137.036\) {[}CODATA22{]}、重力結合定数
+\(\alpha_G\)、および個別フェルミオン質量比の具体値を導出するために不可欠な、\textbf{停止段数
+\(n\) や臨界殻 \(K_c\)（あるいは初期振幅 \(\varepsilon\)）を
+\(\mathrm{Tri}\) 内部から一意にロックする機構}
+は今後の最重要未解決課題として残る。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.
+再現性一式（検証スクリプト・独立監査・データ・作図・マニフェスト）}\label{ux518dux73feux6027ux4e00ux5f0fux691cux8a3cux30b9ux30afux30eaux30d7ux30c8ux72ecux7acbux76e3ux67fbux30c7ux30fcux30bfux4f5cux56f3ux30deux30cbux30d5ux30a7ux30b9ux30c8}
+
+本稿のすべての計算・図・数値は、リポジトリ内
+\texttt{次元の生成構造/\allowbreak{}三次元正方配列の積と自己無撞着\_\allowbreak{}20261127/\allowbreak{}}
+に格納された以下の完全な再現性パッケージにより、乱数なしで決定的に再現できる。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{検証 A--N（14 本）}：各スクリプトは
+  \texttt{results/\allowbreak{}tri\_\allowbreak{}loop\_\allowbreak{}*.txt} に実行ログを出力する。
+\item
+  \textbf{独立監査スクリプト（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}rapidH\_\allowbreak{}independent\_\allowbreak{}audit\_\allowbreak{}v0.py}）}：自前の八元数積表・\texttt{einsum}
+  縮約・\texttt{sympy}
+  記号計算を用いて本文の主要主張を独立に再検証し、\texttt{blocks},
+  \texttt{multishell}, \texttt{map54}, \texttt{fixed}, \texttt{logs} の
+  5 グループに分けて実行可能。出力ログ 5
+  本（\texttt{results/\allowbreak{}tri\_\allowbreak{}loop\_\allowbreak{}rapidH\_\allowbreak{}independent\_\allowbreak{}audit\_\allowbreak{}v0\_\allowbreak{}*.txt}）と図用データ
+  13 ファイル（\texttt{results/\allowbreak{}rapidH\_\allowbreak{}data/\allowbreak{}}）を生成する。
+\item
+  \textbf{作図スクリプト（\texttt{plot\_\allowbreak{}rapidH\_\allowbreak{}figures\_\allowbreak{}v0.py}）}：\texttt{results/\allowbreak{}rapidH\_\allowbreak{}data/\allowbreak{}}
+  のデータのみを読み込み（数値の手打ちゼロ）、日本語版・英語版の各 6
+  枚・計 12 枚の PNG
+  図（\texttt{results/\allowbreak{}fig\_\allowbreak{}rapidH\_\allowbreak{}\{1..6\}\_\allowbreak{}\{ja,en\}.png}）を生成する。
+\item
+  \textbf{マニフェスト（\texttt{rapidH\_\allowbreak{}manifest\_\allowbreak{}v0.py} \(\to\)
+  \texttt{results/\allowbreak{}rapidH\_\allowbreak{}manifest\_\allowbreak{}v0.txt}）}：実行環境（Python / NumPy
+  / SciPy / SymPy / Matplotlib / macOS arm64）、Git
+  コミットハッシュ、および全プログラム・ログ・データ・図の SHA256
+  ハッシュと欠落チェック（\texttt{missing\ files:\ 0}）を記録する。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2941}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+検証スクリプト
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果ログ（\texttt{results/\allowbreak{}...}）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主な検証内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{A} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}o8\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}o8\_\allowbreak{}v0.txt} & 1層 \(O_8\) 整数 2
+体頂点厳密閉包（残差 \(0\)）、ローレンツ符号 \((-,+,+,+)\) \(1:3\) \\
+\textbf{B} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}shells\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}shells\_\allowbreak{}v0.txt} & 64D
+6項因数分解（誤差 \(< 10^{-14}\)）、\(O_8^{\otimes K}\) 底 \(4/3\) vs
+\(\frac{4}{3}\sqrt{2/3}\) \\
+\textbf{C} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}54d\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}2body\_\allowbreak{}vertex\_\allowbreak{}54d\_\allowbreak{}v0.txt} & 54D \(U^*\) 10D
+2体頂点閉包（漏れ \(< 10^{-14}\)）、\(\mathbb{Q}(\sqrt{5})\) と
+\(\mathfrak{su}(3)\) \(d_{abc}\) \\
+\textbf{D} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}yukawa\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}yukawa\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.txt} & 厳密 2 行写像
+(1)（相対誤差 \(< 10^{-15}\)）、定理 1、\((1,0,0)\) 局所アトラクタ \\
+\textbf{E} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}saddle\_\allowbreak{}hierarchy\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}saddle\_\allowbreak{}hierarchy\_\allowbreak{}v0.txt} & \(U^*\to(1,0,0)\)
+鞍点軌道（54D 照合 \(< 2\times 10^{-13}\)）、\(R_{32}\) 凍結則と 3
+段階層 \\
+\textbf{F} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}kappa1\_\allowbreak{}kappa2\_\allowbreak{}phases\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}kappa1\_\allowbreak{}kappa2\_\allowbreak{}phases\_\allowbreak{}v0.txt} & 厳密
+\(\kappa_c\) 相図と Part XI 窓の無調整 Phase I/II 分離 \\
+\textbf{G} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}coupled\_\allowbreak{}multishell\_\allowbreak{}54d\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}coupled\_\allowbreak{}multishell\_\allowbreak{}54d\_\allowbreak{}v0.txt} & 連成
+\(\hat{O}_8^{\otimes K}\otimes U^*\) 厳密 \(3\times 3\)
+グラム因数分解、4 モードで \(C_Q = 1.000000\) \\
+\textbf{H} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}42d\_\allowbreak{}sm\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}42d\_\allowbreak{}sm\_\allowbreak{}matrix\_\allowbreak{}map\_\allowbreak{}v0.txt} & 42D \(X/Y\) 切離し SM
+厳密 6 変数写像（漏れ \(< 10^{-15}\)）、QCD/弱セクター分離 \\
+\textbf{I} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}multishell\_\allowbreak{}critical\_\allowbreak{}Kc\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}multishell\_\allowbreak{}critical\_\allowbreak{}Kc\_\allowbreak{}v0.txt} & 0--3
+次底（\(Q^3\) 底 \(4/9\) 自動可換化）、\(K_c(\varepsilon)\) と指数
+\(p = 0.704710\) \\
+\textbf{J} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}sm\_\allowbreak{}QL\_\allowbreak{}coexistence\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}sm\_\allowbreak{}QL\_\allowbreak{}coexistence\_\allowbreak{}v0.txt} & Case 1（最小
+SM+\(3Q_L\)、漏れ \(< 10^{-15}\)）共存鞍点と単純群不可欠性；Case 2
+非閉包検査 \\
+\textbf{K} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}su5\_\allowbreak{}to\_\allowbreak{}sm\_\allowbreak{}breaking\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}54d\_\allowbreak{}su5\_\allowbreak{}to\_\allowbreak{}sm\_\allowbreak{}breaking\_\allowbreak{}v0.txt} & 54D
+\(G_{\mathrm{SM}}\) 10 変数閉包（漏れ \(< 10^{-15}\)）、不安定 2
+本、初期 \(\sin^2\theta_W < 3/8\) \\
+\textbf{L} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}multishell\_\allowbreak{}dynamics\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}multishell\_\allowbreak{}dynamics\_\allowbreak{}v0.txt} &
+\(O_8^{\otimes K}\)（\(K=1\text{–}3\)）厳密力学、\(K=2\) \(R\)
+凝縮、\(K=3\) の 1 ステップ挙動 \\
+\textbf{M} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}2step\_\allowbreak{}and\_\allowbreak{}coupled\_\allowbreak{}lock\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}2step\_\allowbreak{}and\_\allowbreak{}coupled\_\allowbreak{}lock\_\allowbreak{}v0.txt} & 符号なし 2
+ステップ緩和 \(G_\kappa^{(2)}\)（\(K=1\text{–}3\)） \\
+\textbf{N} & \texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}higherK\_\allowbreak{}dynamics\_\allowbreak{}v0.py} &
+\texttt{tri\_\allowbreak{}loop\_\allowbreak{}o8\_\allowbreak{}higherK\_\allowbreak{}dynamics\_\allowbreak{}v0.txt} & 厳密対角化
+\(C_{abcd}=\delta_{ac}\delta_{bd}M_{ab}\)（誤差 \(0\)）と
+\(K=1\text{–}6\) 偶奇殻力学 \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用（Zenodo 登録 DOI
+照合済み）}\label{a.-ux81eaux5df1ux5f15ux7528zenodo-ux767bux9332-doi-ux7167ux5408ux6e08ux307f}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における電弱対称性破れとパリティ最大破れ（Part
+  IV）}, Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24626592} /
+  Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24626593}.
+\item
+  \textbf{{[}P7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における例外ジョルダン代数
+  \(J_3(\mathbb{O})\)
+  結晶、3世代トライアリティ、および素の結合定数幾何統一（Part VII）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24628776} / Version
+  DOI: \texttt{10.5281/\allowbreak{}zenodo.24628777}.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24638935}
+  / Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24638936}.
+\item
+  \textbf{{[}P9{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌（\(m/n\)
+  ロック窓）、および RG 走行の中間検証（Part IX）}, Zenodo (2026),
+  Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24639626} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24639627}.
+\item
+  \textbf{{[}P10{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における \(J_3(\mathbb{O})\)
+  3世代連成からの自発的 CP 破れ、PMNS/CKM 2 相分離、第 2 結合定数
+  \(\kappa_2\) の概略値、および第 3 ロック機構の必要性（Part X）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24640131} / Version
+  DOI: \texttt{10.5281/\allowbreak{}zenodo.24640132}.
+\item
+  \textbf{{[}P11{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 248 次元 \(E_8\) の
+  \(\mathrm{Tri}(f)\) 厳密結晶定理、普遍固有値 \(7/5\)
+  による選択的自発対称性破れ、無パラメータ \texttt{SECTOR-LOCK}
+  三重拘束交差窓、および \(G_2 \times F_4\) レプトン窓監査（Part XI）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24640678} / Version
+  DOI: \texttt{10.5281/\allowbreak{}zenodo.24640679}.
+\item
+  \textbf{{[}S{]}} N. Kihara, \emph{Synthesis of Unified Structures in
+  the 3D Cubic Triangle-Loop Product and Self-Review Audit of 18 Prior
+  Papers}, Zenodo (2026), Concept DOI: \texttt{10.5281/\allowbreak{}zenodo.24667653}
+  / Version DOI: \texttt{10.5281/\allowbreak{}zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} N. Kihara, \emph{Schur--Casimir Stability Theorem and
+  Product Splitting of \(E_8\) in the 3D Cubic Triangle-Loop Product
+  (Rapid Report A)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24672927}.
+\item
+  \textbf{{[}B{]}} N. Kihara, \emph{The Triangle-Loop Product versus
+  Other Cubic Self-Contractions: Tetrahedral Tensor Model, Melonic Type,
+  and 216 Triangle-Loop Variants (Rapid Report B)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24672929}.
+\item
+  \textbf{{[}C{]}} N. Kihara, \emph{Tri-Only Instability Band Across All
+  Six GUT Cascade Steps, Block-Closure Nonlinear Winner-Take-All, and
+  Angle-Tripling Map Outside \(\Lambda^3\) in the 3D Triangle-Loop
+  Product (Rapid Report C)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24675249}.
+\item
+  \textbf{{[}D{]}} N. Kihara, \emph{\(E_8\) \(\Lambda^3\) Maximum
+  \(7/5\), Unit-Element Instability in the Full Tensor Space, Sign
+  Conventions of the \(\kappa\) Coupling, and the Emergence of the
+  \(G_2\) 3-Form (\(\lambda=+1/14\)) in the 3D Cubic Triangle-Loop
+  Product (Rapid Report D)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24688105}.
+\item
+  \textbf{{[}E{]}} N. Kihara, \emph{\(\tau^{-1/2}\) Convergence from the
+  \(G_2\) 3-Form \(\varphi\) to the Octonion Table, the
+  \(GL(N)\times O(N)\) Symmetry of Tri, and the Octonion Table as a
+  Saddle in the Full Tensor Space (Rapid Report E)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24704977}.
+\item
+  \textbf{{[}F{]}} N. Kihara, \emph{Universal Theorem for Anti-Jacobi
+  Two-Block Positive-Eigenvalue Crystals: Unification of the \(G_2\)
+  3-Form and the \(\lambda>0\) Crystals of \(E_8\) Decompositions, and
+  the Fibonacci Classification of Flat Gram Matrices (Rapid Report F)},
+  Zenodo (2026), doi:\texttt{10.5281/\allowbreak{}zenodo.24704979}.
+\item
+  \textbf{{[}S-AF{]}} N. Kihara, \emph{Pure-Mathematical Unified
+  Structures Generated by the Triangle-Loop Product Tri(T) on 3D Cubic
+  Arrays (Synthesis of Rapid Reports A--F)}, Zenodo (2026),
+  doi:\texttt{10.5281/\allowbreak{}zenodo.24706118}.
+\item
+  \textbf{{[}G{]}} N. Kihara, \emph{Matrix-Sandwich Representation and
+  Vogel's Universal Decomposition of the Triangle-Loop Product (Rapid
+  Report G)}, Zenodo (2026), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24714296} / Version 1.1 DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24714533}.
+\item
+  \textbf{{[}H{]}} N. Kihara, \emph{Symmetry Required by Attraction:
+  Saddle-Type Singularities of the Triangle-Loop Tensor Map and the
+  Necessary Junction of Lie Theory, the Golden Field and the Octonions},
+  \texttt{hexagon:2612.00191v1}, Zenodo (2026), Concept DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24734461} / Version DOI:
+  \texttt{10.5281/\allowbreak{}zenodo.24734462}.
+\end{itemize}
+
+\subsubsection{B. 外部文献（DOI
+照合済み）}\label{b.-ux5916ux90e8ux6587ux732edoi-ux7167ux5408ux6e08ux307f}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}GG74{]}} H. Georgi and S. L. Glashow, \emph{Unity of All
+  Elementary-Particle Forces}, Phys. Rev.~Lett. \textbf{32}, 438 (1974),
+  doi:\texttt{10.1103/\allowbreak{}PhysRevLett.32.438}.
+\item
+  \textbf{{[}GQW74{]}} H. Georgi, H. R. Quinn, and S. Weinberg,
+  \emph{Hierarchy of Interactions in Unified Gauge Theories}, Phys.
+  Rev.~Lett. \textbf{33}, 451 (1974),
+  doi:\texttt{10.1103/\allowbreak{}PhysRevLett.33.451}.
+\item
+  \textbf{{[}FN79{]}} C. D. Froggatt and H. B. Nielsen, \emph{Hierarchy
+  of quark masses, Cabibbo angles and CP violation}, Nucl. Phys. B
+  \textbf{147}, 277 (1979), doi:\texttt{10.1016/\allowbreak{}0550-3213(79)90316-X}.
+\item
+  \textbf{{[}MR01{]}} E. Ma and G. Rajasekaran, \emph{Softly broken
+  \(A_4\) symmetry for nearly degenerate neutrino masses}, Phys. Rev.~D
+  \textbf{64}, 113012 (2001), doi:\texttt{10.1103/\allowbreak{}PhysRevD.64.113012}.
+\item
+  \textbf{{[}MSW68{]}} A. J. Macfarlane, A. Sudbery, and P. H. Weisz,
+  \emph{On Gell-Mann's \(\lambda\)-matrices, \(d\)- and \(f\)-tensors,
+  octets, and parametrizations of \(SU(3)\)}, Commun. Math. Phys.
+  \textbf{11}, 77 (1968), doi:\texttt{10.1007/\allowbreak{}BF01654302}.
+\item
+  \textbf{{[}GM62{]}} M. Gell-Mann, \emph{Symmetries of Baryons and
+  Mesons}, Phys. Rev.~\textbf{125}, 1067 (1962),
+  doi:\texttt{10.1103/\allowbreak{}PhysRev.125.1067}.
+\item
+  \textbf{{[}Baez02{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer.
+  Math. Soc. \textbf{39}, 145 (2002),
+  doi:\texttt{10.1090/\allowbreak{}S0273-0979-01-00934-X}.
+\item
+  \textbf{{[}PDG24{]}} S. Navas et al.~(Particle Data Group),
+  \emph{Review of Particle Physics}, Phys. Rev.~D \textbf{110}, 030001
+  (2024), doi:\texttt{10.1103/\allowbreak{}PhysRevD.110.030001}.
+\item
+  \textbf{{[}CODATA22{]}} P. J. Mohr, D. B. Newell, B. N. Taylor, and E.
+  Tiesinga, \emph{CODATA Recommended Values of the Fundamental Physical
+  Constants: 2022}, Rev.~Mod. Phys. \textbf{97}, 025002 (2025),
+  doi:\texttt{10.1103/\allowbreak{}RevModPhys.97.025002}.
+\end{itemize}
+
+\end{document}

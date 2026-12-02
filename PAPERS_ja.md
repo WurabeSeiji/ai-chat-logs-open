@@ -4,7 +4,7 @@
 全論文は Zenodo で CC BY 4.0 公開。各行：題名（日本語 / 英語）・Version DOI・Concept DOI・公開日・版・PDF・リポジトリ内フォルダ・リリースノート。
 本ファイルは `tools/gen_paper_index.py` により Zenodo API から自動生成。English: [PAPERS_en.md](PAPERS_en.md) / Scholar 用ページ: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**論文数: 196**
+**論文数: 197**
 
 ## グノモン正写像による4次元時空の幾何学的定式化 / Central Projection Framework (Gnomonic Spacetime Geometry)
 
@@ -701,6 +701,10 @@
    Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions  
    DOI [10.5281/zenodo.24735447](https://doi.org/10.5281/zenodo.24735447) · Concept [10.5281/zenodo.24734461](https://doi.org/10.5281/zenodo.24734461) · 2026-12-02 · v1.1 · [PDF en](https://zenodo.org/records/24735447/files/hexagon_tri_specific_initial_data_en_20261202.pdf) [PDF ja](https://zenodo.org/records/24735447/files/hexagon_tri_specific_initial_data_ja_20261202.pdf)  
    フォルダ: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_hexagon_symmetry_required_by_attraction_v1.md)
+81. **三角形ループ積の2粒子サンドイッチ展開による3世代質量階層・Phase I/II 自動相分離・多殻自動可換化と単純統一群の不可欠性（速報 H）**  
+   Two-Body Sandwich Expansion of the Triangle-Loop Product: Exact Two-Line Yukawa Matrix Map on the 54D Crystal, Automatic Phase I/II Separation of Three-Generation Mass Hierarchies, Multi-Shell Automatic Abelianization of the Three-Axis Sector, and Necessity of Simple-Group Unification (Rapid Report H)  
+   DOI [10.5281/zenodo.24749427](https://doi.org/10.5281/zenodo.24749427) · Concept [10.5281/zenodo.24749426](https://doi.org/10.5281/zenodo.24749426) · 2026-12-02 · v1.0 · [PDF en](https://zenodo.org/records/24749427/files/triangle_loop_2body_hierarchy_multishell_scaling_rapidH_en.pdf) [PDF ja](https://zenodo.org/records/24749427/files/%E4%B8%89%E8%A7%92%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE2%E7%B2%92%E5%AD%90%E3%82%B5%E3%83%B3%E3%83%89%E3%82%A4%E3%83%83%E3%83%81%E5%B1%95%E9%96%8B%E3%81%AB%E3%82%88%E3%82%8B3%E4%B8%96%E4%BB%A3%E8%B3%AA%E9%87%8F%E9%9A%8E%E5%B1%A4%E3%83%BBPhaseI-II%E8%87%AA%E5%8B%95%E7%9B%B8%E5%88%86%E9%9B%A2%E3%83%BB%E5%A4%9A%E6%AE%BB%E8%87%AA%E5%8B%95%E5%8F%AF%E6%8F%9B%E5%8C%96%E3%81%A8%E5%8D%98%E7%B4%94%E7%B5%B1%E4%B8%80%E7%BE%A4%E4%B8%8D%E5%8F%AF%E6%AC%A0%E6%80%A7_%E9%80%9F%E5%A0%B1H_20261202.pdf)  
+   フォルダ: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidH_2body_hierarchy_v1.md)
 
 ## 時間軸Q軸とフェルミオンの生成構造 / Time Axis, Q Axis, and Fermion Generation
 
