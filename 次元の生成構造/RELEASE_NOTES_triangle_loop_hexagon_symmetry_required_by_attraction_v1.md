@@ -7,6 +7,7 @@
 - **Version DOI（v1.0）**：`10.5281/zenodo.24734462`（https://doi.org/10.5281/zenodo.24734462）
 - **英語題**：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
 - **Zenn 記事**：`articles/symmetry-required-by-attraction-hexagon.md`
+- **note 記事**：新しい記事は書かず、前回の速報 A〜F 総括の note 記事の冒頭に追記（要点・同じ言語の PDF への直接リンク・訂正 3 点）を加えた。日本語版：https://note.com/kiharanoriaki/n/nfb9099bf9f48 、英語版：https://note.com/kiharanoriaki/n/ncd88139353ee
 - **Hexagon 投稿用**：`hexagon_submission_en_20261202.zip`（英語版 tex と図 6 枚。pdflatex 単体でエラー 0・Overfull 0 を確認）
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
 
