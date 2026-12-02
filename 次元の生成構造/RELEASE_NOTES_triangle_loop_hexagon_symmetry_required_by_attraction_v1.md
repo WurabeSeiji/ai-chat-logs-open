@@ -10,7 +10,18 @@
 - **Zenn 記事**：`articles/symmetry-required-by-attraction-hexagon.md`
 - **note 記事**：新しい記事は書かず、前回の速報 A〜F 総括の note 記事の冒頭に追記（要点・同じ言語の PDF への直接リンク・訂正 3 点）を加えた。日本語版：https://note.com/kiharanoriaki/n/nfb9099bf9f48 、英語版：https://note.com/kiharanoriaki/n/ncd88139353ee
 - **Hexagon 投稿用**：`hexagon_submission_en_20261202.zip`（英語版 tex と図 6 枚。pdflatex 単体でエラー 0・Overfull 0 を確認）
+- **Hexagon**：`hexagon:2612.00191v1`（https://hexagonmath.org/2612.00191 、PDF：https://hexagonmath.org/pdf/2612.00191v1）。2026-12-02 公開（英語版、CC BY 4.0）
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
+
+## Hexagon で公開（2026-12-02）
+
+英語版を Hexagon に投稿し（2026-12-02 14:47 JST 受付）、審査を経て同日 `hexagon:2612.00191v1` として公開された。`https://hexagonmath.org/abs/2612.00191` は `https://hexagonmath.org/2612.00191` に転送される。公開ページで次を確かめた。
+
+- 題：投稿どおり（Symmetry Required by Attraction: …）。分野は math.DS（主）、math.RT、math.RA、math.NT、math-ph。MSC 15A69・17B20・17A35・37C25・65P20。ライセンス CC BY 4.0。DOI は Hexagon 側では未付与。
+- 要旨：投稿どおり全文が表示され、数式も描画されている。著者コメントに Zenodo の Concept DOI と、投稿した版の Version DOI（v1.0）を記載。
+- PDF：83 ページ。手元のプレビュー PDF（`hexagon_preview_20261202.pdf`）と本文テキストが一致し、違いは表紙に `hexagon:2612.00191v1` が印字されたことだけ。
+- 申告：本文は主に AI が生成（著者の指示のもと）、著者の理解は一部（約 30%、本人の見積もり）。人間の著者は木原 範昭のみで、AI は著者に挙げていない。使用ツールは Claude（claude.ai と Claude Code、Claude Opus 5.5）、Antigravity（Gemini）、Python（NumPy、SciPy、mpmath、SymPy）。
+- 参考文献：ページの References 欄は 0 件（「No bibliography entries」）。PDF の参考文献（[13] など）は載っている。
 
 ## v1.1（2026-12-02）：A0 パネル（日英）を追加
 
