@@ -34,9 +34,9 @@ Antigravity の Hexagon 投稿計画と草稿を引き継ぎ、英語版を基�
    - リリースノートに Hexagon の識別子とリンクを追記する。
    - `hexagon_submit_20261202.py` と `hexagon_submission_state_20261202.json`（鍵は入っていない）、`hexagon_preview_20261202.pdf`、`hexagon_preview_log_20261202.txt` の扱いを決めてコミットする（まだ未コミット）。
    - 論文一覧に Hexagon の識別子を載せるか木原さんに相談する。
-2. **Hexagon の鍵（HEXAGON_TOKEN）**：木原さんが会話に貼ったため、前のセッションの記録に残っている。
-   - 公開が済んだら、木原さんが Hexagon の設定画面（SUBMISSION API CREDENTIALS）で鍵を取り消す。その後、~/.zshrc の `export HEXAGON_TOKEN=...` の行を消す。
-   - 前のセッションを閉じた後に `python3 ~/scrub_chat_secrets.py`（確認）→ `python3 ~/scrub_chat_secrets.py --apply`（置き換え）で、会話の記録から鍵を伏せ字にする。確認時点では前のセッションの記録 1 ファイル・13 か所のみ。リポジトリと作業フォルダには無い。
+2. **Hexagon の鍵（HEXAGON_TOKEN）**：会話の記録からは `~/scrub_chat_secrets.py --apply` で伏せ字にし、「0 ファイル、0 件」を確認済み（2026-12-02）。リポジトリと作業フォルダにも無い。
+   - **鍵は取り消さない。~/.zshrc の `export HEXAGON_TOKEN=...` の行も消さない。** ~/.zshrc は木原さんの Mac の中だけにあり、Zenodo の鍵と同じ置き方で、次の Hexagon 投稿にもそのまま使う。作り直すのは有効期限が切れたときだけ。
+   - 鍵が会話に貼られたら、そのセッションを閉じた後に `python3 ~/scrub_chat_secrets.py`（確認）→ `--apply`（置き換え）で伏せ字にする。
    - 鍵の中身は絶対に表示しない。使うときは `HEXAGON_TOKEN="$(zsh -ic 'printf %s "$HEXAGON_TOKEN"' 2>/dev/null)"` で読み込む。
 3. **未コミット・未追跡**：`build_hexagon/`（ビルド中間、コミットしない）、`hexagon_triangle_loop_contraction_{en,ja}_20261201.md`（Antigravity の草稿、入れない指示）、Hexagon 投稿の記録類（上の 1）。
 
