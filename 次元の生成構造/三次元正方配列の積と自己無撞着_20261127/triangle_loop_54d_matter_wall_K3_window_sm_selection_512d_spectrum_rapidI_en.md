@@ -3,9 +3,9 @@
 
 **Author:** Noriaki Kihara (WF System Co., Ltd.)
 **ORCID:** 0009-0004-6753-4020
-**Date:** December 2, 2026 (v1.0 draft)
-**Version DOI:** (to be assigned upon Zenodo deposit)
-**Concept DOI:** (to be assigned upon Zenodo deposit)
+**Date:** December 2, 2026 (v1.0)
+**Version DOI:** 10.5281/zenodo.24753058
+**Concept DOI:** 10.5281/zenodo.24753057
 **License:** CC BY 4.0
 **Scope & Role:** The ninth rapid report (Rapid Report I), following the second synthesis paper [S], Rapid Reports A–H [A–G, R-H], the pure-mathematics synthesis paper [S-AF], Parts IV and VII–XI [P4, P7–P11], and the Hexagon paper *Symmetry Required by Attraction* [H] (`hexagon:2612.00191v1`, Zenodo Concept DOI `10.5281/zenodo.24734461`). Rapid Report H [R-H] established the exact 54D two-line Yukawa map, Phase I/II separation, and multi-shell automatic Abelianization via the two-body sandwich expansion $M = H + P_1 + P_2$, leaving open (a) the origin of the `0.7` clustering, (b) exact coupled external–internal dynamics on $O_8^{\otimes K}\otimes 54\mathrm{D}$, (c) quark–lepton hierarchy separation at $\kappa_2 = 0$, (d) Standard Model selection rules in heterogeneous two-body vertices, and (e) whether any route locks the fine-structure constant $\alpha \approx 1/137.036$. Through 11 deterministic, random-free, zero-new-normalization verifications (O–Y) and an independent audit script, we establish the first four structures while documenting both falsification and proximity bounds for $\alpha$.
 
