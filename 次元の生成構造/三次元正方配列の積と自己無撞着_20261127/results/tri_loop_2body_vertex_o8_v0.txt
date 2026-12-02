@@ -1,0 +1,89 @@
+================================================================================================
+0. Exact integer verification of Tri(H + P1 + P2) 4-layer decomposition: EXACT (0 error)
+================================================================================================
+
+================================================================================================
+1. (1+3)+(1+3) slice decomposition of H = O_8: t={0}, xyz={1,2,3}, R={4}, Q={5,6,7}
+   Quaternion subalgebra closure check on {0,1,2,3}: nonzero leaks = 0
+================================================================================================
+   Norms^2: ||P_t||^2=8, ||P_xyz||^2=24, ||P_R||^2=8, ||P_Q||^2=24
+
+   [1a] 1-body operator DTri_H[P_alpha] expanded on {P_t, P_xyz, P_R, P_Q}:
+     DTri_H[P_t  ] = (t:  -4, xyz:   2, R:   2, Q:   2)   [max_resid=0.0e+00]
+     DTri_H[P_xyz] = (t:  -6, xyz:   8, R:   6, Q:   6)   [max_resid=0.0e+00]
+     DTri_H[P_R  ] = (t:  -2, xyz:   2, R:   4, Q:   2)   [max_resid=0.0e+00]
+     DTri_H[P_Q  ] = (t:  -6, xyz:   6, R:   6, Q:   8)   [max_resid=0.0e+00]
+
+   [1b] 2-body vertex B_H(P_alpha, P_beta) expanded on {P_t, P_xyz, P_R, P_Q}:
+        (Note: self-backreaction is (1/2) B_H(P_a, P_a); 2-body cross term is B_H(P_a, P_b) for a!=b)
+     B_H(P_t  , P_t  ) [SELF (x2)] = (t:   6, xyz:   2, R:   2, Q:   2)   [max_resid=0.0e+00]
+     B_H(P_t  , P_xyz) [CROSS    ] = (t:  -6, xyz:   2, R:   0, Q:   0)   [max_resid=0.0e+00]
+     B_H(P_t  , P_R  ) [CROSS    ] = (t:  -2, xyz:   0, R:   2, Q:   0)   [max_resid=0.0e+00]
+     B_H(P_t  , P_Q  ) [CROSS    ] = (t:  -6, xyz:   0, R:   0, Q:   2)   [max_resid=0.0e+00]
+     B_H(P_xyz, P_xyz) [SELF (x2)] = (t:  -6, xyz:   6, R:   6, Q:   6)   [max_resid=0.0e+00]
+     B_H(P_xyz, P_R  ) [CROSS    ] = (t:   0, xyz:   2, R:   6, Q:   0)   [max_resid=0.0e+00]
+     B_H(P_xyz, P_Q  ) [CROSS    ] = (t:   0, xyz:   6, R:   0, Q:   6)   [max_resid=0.0e+00]
+     B_H(P_R  , P_R  ) [SELF (x2)] = (t:  -2, xyz:   2, R:  -6, Q:   2)   [max_resid=0.0e+00]
+     B_H(P_R  , P_Q  ) [CROSS    ] = (t:   0, xyz:   0, R:   6, Q:   2)   [max_resid=0.0e+00]
+     B_H(P_Q  , P_Q  ) [SELF (x2)] = (t:  -6, xyz:   6, R:   6, Q:   6)   [max_resid=0.0e+00]
+
+   [1c] 3-body pure self-interaction Tri(P_alpha):
+     Tri(P_t  ) = (t:   1, xyz:   0, R:   0, Q:   0)   [max_resid=0.0e+00]
+     Tri(P_xyz) = (t:   0, xyz:   1, R:   0, Q:   0)   [max_resid=0.0e+00]
+     Tri(P_R  ) = (t:   0, xyz:   0, R:  -1, Q:   0)   [max_resid=0.0e+00]
+     Tri(P_Q  ) = (t:   0, xyz:   0, R:   0, Q:   1)   [max_resid=0.0e+00]
+
+================================================================================================
+2. 6-block full-leg (H_quat + H_ell) x (t, xyz, R, Q) decomposition of H = O_8
+   Blocks: qt (H^3, j=0), qxyz (H^3, j=1..3), mt (H_ell^2, j=0), mxyz (H_ell^2, j=1..3), mR (j=4), mQ (j=5..7)
+   Norms^2: qt:4, qxyz:12, mt:4, mxyz:12, mR:8, mQ:24
+================================================================================================
+   [2a] 1-body DTri_H[B_alpha]:
+     DTri_H[qt  ] = (qt:   0, qxyz:   2, mt:  -4, mxyz:   0, mR:   1, mQ:   1)   [resid=0.0e+00]
+     DTri_H[qxyz] = (qt:  -6, qxyz:   4, mt:   0, mxyz:   4, mR:   3, mQ:   3)   [resid=0.0e+00]
+     DTri_H[mt  ] = (qt:  -4, qxyz:   0, mt:   0, mxyz:   2, mR:   1, mQ:   1)   [resid=0.0e+00]
+     DTri_H[mxyz] = (qt:   0, qxyz:   4, mt:  -6, mxyz:   4, mR:   3, mQ:   3)   [resid=0.0e+00]
+     DTri_H[mR  ] = (qt:  -2, qxyz:   2, mt:  -2, mxyz:   2, mR:   4, mQ:   2)   [resid=0.0e+00]
+     DTri_H[mQ  ] = (qt:  -6, qxyz:   6, mt:  -6, mxyz:   6, mR:   6, mQ:   8)   [resid=0.0e+00]
+
+   [2b] 2-body vertex B_H(B_alpha, B_beta) (showing closure residual & coefficients):
+     B_H(qt  , qt  ) = qt:6, qxyz:2                                 [resid=0.0e+00]
+     B_H(qt  , qxyz) = qt:-6, qxyz:2                                [resid=0.0e+00]
+     B_H(qt  , mt  ) = mR:1, mQ:1                                   [resid=0.0e+00]
+     B_H(qt  , mxyz) = 0                                            [resid=0.0e+00]
+     B_H(qt  , mR  ) = mt:-2, mR:1                                  [resid=0.0e+00]
+     B_H(qt  , mQ  ) = mt:-6, mQ:1                                  [resid=0.0e+00]
+     B_H(qxyz, qxyz) = qt:-6, qxyz:6                                [resid=0.0e+00]
+     B_H(qxyz, mt  ) = 0                                            [resid=0.0e+00]
+     B_H(qxyz, mxyz) = mR:3, mQ:3                                   [resid=0.0e+00]
+     B_H(qxyz, mR  ) = mxyz:2, mR:3                                 [resid=0.0e+00]
+     B_H(qxyz, mQ  ) = mxyz:6, mQ:3                                 [resid=0.0e+00]
+     B_H(mt  , mt  ) = mt:6, mxyz:2                                 [resid=0.0e+00]
+     B_H(mt  , mxyz) = mt:-6, mxyz:2                                [resid=0.0e+00]
+     B_H(mt  , mR  ) = qt:-2, mR:1                                  [resid=0.0e+00]
+     B_H(mt  , mQ  ) = qt:-6, mQ:1                                  [resid=0.0e+00]
+     B_H(mxyz, mxyz) = mt:-6, mxyz:6                                [resid=0.0e+00]
+     B_H(mxyz, mR  ) = qxyz:2, mR:3                                 [resid=0.0e+00]
+     B_H(mxyz, mQ  ) = qxyz:6, mQ:3                                 [resid=0.0e+00]
+     B_H(mR  , mR  ) = qt:-2, qxyz:2, mt:-2, mxyz:2, mR:-6, mQ:2    [resid=0.0e+00]
+     B_H(mR  , mQ  ) = mR:6, mQ:2                                   [resid=0.0e+00]
+     B_H(mQ  , mQ  ) = qt:-6, qxyz:6, mt:-6, mxyz:6, mR:6, mQ:6     [resid=0.0e+00]
+
+================================================================================================
+3. Basis-invariant 2-body coupling selection rules among the 512D eigenspaces of D(F^2)
+   Eigenspaces at H = O_8 (normalized): U(25/9, dim=28), N(1, dim=210), S(1/9, dim=273), R(0, dim=1)
+================================================================================================
+   Symmetry check ||J_F2 - J_F2^T||_max = 1.94e-16
+   Eigenspace dims: U(25/9)=28, N(1)=210, S(1/9)=273, Rad(0)=1
+
+   Total squared vertex strength W(g1, g2 -> g3) = Σ ||Π_{g3} B_H(e_a, e_b)||_F^2 (and per-pair avg):
+     (U(25/9), U(25/9)) | ->U(25/9):     0 | ->N(1):    840.00 (avg=1.0714) | ->S(1/9):   1313.67 (avg=1.6756) | ->Rad(0):     63.00 (avg=0.0804)
+     (U(25/9), N(1)   ) | ->U(25/9):    408.33 (avg=0.0694) | ->N(1):   2642.50 (avg=0.4494) | ->S(1/9):   3172.17 (avg=0.5395) | ->Rad(0):      7.00 (avg=0.0012)
+     (U(25/9), S(1/9) ) | ->U(25/9):    658.00 (avg=0.0861) | ->N(1):   4145.75 (avg=0.5424) | ->S(1/9):   2254.58 (avg=0.2949) | ->Rad(0):     0
+     (U(25/9), Rad(0) ) | ->U(25/9):     58.33 (avg=2.0833) | ->N(1):     43.75 (avg=1.5625) | ->S(1/9):     72.92 (avg=2.6042) | ->Rad(0):     0
+     (N(1)   , N(1)   ) | ->U(25/9):   1291.50 (avg=0.0293) | ->N(1):  11019.75 (avg=0.2499) | ->S(1/9):  12954.81 (avg=0.2938) | ->Rad(0):    500.94 (avg=0.0114)
+     (N(1)   , S(1/9) ) | ->U(25/9):   4682.42 (avg=0.0817) | ->N(1):  12099.06 (avg=0.2110) | ->S(1/9):  24886.46 (avg=0.4341) | ->Rad(0):      6.56 (avg=0.0001)
+     (N(1)   , Rad(0) ) | ->U(25/9):     15.75 (avg=0.0750) | ->N(1):    397.69 (avg=1.8938) | ->S(1/9):     59.06 (avg=0.2812) | ->Rad(0):     0
+     (S(1/9) , S(1/9) ) | ->U(25/9):    945.00 (avg=0.0127) | ->N(1):  25405.63 (avg=0.3409) | ->S(1/9):  40634.96 (avg=0.5452) | ->Rad(0):    245.33 (avg=0.0033)
+     (S(1/9) , Rad(0) ) | ->U(25/9):      2.92 (avg=0.0107) | ->N(1):      6.56 (avg=0.0240) | ->S(1/9):     58.66 (avg=0.2149) | ->Rad(0):      0.11 (avg=0.0004)
+     (Rad(0) , Rad(0) ) | ->U(25/9):     0 | ->N(1):     0 | ->S(1/9):      8.86 (avg=8.8594) | ->Rad(0):     11.39 (avg=11.3906)
