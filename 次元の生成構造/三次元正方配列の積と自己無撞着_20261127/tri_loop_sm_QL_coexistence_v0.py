@@ -226,6 +226,13 @@ def extract_and_solve_5var(label, basis5, names5, N_g=1):
     log(f"{'='*96}")
     log(f"   1-gen basis norm^2: " + ", ".join(f"||{nm}||^2={nv:.2f}" for nm, nv in zip(names5, norms5)))
     log(f"   closure max_leak = {max_leak:.3e} (test_leak = {lk_tv:.3e}), poly fit rel_err = {err_poly:.3e}")
+    # 2026-12-02 追加（Claude Code の監査）：5 変数空間が Tri で閉じていなければ、写像は厳密でない。
+    # その場合は多項式の当てはめ・固定点・力学を報告しない（閉じていない写像から結論を出さない）。
+    CLOSURE_TOL = 1e-10
+    if max_leak > CLOSURE_TOL:
+        log(f"   NOT CLOSED: max_leak = {max_leak:.3e} > {CLOSURE_TOL:.0e}. The 5-variable subspace is not invariant under Tri;")
+        log(f"   the fitted polynomial is only a projection, so the map, fixed points and dynamics are NOT reported for this case.")
+        return
 
     # N_g 世代拡張：純ゲージ出力 (idx=0,1) の物質3次項（i,j,k >= 2）だけ N_g 倍になる！
     # （厳密性確認：各世代 c=1..N_g のブロックは互いに直交し、ゲージ脚 a へのループ和だけが N_g 倍される）
