@@ -9,7 +9,7 @@
 さらにこの発見の過程で、これまで別々に研究されてきたリー代数の表現論、黄金数（フィボナッチ数）の算術、八元数が、この特異点で必然的につながることも分かりました。
 
 ### 新しい論文（日本語版 PDF）
-https://zenodo.org/records/24734462/files/hexagon_tri_specific_initial_data_ja_20261202.pdf
+https://zenodo.org/records/24734462/preview/hexagon_tri_specific_initial_data_ja_20261202.pdf
 
 ### Zenodo（日英の論文・全コード）
 https://doi.org/10.5281/zenodo.24734461

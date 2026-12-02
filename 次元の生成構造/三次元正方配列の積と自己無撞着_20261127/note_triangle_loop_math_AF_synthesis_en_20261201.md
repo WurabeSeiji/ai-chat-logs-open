@@ -11,7 +11,7 @@ Take a state of very high symmetry and break it just slightly. Asking whether it
 In the course of this discovery we also found that three fields studied separately until now, the representation theory of Lie algebras, the arithmetic of the golden ratio (Fibonacci numbers), and the octonions, are necessarily connected at these singular points.
 
 ### New Paper (English PDF)
-https://zenodo.org/records/24734462/files/hexagon_tri_specific_initial_data_en_20261202.pdf
+https://zenodo.org/records/24734462/preview/hexagon_tri_specific_initial_data_en_20261202.pdf
 
 ### Zenodo (bilingual papers, full code)
 https://doi.org/10.5281/zenodo.24734461
