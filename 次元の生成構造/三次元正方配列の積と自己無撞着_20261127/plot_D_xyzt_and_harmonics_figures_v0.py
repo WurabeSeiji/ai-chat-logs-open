@@ -90,18 +90,18 @@ def plot_fig1(data, lang):
     d2_map = {r["snap_id"]: r for r in data["d2"]["results"]}
     th_rot = [d2_map[s]["Th_rot0"] if np.isfinite(d2_map[s]["Th_rot0"]) else 0.0 for s in snaps]
     th_ani = [d2_map[s]["Th_ani0"] if np.isfinite(d2_map[s]["Th_ani0"]) else 0.0 for s in snaps]
-    ax.bar(x_pos - w / 2, th_rot, width=w, color="#2ca02c", label=r"基準時計 $\Theta_{\mathrm{rot}}$ (60歩)" if ja else r"Ref. clock $\Theta_{\mathrm{rot}}$ (60 steps)")
-    ax.bar(x_pos + w / 2, th_ani, width=w, color="#d62728", label=r"異方性時計 $\Theta_{\mathrm{ani}}$ (60歩)" if ja else r"Aniso. clock $\Theta_{\mathrm{ani}}$ (60 steps)")
+    ax.bar(x_pos - w / 2, th_rot, width=w, color="#2ca02c", label=r"主モード累積位相 $\Theta_{\mathrm{rot}}$ (60歩)" if ja else r"Main-mode phase $\Theta_{\mathrm{rot}}$ (60 steps)")
+    ax.bar(x_pos + w / 2, th_ani, width=w, color="#d62728", label=r"異方性モード累積位相 $\Theta_{\mathrm{ani}}$ (60歩)" if ja else r"Aniso-mode phase $\Theta_{\mathrm{ani}}$ (60 steps)")
     ax.annotate(
-        "S3: 比=0.537\n(coh=0.949)\n$W^2$=0.0232保存" if ja else "S3: ratio=0.537\n(coh=0.949)\n$W^2$=0.0232 const.",
-        xy=(3 + w / 2, th_ani[3]), xytext=(3.4, 65),
+        "S3: 比=0.537\n(coh=0.949, E_ani~1e-5)\n$W^2$=0.0232定常" if ja else "S3: ratio=0.537\n(coh=0.949, E_ani~1e-5)\n$W^2$=0.0232 steady",
+        xy=(3 + w / 2, th_ani[3]), xytext=(3.3, 62),
         arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.2),
-        fontsize=8.5, color="#b00000", bbox=dict(boxstyle="round,pad=0.3", fc="#fff5f5", ec="#d62728", lw=0.8)
+        fontsize=8.2, color="#b00000", bbox=dict(boxstyle="round,pad=0.3", fc="#fff5f5", ec="#d62728", lw=0.8)
     )
     ax.set_xticks(x_pos)
     ax.set_xticklabels(snaps)
-    ax.set_ylabel("累積内部位相進み (rad)" if ja else "Cumulative Internal Phase (rad)")
-    ax.set_title("(b) D2': 2 時計分離と不変量 $W^2$ 保存" if ja else "(b) D2': Two-Clock Separation & $W^2$ Conservation", fontsize=11)
+    ax.set_ylabel("累積位相進み (rad)" if ja else "Cumulative Phase Advance (rad)")
+    ax.set_title("(b) D2': 2 モード位相進みと $W^2$ 配分" if ja else "(b) D2': Two-Mode Phase Advance & $W^2$ Share", fontsize=11)
     ax.legend(fontsize=8.5, loc="upper right")
     ax.grid(axis="y", alpha=0.3)
 
@@ -132,10 +132,10 @@ def plot_fig1(data, lang):
     ax.grid(axis="y", alpha=0.3)
 
     fig.suptitle(
-        "図 1：Case 2 無改変解凍状態（S0〜S5）における時空の器と 2 時計の自発創発（D1'〜D3'）"
+        "図 1：Case 2 無改変解凍状態（S0〜S5）における関係 3 軸フレーム・2 モード脱同期・MDS 次元圧縮（D1'〜D3'）"
         if ja else
-        "Fig. 1: Spontaneous Emergence of Spacetime Container & Two Clocks in Unmodified Case 2 (D1'–D3')",
-        fontsize=13, fontweight="bold", y=1.02
+        "Fig. 1: Relational 3D Frame, Two-Mode Desynchronization, and MDS Compression in Unmodified Case 2 (D1'–D3')",
+        fontsize=12.5, fontweight="bold", y=1.02
     )
     fig.tight_layout()
     save_both(fig, f"fig_d_report1_spacetime_emergence_{lang}")
@@ -163,32 +163,32 @@ def plot_fig2(data, lang):
         zs = [np.sqrt(max(p["g_E3"], 0.0)) for p in tr]
         ax1.plot(xs, ys, zs, marker=mk, color=col, lw=2.0, ms=6, label=lbl_ja if ja else lbl_en)
         if sid == "S1":
-            ax1.text(xs[0], ys[0], zs[0] - 0.04, "t=0", fontsize=8, color=col)
-            ax1.text(xs[-1], ys[-1], zs[-1] + 0.03, "t=160", fontsize=8, color=col)
-    ax1.set_xlabel(r"$x = \sqrt{E_1}$")
-    ax1.set_ylabel(r"$y = \sqrt{E_2}$")
-    ax1.set_zlabel(r"$z = \sqrt{E_3}$")
+            ax1.text(xs[0], ys[0], zs[0] - 0.04, r"$\Theta=0$", fontsize=8, color=col)
+            ax1.text(xs[-1], ys[-1], zs[-1] + 0.03, r"$\Theta=160$", fontsize=8, color=col)
+    ax1.set_xlabel(r"軸1 $\sqrt{E_1}$" if ja else r"Axis 1 $\sqrt{E_1}$")
+    ax1.set_ylabel(r"軸2 $\sqrt{E_2}$" if ja else r"Axis 2 $\sqrt{E_2}$")
+    ax1.set_zlabel(r"軸3 $\sqrt{E_3}$" if ja else r"Axis 3 $\sqrt{E_3}$")
     ax1.set_xlim(0.30, 0.65)
     ax1.set_ylim(0.30, 0.65)
     ax1.set_zlim(0.05, 0.65)
-    ax1.set_title("(a) 読み出した関係 3 軸座標 $(x, y, z)$ の配置・軌道" if ja else "(a) Readout Relational 3D Coordinates $(x, y, z)$", fontsize=11)
+    ax1.set_title("(a) 状態全体の関係 3 軸エネルギー配分 $(\\sqrt{E_1}, \\sqrt{E_2}, \\sqrt{E_3})$" if ja else "(a) Global 3-Axis Energy Share $(\\sqrt{E_1}, \\sqrt{E_2}, \\sqrt{E_3})$", fontsize=10.8)
     ax1.legend(fontsize=8.5, loc="upper left")
 
-    # (b) 内部時計 t = Θ_rot に対する (x, y, z, W) 座標時系列 (S1 vs S3)
+    # (b) 累積位相 Θ_rot に対する (E_x, E_y, E_z, E_W) 配分時系列 (S1 vs S3)
     ax2 = fig.add_subplot(2, 2, 2)
     tr1 = d4_map["S1"]["trajectory"]
     t1 = [p["t_rot"] for p in tr1]
-    ax2.plot(t1, [p["g_E1"] for p in tr1], "o-", color="#1f77b4", lw=1.8, label=r"S1: $E_x$" if ja else r"S1: $E_x$")
-    ax2.plot(t1, [p["g_E2"] for p in tr1], "s-", color="#2ca02c", lw=1.8, label=r"S1: $E_y, E_z$")
+    ax2.plot(t1, [p["g_E1"] for p in tr1], "o-", color="#1f77b4", lw=1.8, label=r"S1: $E_1$")
+    ax2.plot(t1, [p["g_E2"] for p in tr1], "s-", color="#2ca02c", lw=1.8, label=r"S1: $E_2, E_3$")
     ax2.plot(t1, [p["g_EW"] for p in tr1], "^--", color="#d62728", lw=1.8, label=r"S1: $E_W$ (残余4軸)" if ja else r"S1: $E_W$ (rem. 4D)")
 
     tr3 = d4_map["S3"]["trajectory"]
     t3 = [p["t_rot"] for p in tr3]
-    ax2.plot(t3, [p["g_E1"] for p in tr3], ":", color="#1f77b4", lw=2.2, alpha=0.8, label=r"S3: $E_x=E_y$ (定常)" if ja else r"S3: $E_x=E_y$ (steady)")
-    ax2.plot(t3, [p["g_EW"] for p in tr3], ":", color="#9467bd", lw=2.2, label=r"S3: $E_W=0.0232$ (保存)" if ja else r"S3: $E_W=0.0232$ (const.)")
-    ax2.set_xlabel(r"内部時計座標 $t = \Theta_{\mathrm{rot}}$ (rad) ※外部$\tau$不使用" if ja else r"Internal Clock $t = \Theta_{\mathrm{rot}}$ (rad) [no external $\tau$]")
-    ax2.set_ylabel("関係座標エネルギー成分" if ja else "Relational Coordinate Energy")
-    ax2.set_title("(b) 内部時間 $t$ に対する $(x, y, z, W)$ の発展（S1 凝縮 vs S3 定常）" if ja else "(b) Evolution of $(x, y, z, W)$ vs Internal Time $t$ (S1 vs S3)", fontsize=11)
+    ax2.plot(t3, [p["g_E1"] for p in tr3], ":", color="#1f77b4", lw=2.2, alpha=0.8, label=r"S3: $E_1=E_2$ (定常)" if ja else r"S3: $E_1=E_2$ (steady)")
+    ax2.plot(t3, [p["g_EW"] for p in tr3], ":", color="#9467bd", lw=2.2, label=r"S3: $E_W=0.0232$ (定常)" if ja else r"S3: $E_W=0.0232$ (steady)")
+    ax2.set_xlabel(r"累積位相 $\Theta_{\mathrm{rot}}$ (rad) [平均 1.47–1.60 rad/歩]" if ja else r"Cumulative Phase $\Theta_{\mathrm{rot}}$ (rad) [mean 1.47–1.60 rad/step]")
+    ax2.set_ylabel("関係 3 軸・残余エネルギー配分" if ja else "Relational 3-Axis / Residual Energy Share")
+    ax2.set_title("(b) 累積位相 $\\Theta_{\\mathrm{rot}}$ に対する配分推移（S1 凝縮 vs S3 定常）" if ja else "(b) Energy Share vs Cumulative Phase $\\Theta_{\\mathrm{rot}}$ (S1 vs S3)", fontsize=10.8)
     ax2.legend(fontsize=8.3, loc="center right")
     ax2.grid(alpha=0.3)
 
@@ -196,11 +196,11 @@ def plot_fig2(data, lang):
     ax3 = fig.add_subplot(2, 2, 3)
     steps_cp = [0, 100, 250, 500, 750, 1000]
     styles = [
-        ("S2_ctrl", "#1f77b4", "o-", "S2 対照 (倍音なし: 1000歩継続)", "S2 ctrl (no harm.: alive >1000)"),
-        ("S2_PatC_windowed", "#2ca02c", "s-", "S2 窓倍音 (500–750歩で停止)", "S2 windowed (stops 500–750)"),
-        ("S2_PatB1_outer_mod", "#9467bd", "^--", "S2 外側変調 (250–500歩で停止)", "S2 outer mod (stops 250–500)"),
-        ("S2_PatA_eps1.00", "#ff7f0e", "D-", "S2 等振幅4倍音 (100–250歩で停止)", "S2 uniform 4-harm (stops 100–250)"),
-        ("S3_PatC_windowed", "#d62728", "v-", "S3 窓倍音 (<100歩で低ノルム停止)", "S3 windowed (stops <100)"),
+        ("S2_ctrl", "#1f77b4", "o-", "S2 対照 (単一スロット: 1000歩継続)", "S2 ctrl (1-slot: alive >1000)"),
+        ("S2_PatC_windowed", "#2ca02c", "s-", "S2 窓重み4スロット (500–750歩で第4層)", "S2 windowed 4-slot (Layer4 500–750)"),
+        ("S2_PatB1_outer_mod", "#9467bd", "^--", "S2 外側変調4スロット (250–500歩で第4層)", "S2 outer mod 4-slot (Layer4 250–500)"),
+        ("S2_PatA_eps1.00", "#ff7f0e", "D-", "S2 等振幅4スロット (100–250歩で新固定点)", "S2 uniform 4-slot (new fixed pt 100–250)"),
+        ("S3_PatC_windowed", "#d62728", "v-", "S3 窓重み4スロット (<100歩で低ノルム新固定点)", "S3 windowed 4-slot (low-norm fixed pt <100)"),
     ]
     for key, col, st, lja, len_ in styles:
         rec = inj_map[key]
@@ -209,18 +209,18 @@ def plot_fig2(data, lang):
     ax3.set_xlabel("反復ステップ" if ja else "Iteration Step")
     ax3.set_ylabel(r"成長率 $\|P\|$" if ja else r"Growth Rate $\|P\|$")
     ax3.set_ylim(0.30, 0.95)
-    ax3.set_title("(c) 1,000 ステップ長期スイープ：倍音密度と時計の寿命" if ja else "(c) 1000-Step Long Sweep: Harmonics & Clock Lifetime", fontsize=11)
-    ax3.legend(fontsize=8.2, loc="center right")
+    ax3.set_title("(c) 1,000 ステップ長期スイープ：||P|| 推移と停止先" if ja else "(c) 1000-Step Sweep: ||P|| Evolution & Freeze Targets", fontsize=10.8)
+    ax3.legend(fontsize=7.8, loc="center right")
     ax3.grid(alpha=0.3)
 
-    # (d) 倍音注入による合成波束強度プロファイル |Ψ(θ)|^2 (1/4 局在)
+    # (d) 4 スロットの形式フーリエ合成強度 |Ψ(θ)|^2 (読出し側合成)
     ax4 = fig.add_subplot(2, 2, 4)
     grid = np.linspace(0.0, 2.0 * np.pi, 720, endpoint=False)
     for key, col, ls, lja, len_ in [
-        ("S2_ctrl", "#1f77b4", "--", "S2 倍音なし (FWHM=1.000, 一様)", "S2 no harm. (FWHM=1.000, flat)"),
-        ("S2_PatA_eps1.00", "#ff7f0e", "-", "S2 等振幅4倍音 (初期 FWHM=0.228, P/avg=4.00)", "S2 uniform 4-harm (FWHM=0.228, P/avg=4.00)"),
-        ("S2_PatC_windowed", "#2ca02c", "-.", "S2 窓重み4倍音 (FWHM=0.279, 側波帯抑制)", "S2 windowed 4-harm (FWHM=0.279, low sidelobe)"),
-        ("S3_PatC_windowed", "#d62728", ":", "S3 窓重み (1000歩固定点 FWHM=0.304, Δθ=+0.25)", "S3 windowed (1000-step fixed pt FWHM=0.304)"),
+        ("S2_ctrl", "#1f77b4", "--", "S2 単一スロット (FWHM=1.000, 一様)", "S2 1-slot (FWHM=1.000, flat)"),
+        ("S2_PatA_eps1.00", "#ff7f0e", "-", "S2 等振幅4スロット (形式合成 FWHM=0.228, P/avg=4.00)", "S2 uniform 4-slot (formal FWHM=0.228, P/avg=4.00)"),
+        ("S2_PatC_windowed", "#2ca02c", "-.", "S2 窓重み4スロット (形式合成 FWHM=0.279)", "S2 windowed 4-slot (formal FWHM=0.279)"),
+        ("S3_PatC_windowed", "#d62728", ":", "S3 窓重み (1000歩新固定点 FWHM=0.304)", "S3 windowed (1000-step fixed pt FWHM=0.304)"),
     ]:
         # 初期（S2_PatA は理想 1/4、S3_PatC は 1000歩固定点）のエネルギー分布と位相差で実測再現
         if key == "S2_PatA_eps1.00":
@@ -239,19 +239,19 @@ def plot_fig2(data, lang):
         psi = sum(np.sqrt(e) * np.exp(1j * ((m + 1) * grid + ph[m])) for m, e in enumerate(E) if e > 1e-12)
         intens = np.abs(psi) ** 2
         ax4.plot(grid / np.pi, intens, ls=ls, color=col, lw=2.2, label=lja if ja else len_)
-    ax4.set_xlabel(r"位相座標 $\theta / \pi$" if ja else r"Phase Coordinate $\theta / \pi$")
-    ax4.set_ylabel(r"合成波束強度 $|\Psi(\theta)|^2$" if ja else r"Wavepacket Intensity $|\Psi(\theta)|^2$")
+    ax4.set_xlabel(r"合成パラメータ $\theta / \pi$ (読出し側)" if ja else r"Synthesis Parameter $\theta / \pi$ (readout)")
+    ax4.set_ylabel(r"形式合成強度 $|\Psi(\theta)|^2$" if ja else r"Formal Synthesis Intensity $|\Psi(\theta)|^2$")
     ax4.set_xlim(0, 2.0)
     ax4.set_ylim(0, 4.4)
-    ax4.set_title("(d) 1〜4 次倍音による波束局在（約 1/4 幅への収縮）" if ja else "(d) 1–4th Harmonic Wavepacket Localization (~1/4 Width)", fontsize=11)
-    ax4.legend(fontsize=8.0, loc="upper right")
+    ax4.set_title("(d) 直交 4 スロットの形式フーリエ合成強度（ディリクレ核比較）" if ja else "(d) Formal Fourier Synthesis of 4 Orthogonal Slots (Dirichlet Kernel)", fontsize=10.8)
+    ax4.legend(fontsize=7.8, loc="upper right")
     ax4.grid(alpha=0.3)
 
     fig.suptitle(
-        "図 2：読み出した $(x, y, z, t)$ 座標・軌道、および倍音注入による 1/4 局在と 1,000 歩寿命"
+        "図 2：関係 3 軸エネルギー配分、直交 4 スロット 1,000 歩推移（第 4 層 vs 新固定点）、および形式合成強度"
         if ja else
-        "Fig. 2: Readout $(x, y, z, t)$ Coordinates, 1/4 Wavepacket Localization, and 1000-Step Clock Lifetime",
-        fontsize=13, fontweight="bold", y=0.995
+        "Fig. 2: Global 3-Axis Energy Share, 1000-Step 4-Slot Evolution (Layer 4 vs New Fixed Points), and Formal Synthesis",
+        fontsize=12.2, fontweight="bold", y=0.995
     )
     fig.tight_layout(rect=[0, 0, 1, 0.97])
     save_both(fig, f"fig_d_report2_xyzt_coords_and_lifetime_{lang}")
@@ -284,17 +284,17 @@ def plot_fig3(data, lang):
     # 3 ケースの倍音重み (m=1..4) と位相オフセット
     cases = [
         (
-            "倍音なし (S2_ctrl: 1次基本波のみ)" if ja else "Before Harmonics (S2_ctrl: Fundamental Only)",
+            "単一スロット (S2_ctrl: n=1 のみ)" if ja else "Single Slot (S2_ctrl: n=1 Only)",
             [1.0, 0.0, 0.0, 0.0],
             [0.0, 0.0, 0.0, 0.0],
         ),
         (
-            "倍音注入・窓重み (S2_PatC: 1–4次)" if ja else "Windowed Harmonics (S2_PatC: 1st–4th)",
+            "4 スロット窓重み (S2_PatC: 形式合成 n=1–4)" if ja else "4-Slot Windowed (S2_PatC: Formal n=1–4)",
             [np.sqrt(0.8205), np.sqrt(0.1154), np.sqrt(0.0513), np.sqrt(0.0128)],
             [0.0, 0.25, 0.50, 0.75],
         ),
         (
-            "倍音注入・等振幅 (S2_PatA: 1–4次)" if ja else "Uniform Harmonics (S2_PatA: 1st–4th)",
+            "4 スロット等振幅 (S2_PatA: 形式合成 n=1–4)" if ja else "4-Slot Uniform (S2_PatA: Formal n=1–4)",
             [0.5, 0.5, 0.5, 0.5],
             [0.0, 0.25, 0.50, 0.75],
         ),
@@ -372,19 +372,19 @@ def plot_fig3(data, lang):
                     label=r"$|o(\theta)|^2$ (瞬時値)" if ja else r"$|o(\theta)|^2$ (instant.)")
         ax_bot.plot(theta / np.pi, env_analytic, color="#d62728", lw=2.2, ls="-",
                     label=f"包絡線 (FWHM={fwhm_frac:.3f})" if ja else f"Envelope (FWHM={fwhm_frac:.3f})")
-        ax_bot.set_xlabel(r"位相角 $\theta / \pi$" if ja else r"Phase Angle $\theta / \pi$")
+        ax_bot.set_xlabel(r"合成パラメータ $\theta / \pi$ (読出し側)" if ja else r"Synthesis Parameter $\theta / \pi$ (readout)")
         ax_bot.set_xlim(0, 2.0)
         ax_bot.set_ylim(0, 4.3)
         ax_bot.grid(alpha=0.3)
         ax_bot.legend(fontsize=8.3, loc="upper right")
         if col_i == 0:
-            ax_bot.set_ylabel("局在強度・包絡線" if ja else "Localization Intensity / Envelope")
+            ax_bot.set_ylabel("形式合成強度・包絡線" if ja else "Formal Synthesis Intensity / Envelope")
 
     fig.suptitle(
-        "図 3：八元数極形式 $o = A(\\cos\\theta + \\mathbf{n}\\sin\\theta)$ による虚 7 軸 (1–7) の 2 次元波形比較（倍音前 vs 倍音後）"
+        "図 3：八元数極形式 $o = A(\\cos\\theta + \\mathbf{n}\\sin\\theta)$ に基づく虚 7 軸 (1–7) の形式合成 2 次元波形比較（単一 vs 4 スロット）"
         if ja else
-        "Fig. 3: 2D Waveforms of Imaginary Axes 1–7 in Polar Octonion Form $o = A(\\cos\\theta + \\mathbf{n}\\sin\\theta)$ (Before vs After Harmonics)",
-        fontsize=12.5, fontweight="bold", y=0.995
+        "Fig. 3: Formal 2D Waveforms of Imaginary Axes 1–7 in Polar Octonion Form $o = A(\\cos\\theta + \\mathbf{n}\\sin\\theta)$ (1 Slot vs 4 Slots)",
+        fontsize=12.0, fontweight="bold", y=0.995
     )
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     save_both(fig, f"fig_d_report3_octonion_waveforms_harmonics_{lang}")
