@@ -1,0 +1,1153 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三角形ループ積の一般 Casimir 表現選択定理・114D/122D 厳密有理閉包・単一セクター自発停止不存在証明および表現間競合・SM 破れ凍結機構（速報 J）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三角形ループ積の一般 Casimir 表現選択定理・114D/122D
+厳密有理閉包・単一セクター自発停止不存在証明および表現間競合・SM
+破れ凍結機構（速報 J）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― \(\mathbf{10}\)・\(\mathbf{16}\)
+表現拡張と停止段数内部決定の白黒判定、Casimir 競合による
+\(\mathbf{10}\)・CKM 内部凍結、および SM 破れによる \(L\) 凍結・純
+\(\mathbf{10}\) 3 分岐 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月3日　Version DOI 10.5281/zenodo.24766802}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月3日（v1.0）\\
+\textbf{Version DOI：} 10.5281/zenodo.24766802\\
+\textbf{Concept DOI：} 10.5281/zenodo.24766801\\
+\textbf{ライセンス：} CC BY 4.0\\
+\textbf{位置づけ：} 第 2 次総括論文 {[}S{]}、速報 A〜I {[}A--G, R-H,
+R-I{]}、純粋数学総括論文 {[}S-AF{]}、Part IV・VII〜XI {[}P4,
+P7--P11{]}、および Hexagon 論文 \emph{Symmetry Required by Attraction}
+{[}H{]}（\texttt{hexagon:2612.00191v1}, Zenodo Concept DOI
+\texttt{10.5281/zenodo.24734461}）に続く速報第 10 弾（速報 J）。速報 H
+{[}R-H{]}・速報 I {[}R-I{]} では 54 次元結晶
+\(\mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\) 上で 3
+世代質量階層の過渡生成、物質存在上限壁、\(K=3\) 完全閉包窓、および
+\(SU(5)\to G_{\mathrm{SM}}\) 同時破れによるレプトン凍結を確立したが、2
+大課題として \textbf{(1) アップ型クォーク・右巻き電子を含む
+\(\mathbf{10}\) 表現（\(\bar{\mathbf{5}}\oplus\mathbf{10}\)）および
+\(SO(10)\) スピノル \(\mathbf{16}\)・CKM 混合角への拡張}、および
+\textbf{(2) 過渡軌道で生じる質量比がなぜ特定段数 \(n\)
+で止まるのか（停止段数 \(n\) の内部決定）}
+が残っていた。本稿では、乱数ゼロ・新規規格化なしの決定的検証 5 本（検証
+Z1--Z5）および独立監査スクリプトにより、両課題に対する厳密定理・不存在証明・同時凍結機構を確立し、肯定結果と反証・障壁を明確に切り分けて報告する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+3 次元正方配列の完全反対称 3-テンソル \(T \in \Lambda^3(\mathbb{R}^D)\)
+に対する 3
+次自己縮約写像（三角形ループ積）\(\mathrm{Tri}(T)_j = \sum_p M_p M_j M_p\)
+を、54 次元結晶 {[}R-H, R-I{]} から \(E_8\) 親代数由来の \textbf{114
+次元空間
+\(\mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}}\oplus\mathbf{10}\oplus\overline{\mathbf{10}})\)}、\textbf{122
+次元世代ゲージ拡張空間（\(+\mathfrak{su}(3)_F\)）}、および
+\textbf{\(SO(10)\oplus 3(\mathbf{16}\oplus\overline{\mathbf{16}})\)}
+へ拡張し、以下の 5
+結果を機械精度（\(10^{-16}\text{–}10^{-15}\)）で確立した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{一般 Casimir 表現選択定理（検証 Z2）}：任意の単純リー代数
+  \(\mathfrak{g}\) と複素既約表現 \(R\) の \(K\) 世代空間
+  \(\mathfrak{g}\oplus K(R\oplus\bar{R})\) において、厳密行列写像は
+  \[a' = -\frac{1}{2}C_2(\mathrm{adj})\,a^3 - T(R)\,\mathrm{Tr}(Y_R^3), \qquad Y_R' = -\frac{1}{2}C_2(\mathrm{adj})\,a\,Y_R^2 + \frac{1}{2}\bigl(C_2(\mathrm{adj}) - 2 C_2(R)\bigr)\,Y_R^3\]
+  に従うことを 4 群 8
+  表現（\(SU(3)[\mathbf{3},\mathbf{6}],\,SU(4)[\mathbf{4},\mathbf{6}],\,SU(5)[\mathbf{5},\mathbf{10}],\,SO(10)[\mathbf{10},\mathbf{16}]\)）の直接
+  \(\mathrm{Tri}\) 計算で最大誤差 \(2.22\times 10^{-15}\)
+  で実証した。自己強化条件
+  \(c_3(R) = \frac{1}{2}(C_2(\mathrm{adj})-2 C_2(R)) > 0\)
+  を満たす複素既約表現は、全単純リー代数のうち \textbf{\(SU(N)\)
+  の基本表現 \(\mathbf{N}\) のみ} である（\(SU(5)\,\mathbf{10}\) は
+  \(-11/10\)、\(SO(10)\,\mathbf{16}\) は \(-13/8\) へ反転）。
+\item
+  \textbf{114D \(E_8\) 型 4 変数厳密有理閉包と全 7
+  対称性非等価不動点分類（検証 Z1・Z2）}：\(SU(5)\) 不変
+  \(\mathbf{5}\text{–}\mathbf{10}\text{–}\mathbf{10}\) 湯川テンソル
+  \(T_{\mathrm{yuk}}\) は、\(\epsilon_{ijklm}\) の対称性により
+  \textbf{\(\Lambda^3\) 完全反対称性が世代反対称 \(\epsilon_{cde}\)
+  を代数的に強制} する。4 変数スライス \((a, y_5, y_{10}, h)\)
+  は相対誤差 \(2.92\times 10^{-16}\) の厳密有理 3
+  次多項式で閉じ、\(\mathbb{Z}_2\times\mathbb{Z}_2\) 対称性で割った全 7
+  族の実不動点を分類した。\(h\neq 0\) の 4
+  成分共存結晶は反ヤコビ枝（\(\lambda = +1.945\times 10^{-4}\)）とヤコビ枝（\(\lambda = -1.727\times 10^{-3}\)）の双方に存在するが不安定鞍点であり、純
+  \(\mathbf{10}\)
+  反ヤコビ結晶（\(\lambda = +1.955\times 10^{-3}\)）は単独では安定だが純ゲージ競合では
+  \(\mathbf{5}\) 結晶（\(\lambda = +6.173\times 10^{-3}\)）に敗れる。
+\item
+  \textbf{単一セクター有限階層アトラクタ不存在定理と \(c_3<0\) の 2
+  段階準停止プラトー（検証 Z3）}：停止段数 \(n\)
+  の内部決定を検証した結果、\(c_3 < 0\)（\(\mathbf{10}, \mathbf{16}\)）では
+  2 次方程式自体は 2 正根 \(0 < y_- < y_+\)
+  を許すものの、ゲージ方程式との整合条件に厳密な正ギャップ（最小ギャップ
+  \(0.4818\) for \(\mathbf{10}\)、\(0.9959\) for
+  \(\mathbf{16}\)）が存在し、\textbf{単一セクターで有限非零質量比へ自発停止する
+  \((y_+, y_-, 0)\) アトラクタは代数的に不存在}
+  であることを証明した。一方で \(c_3 < 0\) では \texttt{2-deg\ (y,y,0)}
+  鞍点の不安定固有値が
+  \(+1.073\)（\(\mathbf{10}\)）・\(+1.090\)（\(\mathbf{16}\)）と中立に張り付くため、最軽量世代が先行落下する
+  2 段階準停止プラトーが生じ、同じ \(y_2/y_1\) で比較したとき
+  \(\mathbf{10}\) は \(\mathbf{5}\) より圧倒的に急峻な 1-2-3
+  世代スプレッドを生成する。
+\item
+  \textbf{表現間 Casimir 競合による \(\mathbf{10}\)・CKM 内部凍結と
+  \(SU(5)\to G_{\mathrm{SM}}\) 破れ固有の \(L\) 凍結・純 \(\mathbf{10}\)
+  3 分岐（検証 Z4＋破れなし対照実験）}：レプトクォーク \(X, Y = 0\) の
+  SM 破れ相で全 5 SM フェルミオンセクター \((d^c, L, Q, u^c, e^c)\)
+  の厳密応答を抽出したところ、\textbf{\(d^c(\mathbf{3},\mathbf{1})_{-1/3}\)
+  のみが \(c_3 = +0.0286 > 0\)
+  を保持}し、\(e^c(\mathbf{1},\mathbf{1})_{+1}\)
+  はゲージ駆動項が厳密ゼロになる。さらに破れあり／破れなしの対照実験を行った結果、フル
+  114D（\(\mathbf{5}+\mathbf{10}+T_{\mathrm{yuk}}\), 初期 CKM 角
+  \(20^\circ\), \(\kappa=0.20\)）では、\textbf{\(\mathbf{10}\)
+  表現（\(Q, u^c, e^c\)）の世代比（破れあり \(0.576/0.572/0.601\) vs
+  破れなし \(0.567\)）と CKM 混合角（双方 \(19.4829^\circ\)）は SM
+  破れがなくても \(\mathbf{5}\) 表現との Casimir
+  競合敗北（\(\|Y_{10}\|\to 0\)）および \(|h|\to 0\)
+  により内部凍結する}（逆向きの候補 A：\(\mathbf{5}\) 勝利による
+  \(\mathbf{10}\)・CKM 凍結）ことが判明した。一方、SM 破れ固有の効果は
+  \textbf{(i) Run 2 における \(L\) の凍結（破れなし
+  \(1.88\times 10^{-4} \to\) 破れあり \(0.0512\)）} および \textbf{(ii)
+  Run 1（純 \(\mathbf{10}\)）における \(e^c\) 瞬間凍結・\(Q\)
+  減衰凍結・\(u^c\) 単独進化の 3 分岐}
+  である。ただし、競合・破れで凍結するセクター（\(\mathbf{10}\)
+  および破れ後の \(L\)）は振幅ノルム自体が \(0\) へ向かい（\(n=40\)
+  で振幅が残るのは \(d^c\) のみ）、凍結値も初期値に依存する。
+\item
+  \textbf{122D 世代ゲージ \(\mathfrak{su}(3)_F\) 追加の厳密 7
+  変数閉包と双表現 Casimir 相互抑制則（検証 Z5）}：114D に
+  \(\mathfrak{su}(3)_F\) を加えた 122D 空間の 7 変数
+  \((a_G, a_F, y_5, y_{10}, z_5, z_{10}, h)\) が閉包漏れ
+  \(1.520\times 10^{-15}\)、多項式誤差 \(2.600\times 10^{-16}\)
+  で厳密閉包することを確認した。双表現 \((R_1, R_2)\) の交差項は
+  \(-C_2(R_2) y_{R_1} z_{R_2}^2\) および
+  \(-C_2(R_1) y_{R_1}^2 z_{R_2}\)（\(-4/3, -12/5, -18/5\)）と必ず負の相互抑制として働き、\(\mathfrak{su}(3)_F\)
+  を追加しても \(h\neq 0\) 共存解は不安定鞍点にとどまる（速報 H
+  {[}R-H{]} の単純統一群不可欠性定理の直積ゲージ・世代群への厳密拡張）。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1.
+導入と問題設定}\label{ux5c0eux5165ux3068ux554fux984cux8a2dux5b9a}
+
+3 次元正方配列の完全反対称 3-テンソル \(T \in \Lambda^3(\mathbb{R}^D)\)
+に対し、スライス行列 \((M_j)_{ik} = T_{ijk}\)
+を用いて定義される三角形ループ積 {[}S, A--G, H{]}
+\[\mathrm{Tri}(T)_j = \sum_{p=1}^{D} M_p M_j M_p, \qquad G_\kappa(T) = \frac{(1-\kappa)T + \kappa\,\widehat{\mathrm{Tri}}(T)}{\|(1-\kappa)T + \kappa\,\widehat{\mathrm{Tri}}(T)\|_F}, \quad \widehat{\mathrm{Tri}}(T) = \frac{\mathrm{Tri}(T)}{\|\mathrm{Tri}(T)\|_F}\]
+は、リー代数の構造定数 \(f_{abc}\) を負固有値結晶（ヤコビ枝
+\(\lambda < 0\)）として、また \(G_2\) 3-形式 \(\varphi\) {[}Baez02, D,
+E{]} や \(E_8\) 分解由来の 2
+ブロック反ヤコビ構造を正固有値結晶（\(\lambda > 0\)）として統一的に生成する
+{[}F, S-AF, P7--P11{]}。
+
+前報の速報 H {[}R-H{]}・速報 I {[}R-I{]} では、54 次元空間
+\(\mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})\)（\(SU(5)\)
+大統一模型 {[}GG74, GQW74{]} の \(d^c\) と \(L\) の 3
+世代セクター）上で厳密 2
+行行列写像を導出し、非可換初期摂動からの自動可換化・3
+世代質量階層の過渡生成、物質存在上限壁、\(K=3\) 完全閉包窓、および
+\(SU(5)\to G_{\mathrm{SM}}\)
+破れに伴うレプトン自動凍結を示した。しかし物理的な標準模型フェルミオン構造（全
+15 ワイルフェルミオン {[}PDG24{]} および 3 世代クォーク混合
+{[}KM73{]}）へ接続する上で、以下の 2 大課題が残されていた：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{課題 1（表現の拡張）}：アップ型クォーク
+  \(u^c\)・左巻きクォーク二重項 \(Q\)・右巻き電子 \(e^c\) を担う反対称 2
+  階テンソル表現 \(\mathbf{10}\oplus\overline{\mathbf{10}}\) を加えた
+  \textbf{114 次元空間
+  \(\mathfrak{su}(5)\oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}}\oplus\mathbf{10}\oplus\overline{\mathbf{10}})\)}、\(E_8\)
+  型湯川結合 \(\mathbf{5}\text{–}\mathbf{10}\text{–}\mathbf{10}\)
+  {[}Slansky81{]}、世代ゲージ \(\mathfrak{su}(3)_F\) 付き \textbf{122
+  次元空間}、および \(SO(10)\) スピノル表現 \(\mathbf{16}\) {[}FM75{]}
+  でも、54D 結晶と同じ反ヤコビ階層機構と CKM 混合角が成立するか。
+\item
+  \textbf{課題 2（停止段数 \(n\) の内部決定）}：54D 結晶の 3
+  世代階層は過渡軌道上で成長し \(n\to\infty\) でランク 1（第 1・第 2
+  世代がゼロ）へ収束する。より大きな表現や複数セクターの競合（候補
+  A：\(\mathbf{10}\) 飽和による \(\bar{\mathbf{5}}\) 自動凍結、候補
+  B：\(Y_5\text{–}Y_{10}\) 交差項や \(c_3<0\) の 2
+  正根構造による有限非零比アトラクタ）によって、\textbf{外部カットオフなしに有限質量比へ自発停止する内部機構}
+  は存在するか。
+\end{itemize}
+
+本稿では、5 本の決定的検証スクリプト（検証
+Z1--Z5）と独立監査スクリプト（すべて乱数ゼロ・新規規格化なし）により、これら
+2 課題に厳密な白黒判定を与える。なお微細構造定数 \(\alpha\)
+{[}CODATA22{]} の固定問題は前報 {[}R-I{]}
+で反証線と残余候補を切り分け済みであり、本稿では表現構造と停止機構の代数的解明に専念する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 一般 Casimir 表現選択定理（検証
+Z1・Z2）}\label{ux4e00ux822c-casimir-ux8868ux73feux9078ux629eux5b9aux7406ux691cux8a3c-z1z2}
+
+\subsubsection{2.1 114D 空間の厳密 3
+行行列写像と符号反転の発見}\label{d-ux7a7aux9593ux306eux53b3ux5bc6-3-ux884cux884cux5217ux5199ux50cfux3068ux7b26ux53f7ux53cdux8ee2ux306eux767aux898b}
+
+114 次元空間
+\(\mathfrak{su}(5)[24] \oplus 3(\mathbf{5}\oplus\bar{\mathbf{5}})[30] \oplus 3(\mathbf{10}\oplus\overline{\mathbf{10}})[60]\)
+において、\(\mathfrak{su}(5)\) 構造定数
+\(f_{abc}\)（\(\mathrm{Tr}(T^a T^b) = -\frac{1}{2}\delta_{ab}\)
+規格化）と、一般の非可換複素エルミート \(3\times 3\) 世代行列
+\((Y_5, Y_{10})\) が張るテンソル
+\(T(a, Y_5, Y_{10}) \in \Lambda^3(\mathbb{R}^{114})\) を構成した（検証
+Z1）。表現の 2 次 Casimir と Dynkin 指数は直接計算で
+\(C_2(\mathbf{5})=12/5\), \(C_2(\mathbf{10})=18/5\),
+\(T(\mathbf{5})=1/2\), \(T(\mathbf{10})=3/2\)
+を満たし、フロベニウスノルム二乗と 114D
+三角形ループ積は厳密に次式で閉じる（一般非可換テスト点で
+\texttt{norm\_err\ =\ 9.95e-14},
+\texttt{full\_tensor\_rel\_err\ =\ 5.631e-16}）：
+\[\|T(a, Y_5, Y_{10})\|_F^2 = 120\,a^2 + 72\,\mathrm{Tr}(Y_5^2) + 216\,\mathrm{Tr}(Y_{10}^2),\]
+\[a' = -\frac{5}{2} a^3 - \frac{1}{2}\mathrm{Tr}(Y_5^3) - \frac{3}{2}\mathrm{Tr}(Y_{10}^3), \qquad Y_5' = -\frac{5}{2} a\, Y_5^2 + \frac{1}{10} Y_5^3, \qquad Y_{10}' = -\frac{5}{2} a\, Y_{10}^2 - \frac{11}{10} Y_{10}^3.\]
+ここで決定的な非対称性が現れた。\(Y_5^3\) の係数が
+\textbf{正（\(+1/10\)）} であるのに対し、\(Y_{10}^3\) の係数は
+\textbf{強く負（\(-11/10\)）}
+に反転する。等ノルム初期値（\(Y_5 = Y_{10}\)）から Model
+A（純ゲージ媒介）で \(G_\kappa\) を反復すると、\(\mathbf{10}\)
+は負の自己 3 次項のためノルム競合で \(\mathbf{5}\)
+に敗れ（\(\kappa=0.25, n=60\) で
+\(\|Y_{10}\|/\|Y_5\| = 1.330\times 10^{-7}\)、\(\kappa=0.4832\) で
+\(1.779\times 10^{-15}\)）、準縮退比 \((0.9999, 0.9978)\)
+のまま減衰凍結する。したがって \textbf{候補 A（純ゲージ媒介での
+\(\mathbf{10}\) 飽和による \(\bar{\mathbf{5}}\)
+自動凍結）は反証された}。
+
+\subsubsection{2.2 定理 1（一般 Casimir
+表現選択定理）}\label{ux5b9aux7406-1ux4e00ux822c-casimir-ux8868ux73feux9078ux629eux5b9aux7406}
+
+上記の \(+1/10\) と \(-11/10\) の起源を一般の単純リー代数
+\(\mathfrak{g}\) と複素既約表現 \(R\)（\(K\) 世代の
+\(\mathfrak{g}\oplus K(R\oplus\bar{R})\)）へ拡張すると、ゲージ-物質 2
+体サンドイッチ展開 {[}R-H{]}
+の反ヤコビ相殺により、次の厳密公式が成立する：
+\[a' = -\frac{1}{2}C_2(\mathrm{adj})\,a^3 - T(R)\,\mathrm{Tr}(Y_R^3), \qquad Y_R' = -\frac{1}{2}C_2(\mathrm{adj})\,a\,Y_R^2 + c_3(R)\,Y_R^3, \qquad c_3(R) = \frac{1}{2}\bigl(C_2(\mathrm{adj}) - 2 C_2(R)\bigr).\]
+検証 Z2 および独立監査において、4 群 8
+表現（\(SU(3), SU(4), SU(5), SO(10)\)；\(SO(10)\) スピノル
+\(\mathbf{16}\) は 32 次元クリフォード代数 \(\mathrm{Cl}(10)\)
+のカイラル射影から直接構成）に対し、フル空間 \(\mathrm{Tri}\)
+計算と理論式が最大誤差 \(2.22\times 10^{-15}\)
+で完全一致することを確認した（表 1・図 1）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1026}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1282}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+群・表現
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+次元 \(D\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(\mathrm{adj})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(T(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+実測 \(c_3(R)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+理論 \(\frac{1}{2}(C_2(\mathrm{adj})-2 C_2(R))\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+最大誤差
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SU(3)\) 基本 \(\mathbf{3}\) & 14 & \(3\) & \(4/3\) & \(1/2\) &
+\(+1/6\) & \(+1/6\) & \(4.44\times 10^{-16}\) \\
+\(SU(3)\) 対称 \(\mathbf{6}\) & 20 & \(3\) & \(10/3\) & \(5/2\) &
+\(-11/6\) & \(-11/6\) & \(4.44\times 10^{-16}\) \\
+\(SU(4)\) 基本 \(\mathbf{4}\) & 23 & \(4\) & \(15/8\) & \(1/2\) &
+\(+1/8\) & \(+1/8\) & \(1.11\times 10^{-16}\) \\
+\(SU(4)\) 反対称 \(\mathbf{6}\) & 27 & \(4\) & \(5/2\) & \(1\) &
+\(-1/2\) & \(-1/2\) & \(2.22\times 10^{-16}\) \\
+\(SU(5)\) 基本 \(\mathbf{5}\) & 34 & \(5\) & \(12/5\) & \(1/2\) &
+\(+1/10\) & \(+1/10\) & \(8.88\times 10^{-16}\) \\
+\(SU(5)\) 反対称 \(\mathbf{10}\) & 44 & \(5\) & \(18/5\) & \(3/2\) &
+\(-11/10\) & \(-11/10\) & \(8.88\times 10^{-16}\) \\
+\(SO(10)\) ベクトル \(\mathbf{10}\) & 65 & \(8\) & \(9/2\) & \(1\) &
+\(-1/2\) & \(-1/2\) & \(1.33\times 10^{-15}\) \\
+\(SO(10)\) スピノル \(\mathbf{16}\) & 77 & \(8\) & \(45/8\) & \(2\) &
+\(-13/8\) & \(-13/8\) & \(2.22\times 10^{-15}\) \\
+\end{longtable}}
+}
+
+\textbf{系（表現選択則）}：複素既約表現 \(R\) が自己強化条件
+\(c_3(R) > 0 \iff 2 C_2(R) < C_2(\mathrm{adj})\)
+を満たすのは、全単純リー代数（\(A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8\)）のうち
+\textbf{\(SU(N)\) の基本表現 \(\mathbf{N}\)（と
+\(\bar{\mathbf{N}}\)）のみ} である（\(SU(N)\) 基本表現では
+\(C_2(\mathrm{adj})-2 C_2(\mathbf{N}) = N - (N^2-1)/N = +1/N > 0\)；一方
+\(SO(10)\) スピノル \(\mathbf{16}\) {[}FM75{]}、\(E_6\) の
+\(\mathbf{27}\)、\(E_7\) の \(\mathbf{56}\) {[}Slansky81{]} はすべて
+\(2 C_2(R) > C_2(\mathrm{adj})\) となり \(c_3 < 0\)
+へ落ちる）。これが速報 H・I の 54D 結晶
+\(\mathbf{5}\oplus\bar{\mathbf{5}}\)
+が例外的に強い反ヤコビ自己強化を示した代数的根拠である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={一般 Casimir 表現選択定理}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_1_ja.png}
+\caption{一般 Casimir 表現選択定理}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. 114D \(E_8\) 型 4 変数厳密有理閉包と全 7
+対称性非等価不動点（検証
+Z1・Z2）}{3. 114D E\_8 型 4 変数厳密有理閉包と全 7 対称性非等価不動点（検証 Z1・Z2）}}\label{d-e_8-ux578b-4-ux5909ux6570ux53b3ux5bc6ux6709ux7406ux9589ux5305ux3068ux5168-7-ux5bfeux79f0ux6027ux975eux7b49ux4fa1ux4e0dux52d5ux70b9ux691cux8a3c-z1z2}
+
+純ゲージ媒介の Model A では \(\mathbf{5}\) と \(\mathbf{10}\)
+が直接結合しないため、\(E_8 \supset SU(5)\times SU(3)_F\) {[}Slansky81,
+P11{]} に由来する \(SU(5)\) 不変 3 体湯川テンソル
+\(\mathbf{5}\text{–}\mathbf{10}\text{–}\mathbf{10}\) を導入する（Model
+B）。ここで注目すべき代数的強制が生じる： - \(SU(5)\) 不変テンソル
+\(B_{5,10,10} \propto \epsilon_{ijklm}\) は 2 つの \(\mathbf{10}\)
+表現の交換に対し \textbf{厳密に対称}（\(\|B - B^T\| = 0.00\),
+\(\|B + B^T\| = 21.9\)）である。 - したがって、これを完全反対称
+3-テンソル空間 \(\Lambda^3(\mathbb{R}^{114})\)
+に載せるには、\textbf{世代添字の完全反対称 \(\epsilon_{cde}\)
+を組むことが代数的に強制される}：
+\[T_{\mathrm{yuk}} = \epsilon_{cde}\,\epsilon_{ijklm}\,\mathbf{5}_c^i\,\mathbf{10}_d^{jk}\,\mathbf{10}_e^{lm}, \qquad \|T_{\mathrm{yuk}}\|_F^2 = 2160.0, \quad \Lambda^3\text{ 誤差} = 0.\]
+
+直交基底 \((B_f, B_5, B_{10}, T_{\mathrm{yuk}})\)（ノルム二乗
+\([120, 216, 648, 2160]\)）が張る 4 変数スライス \((a, y_5, y_{10}, h)\)
+は 114D 全空間の \(\mathrm{Tri}\) の下で閉包漏れ
+\(2.143\times 10^{-15}\) で厳密閉包する（検証 Z1）。検証 Z2 で 20
+点単体格子 Vandermonde 行列（条件数 \texttt{37.18}）から抽出した厳密有理
+3 次多項式は、独立テスト点でフル 114D 直接 \(\mathrm{Tri}\) と
+\textbf{相対誤差 \(2.918\times 10^{-16}\)}（独立監査テスト点で
+\(3.833\times 10^{-16}\)）で一致した： \[\begin{aligned}
+a' &= -\frac{5}{2} a^3 - \frac{3}{2} y_5^3 - \frac{9}{2} y_{10}^3, &
+y_5' &= -\frac{5}{2} a\, y_5^2 + \frac{1}{10} y_5^3 - 12\, y_{10} h^2,\\
+y_{10}' &= -\frac{5}{2} a\, y_{10}^2 - \frac{11}{10} y_{10}^3 - (4 y_5 + 8 y_{10}) h^2, &
+h' &= -\frac{12}{5} y_{10}(y_5 + y_{10})\, h.
+\end{aligned}\]
+
+この 4 変数写像は 2 つの厳密 \(\mathbb{Z}_2\) 対称性（全体反転
+\(v \to -v\) と湯川符号反転
+\(h \to -h\)）を持つ。\(\mathbb{Z}_2\times\mathbb{Z}_2\)
+商空間上で単位球面
+\(S^3\)（\(\|T\|_{114}=1\)）の全実不動点を網羅探索した結果、\textbf{本質的に異なる全
+7 族} を完全分類した（表 2・図 2）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+FP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種別
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+固有値 \(\lambda\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+ノルム二乗配分 \((a, \mathbf{5}, \mathbf{10}, h)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+接空間固有値（\(F_+\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4 変数内安定性
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{FP1} & \textbf{\(h\neq 0\) 反ヤコビ共存}（\(y_5, y_{10}\)
+逆符号） & \(+1.945\times 10^{-4}\) &
+\((0.065,\,0.172,\,0.404,\,0.358)\) & \([+14.38,\,-12.38,\,-43.16]\) &
+不安定鞍点 \\
+\textbf{FP2} & \textbf{\(h\neq 0\) ヤコビ共存（\(E_8\) 型）} &
+\(-1.727\times 10^{-3}\) & \((0.141,\,0.069,\,0.242,\,0.548)\) &
+\([+2.42,\,+1.97,\,-5.62]\) & 不安定鞍点 \\
+\textbf{FP3} & 純 \(\mathbf{5}\) 反ヤコビ結晶（既知 54D
+解，\(\lambda=1/162\)） & \(+6.173\times 10^{-3}\) &
+\((0.167,\,0.833,\,0,\,0)\) & \([0,\,0,\,-2.625]\) &
+安定（\(\kappa < 0.552\)） \\
+\textbf{FP4} & \textbf{純 \(\mathbf{10}\) 反ヤコビ結晶}（\(a, y_{10}\)
+逆符号） & \(+1.955\times 10^{-3}\) & \((0.170,\,0,\,0.830,\,0)\) &
+\([0,\,-1.573,\,-7.144]\) & 安定（\(\kappa < 0.245\)） \\
+\textbf{FP5} & \(h=0\) \(\mathbf{5}\text{–}\mathbf{10}\) 共存分水嶺鞍点
+& \(+1.844\times 10^{-3}\) & \((0.161,\,0.084,\,0.755,\,0)\) &
+\([+1.981,\,-2.392,\,-7.112]\) & 1 次元不安定鞍点 \\
+\textbf{FP6} & \(h=0\) ヤコビ \(\mathbf{5}\text{–}\mathbf{10}\) 鞍点 &
+\(-5.098\times 10^{-4}\) & \((0.005,\,0.411,\,0.584,\,0)\) &
+\([+14.67,\,+1.92,\,-17.85]\) & 不安定鞍点 \\
+\textbf{FP7} & 純ゲージ \(\mathfrak{su}(5)\)
+ヤコビ解（\(\lambda=-1/48\)） & \(-2.083\times 10^{-2}\) &
+\((1,\,0,\,0,\,0)\) & \([0,\,0,\,0]\) & ヤコビ枝 \\
+\end{longtable}}
+}
+
+重要な知見は 2 点である。第 1 に、\(h \neq 0\) で 4
+成分すべてが共存する不動点（FP1・FP2）は厳密存在するが、いずれも接空間固有値
+\(> 1\) を持つ鞍点であり、単純な \(G_\kappa\) 反復では吸引されない（候補
+B の 4 変数版は不安定）。第 2 に、\(c_3 < 0\) の \(\mathbf{10}\) 表現も
+\(a\) と \(y_{10}\) が逆符号を取ることで単独の反ヤコビ結晶（FP4,
+\(\lambda = +1.955\times 10^{-3}\)）を形成し、\(\kappa < 0.245\) で 4
+変数スライス内安定となる。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={114D E8型4変数厳密閉包の全7対称性非等価不動点}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_2_ja.png}
+\caption{114D E8型4変数厳密閉包の全7対称性非等価不動点}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{4.
+単一セクター有限階層アトラクタ不存在定理と \(c_3<0\) の 2
+段階準停止プラトー（検証
+Z3）}{4. 単一セクター有限階層アトラクタ不存在定理と c\_3\textless0 の 2 段階準停止プラトー（検証 Z3）}}\label{ux5358ux4e00ux30bbux30afux30bfux30fcux6709ux9650ux968eux5c64ux30a2ux30c8ux30e9ux30afux30bfux4e0dux5b58ux5728ux5b9aux7406ux3068-c_30-ux306e-2-ux6bb5ux968eux6e96ux505cux6b62ux30d7ux30e9ux30c8ux30fcux691cux8a3c-z3}
+
+\subsubsection{4.1 定理
+2（単一セクター有限非零比アトラクタ不存在定理）}\label{ux5b9aux7406-2ux5358ux4e00ux30bbux30afux30bfux30fcux6709ux9650ux975eux96f6ux6bd4ux30a2ux30c8ux30e9ux30afux30bfux4e0dux5b58ux5728ux5b9aux7406}
+
+停止段数 \(n\) の内部決定において最も有望な候補は、\(c_3 < 0\)
+の表現（\(SU(5)\,\mathbf{10}\) や \(SO(10)\,\mathbf{16}\)）が持つ 2
+正根構造であった。対角 3 世代写像（\(a = -|a| < 0, y_k \ge 0\)）
+\[a' = |c_a||a|^3 - T(R)\sum_{k=1}^3 y_k^3, \qquad y_k' = y_k^2\bigl(|c_a||a| - |c_3| y_k\bigr), \qquad |c_a| = \frac{1}{2}C_2(\mathrm{adj})\]
+において、\(c_3 > 0\)（\(\mathbf{5}\) 表現）では
+\(y(|c_a||a| + c_3 y) = \lambda > 0\) が正根を 1
+個しか持たないため有限非零比不動点は自明に存在しない。一方 \(c_3 < 0\)
+では \(|c_3| y^2 - |c_a||a| y + \lambda = 0\) が 2 つの異なる正根
+\(0 < y_- < y_+\)（和
+\(y_+ + y_- = |c_a||a|/|c_3|\)）を許すため、\((y_+, y_-, 0)\)
+型の有限比アトラクタが期待された。
+
+しかし \(r = y_+/|a|,\, s = y_-/|a|\)（\(r + s = |c_a|/|c_3|\),
+\(r \in [\frac{|c_a|}{2|c_3|}, \frac{|c_a|}{|c_3|}]\)）とおき、物質方程式の固有値
+\(\lambda/|a|^2 = |c_a| r - |c_3| r^2\) とゲージ方程式の固有値
+\(\lambda/|a|^2 = -|c_a| + T(R)(r^3 + s^3)\) を等置すると、 -
+左辺（物質側）は \(r = s = |c_a|/(2|c_3|)\) で最大値
+\(\frac{|c_a|^2}{4|c_3|}\) を取り、\(r\) の増加に伴い単調減少する。 -
+右辺（ゲージ側）は \(r = s = |c_a|/(2|c_3|)\) で最小値
+\(-|c_a| + 2 T(R)\bigl(\frac{|c_a|}{2|c_3|}\bigr)^3\) を取り、\(r\)
+の増加に伴い単調増加する。
+
+実数値を評価すると： - \textbf{\(SU(5)\,\mathbf{10}\)}：左辺最大
+\(= 1.4205\) \(<\) 右辺最小 \(= 1.9023\)（最小ギャップ
+\textbf{\(+0.4818 > 0\)}）。 -
+\textbf{\(SO(10)\,\mathbf{16}\)}：左辺最大 \(= 2.4615\) \(<\) 右辺最小
+\(= 3.4574\)（最小ギャップ \textbf{\(+0.9959 > 0\)}）。
+
+よって \textbf{両曲線は決して交わらず、2 正根有限比不動点
+\((y_+, y_-, 0)\) は代数的に厳密不存在である}（図 3a）。検証 Z3
+の全探索でも正 \(\lambda\) 不動点は
+\texttt{1-gen\ (y,0,0)}（安定）、\texttt{2-deg\ (y,y,0)}（不安定）、\texttt{3-deg\ (y,y,y)}（不安定）のみであり、単一セクターの
+\(G_\kappa\)
+反復のみで有限非零質量比へ自動停止するアトラクタは存在しないことが確定した。
+
+\subsubsection{\texorpdfstring{4.2 新発見：\(c_3<0\) 表現特有の
+\texttt{2-deg}
+準停止プラトーとアップ型急峻スプレッド}{4.2 新発見：c\_3\textless0 表現特有の 2-deg 準停止プラトーとアップ型急峻スプレッド}}\label{ux65b0ux767aux898bc_30-ux8868ux73feux7279ux6709ux306e-2-deg-ux6e96ux505cux6b62ux30d7ux30e9ux30c8ux30fcux3068ux30a2ux30c3ux30d7ux578bux6025ux5cfbux30b9ux30d7ux30ecux30c3ux30c9}
+
+反面、検証 Z3 は \(c_3 > 0\)（\(\mathbf{5}\)）と
+\(c_3 < 0\)（\(\mathbf{10}, \mathbf{16}\)）の過渡力学に劇的な質的差異を発見した（表
+3・図 3b）：
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+セクター
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(c_3\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\texttt{3-deg} 固有値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\texttt{2-deg} 固有値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\texttt{1-gen} 安定上限 \(\kappa_{\max}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+近縮退軌道（\(\varepsilon=10^{-3},\,\kappa=0.15\)）の特徴
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(SU(5)\,\mathbf{5}\) & \(+1/10\) & \(+2.062\) & \(+2.074\) & \(0.690\)
+& 3 世代が同時分離（\(n=100\):
+\(y_2/y_1=1.94\times 10^{-3},\, y_3/y_1=6.96\times 10^{-5}\)） \\
+\(SU(5)\,\mathbf{10}\) & \(-11/10\) & \(+1.279\) & \textbf{\(+1.073\)} &
+\(0.221\) & \(n=200\) で \texttt{2-deg}
+準停止（\(0.977,\,3.07\times 10^{-4}\)）\(\to\) \(n=500\)
+で急峻（\(2.65\times 10^{-3},\,1.53\times 10^{-25}\)） \\
+\(SO(10)\,\mathbf{16}\) & \(-13/8\) & --- & \textbf{\(+1.090\)} &
+\(0.234\) & \(n=200\) で \texttt{2-deg}
+準停止（\(0.970,\,1.24\times 10^{-4}\)）\(\to\) \(n=500\)
+で急峻（\(1.71\times 10^{-7},\,6.22\times 10^{-26}\)） \\
+\end{longtable}}
+}
+
+\(c_3 < 0\) では \texttt{2-deg\ (y,y,0)} 鞍点の不安定固有値が
+\(+1.073\text{–}+1.090\) とほぼ中立の \(+1\)
+に張り付くため、最軽量世代（第 1 世代）が先に何桁も先行落下する間に
+\((y_1, y_2)\) が長い準停止プラトーに留まる。その結果、同じ
+\(y_2/y_1 \sim 10^{-3}\) の時点で比較すると \textbf{\(\mathbf{10}\)
+表現（アップ型クォーク）は \(\mathbf{5}\)
+表現（ダウン型・荷電レプトン）より圧倒的に広い 1-2-3
+世代スプレッドを生成する}。これは実測のアップ型クォーク（\(m_c/m_t \sim 7\times 10^{-3},\; m_u/m_t \sim 10^{-5}\)）がダウン型（\(m_s/m_b \sim 2\times 10^{-2},\; m_d/m_b \sim 10^{-3}\)）より急峻な階層を持つ傾向
+{[}PDG24{]} と同方向である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={単一セクター有限比アトラクタの不存在証明とc3\textless0表現の2段階階層構造}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_3_ja.png}
+\caption{単一セクター有限比アトラクタの不存在証明とc3\textless0表現の2段階階層構造}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. 表現間競合による \(\mathbf{10}\)・CKM
+内部凍結と \(SU(5)\to G_{\mathrm{SM}}\) 破れ固有の \(L\) 凍結・純
+\(\mathbf{10}\) 3 分岐（検証
+Z4＋対照実験）}{5. 表現間競合による \textbackslash mathbf\{10\}・CKM 内部凍結と SU(5)\textbackslash to G\_\{\textbackslash mathrm\{SM\}\} 破れ固有の L 凍結・純 \textbackslash mathbf\{10\} 3 分岐（検証 Z4＋対照実験）}}\label{ux8868ux73feux9593ux7af6ux5408ux306bux3088ux308b-mathbf10ckm-ux5185ux90e8ux51cdux7d50ux3068-su5to-g_mathrmsm-ux7834ux308cux56faux6709ux306e-l-ux51cdux7d50ux7d14-mathbf10-3-ux5206ux5c90ux691cux8a3c-z4ux5bfeux7167ux5b9fux9a13}
+
+単一セクターでの自発停止が否定された（定理
+2）一方、複数セクターの競合および \(SU(5)\to G_{\mathrm{SM}}\)
+対称性破れ（速報 I {[}R-I{]} の 54D レプトン凍結の 114D
+拡張）が各セクターの世代比・振幅・CKM
+混合角をどう制御するかを切り分けるため、検証 Z4 および独立監査において
+\textbf{破れあり／破れなし対照実験} を実施した。114D 空間の
+\(\mathfrak{su}(5)\)（24次元）を
+\(\mathfrak{su}(3)_C[8]\oplus\mathfrak{su}(2)_L[3]\oplus\mathfrak{u}(1)_Y[1]\oplus\{X,Y\}[12]\)
+に整列させ、物質表現を標準模型の 5 既約表現
+\[\mathbf{5} = d^c(\mathbf{3},\mathbf{1})_{-1/3} \oplus L(\mathbf{1},\mathbf{2})_{+1/2}, \qquad \mathbf{10} = Q(\mathbf{3},\mathbf{2})_{+1/6} \oplus u^c(\bar{\mathbf{3}},\mathbf{1})_{-2/3} \oplus e^c(\mathbf{1},\mathbf{1})_{+1}\]
+へ射影した（SM 生成子との射影交換誤差 \texttt{0.00e+00}）。
+
+\subsubsection{\texorpdfstring{5.1 SM 破れ相（\(X, Y = 0\)）の全 5
+フェルミオン厳密応答}{5.1 SM 破れ相（X, Y = 0）の全 5 フェルミオン厳密応答}}\label{sm-ux7834ux308cux76f8x-y-0ux306eux5168-5-ux30d5ux30a7ux30ebux30dfux30aaux30f3ux53b3ux5bc6ux5fdcux7b54}
+
+レプトクォーク \(X, Y = 0\) の完全 SM 破れ相で各セクターの単体
+\(\mathrm{Tri}\) 応答を直接抽出した結果（表 4）：
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1176}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1471}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+SM フェルミオン
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(SU(3))\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(SU(2))\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\(C_2(U(1)_Y)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+ゲージ駆動 (\(a Y^2\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+自己 3 次 (\(Y^3\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+ゲージ反作用 \((a_3', a_2')\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(d^c(\mathbf{3},\mathbf{1})_{-1/3}\) & \(4/3\) & \(0\) & \(1/15\) &
+\(-1.4286\) & \textbf{\(+0.0286 > 0\)} & \((-0.5, 0)\) \\
+\(L(\mathbf{1},\mathbf{2})_{+1/2}\) & \(0\) & \(3/4\) & \(3/20\) &
+\(-0.8333\) & \(-0.0667\) & \((0, -0.5)\) \\
+\(Q(\mathbf{3},\mathbf{2})_{+1/6}\) & \(4/3\) & \(3/4\) & \(1/60\) &
+\(-1.3095\) & \(-0.7905\) & \((-1.0, -1.5)\) \\
+\(u^c(\bar{\mathbf{3}},\mathbf{1})_{-2/3}\) & \(4/3\) & \(0\) & \(4/15\)
+& \(-1.2500\) & \(-0.3500\) & \((-0.5, 0)\) \\
+\(e^c(\mathbf{1},\mathbf{1})_{+1}\) & \(0\) & \(0\) & \(3/5\) &
+\textbf{\(0.0000\)} & \(-0.6000\) & \((0, 0)\) \\
+\end{longtable}}
+}
+
+2 つの著しい構造則が現れた。(i)
+\textbf{\(d^c(\mathbf{3},\mathbf{1})_{-1/3}\) は \(U(1)_Y\)
+ハイパーチャージの負寄与を含めてもなお正の自己強化（\(+0.0286 > 0\)）を保つ唯一の
+SM セクター}である（\(u^c\) は同じ色三重項でも \(Y=-2/3\) の
+\(C_2(U(1)_Y)=4/15\) が大きいため \(-0.3500 < 0\) へ反転する）。(ii)
+\textbf{\(e^c(\mathbf{1},\mathbf{1})_{+1}\)
+は非可換ゲージに一切結合しないため、\(X, Y = 0\)
+の瞬間にゲージ駆動項が厳密ゼロとなる}。
+
+\subsubsection{5.2 フル 114D 直接反復の破れあり vs 破れなし対照実験（表
+4b・図 4・図
+5）}\label{ux30d5ux30eb-114d-ux76f4ux63a5ux53cdux5fa9ux306eux7834ux308cux3042ux308a-vs-ux7834ux308cux306aux3057ux5bfeux7167ux5b9fux9a13ux8868-4bux56f3-4ux56f3-5}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Run 1（純 \(\mathbf{10}\) 結晶、\(n=15\) で
+  \(X, Y = 0\)、\(\kappa = 0.15\)；図 4）}：破れなし対照では \(n=50\)
+  まで \(Q = u^c = e^c = 0.2289\) と完全縮退のまま進化し 3
+  分岐は起きない。一方、破れを入れると \(n \ge 16\) で 3 分岐し、\(e^c\)
+  はゲージ駆動ゼロのため即座に \((0.7587, 0.0972)\) へ完全凍結、\(Q\) は
+  \(a_2\to 0\) と \(c_3(Q) < c_3(u^c)\) により \((0.2893, 0.0189)\)
+  へ減衰凍結、\(u^c\) のみが \(SU(3)_C\) に支えられて \(n=50\) で
+  \((3.638\times 10^{-3}, 1.667\times 10^{-4})\)
+  まで単独進化する。したがって \textbf{Run 1 の 3 分岐は SM
+  破れ固有の本物の効果} である。
+\item
+  \textbf{Run 2（フル
+  114D：\(\mathbf{5}+\mathbf{10}+T_{\mathrm{yuk}}\)、初期 CKM 角
+  \(20^\circ\)、\(n=10\) で \(X, Y = 0\)、\(\kappa = 0.20\)；図
+  5）}：同じ初期条件から \(n=10\)
+  で破れを入れた場合と、破れを入れない対照実験を \(n=40\) で比較した（表
+  4b、独立監査ログ
+  \texttt{tri\_loop\_rapidJ\_independent\_audit\_v0.txt} および CSV
+  記録）。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+セクター／観測量（\(n=40\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+破れあり（\(y_2/y_1\) 等）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+破れなし対照（\(y_2/y_1\) 等）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+破れあり振幅ノルム
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+破れなし振幅ノルム
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+凍結の主因
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(Q(\mathbf{3},\mathbf{2})_{+1/6}\) & \(0.5756\) & \(0.5668\) &
+\(0.0000\) & \(0.0000\) & \textbf{表現間 Casimir 競合（破れ不要）} \\
+\(u^c(\bar{\mathbf{3}},\mathbf{1})_{-2/3}\) & \(0.5721\) & \(0.5668\) &
+\(0.0000\) & \(0.0000\) & \textbf{表現間 Casimir 競合（破れ不要）} \\
+\(e^c(\mathbf{1},\mathbf{1})_{+1}\) & \(0.6011\) & \(0.5668\) &
+\(0.0000\) & \(0.0000\) & \textbf{表現間 Casimir 競合（破れ不要）} \\
+CKM 角 \(\theta_{12}(Q, d^c)\) & \(19.4829^\circ\) & \(19.4829^\circ\) &
+--- & --- & \textbf{競合減衰＋\(|h|\to 0\)（破れ不要）} \\
+\(L(\mathbf{1},\mathbf{2})_{+1/2}\) & \textbf{\(0.0512\)（凍結）} &
+\(1.882\times 10^{-4}\)（進化） & \(0.0006\) & \(0.1064\) & \textbf{SM
+破れ固有の効果} \\
+\(d^c(\mathbf{3},\mathbf{1})_{-1/3}\) & \(1.786\times 10^{-4}\) &
+\(1.882\times 10^{-4}\) & \textbf{\(0.1777\)} & \(0.1064\) & 勝者（唯一
+\(c_3>0\) で進化継続） \\
+\end{longtable}}
+}
+
+この対照比較から 2 つの明確な結論が得られる： 1. \textbf{表現間 Casimir
+競合による内部停止機構（逆向きの候補 A）}：\(Q, u^c, e^c\) の世代比と
+CKM 角 \(\theta_{12}\) は、SM 破れを入れなくても \(n=40\) で \(0.5668\)
+および \(19.4829^\circ\) に凍結する（図 5b でも CKM 角は破れ前の
+\(n \approx 5\) から平坦化している）。その原因は、定理 1 の Casimir
+符号差により \(c_3 < 0\) の \(\mathbf{10}\) 表現が \(c_3 > 0\) の
+\(\mathbf{5}\)
+表現との競合に敗れて振幅が消えていく途中で、世代比と混合角がそのまま残るためである。すなわち、外部から段数も破れも与えず、\textbf{同じ
+1 つの規則（Casimir
+符号）が「勝者（\(\mathbf{5}\)）の選択」と「敗者（\(\mathbf{10}\)）の比・CKM
+角の内部停止」を同時に生み出している}。一方、Run 2 における SM
+破れ固有の効果は \textbf{\(L\)
+の凍結（\(1.882\times 10^{-4} \to 0.0512\)）のみ} である。 2.
+\textbf{確かめた範囲と物理的限界}： -
+\textbf{振幅の消滅}：凍結したセクターの振幅ノルムはいずれも \(0\)
+へ向かう（破れありの Run 2 の \(n=40\) では \(Q, u^c, e^c\) が
+\(0.0000\)、\(L\) が \(0.0006\) となり、有限振幅が残るのは \(d^c\) の
+\(0.1777\)
+のみである）。比と混合角は有限値に留まるが、有限振幅のまま共存凍結しているわけではない。
+- \textbf{初期値依存性}：凍結値（\(0.5668,\; 19.4829^\circ\)
+等）は初期条件で決まっており、観測質量比や CKM
+角の値そのものは本機構だけでは導出できていない。 -
+\textbf{確認した初期値の範囲}：破れなしで \(\mathbf{10}\) の世代比と CKM
+角が止まることを直接確認したのは、Z4 Run 2 の初期値 1
+組（\(Y_5, Y_{10}\) 初期固有値比 \((1, 0.7, 0.3)\)、初期 CKM 角
+\(20^\circ\)、\(h_0=0.05\)、\(\kappa=0.20\)）および検証 Z1 の Model
+A・B（等ノルム近縮退初期摂動で \(\mathbf{10}\) 比が \(0.9999/0.9807\)
+付近、CKM 角が \(19.6888^\circ\) で凍結）の範囲である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={114D 純10表現結晶におけるSU(5)\textbackslash toSM破れ分岐}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_4_ja.png}
+\caption{114D 純10表現結晶におけるSU(5)\(\to\)SM破れ分岐}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={フル114D 破れあり vs 破れなし対照（競合による10・CKM内部凍結とSM破れによるL凍結）}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_5_ja.png}
+\caption{フル114D 破れあり vs
+破れなし対照（競合による10・CKM内部凍結とSM破れによるL凍結）}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. 122D 世代ゲージ \(\mathfrak{su}(3)_F\)
+追加の厳密 7 変数閉包と双表現 Casimir 相互抑制則（検証
+Z5）}{6. 122D 世代ゲージ \textbackslash mathfrak\{su\}(3)\_F 追加の厳密 7 変数閉包と双表現 Casimir 相互抑制則（検証 Z5）}}\label{d-ux4e16ux4ee3ux30b2ux30fcux30b8-mathfraksu3_f-ux8ffdux52a0ux306eux53b3ux5bc6-7-ux5909ux6570ux9589ux5305ux3068ux53ccux8868ux73fe-casimir-ux76f8ux4e92ux6291ux5236ux5247ux691cux8a3c-z5}
+
+114D の \(h\neq 0\)
+共存解（FP1・FP2）が鞍点にとどまった原因として、\(E_8 \supset SU(5)\times SU(3)_F\)
+における世代ゲージ代数 \(\mathfrak{su}(3)_F\)（8
+次元）の欠落を検証するため、\textbf{122 次元空間
+\(\mathfrak{su}(5)[24]\oplus\mathfrak{su}(3)_F[8]\oplus(\mathbf{5},\mathbf{3})[30]\oplus(\mathbf{10},\mathbf{3})[60]\)}
+を直接構成した（検証 Z5）。直交 7 基底
+\((B_G, B_F, B_5, B_{10}, B_{F5}, B_{F10}, T_{\mathrm{yuk}})\)（ノルム二乗
+\([120, 24, 216, 648, 120, 240, 2160]\)、非対角 Gram 誤差
+\texttt{0.00e+00}）は、フル 122D \(\mathrm{Tri}\) の下で
+\textbf{閉包漏れ \(1.520\times 10^{-15}\)} で厳密閉包する。84
+点単体格子から抽出した厳密有理 3 次多項式（独立検証相対誤差
+\textbf{\(2.600\times 10^{-16}\)}）は次の通りである： \[\begin{aligned}
+a_G' &= -\frac{5}{2} a_G^3 - \frac{3}{2} y_5^3 - \frac{9}{2} y_{10}^3, &
+a_F' &= -\frac{3}{2} a_F^3 - \frac{5}{2} z_5^3 - 5 z_{10}^3,\\
+y_5' &= -\frac{5}{2} a_G y_5^2 + \frac{1}{10} y_5^3 - \frac{4}{3} y_5 z_5^2 - 12 y_{10} h^2, &
+y_{10}' &= -\frac{5}{2} a_G y_{10}^2 - \frac{11}{10} y_{10}^3 - \frac{4}{3} y_{10} z_{10}^2 - (4 y_5 + 8 y_{10}) h^2,\\
+z_5' &= -\frac{3}{2} a_F z_5^2 + \frac{1}{6} z_5^3 - \frac{12}{5} y_5^2 z_5 - 12 z_{10} h^2, &
+z_{10}' &= -\frac{3}{2} a_F z_{10}^2 + \frac{1}{6} z_{10}^3 - \frac{18}{5} y_{10}^2 z_{10} - (6 z_5 + 6 z_{10}) h^2,\\
+h' &= -\frac{12}{5} y_{10}(y_5 + y_{10}) h - \frac{2}{3} z_{10}(2 z_5 + z_{10}) h.
+\end{aligned}\]
+
+\subsubsection{定理 3（双表現 Casimir
+相互抑制則）}\label{ux5b9aux7406-3ux53ccux8868ux73fe-casimir-ux76f8ux4e92ux6291ux5236ux5247}
+
+直積群 \(G_1\times G_2 = SU(5)\times SU(3)_F\) 上の双表現 \((R_1, R_2)\)
+では、\(y_{R_1}'\) に
+\(-C_2(R_2)\,y_{R_1} z_{R_2}^2\)（\(-4/3 = -C_2(\mathbf{3}_F)\)）、\(z_{R_2}'\)
+に \(-C_2(R_1)\,y_{R_1}^2 z_{R_2}\)（\(-12/5 = -C_2(\mathbf{5}_G)\),
+\(-18/5 = -C_2(\mathbf{10}_G)\)）という \textbf{必ず負の相互抑制項}
+が現れる（図 6b）。この相互抑制のため、\(a_F\neq 0\) かつ \(h\neq 0\) の
+7 成分共存ヤコビ解（\(\lambda = -1.9785\times 10^{-3}\)、ノルム配分
+\((13.1\%, 5.1\%, 4.9\%, 17.2\%, 4.1\%, 9.6\%, 46.2\%)\)；図
+6a）も接空間固有値実部 \([-5.15, +2.14]\)
+を持つ不安定鞍点にとどまり、\(\mathfrak{su}(3)_F\) の追加によっても
+\(h\neq 0\) 安定吸引子は生じない。これは速報 H {[}R-H{]}
+の「単純統一群不可欠性定理」が直積ゲージ・世代群 \(SU(5)\times SU(3)_F\)
+にもそのまま貫徹することを示す厳密な一般化である。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={122D世代ゲージsu(3)\_F拡張の厳密7変数閉包と双表現Casimir相互抑制則}]{/tmp/tex_compile_rapidJ/figs_ja/fig_rapidJ_6_ja.png}
+\caption{122D世代ゲージsu(3)\_F拡張の厳密7変数閉包と双表現Casimir相互抑制則}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+議論：確立された事実と反証・未解決課題の切り分け}\label{ux8b70ux8ad6ux78baux7acbux3055ux308cux305fux4e8bux5b9fux3068ux53cdux8a3cux672aux89e3ux6c7aux8ab2ux984cux306eux5207ux308aux5206ux3051}
+
+本稿（検証 Z1--Z5）によって白黒が確定した項目と未解決課題を表 5
+に整理する。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+項目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+判定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿での根拠・数値
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+一般 Casimir 表現選択則
+\(c_3 = \frac{1}{2}(C_2(\mathrm{adj})-2 C_2(R))\) & \textbf{確立} & 4 群
+8 表現で最大誤差 \(2.22\times 10^{-15}\)；複素表現で \(c_3>0\) は
+\(SU(N)\,\mathbf{N}\) のみ（Z2） \\
+114D \(E_8\) 型 4 変数厳密閉包・\(\epsilon_{cde}\) 自動強制・7 族不動点
+& \textbf{確立} & 閉包漏れ \(2.14\times 10^{-15}\)、多項式誤差
+\(2.92\times 10^{-16}\)（Z1, Z2） \\
+候補 A（表現間競合による凍結） & \textbf{原方向は反証／逆方向が成立} &
+原方向（\(\mathbf{10}\) 飽和\(\to\)\(\bar{\mathbf{5}}\)
+凍結）は反証（Z1）；逆方向（\(c_3>0\) の \(\mathbf{5}\)
+が勝ち、\(c_3<0\) の \(\mathbf{10}\) の比 \(0.5668\) と CKM 角
+\(19.4829^\circ\) が破れなしで内部凍結）が成立。ただし敗者振幅は \(0\)
+へ減衰（Z1, Z4 対照） \\
+候補 B（単一セクター 2 正根による有限非零比アトラクタ） &
+\textbf{不存在証明} & 最小ギャップ \(+0.4818\) (\(\mathbf{10}\)),
+\(+0.9959\) (\(\mathbf{16}\))（Z3） \\
+\(c_3<0\) の \texttt{2-deg} 準停止プラトーとアップ型急峻スプレッド &
+\textbf{確立} & 不安定固有値 \(+1.073\) (\(\mathbf{10}\)), \(+1.090\)
+(\(\mathbf{16}\))（Z3） \\
+\(SU(5)\to G_{\mathrm{SM}}\) 破れ固有の効果（\(L\) 凍結・純
+\(\mathbf{10}\) 3 分岐） & \textbf{確立} & 対照比較により Run 2 の \(L\)
+凍結（\(1.88\times 10^{-4}\to 0.0512\)）と Run 1 の 3 分岐（\(e^c\)
+凍結・\(Q\) 減衰凍結・\(u^c\) 進化）が破れ固有と確定（Z4＋対照） \\
+122D \(\mathfrak{su}(3)_F\) 追加による \(h\neq 0\) 共存安定化 &
+\textbf{反証} & 双表現 Casimir
+相互抑制（\(-4/3, -12/5, -18/5\)）により鞍点継続（Z5） \\
+凍結セクターの有限振幅維持・凍結値の決定・\(d^c\) 最終凍結 &
+\textbf{未解決} & (i) 敗者セクター（\(\mathbf{10}, L\)）の振幅を \(0\)
+に落とさず有限振幅で比を固定する機構、(ii)
+初期値依存でない凍結値の導出、(iii) 最後に残る \(d^c\)
+自身の最終凍結機構は次報の課題 \\
+\end{longtable}}
+}
+
+以上より、課題 2（停止段数 \(n\)
+の内部決定）に対しては、単一セクターの単独アトラクタは不存在（定理
+2）である一方、複数表現が共存するときは \textbf{定理 1 の Casimir
+符号差そのものが内部の停止機構（\(\mathbf{5}\) 勝利による
+\(\mathbf{10}\) 世代比・CKM 角の破れなし凍結）として作動し、さらに
+\(SU(5)\to G_{\mathrm{SM}}\) 対称性破れが \(L\) の凍結と純
+\(\mathbf{10}\) の 3 分岐を追加する} という 2
+層構造が、対照実験により明確に切り分けられた。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録：再現性パッケージ・プログラム一覧}\label{ux4ed8ux9332ux518dux73feux6027ux30d1ux30c3ux30b1ux30fcux30b8ux30d7ux30edux30b0ux30e9ux30e0ux4e00ux89a7}
+
+本稿のすべての数値・図表は乱数ゼロ・新規規格化なしの以下スクリプト群により完全再現可能である（実行環境：Python
+3.9.6, NumPy 2.0.2, SciPy 1.13.1, Matplotlib 3.9.4）。 -
+\textbf{独立監査・データ生成（破れなし対照実験を含む）}：\texttt{/usr/bin/python3\ tri\_loop\_rapidJ\_independent\_audit\_v0.py}
+\(\to\) \texttt{results/rapidJ\_data/*}（10 ファイル、全項目
+\texttt{ALL\_PASS}） -
+\textbf{図化プログラム}：\texttt{/usr/bin/python3\ plot\_rapidJ\_figures\_v0.py}
+\(\to\) \texttt{results/fig\_rapidJ\_\{1..6\}\_\{ja,en\}.png}（日英 12
+図） -
+\textbf{マニフェスト}：\texttt{/usr/bin/python3\ rapidJ\_manifest\_v0.py}
+\(\to\) \texttt{results/rapidJ\_manifest\_v0.txt}（37 ファイル SHA256
+記録、\texttt{missing\ files:\ 0}）
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2941}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2353}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+検証スクリプト
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果ログ（\texttt{results/...}）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主な検証内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Z1} & \texttt{tri\_loop\_114d\_su5\_5\_10\_yukawa\_map\_v0.py} &
+\texttt{tri\_loop\_114d\_su5\_5\_10\_yukawa\_map\_v0.txt} & 114D 厳密 3
+行写像、\(c_3(\mathbf{10})=-11/10\) 発見、\(T_{\mathrm{yuk}}\)
+\(\epsilon_{cde}\) 強制・CKM 凍結 \\
+\textbf{Z2} &
+\texttt{tri\_loop\_114d\_4var\_exact\_and\_casimir\_theorem\_v0.py} &
+\texttt{tri\_loop\_114d\_4var\_exact\_and\_casimir\_theorem\_v0.txt} &
+114D 4 変数厳密有理多項式・不動点分類、4 群 8 表現 Casimir 選択定理 \\
+\textbf{Z3} &
+\texttt{tri\_loop\_negative\_c3\_finite\_hierarchy\_fp\_v0.py} &
+\texttt{tri\_loop\_negative\_c3\_finite\_hierarchy\_fp\_v0.txt} &
+単一セクター 2 正根不存在証明、\texttt{2-deg}
+準停止プラトー（\(\mathbf{10}, \mathbf{16}\)） \\
+\textbf{Z4} & \texttt{tri\_loop\_114d\_sm\_breaking\_freeze\_v0.py} &
+\texttt{tri\_loop\_114d\_sm\_breaking\_freeze\_v0.txt} & 114D
+\(SU(5)\to G_{\mathrm{SM}}\) 破れ：全 5 SM 応答、4 セクター＋CKM
+同時凍結 \\
+\textbf{Z5} &
+\texttt{tri\_loop\_122d\_su5\_su3f\_yukawa\_closure\_v0.py} &
+\texttt{tri\_loop\_122d\_su5\_su3f\_yukawa\_closure\_v0.txt} & 122D
+\(\mathfrak{su}(3)_F\) 7 変数厳密閉包、双表現 Casimir 相互抑制則 \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用（Zenodo 登録 DOI
+照合済み）}\label{a.-ux81eaux5df1ux5f15ux7528zenodo-ux767bux9332-doi-ux7167ux5408ux6e08ux307f}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}P4{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における電弱対称性破れとパリティ最大破れ（Part
+  IV）}, Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24626592} /
+  Version DOI: \texttt{10.5281/zenodo.24626593}.
+\item
+  \textbf{{[}P7{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における例外ジョルダン代数
+  \(J_3(\mathbb{O})\)
+  結晶、3世代トライアリティ、および素の結合定数幾何統一（Part VII）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24628776} / Version
+  DOI: \texttt{10.5281/zenodo.24628777}.
+\item
+  \textbf{{[}P8{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における純粋 \(SU(3)_C\)
+  多殻カラー閉じ込めと 2 作用結合 \(\kappa\)・局所ファイバーロック（Part
+  VIII）}, Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24638935}
+  / Version DOI: \texttt{10.5281/zenodo.24638936}.
+\item
+  \textbf{{[}P9{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積におけるゲージ構造定数の厳密結晶定理、アーノルドの舌（\(m/n\)
+  ロック窓）、および RG 走行の中間検証（Part IX）}, Zenodo (2026),
+  Concept DOI: \texttt{10.5281/zenodo.24639626} / Version DOI:
+  \texttt{10.5281/zenodo.24639627}.
+\item
+  \textbf{{[}P10{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における \(J_3(\mathbb{O})\)
+  3世代連成からの自発的 CP 破れ、PMNS/CKM 2 相分離、第 2 結合定数
+  \(\kappa_2\) の概略値、および第 3 ロック機構の必要性（Part X）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24640131} / Version
+  DOI: \texttt{10.5281/zenodo.24640132}.
+\item
+  \textbf{{[}P11{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における 248 次元 \(E_8\) の
+  \(\mathrm{Tri}(f)\) 厳密結晶定理、普遍固有値 \(7/5\)
+  による選択的自発対称性破れ、無パラメータ \texttt{SECTOR-LOCK}
+  三重拘束交差窓、および \(G_2 \times F_4\) レプトン窓監査（Part XI）},
+  Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24640678} / Version
+  DOI: \texttt{10.5281/zenodo.24640679}.
+\item
+  \textbf{{[}S{]}} N. Kihara, \emph{Synthesis of Unified Structures in
+  the 3D Cubic Triangle-Loop Product and Self-Review Audit of 18 Prior
+  Papers}, Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24667653}
+  / Version DOI: \texttt{10.5281/zenodo.24667654}.
+\item
+  \textbf{{[}A{]}} N. Kihara, \emph{Schur--Casimir Stability Theorem and
+  Product Splitting of \(E_8\) in the 3D Cubic Triangle-Loop Product
+  (Rapid Report A)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24672927}.
+\item
+  \textbf{{[}B{]}} N. Kihara, \emph{The Triangle-Loop Product versus
+  Other Cubic Self-Contractions: Tetrahedral Tensor Model, Melonic Type,
+  and 216 Triangle-Loop Variants (Rapid Report B)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24672929}.
+\item
+  \textbf{{[}C{]}} N. Kihara, \emph{Tri-Only Instability Band Across All
+  Six GUT Cascade Steps, Block-Closure Nonlinear Winner-Take-All, and
+  Angle-Tripling Map Outside \(\Lambda^3\) in the 3D Triangle-Loop
+  Product (Rapid Report C)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24675249}.
+\item
+  \textbf{{[}D{]}} N. Kihara, \emph{\(E_8\) \(\Lambda^3\) Maximum
+  \(7/5\), Unit-Element Instability in the Full Tensor Space, Sign
+  Conventions of the \(\kappa\) Coupling, and the Emergence of the
+  \(G_2\) 3-Form (\(\lambda=+1/14\)) in the 3D Cubic Triangle-Loop
+  Product (Rapid Report D)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24688105}.
+\item
+  \textbf{{[}E{]}} N. Kihara, \emph{\(\tau^{-1/2}\) Convergence from the
+  \(G_2\) 3-Form \(\varphi\) to the Octonion Table, the
+  \(GL(N)\times O(N)\) Symmetry of Tri, and the Octonion Table as a
+  Saddle in the Full Tensor Space (Rapid Report E)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24704977}.
+\item
+  \textbf{{[}F{]}} N. Kihara, \emph{Universal Theorem for Anti-Jacobi
+  Two-Block Positive-Eigenvalue Crystals: Unification of the \(G_2\)
+  3-Form and the \(\lambda>0\) Crystals of \(E_8\) Decompositions, and
+  the Fibonacci Classification of Flat Gram Matrices (Rapid Report F)},
+  Zenodo (2026), doi:\texttt{10.5281/zenodo.24704979}.
+\item
+  \textbf{{[}S-AF{]}} N. Kihara, \emph{Pure-Mathematical Unified
+  Structures Generated by the Triangle-Loop Product Tri(T) on 3D Cubic
+  Arrays (Synthesis of Rapid Reports A--F)}, Zenodo (2026),
+  doi:\texttt{10.5281/zenodo.24706118}.
+\item
+  \textbf{{[}G{]}} N. Kihara, \emph{Matrix-Sandwich Representation and
+  Vogel's Universal Decomposition of the Triangle-Loop Product (Rapid
+  Report G)}, Zenodo (2026), Concept DOI:
+  \texttt{10.5281/zenodo.24714296} / Version 1.1 DOI:
+  \texttt{10.5281/zenodo.24714533}.
+\item
+  \textbf{{[}H{]}} N. Kihara, \emph{Symmetry Required by Attraction:
+  Saddle-Type Singularities of the Triangle-Loop Tensor Map and the
+  Necessary Junction of Lie Theory, the Golden Field and the Octonions},
+  \texttt{hexagon:2612.00191v1}, Zenodo (2026), Concept DOI:
+  \texttt{10.5281/zenodo.24734461} / Version DOI:
+  \texttt{10.5281/zenodo.24734462}.
+\item
+  \textbf{{[}R-H{]}} 木原範昭,
+  \emph{三角ループ積の2粒子サンドイッチ展開による3世代質量階層・Phase
+  I/II自動相分離・多殻自動可換化と単純統一群不可欠性（速報 H）}, Zenodo
+  (2026), Concept DOI: \texttt{10.5281/zenodo.24749426} / Version DOI:
+  \texttt{10.5281/zenodo.24749427}.
+\item
+  \textbf{{[}R-I{]}} 木原範昭,
+  \emph{三角形ループ積の54D物質存在上限壁・\(K=3\)
+  完全閉包3系入れ子交差・同時破れレプトン凍結・異種2体標準模型選択則と512D多殻スペクトル定理（速報
+  I）}, Zenodo (2026), Concept DOI: \texttt{10.5281/zenodo.24753057} /
+  Version DOI: \texttt{10.5281/zenodo.24753058}.
+\end{itemize}
+
+\subsubsection{B. 外部文献（Crossref / DOI
+一次照合済み）}\label{b.-ux5916ux90e8ux6587ux732ecrossref-doi-ux4e00ux6b21ux7167ux5408ux6e08ux307f}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}GG74{]}} H. Georgi and S. L. Glashow, \emph{Unity of All
+  Elementary-Particle Forces}, Phys. Rev.~Lett. \textbf{32}, 438 (1974),
+  doi:\texttt{10.1103/PhysRevLett.32.438}.
+\item
+  \textbf{{[}GQW74{]}} H. Georgi, H. R. Quinn, and S. Weinberg,
+  \emph{Hierarchy of Interactions in Unified Gauge Theories}, Phys.
+  Rev.~Lett. \textbf{33}, 451 (1974),
+  doi:\texttt{10.1103/PhysRevLett.33.451}.
+\item
+  \textbf{{[}FM75{]}} H. Fritzsch and P. Minkowski, \emph{Unified
+  interactions of leptons and hadrons}, Ann. Phys. \textbf{93}, 193--266
+  (1975), doi:\texttt{10.1016/0003-4916(75)90211-0}.
+\item
+  \textbf{{[}Slansky81{]}} R. Slansky, \emph{Group theory for unified
+  model building}, Phys. Rep.~\textbf{79}, 1--128 (1981),
+  doi:\texttt{10.1016/0370-1573(81)90092-2}.
+\item
+  \textbf{{[}KM73{]}} M. Kobayashi and T. Maskawa, \emph{CP-Violation in
+  the Renormalizable Theory of Weak Interaction}, Prog. Theor. Phys.
+  \textbf{49}, 652--657 (1973), doi:\texttt{10.1143/PTP.49.652}.
+\item
+  \textbf{{[}Baez02{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer.
+  Math. Soc. \textbf{39}, 145 (2002),
+  doi:\texttt{10.1090/S0273-0979-01-00934-X}.
+\item
+  \textbf{{[}PDG24{]}} S. Navas et al.~(Particle Data Group),
+  \emph{Review of Particle Physics}, Phys. Rev.~D \textbf{110}, 030001
+  (2024), doi:\texttt{10.1103/PhysRevD.110.030001}.
+\item
+  \textbf{{[}CODATA22{]}} P. J. Mohr, D. B. Newell, B. N. Taylor, and E.
+  Tiesinga, \emph{CODATA Recommended Values of the Fundamental Physical
+  Constants: 2022}, Rev.~Mod. Phys. \textbf{97}, 025002 (2025),
+  doi:\texttt{10.1103/RevModPhys.97.025002}.
+\end{itemize}
+
+\end{document}
