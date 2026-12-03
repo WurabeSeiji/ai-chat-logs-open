@@ -32,6 +32,7 @@ from tri_loop_large_crystal_v0 import tri_prod_fast, proj_dist
 NPZ_PATH = "results/tri_loop_n64_tau10000_case2_exact_states.npz"
 OUT_TXT = "results/tri_loop_case2_all_states_atlas_v0.txt"
 OUT_JSON = "results/tri_loop_case2_all_states_atlas_v0.json"
+OUT_CSV_IJK = "results/atlas_entries_ijk_v0.csv"
 OUT_CSV_VERT = "results/atlas_vertices_v0.csv"
 OUT_CSV_SVD = "results/atlas_svd_modes_v0.csv"
 OUT_CSV_CHAN = "results/atlas_inner_channels_v0.csv"
@@ -109,7 +110,7 @@ def cluster_tiers(values, rel_tol=1e-3, zero_thr=ALIVE_THR):
             "e_mean": float(np.mean(vals)),
             "e_min": float(np.min(vals)),
             "e_max": float(np.max(vals)),
-            "vertices": [f"V{idx:02d}" for idx, _ in members],
+            "vertices": [int(idx) for idx, _ in members],
         })
     return tier_map, tier_summary
 
@@ -166,9 +167,44 @@ def find_connected_components(U, thr=NZ_THR):
             "n_vertices": len(verts),
             "nz_entries": int(np.sum(in_cc)),
             "energy": e_cc,
-            "vertices": [f"V{v:02d}" for v in verts],
+            "vertices": [int(v) for v in verts],
         })
     return cc_map, cc_summary
+
+
+def analyze_entries_ijk(U):
+    """
+    Map 0 (主台帳): 生のデータ配列インデックス (i, j, k) をそのまま神の目インデックスとして
+    全非ゼロ成分 (|U[i,j,k]| > NZ_THR) を100%抽出する。
+    """
+    mask_nz = np.abs(U) > NZ_THR
+    coords = np.argwhere(mask_nz)
+    entries = []
+    e_nz = 0.0
+    for i, j, k in coords:
+        ii, jj, kk = int(i), int(j), int(k)
+        val = float(U[ii, jj, kk])
+        en = val * val
+        e_nz += en
+        entries.append({
+            "i": ii, "j": jj, "k": kk,
+            "A": ii // 8, "B": jj // 8, "C": kk // 8,
+            "a": ii % 8, "b": jj % 8, "c": kk % 8,
+            "value": val,
+            "energy": en,
+        })
+    # (i, j, k) 辞書順（argwhere は既に辞書順だが明示的に保証）
+    e_total = float(np.sum(U * U))
+    n_alive_weak = int(np.sum((np.abs(U) > ALIVE_THR) & (~mask_nz)))
+    e_below_nz = float(e_total - e_nz)
+    return {
+        "n_nz_entries": len(entries),
+        "n_weak_entries_between_alive_and_nz": n_alive_weak,
+        "energy_nz": e_nz,
+        "energy_below_nz_thr": e_below_nz,
+        "energy_total_check": e_total,
+        "entries": entries,
+    }
 
 
 def analyze_vertices(U):
@@ -204,7 +240,6 @@ def analyze_vertices(U):
             role = "ROLE_ASYM_K"
         role_counts[role] = role_counts.get(role, 0) + 1
         verts.append({
-            "vertex_id": f"V{idx:02d}",
             "idx": idx,
             "outer_A": A,
             "inner_a": a,
@@ -492,8 +527,8 @@ def analyze_inner_channels(U, snap_id):
 
     entries.sort(key=lambda x: -x["energy"])
     sector_sums = {}
-    for idx, item in enumerate(entries, start=1):
-        item["channel_id"] = f"{snap_id}-CH{idx:03d}"
+    for item in entries:
+        item["channel_abc"] = f"({item['a']},{item['b']},{item['c']})"
         sec = item["sector"]
         sector_sums[sec] = sector_sums.get(sec, 0.0) + item["energy"]
 
@@ -531,12 +566,17 @@ def analyze_dynamics(U_init, snap_id, steps=DYN_STEPS):
         return (np.sum(a2, axis=(1, 2)) + np.sum(a2, axis=(0, 2)) + np.sum(a2, axis=(0, 1))) / 3.0
 
     vert_E_hist[0] = vert_etot(U)
+    init_nz_mask = np.abs(U) > NZ_THR
+    ever_nz_mask = init_nz_mask.copy()
+    max_abs_diff_ijk = np.zeros_like(U, dtype=np.float64)
 
     for t in range(1, steps + 1):
         U_next, nrm = step_tri(U)
         d1 = float(proj_dist(U, U_next))
         d1_hist.append(d1)
         nrm_hist.append(nrm)
+        max_abs_diff_ijk = np.maximum(max_abs_diff_ijk, np.abs(U_next - U))
+        ever_nz_mask |= (np.abs(U_next) > NZ_THR)
         U = U_next
         vert_E_hist[t] = vert_etot(U)
 
@@ -574,7 +614,7 @@ def analyze_dynamics(U_init, snap_id, steps=DYN_STEPS):
             cls = "DYN_OSCILLATING"
         dyn_counts[cls] = dyn_counts.get(cls, 0) + 1
         vert_dyn.append({
-            "vertex_id": f"V{idx:02d}",
+            "idx": idx,
             "e_mean": e_mean,
             "e_std": e_std,
             "rel_std": float(rel_std),
@@ -611,6 +651,13 @@ def analyze_dynamics(U_init, snap_id, steps=DYN_STEPS):
             "mode_dyn_class": mcls,
         })
 
+    final_nz_mask = np.abs(U) > NZ_THR
+    ijk_born = int(np.sum((~init_nz_mask) & final_nz_mask))
+    ijk_died = int(np.sum(init_nz_mask & (~final_nz_mask)))
+    ijk_persisted = int(np.sum(init_nz_mask & final_nz_mask))
+    ijk_moving = int(np.sum(ever_nz_mask & (max_abs_diff_ijk > 1e-8)))
+    ijk_static = int(np.sum(ever_nz_mask & (max_abs_diff_ijk <= 1e-8)))
+
     return {
         "steps": steps,
         "global_d1_min": float(np.min(d1_hist)),
@@ -618,6 +665,15 @@ def analyze_dynamics(U_init, snap_id, steps=DYN_STEPS):
         "global_d1_mean": float(np.mean(d1_hist)),
         "nrm_start": float(nrm_hist[0]),
         "nrm_end": float(nrm_hist[-1]),
+        "ijk_summary": {
+            "init_nz": int(np.sum(init_nz_mask)),
+            "final_nz": int(np.sum(final_nz_mask)),
+            "persisted": ijk_persisted,
+            "born": ijk_born,
+            "died": ijk_died,
+            "moving_entries": ijk_moving,
+            "static_entries": ijk_static,
+        },
         "vertex_dyn_counts": dyn_counts,
         "vertex_dynamics": vert_dyn,
         "mode_dynamics": mode_dyn,
@@ -654,9 +710,11 @@ def main():
         "dynamics": {},
     }
 
+    csv_ijk_rows = []
     csv_vert_rows = []
     csv_svd_rows = []
     csv_chan_rows = []
+    ijk_presence = {}  # (i, j, k) -> list of snap_ids where |U| > NZ_THR
 
     for snap_id, tau, key, phase_name in SNAPSHOTS:
         U = data[key]
@@ -670,30 +728,44 @@ def main():
         log(f"[{snap_id}] τ = {tau} ({phase_name}) | ||U||={norm_check:.12f}, nz={nz}, N_eff={neff:.2f}")
         log("#" * 90)
 
-        # Map 1: 全64頂点
+        # Map 0 (主台帳): 生の (i, j, k) 全非ゼロ成分
+        m0 = analyze_entries_ijk(U)
+        log(f"\n[Map 0: 主台帳・生 (i,j,k) 全非ゼロ成分] nz={m0['n_nz_entries']} "
+            f"(微弱 {ALIVE_THR:.0e}..{NZ_THR:.0e}: {m0['n_weak_entries_between_alive_and_nz']}個), "
+            f"E_nz={m0['energy_nz']:.12f}, 閾値未満残差={m0['energy_below_nz_thr']:.3e}")
+        for ent in m0["entries"]:
+            coord = (ent["i"], ent["j"], ent["k"])
+            ijk_presence.setdefault(coord, []).append(snap_id)
+            csv_ijk_rows.append({
+                "snap_id": snap_id, "tau": tau, "phase": phase_name, **ent
+            })
+
+        # Map 1: 全64頂点 (インデックス 0..63)
         m1 = analyze_vertices(U)
-        log(f"\n[Map 1: 全64頂点アトラス] エネルギー和検算 = {m1['energy_sum_check']:.12f}")
+        log(f"\n[Map 1: 全64頂点アトラス (idx=0..63)] エネルギー和検算 = {m1['energy_sum_check']:.12f}")
         log(f"  役割別頂点数 (計64): {m1['role_counts']}")
         log(f"  連結成分数: {len(m1['connected_components'])}")
         for cc in m1["connected_components"]:
+            v_str = ",".join(str(v) for v in cc["vertices"][:12])
             log(f"    {cc['cc_id']}: 頂点数={cc['n_vertices']:2d}, nz={cc['nz_entries']:5d}, "
-                f"E={cc['energy']:.6f}, 頂点={','.join(cc['vertices'][:12])}"
+                f"E={cc['energy']:.6f}, idx={v_str}"
                 f"{'...' if len(cc['vertices']) > 12 else ''}")
         log(f"  エネルギー階層 (生存階層数={len(m1['tiers'])}):")
         for tr in m1["tiers"]:
+            v_str = ",".join(str(v) for v in tr["vertices"])
             log(f"    {tr['tier_id']}: 個数={tr['count']:2d}, E_mean={tr['e_mean']:.6f} "
-                f"[{tr['e_min']:.6f}..{tr['e_max']:.6f}], 頂点={','.join(tr['vertices'])}")
-        dead_vs = [v["vertex_id"] for v in m1["vertices"] if v["role"] == "ROLE_DEAD"]
-        log(f"    E_TIER_00_DEAD: 個数={len(dead_vs):2d}, 頂点={','.join(dead_vs)}")
+                f"[{tr['e_min']:.6f}..{tr['e_max']:.6f}], idx={v_str}")
+        dead_vs = [str(v["idx"]) for v in m1["vertices"] if v["role"] == "ROLE_DEAD"]
+        log(f"    E_TIER_00_DEAD: 個数={len(dead_vs):2d}, idx={','.join(dead_vs)}")
 
         for v in m1["vertices"]:
             csv_vert_rows.append({
                 "snap_id": snap_id, "tau": tau, "phase": phase_name, **v
             })
 
-        # Map 2: 全SVDモード
+        # Map 2 (補助要約): 全SVDモード
         m2 = analyze_svd_modes(U, O8, fano_lines, snap_id)
-        log(f"\n[Map 2: 外側×内側 全SVDモード] 生存モード数={m2['n_alive_modes']}, "
+        log(f"\n[Map 2 (補助要約): 外側×内側 全SVDモード] 生存モード数={m2['n_alive_modes']}, "
             f"Σσ^2={m2['energy_sum_check']:.12f} (閾値未満残差={m2['energy_residual_below_thr']:.3e})")
         for md in m2["modes"]:
             log(f"  {md['mode_id']} ({md['deg_group']}×{md['deg_size']}): "
@@ -710,20 +782,20 @@ def main():
                    for k, v in md.items()}
             })
 
-        # Map 3: 3軸グラム行列スペクトル
+        # Map 3 (補助要約): 3軸グラム行列スペクトル
         m3 = analyze_full_grams(U, snap_id)
-        log("\n[Map 3: 64×64 3軸グラム行列固有スペクトル]")
+        log("\n[Map 3 (補助要約): 64×64 3軸グラム行列固有スペクトル]")
         for ax in ("GI", "GJ", "GK"):
             top_str = ", ".join(f"{x['gram_id']}={x['eigenvalue']:.6f}" for x in m3[ax]["top_eigs"][:8])
             log(f"  {ax}: 生存固有値数={m3[ax]['n_alive']:2d}, trace={m3[ax]['trace_check']:.12f} | 上位: {top_str}")
 
         # Map 4: 内側 (a,b,c) 全512チャネル台帳
         m4 = analyze_inner_channels(U, snap_id)
-        log(f"\n[Map 4: 内側 (a,b,c) 全チャネル台帳] 生存チャネル数={m4['n_alive_channels']}, "
+        log(f"\n[Map 4: 内側チャネル (a,b,c) 台帳] 生存チャネル数={m4['n_alive_channels']}, "
             f"エネルギー和検算={m4['energy_sum_check']:.12f}")
         log(f"  セクター別エネルギー和: { {k: round(v, 10) for k, v in m4['sector_energy_sums'].items()} }")
         for ch in m4["channels"][:16]:
-            log(f"    {ch['channel_id']} (a={ch['a']},b={ch['b']},c={ch['c']}): "
+            log(f"    (a={ch['a']},b={ch['b']},c={ch['c']}): "
                 f"E={ch['energy']:.8f}, nz_out={ch['nz_outer_blocks']:3d}, {ch['sector']}")
         if len(m4["channels"]) > 16:
             log(f"    ... (残り {len(m4['channels']) - 16} チャネルは CSV/JSON に全記録)")
@@ -738,27 +810,44 @@ def main():
             "norm_check": norm_check,
             "nz": nz,
             "n_eff": neff,
+            "map0_ijk_summary": {k: v for k, v in m0.items() if k != "entries"},
             "map1_vertices": m1,
             "map2_svd_modes": m2,
             "map3_full_grams": m3,
             "map4_inner_channels": m4,
         }
 
-    # Map 5: 無摂動・厳密ダイナミクス分類 (S2: tau=1000, S3: tau=5000, S5: tau=10000)
+    # スナップショット横断 (i,j,k) 生存パターン集計
+    pattern_counts = {}
+    for coord, sids in ijk_presence.items():
+        pat = ",".join(sids)
+        pattern_counts[pat] = pattern_counts.get(pat, 0) + 1
+    atlas["ijk_cross_snapshot_patterns"] = {
+        "total_unique_ijk_ever_nz": len(ijk_presence),
+        "pattern_counts": dict(sorted(pattern_counts.items(), key=lambda x: -x[1])),
+    }
     log("")
     log("=" * 90)
-    log(f"[Map 5: 無摂動・厳密フル64^3ダイナミクス分類 ({DYN_STEPS} ステップ)]")
+    log(f"[横断サマリー: 生 (i,j,k) 生存パターン] 全6スナップショットで1度でも非ゼロのユニーク座標数 = {len(ijk_presence)}")
     log("=" * 90)
-    for snap_id, tau, key, phase_name in [
-        ("S2", 1000, "U_tau1000", "Layer3_dynamic_rank2"),
-        ("S3", 5000, "U_tau5000", "Layer3_late_rank4_onset"),
-        ("S5", 10000, "U_tau10000", "Layer4_static_fixedpoint"),
-    ]:
+    for pat, cnt in sorted(pattern_counts.items(), key=lambda x: -x[1]):
+        log(f"  {pat:24s}: {cnt:5d} 個")
+
+    # Map 5: 全6スナップショットの無摂動・厳密フル64^3ダイナミクス分類 (候補選定用)
+    log("")
+    log("=" * 90)
+    log(f"[Map 5: 全6状態 無摂動・厳密フル64^3ダイナミクス比較 ({DYN_STEPS} ステップ)]")
+    log("=" * 90)
+    for snap_id, tau, key, phase_name in SNAPSHOTS:
         dyn = analyze_dynamics(data[key], snap_id, steps=DYN_STEPS)
         atlas["dynamics"][snap_id] = dyn
+        ijks = dyn["ijk_summary"]
         log(f"\n  --- {snap_id} (τ={tau}, {phase_name}) ---")
         log(f"  全体 d1: min={dyn['global_d1_min']:.6f}, mean={dyn['global_d1_mean']:.6f}, max={dyn['global_d1_max']:.6f}")
         log(f"  ||P||: {dyn['nrm_start']:.6f} -> {dyn['nrm_end']:.6f}")
+        log(f"  生 (i,j,k) 挙動: init={ijks['init_nz']}, final={ijks['final_nz']}, "
+            f"継続={ijks['persisted']}, 新生={ijks['born']}, 消滅={ijks['died']} | "
+            f"変動={ijks['moving_entries']}, 静止={ijks['static_entries']}")
         log(f"  全64頂点の動的クラス数: {dyn['vertex_dyn_counts']}")
         for md in dyn["mode_dynamics"]:
             log(f"    {md['mode_id']}: σ={md['sigma_start']:.6f}->{md['sigma_end']:.6f} "
@@ -783,11 +872,12 @@ def main():
             writer.writeheader()
             writer.writerows(rows)
 
+    write_csv(OUT_CSV_IJK, csv_ijk_rows)
     write_csv(OUT_CSV_VERT, csv_vert_rows)
     write_csv(OUT_CSV_SVD, csv_svd_rows)
     write_csv(OUT_CSV_CHAN, csv_chan_rows)
 
-    print(f"\n出力保存先:\n  {OUT_TXT}\n  {OUT_JSON}\n  {OUT_CSV_VERT}\n  {OUT_CSV_SVD}\n  {OUT_CSV_CHAN}")
+    print(f"\n出力保存先:\n  {OUT_TXT}\n  {OUT_JSON}\n  {OUT_CSV_IJK}\n  {OUT_CSV_VERT}\n  {OUT_CSV_SVD}\n  {OUT_CSV_CHAN}")
 
 
 if __name__ == "__main__":
