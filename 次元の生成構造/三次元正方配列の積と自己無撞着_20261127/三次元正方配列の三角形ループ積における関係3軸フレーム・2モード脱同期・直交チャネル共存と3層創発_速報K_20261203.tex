@@ -1,0 +1,995 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積における関係 3 軸フレーム・2 モード脱同期・直交チャネル共存と新固定点、および 3 層創発の整理（速報 K）},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積における関係 3 軸フレーム・2
+モード脱同期・直交チャネル共存と新固定点、および 3 層創発の整理（速報
+K）}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{― \(N = 64\) (\(O_8 \otimes O_8\)) 無改変解凍相の厳密 D1'〜D4'
+検証、直交 4 スロット共存と形式波束合成、過去 18 論文の 3
+層再解釈、および \(N = 64\) 計算限界の確定 ―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月3日　Version DOI 10.5281/zenodo.24784350}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者：} 木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID：} 0009-0004-6753-4020\\
+\textbf{日付：} 2026年12月3日（v1.0・速報 K）\\
+\textbf{Version DOI：} 10.5281/zenodo.24784350\\
+\textbf{Concept DOI：} 10.5281/zenodo.24784349\\
+\textbf{ライセンス：} CC BY 4.0\\
+\textbf{位置づけ：} 第 2 次総括論文
+{[}Syn{]}（\texttt{10.5281/zenodo.24667654}）および速報 J
+{[}RJ{]}（\texttt{10.5281/zenodo.24766802}）の直接続編。11/30
+総括で一旦保留とした「本丸 D：時空 \((x, y, z, t)\)
+の客観読出し」に対する厳密数値検証・機械判定監査・理論的再整理・計算限界の確定報告。\\
+\textbf{リポジトリ（全コード・生データ・図表）：}
+\texttt{次元の生成構造/三次元正方配列の積と自己無撞着\_20261127/}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+背景時空・計量・外部演算子・乱数を一切仮定しない三次元正方配列上の三角形ループ積
+\(\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq} T_{qjr} T_{rpk}\)
+において、前回の第 2 次総括 {[}Syn{]} では Hurwitz 代数選別・3
+世代・カイラリティ・全 5 例外リー群・\(E_8\)
+自発対称性破れの数学骨格を確立した一方、時空座標 \((x, y, z, t)\)
+の読出しは 4 つの本質的困難により一旦保留としていた。
+
+本速報 K
+では、「神の目」の恣意的解釈（確証バイアス）を排除するため、まず
+\(N=64\)（\(O_8 \otimes O_8\)）Case 2 解凍 4 段階相転移の全 6
+スナップショット（\texttt{S0}〜\texttt{S5}：\(\tau = 0, 100, 1000, 5000, 6541, 10000\)）を配列の生インデックス
+\texttt{(i,\ j,\ k)} で 100\%
+棚卸しした上で、新しい種・圧縮・高速化を一切入れない無改変フル \(64^3\)
+反復による D1'〜D4' 検証、256 ステップ FFT 探索、および空き直交 \(j\)
+チャネルへの写し成分注入（60 歩・1,000
+歩スイープ）を実行した。一次ログ・スクリプトとの厳密照合に基づく確定結果は以下の
+5 点である（乱数ゼロ・全再現コード公開）：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{固定基底なしの四元数 3 軸フレームの自発創発（Step
+  D1'）【確かめた】}：解凍第 3 層 \texttt{S2}, \texttt{S3}
+  において、固定基底 \((e_1,\dots,e_7)\) に一切触れない \(G_2\)
+  共変関係フレームが虚部エネルギーの \textbf{97.48\%} を独占し、上位 2
+  固有軸の八元数外積 \(e_3 = e_1 \times_{O_8} e_2\) が第 3 固有軸
+  \(v_3\) と \textbf{100.00\% 一致（\(|e_3 \cdot v_3|^2 = 1.0000\)）}
+  する四元数 3 空間が成立し、40 歩の無改変反復中もフレームドリフト
+  \texttt{0.0000} で保たれた（等方数え上げ値 \(3/7 = 42.9\%\)
+  から完全脱却）。\texttt{S1}（\(\tau_0 = 100\)）でも開始時
+  \texttt{48.3\%} から 40 歩後に \texttt{97.5\%}（ドリフト
+  \texttt{0.0976}）へ自発凝縮した。一方、第 4
+  層（\texttt{S4,\ S5}）では四元数閉包が崩壊（\(|e_3 \cdot v_3|^2 = 0.0035\)）した。
+\item
+  \textbf{\texttt{S3} における微小第 2 モードの非同期共存（Step
+  D2'）【確かめた】}：凍結第 1
+  層で失敗していた完全位相同期（\texttt{1.000000}）とは異なり、解凍
+  \texttt{S3}（\(\tau_0 = 5000\)）では回転主モード \texttt{rot}（全 196
+  ブロック同期）の背後にエネルギー
+  \(E_{\mathrm{ani}} \approx 5\times 10^{-6}\text{–}6\times 10^{-5}\)
+  のスピン 2 異方性モード \texttt{aniso} が共存し、1
+  歩あたり折り返し位相差の絶対値平均の比が \textbf{0.537}（コヒーレンス
+  \texttt{0.949}）と同期せずに居続ける。同時に全体配分 \(t^2+x^2+W^2=1\)
+  の残余成分 \(W^2 = 0.02317 \pm 2.2 \times 10^{-9}\)
+  は定常に保たれる。なお、累積位相 \(\Theta_{\mathrm{rot}}\) の 1
+  歩あたり平均は \texttt{S0:\ 1.587}, \texttt{S1:\ 1.604},
+  \texttt{S2:\ 1.513}, \texttt{S3:\ 1.473\ rad/step}
+  であり、\(\pi/2 = 1.571\) と最大 6\%
+  程度ずれる近傍で推移する（静止固定点でのみ 0 に停止する）。
+\item
+  \textbf{無追加 Case 2 の倍音不在と、直交 4
+  スロット共存・新しい四元数閉包固定点の発見（Step
+  D3'・D4'・D1'\,`〜D4'\,'）【確かめた】}：無追加 Case 2 には 1〜\(N\)
+  次倍音列が存在せず（256 歩 FFT は広帯域平坦スペクトル、クレスト比
+  \(\approx \sqrt{2}\)）、位置の並進軌道は生じない。一方、空き直交 \(j\)
+  チャネル（\texttt{b\ ∈\ \{2,3\},\ \{4,5\},\ \{6,7\}}）へ背景の位相シフト写しを配置すると、\textbf{\texttt{S2}
+  では各スロットが基本波と同じ角速度（時計比
+  \texttt{{[}1.000,\ 1.000,\ 1.000{]}}）のままエネルギー比を保って共存}する（読出し側でスロット番号を形式次数
+  \(n=1\dots 4\) に割り当ててフーリエ合成すればディリクレ核の極限
+  \texttt{FWHM\ =\ 0.228,\ P/avg\ =\ 4.00} となる）。一方、\texttt{S3}
+  への強注入（\texttt{eps=0.50,\ 1.00}）では四元数閉包やスロット比の崩壊も生じた。さらに
+  1,000 ステップ長期スイープにより、注入した 4 ケースは 100〜750
+  歩以内に静止固定点へ凍結し、特に
+  \texttt{S2\_PatA\_eps1.00}（\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.796}）と
+  \texttt{S3\_PatC\_windowed}（\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.408}）は既存の非
+  Fano 第 4 層（\texttt{S4/S5}）とは異なる、\textbf{四元数閉包
+  \texttt{1.0000} と \(W^2 = 0.02317\)
+  を保った新しい静止固定点}へ着地した。
+\item
+  \textbf{「3 層創発モデル」による過去 18
+  論文の再解釈と標準理論への示唆【解釈・示唆】}：これまで混同していた概念を
+  \textbf{層①（内部状態としての粒子：非局在・倍音不要）\(\to\)
+  層②（時空の器：四元数 3 軸・内部位相）\(\to\)
+  層③（複数周波数の重ね合わせによる位置局在）} に分離すると、過去 18
+  論文で粒子・3 世代・カイラリティが読めたのに位置 \((x, y, z)\)
+  が読めなかった矛盾が解消される。質量ゼロ・スピン \(\ge 1\)
+  粒子（光子）に厳密位置演算子が存在しない Newton--Wigner 定理 {[}E1{]}
+  や Malament の無局在定理 {[}E2{]}
+  と響き合い、背景独立な立場から「粒子＝点」という暗黙の前提を問い直す視座を与える。
+\item
+  \textbf{現ローカル環境における無改変計算の上限（\(N = 64\)）と
+  \(N = 128\)
+  対照不成立記録【見積もり・限界】}：\(N=64\)（\(O_8 \otimes O_8\)）と同一手順で
+  \(N=128\)（\(O_8 \otimes H_4 \otimes H_4\)）を無改変実行したところ、硬い周期
+  2
+  ロック（\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.091251,\ d1\ =\ 0.6614}）で
+  1,000 歩解凍せず対照不成立となった。厳密な対照スケールは
+  \(K=3\)（\(N=512 = O_8^{\otimes 3}\)）のみだが、無改変・圧縮なしのフル
+  \(512^3\) 計算は 1 ステップあたり倍精度約
+  \textbf{\(1.4 \times 10^{14}\) FLOP}（一括展開メモリ 512 GB〜1
+  TB）を要する。圧縮改変は軌道を別アトラクタへ逸脱させるため厳禁であり、現ローカル
+  CPU 環境での無改変長期計算の上限は \(N = 64\) と見積もられる。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{本稿の資格表示}\label{ux672cux7a3fux306eux8cc7ux683cux8868ux793a}
+
+本稿ではシリーズ共通の紀律 {[}Syn{]} に従い、主張の確度を以下の 4
+区分で厳密に分離する。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+表示
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{【既知】} &
+確立された数学・物理学の定理・一次文献の事実（出典を明記）。 \\
+\textbf{【確かめた】} &
+乱数ゼロ・無改変フル配列計算の公開スクリプトにより倍精度で検証・再現した数値事実。 \\
+\textbf{【解釈・示唆】} &
+確立した数値事実に基づく理論的整理・過去論文の再解釈・物理的示唆・作業仮説。 \\
+\textbf{【見積もり・限界】} & 現時点で未到達の項目（NG /
+PARTIAL）、計算量見積もり、および今後の検証課題。 \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 動機：11/30
+保留からの転換と厳密監査の原則}\label{ux52d5ux6a5f1130-ux4fddux7559ux304bux3089ux306eux8ee2ux63dbux3068ux53b3ux5bc6ux76e3ux67fbux306eux539fux5247}
+
+前回の第 2 次総括 {[}Syn{]}（および直前の速報 J
+{[}RJ{]}）までに、三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r=0}^{N-1} T_{ipq}\, T_{qjr}\, T_{rpk}, \qquad U^{(\tau+1)} = \frac{\mathrm{Tri}(U^{(\tau)})}{\|\mathrm{Tri}(U^{(\tau)})\|_F} \tag{1}\]
+から、Hurwitz 代数選別（\(\mathbb{H}, \mathbb{O}\) のみ厳密周期 2 結晶
+{[}S1{]}）、自己修復背景 \(H = O_8 \otimes M_8\) と 4 段階相転移
+{[}S2{]}、八元数・例外リー群の代数骨格 {[}E6, E7, Syn{]} が \(xyzt\)
+読出しに一切依存せず成立することが確立された。一方で、Part III {[}P3{]}
+等の固定基底ラベルや 8
+サイト空間読みは誤りとして全面取り下げとなり、時空 \((x, y, z, t)\)
+の客観読出しは保留されていた
+{[}Syn{]}（因果・光円錐からの時空復元自体は一般論でも未解決の逆問題である
+{[}E4, E5{]}）。
+
+その後の予備検証（凍結第 1 層 \(H = O_8 \otimes M_8\)
+上での人工プローブ実験 D1〜D4）では、固定基底を使わない \(G_2\)
+共変関係行列（D1）と 2 次交差項 \(H P^2\) によるスカラー質量重力歪み（D3
+Part 1、課題 P21 解消）に合格した一方、時計の遅れ（D2：全モード比
+\texttt{1.000000} の完全位相同期）、3D 空間創発（D3 Part
+2：未解凍単体）、脱同期・局所 3D（D4）はすべて不合格（FAIL）であった。
+
+そこで本速報 K では、\textbf{外から人工プローブを足さずに解凍済み
+\(N=64\) Case 2
+の厳密保存状態（\texttt{S0}〜\texttt{S5}）そのものを生インデックス
+\texttt{(i,\ j,\ k)} で 100\% 棚卸し}し、無改変フル \(64^3\) 反復による
+D1'〜D4' 検証・倍音探索・直交チャネル共存テスト（60 歩・1,000
+歩）を実施した。また、スクリプトの機械判定と物理的再評価に差が生じた箇所はすべて隠さず対照表（§2.3）に明記する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 全状態地図と無改変解凍相での D1'〜D4'
+検証【確かめた】}\label{ux5168ux72b6ux614bux5730ux56f3ux3068ux7121ux6539ux5909ux89e3ux51cdux76f8ux3067ux306e-d1d4-ux691cux8a3cux78baux304bux3081ux305f}
+
+\subsubsection{\texorpdfstring{2.1 生 \texttt{(i,\ j,\ k)} 主台帳による
+Case 2 全 6 状態の 100\%
+棚卸し}{2.1 生 (i, j, k) 主台帳による Case 2 全 6 状態の 100\% 棚卸し}}\label{ux751f-i-j-k-ux4e3bux53f0ux5e33ux306bux3088ux308b-case-2-ux5168-6-ux72b6ux614bux306e-100-ux68daux5378ux3057}
+
+第 2 速報 {[}S2{]} の Case 2 を 1 文字も改変せず再現・0-diff
+検証した保存データ（\texttt{results/tri\_loop\_n64\_tau10000\_case2\_exact\_states.npz}）の
+6 スナップショット（\texttt{S0}: \(\tau=0\), \texttt{S1}: \(100\),
+\texttt{S2}: \(1000\), \texttt{S3}: \(5000\), \texttt{S4}: \(6541\),
+\texttt{S5}: \(10000\)）を 100\%
+棚卸しした（\texttt{tri\_loop\_case2\_all\_states\_atlas\_v0.py}）。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{全 6 状態共通の制約}：内側 512 チャネルのうち
+  \textbf{100.000000\% が背景セクター
+  \texttt{(a,c\ ∈\ \{4,5\},\ b\ ∈\ \{0,1\})} の 8
+  チャネルのみ}であり、残り 504 チャネルには \(10^{-12}\)
+  レベルでも成分は存在しない。全 6 点横断のユニーク非ゼロ
+  \texttt{(i,\ j,\ k)} 座標は 3,015 個（全 \(64^3\) の
+  1.15\%）であった。
+\item
+  \textbf{内部動態}：20 歩無改変反復で、\texttt{S2}
+  は定常振動（\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}=0.431}
+  一定、全 22 生存頂点エネルギー静止）、\texttt{S3} は頂点が静止 4・振動
+  10・上昇 7・下降 7
+  に分化し、回転主モード（\texttt{0.707×2}）と微小なスピン 2
+  異方性モード（\texttt{σ\ ≈\ 0.002}）が共存する複合動的相、\texttt{S4/S5}
+  は静止固定点へ向かう終端相であることを確認した。
+\end{itemize}
+
+\subsubsection{2.2 Step D1'〜D4' 全 6
+候補の定量結果}\label{step-d1d4-ux5168-6-ux5019ux88dcux306eux5b9aux91cfux7d50ux679c}
+
+図 1 に Step D1'〜D3' の全 6 候補比較を、表 1 に D1'〜D4'
+の実測サマリを示す。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Case 2 無改変解凍状態（S0〜S5）における関係 3 軸フレーム・2 モード脱同期・MDS 次元圧縮（D1'〜D3'）。(a) は step=40 の値、(c) の S0 は非退化な step=10 の値をプロット。}]{/tmp/tex_compile_rapidK/figs_ja/fig_d_report1_spacetime_emergence_ja.png}
+\caption{Case 2 無改変解凍状態（S0〜S5）における関係 3 軸フレーム・2
+モード脱同期・MDS 次元圧縮（D1'〜D3'）。(a) は step=40 の値、(c) の S0
+は非退化な step=10 の値をプロット。}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+候補
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau_0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D1': \(x^2/\mathrm{im}\) (0\$\to\$40歩)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D1': \(\|e_3\cdot v_3\|^2\) / \texttt{drift}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D2': \texttt{ani/rot} (coh, \(E_{\mathrm{ani}}\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D2': \(W^2\) 配分 (mean \(\pm\) std)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D3': IK \texttt{d\_eff} (\texttt{top3})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D4': 3軸配分 \texttt{rot\_std}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{\texttt{S0}} & 0 & \texttt{0.000} (等方 \texttt{3/7}) &
+\texttt{0.0000} / \texttt{nan} & \texttt{nan} (※4) &
+\texttt{0.87500\ ±\ 7.2e-16} & \texttt{14.00} (step10※1) &
+\texttt{4.13e-02} \\
+\textbf{\texttt{S1}} & 100 & \texttt{0.483\ →\ 0.975} &
+\textbf{\texttt{1.0000}} / \texttt{0.0976} & 非定常遷移 &
+\texttt{0.191\ ±\ 0.21} & \texttt{2.02\ →\ 5.32} (\texttt{68.1\%}) &
+\texttt{1.03e-01} (40歩後固定) \\
+\textbf{\texttt{S2}} & 1000 & \textbf{\texttt{0.97483} 一定} &
+\textbf{\texttt{1.0000} / \texttt{0.0000}} & \texttt{0.0013}※2
+(\(E\sim 10^{-23}\)) & \textbf{\texttt{0.02317\ ±\ 2.6e-17}} &
+\textbf{\texttt{5.43}} (\texttt{66.7\%}) & \texttt{5.37e-16} (静止) \\
+\textbf{\texttt{S3}} & 5000 & \textbf{\texttt{0.97483} 一定} &
+\textbf{\texttt{1.0000} / \texttt{0.0000}} & \textbf{\texttt{0.5367}}
+(\texttt{0.949}, \(10^{-5}\)) & \textbf{\texttt{0.02317\ ±\ 2.2e-09}} &
+\textbf{\texttt{5.38}} (\texttt{66.9\%}) & \texttt{5.76e-07} (静止※3) \\
+\textbf{\texttt{S4}} & 6541 & \texttt{0.66765} & \texttt{0.0035} /
+\texttt{0.0000} & 時計停止 & \texttt{0.33220\ ±\ 1.3e-10} &
+\texttt{6.79} (\texttt{57.2\%}, 1負) & \texttt{1.01e-08} \\
+\textbf{\texttt{S5}} & 10000 & \texttt{0.66765} & \texttt{0.0035} /
+\texttt{0.0000} & 完全静止 & \texttt{0.33220\ ±\ 8.4e-16} &
+\texttt{6.79} (\texttt{57.2\%}, 1負) & \texttt{1.49e-15} \\
+\end{longtable}}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{※1（D3' の \texttt{S0}）}：\texttt{S0} は
+  \texttt{step\ =\ 0,\ 20,\ 40} では全距離 0 の退化（全固有値
+  0）となり、\texttt{step\ =\ 10} のみ
+  \texttt{d\_eff\ =\ 14.00}（\texttt{top3\ =\ 21.4\%}）の完全単体が現れる。
+\item
+  \textbf{※2（D2' の \texttt{S2}）}：\texttt{S2} の
+  \texttt{ani/rot\ =\ 0.0013}（\texttt{coh\ =\ 0.897}）は
+  \(E_{\mathrm{ani}} \approx 10^{-23}\)
+  の\textbf{丸め誤差領域の位相}であり、有意な物理信号ではない。
+\item
+  \textbf{※3（D4' の \texttt{S3}）}：\texttt{rot} 側 3 軸配分は
+  \texttt{std\ =\ 5.76e-07} で実質静止。一方、ログ上の \texttt{aniso} 側
+  3 軸正規化配分は \texttt{std\ =\ 6.67e+05} と記録されているが、これは
+  \texttt{H\_aniso} の 3
+  軸射影和がゼロ近傍になったステップでの除算による数値発散である。
+\item
+  \textbf{※4（D2' の \texttt{S0}）}：ブロック角速度の標準偏差
+  \texttt{1.1107\ ≈\ π/(2√2)} は \(\pi\)
+  符号反転と整合する値だが、ブロック単位の直接確認は未了である。
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Step D1'（固定基底なしの四元数 3 軸フレーム：条件付
+  PASS）}：外側 3 軸平均グラム \(G_{\mathrm{out}}\)
+  および内側パウリ分解の \(O_8\) 縮約関係行列
+  \(H_{\mathrm{rot}}, H_{\mathrm{aniso}}\)（\(G_2\) 回転固有値差
+  \(\le 2.8 \times 10^{-17}\)）から、上位 2 固有軸 \(e_1, e_2\)
+  と八元数外積 \(e_3 = e_1 \times_{O_8} e_2\) で張った四元数 3
+  空間が、\texttt{S2}, \texttt{S3} で \textbf{虚部エネルギーの 97.48\%}
+  を占め、第 3 固有軸 \(v_3\) と \textbf{100.00\%
+  一致（\(|e_3 \cdot v_3|^2 = 1.0000\)、40 歩ドリフト \texttt{0.0000}）}
+  した。\texttt{S1} も開始時 \texttt{48.3\%} から 40 歩後に
+  \texttt{97.5\%}（ドリフト
+  \texttt{0.0976}）へ凝縮した。一方、\texttt{S4,\ S5}
+  では四元数閉包が崩壊（\texttt{0.0035}）した（機械判定
+  \texttt{FAIL\_G2\_LEAK} の留保は §2.3 参照）。
+\item
+  \textbf{Step D2'（\texttt{S3} の微小第 2 モード非同期共存：条件付
+  PASS）}：\texttt{S2,\ S3} の \texttt{rot} 内部は全 196
+  生存ブロックの局所角速度バラツキ \texttt{0.00000\ rad/step}
+  で完全同期する一方、\texttt{S3} の \texttt{aniso} モード（エネルギー
+  \(E_{\mathrm{ani}} \approx 5\times 10^{-6}\text{–}6\times 10^{-5}\)
+  で上下変動）はコヒーレンス \texttt{0.949} を保ちつつ、\textbf{1
+  歩あたり折り返し位相差の絶対値平均の比が \texttt{0.5367}}
+  と同期せずに居続ける（第十四思考実験 {[}T14{]}
+  で議論された「近いがロックしない」競合の候補となる）。同時に全体配分
+  \(t^2+x^2+W^2=1\) の残余成分 \(W^2 = 0.02317 \pm 2.2\times 10^{-9}\)
+  は定常に保たれる。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{重要な留保（累積位相 \(\Theta_{\mathrm{rot}}\)
+    の性質）}：\(\Theta_{\mathrm{rot}} = \sum |\arg\langle z(\tau+1), z(\tau)\rangle|\)
+    は 60 歩で \texttt{95.1}、100 歩で \texttt{147〜160}、1,000 歩で
+    \texttt{1528.9\ /\ 1610.1} であり、保存軌道（10〜20 歩おきの 7
+    点）から見た 1 歩あたり平均は \texttt{S0:\ 1.587},
+    \texttt{S1:\ 1.604}, \texttt{S2:\ 1.513},
+    \texttt{S3:\ 1.473\ rad/step} となっている。これは \(\pi/2 = 1.571\)
+    と最大 6\% 程度ずれる近傍の値であり（1
+    歩ごとの位相差分布の一様性自体は未検証）、現段階の
+    \(\Theta_{\mathrm{rot}}\)
+    は独立した連続物理時間というより、内部位相による反復カウントの再目盛り（ただし第
+    4 層静止固定点では 0 に停止する点が外部 \(\tau\)
+    と異なる）として位置づけるべきである。
+  \end{itemize}
+\item
+  \textbf{Step D3'（MDS グラム：PARTIAL / NG）}：Schoenberg の二重中心化
+  MDS グラム行列 \(B = -\frac{1}{2} J D^2 J\) {[}E8{]} を対数最短路距離
+  \(D_{ij} = -\ln(W_{ij}/W_{\max})\) に適用すると、\texttt{S0}（step 10
+  の \texttt{14.0}）から \texttt{S2,\ S3} で
+  \texttt{d\_eff\ ≈\ 5.4}・\texttt{top3\ ≈\ 67\%} へ圧縮され、正固有値
+  10〜24 本の中に負固有値 1 本が支配する形（\texttt{S4,\ S5} で厳密 1
+  本、\texttt{S3} 全頂点で最大負固有値が 99.98\% 支配）が出たが、14
+  状態頂点間は欠損辺 \texttt{0.0\%} の完全グラフのまま 3D
+  多様体には至らなかった。
+\item
+  \textbf{Step D4'（統合軌道：NG）}：図 2(a)(b) に示す
+  \((\sqrt{E_1}, \sqrt{E_2}, \sqrt{E_3})\)
+  は、\textbf{状態全体のグラム行列 \(G_{\mathrm{out}}\) の固有 3
+  軸へのエネルギー配分の平方根（状態全体につき 1 点）}
+  であり、何らかの粒子の空間位置ではない（10/23 の \(u = q_1^{-1} q_2\)
+  読出しは未使用）。\texttt{S1} は
+  \(\Theta_{\mathrm{rot}} \approx 0 \to 62\text{ rad}\)
+  で凝縮変化したのち固定され、\texttt{S2,\ S3} では
+  \((E_1, E_2, E_3) = (0.3217, 0.3217, 0.2539)\)
+  に完全固定されており、\texttt{S3} の区間比も \texttt{0.25〜0.96}
+  と揺らぐため定常なローレンツ因子 \(1/\cosh\phi\) とは一致しない。
+\end{enumerate}
+
+\subsubsection{2.3
+全計算スクリプト・機械判定と再評価の監査一覧}\label{ux5168ux8a08ux7b97ux30b9ux30afux30eaux30d7ux30c8ux6a5fux68b0ux5224ux5b9aux3068ux518dux8a55ux4fa1ux306eux76e3ux67fbux4e00ux89a7}
+
+透明性のため、予備検証（凍結層 D1〜D4）・\(N=512\)
+失敗走行を含む関連全スクリプトの機械判定と再評価を以下に明記する（なお、別セッションでの独立条件探索補助スクリプト
+\texttt{tri\_loop\_case2\_D1\_condition\_search\_claude\_v0.py}
+は本速報の主結果には含めていない）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+スクリプト
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+対象・ステップ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+スクリプト機械判定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+再評価・注記
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tri\_loop\_D\{1..4\}\_*.py}（凍結層予備） & \(H=O_8\otimes M_8\)
+人工プローブ & D1・D3(Part1): PASS / D2・D3(Part2)・D4: \textbf{FAIL} &
+凍結層では全モード位相同期 \texttt{1.000000}・未解凍単体で不成立 \\
+\texttt{tri\_loop\_case2\_all\_states\_atlas\_v0.py} &
+\texttt{S0}〜\texttt{S5}（静的＋20歩） & 検算 \texttt{1.000000} & 全 6
+点 100\% が背景 8 チャネルのみ \\
+\texttt{tri\_loop\_D1\_case2\_thawed\_relational\_axes\_v0.py} &
+\texttt{S0}〜\texttt{S5}（0〜40歩） & \texttt{S0}:
+\textbf{\texttt{FAIL\_ISOTROPIC\_OR\_DEGENERATE}} / \texttt{S2,S5}: PASS
+/ \texttt{S1,S3,S4}: \textbf{\texttt{FAIL\_G2\_LEAK}} &
+\texttt{H\_rot,\ H\_aniso} 固有値差は全 6 点
+\(\le 2.8\times 10^{-17}\)。\texttt{FAIL\_G2\_LEAK}（\texttt{3.5e-9..2.0e-8}）は
+\texttt{S1,S4} で 5 歩後 \texttt{1e-13} 台へ戻る一方、\texttt{S3} のみ
+\texttt{2.5e-9} が残存。対数フロア増幅説は仮説にとどまり、\texttt{S3}
+は微小第 2 モード由来の可能性が残る（条件付 PASS） \\
+\texttt{tri\_loop\_D2\_case2\_thawed\_clocks\_and\_W\_v0.py} &
+\texttt{S0}〜\texttt{S5}（60歩） & \texttt{S0..S3}: PASS /
+\texttt{S4,S5}: STATIC & \texttt{S0} は
+\texttt{blk\_std=1.1107\ ≈\ π/(2√2)}（\(\pi\)
+反転と整合・直接確認未了）、\texttt{S1} は相転移遷移、\texttt{S2} は
+\(E_{\mathrm{ani}}\sim 10^{-23}\) の丸め誤差のため、有意な非同期共存は
+\textbf{\texttt{S3} のみ} と再評価 \\
+\texttt{tri\_loop\_D3\_case2\_thawed\_mds\_gram\_v0.py} &
+\texttt{S0}〜\texttt{S5}（0〜40歩） & 全 6 点 \texttt{NON\_3D} /
+\texttt{FAIL} & 3D 多様体創発は NG（\texttt{14→5.4} 圧縮と正 10--24
+本中の負 1 本のみ確認） \\
+\texttt{tri\_loop\_D4\_case2\_integrated\_xyzt\_readout\_v0.py} &
+\texttt{S0}〜\texttt{S5}（0〜100歩） & \texttt{PARTIAL} / \texttt{FAIL}
+& 位置並進・ローレンツ一致とも NG \\
+\texttt{tri\_loop\_case2\_harmonics\_search\_v0.py} &
+\texttt{S0}〜\texttt{S5}（256歩 FFT） & \texttt{S0..S3}:
+\texttt{HARMONICS(N=16)} & 広帯域平坦スペクトルへの偽陽性。実態は
+\textbf{倍音列不在}（クレスト比 \(\approx \sqrt{2}\)） \\
+\texttt{tri\_loop\_case2\_harmonic\_channel\_injection\_v0.py} &
+\texttt{S2,S3} \(\times\) 8 種（60歩） &
+\texttt{S2\_PatA(eps≥0.20),\ S2\_PatB1}, \texttt{S3} 5 ケース:
+\textbf{\texttt{BROKEN\_PHASE\_COLLAPSE}} & \texttt{S2} 側は
+\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}} 低下のみで四元数 3
+軸（\texttt{0.9748/1.0000}）とスロット比は保存。一方 \textbf{\texttt{S3}
+側には実崩壊あり}（\texttt{S3\_PatA\_eps0.50}:
+\texttt{x²/im=0.9336,\ e3·v3²=0.8652,\ \textbar{}\textbar{}P\textbar{}\textbar{}=0.794}；\texttt{S3\_PatA\_eps1.00}:
+スロット比 \texttt{{[}0.28,0.01,0.12,0.59{]}} に崩壊） \\
+\texttt{tri\_loop\_D1\_to\_D4\_harmonic\_injected\_v0.py} & 6
+ケース（1,000歩） & 全注入 4 例が 100--750 歩で停止 &
+\texttt{S2\_PatC,B1} は第 4 層へ前倒し転移、\texttt{S2\_PatA,\ S3\_PatC}
+は \textbf{新・四元数閉包静止固定点} を発見 \\
+\texttt{tri\_loop\_n128\_case2\_\{init,sweep\}\_save\_v0.py} &
+\(N=128\)（200＋1,000歩） & 1,000 歩解凍ゼロ &
+\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}=0.0913,\ d1=0.6614}
+周期 2 ロック（\(O_8^{\otimes 2}\) の対照不成立） \\
+\texttt{tri\_loop\_n512\_thaw\_long\_run\_v0.py} &
+\(N=512\)（\(O_8\otimes O_8\otimes M_8\)、\(128^3\) 圧縮、\(\tau=400\)）
+& \(\tau\approx 190\) で非ゼロ 32 成分へ崩壊 & フル \(512^3\) ではなく
+\(128^3\) 切り取り圧縮エンジンでの試行。同エンジン上の \(N=64\) 対照も
+\(\tau=1000\) で
+\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}=0.3775}（厳密版
+\texttt{0.4310}
+と不一致）となり、\textbf{圧縮改変が軌道を別アトラクタへ逸脱させる一次根拠}（フル
+\(512^3\) の無改変実走は未実施） \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 倍音探索と直交 4 スロット共存・1,000
+歩長期検証【確かめた】}\label{ux500dux97f3ux63a2ux7d22ux3068ux76f4ux4ea4-4-ux30b9ux30edux30c3ux30c8ux5171ux5b581000-ux6b69ux9577ux671fux691cux8a3cux78baux304bux3081ux305f}
+
+\subsubsection{3.1 無追加 Case 2 の 256 歩
+FFT：倍音列不在の実証}\label{ux7121ux8ffdux52a0-case-2-ux306e-256-ux6b69-fftux500dux97f3ux5217ux4e0dux5728ux306eux5b9fux8a3c}
+
+無改変 256 ステップの全非ゼロ生 \texttt{(i,\ j,\ k)} 実数 FFT
+では、\texttt{S0}〜\texttt{S3} は全周波数帯へ 1.5〜4.0\%
+ずつ平らに広がる広帯域スペクトルとなり、波形クレスト比も
+\texttt{S2:\ 1.368}, \texttt{S1:\ 1.509}, \texttt{S3:\ 1.556}
+と単一正弦波（\(\sqrt{2} = 1.414\)）並みであった（\texttt{S4,\ S5} は DC
+= 100\% 静止）。すなわち、現在の Case 2 初期値単体には 1〜\(N\)
+次倍音列による局在波束は乗っていない。
+
+\subsubsection{\texorpdfstring{3.2 空き直交 \(j\)
+チャネルへの写し成分注入と 1,000
+歩長期検証}{3.2 空き直交 j チャネルへの写し成分注入と 1,000 歩長期検証}}\label{ux7a7aux304dux76f4ux4ea4-j-ux30c1ux30e3ux30cdux30ebux3078ux306eux5199ux3057ux6210ux5206ux6ce8ux5165ux3068-1000-ux6b69ux9577ux671fux691cux8a3c}
+
+Case 2 は内側 \(j\) 軸の \texttt{b\ ∈\ \{0,\ 1\}} のみを使用しており、3
+ペア（\texttt{b\ ∈\ \{2,3\}}, \texttt{\{4,5\}},
+\texttt{\{6,7\}}）が空いている。そこで第 2 速報 {[}S2{]} §3
+の直交チャネル共存則に従い、\texttt{S2}, \texttt{S3} の背景（Slot
+1）の位相を内側 \texttt{\{4,5\}} 面でずらした写しを空き 3 スロット（Slot
+2--4）へ配置し、60 歩（16 ケース）および 1,000 歩（6
+ケース）の無改変フル \(64^3\) 追跡を行った。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={(a) 関係 3 軸エネルギー配分 (√E1, √E2, √E3)、(b) 累積位相 Θ\_rot に対する配分推移、(c) 1,000 歩長期スイープでの \textbar\textbar P\textbar\textbar{} 推移と停止先、(d) 直交 4 スロットの形式フーリエ合成強度 \textbar Ψ(θ)\textbar\^{}2。}]{/tmp/tex_compile_rapidK/figs_ja/fig_d_report2_xyzt_coords_and_lifetime_ja.png}
+\caption{(a) 関係 3 軸エネルギー配分 (√E1, √E2, √E3)、(b) 累積位相
+Θ\_rot に対する配分推移、(c) 1,000 歩長期スイープでの
+\textbar\textbar P\textbar\textbar{} 推移と停止先、(d) 直交 4
+スロットの形式フーリエ合成強度 \textbar Ψ(θ)\textbar\^{}2。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={八元数極形式 o = A(cosθ + n sinθ) に基づく虚 7 軸 (1--7) の形式合成 2 次元波形比較（単一スロット S2\_ctrl vs 4 スロット窓重み S2\_PatC vs 4 スロット等振幅 S2\_PatA）。※位相 θ は読出し側の合成パラメータ。}]{/tmp/tex_compile_rapidK/figs_ja/fig_d_report3_octonion_waveforms_harmonics_ja.png}
+\caption{八元数極形式 o = A(cosθ + n sinθ) に基づく虚 7 軸 (1--7)
+の形式合成 2 次元波形比較（単一スロット S2\_ctrl vs 4 スロット窓重み
+S2\_PatC vs 4 スロット等振幅 S2\_PatA）。※位相 θ
+は読出し側の合成パラメータ。}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{系が実証した直接の数値事実（\texttt{S2} の無傷共存と
+  \texttt{S3} 強注入での崩壊）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{\texttt{S2}
+    側}：等振幅注入（\texttt{S2\_PatA\_eps1.00}）では、60 歩後も四元数 3
+    軸（\texttt{x²/im\ =\ 0.9748,\ e3·v3²\ =\ 1.0000}）を維持したまま 4
+    スロットが \texttt{{[}0.2500,\ 0.2500,\ 0.2500,\ 0.2500{]}}
+    で共存し、窓重み（\texttt{S2\_PatC\_windowed}）でも初期比
+    \texttt{{[}0.8205,\ 0.1154,\ 0.0513,\ 0.0128{]}} を 4
+    桁保存した。外側 \(i \leftrightarrow k\) 転置（\texttt{PatB2}）は 60
+    歩で完全消滅した。
+  \item
+    \textbf{\texttt{S3} 側}：弱注入（\texttt{eps=0.05},
+    \texttt{PatC}）では四元数閉包 \texttt{1.0000}
+    を保って共存した一方、強注入では構造崩壊が生じた。具体的には、\texttt{S3\_PatA\_eps0.50}
+    は
+    \texttt{x²/im\ =\ 0.9336,\ e3·v3²\ =\ 0.8652,\ \textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.794}
+    へ崩れ、\texttt{S3\_PatA\_eps1.00} はスロット比が
+    \texttt{{[}0.2839,\ 0.0103,\ 0.1199,\ 0.5859{]}}
+    へ大きく崩れた（\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.848}）。また、\texttt{S3}
+    側の時計比は \texttt{0.955–1.037} と微揺らぎを示し、消滅した
+    \texttt{S3\_PatB2} は \texttt{0.503} であった。
+  \item
+    \textbf{厳格な定義上の注意}：60 歩ログにおける各スロットの時計比
+    \texttt{{[}2/1,\ 3/1,\ 4/1{]}} は \texttt{S2} の全ケースで
+    \textbf{\texttt{{[}1.000,\ 1.000,\ 1.000{]}}}（\texttt{S3} でも
+    \texttt{0.955–1.037}）であり、スロット \(n = 2, 3, 4\) は基本波の 2
+    倍・3 倍・4 倍の周波数では回っていない。図 2(d) および図 3
+    の波束合成
+    \(\Psi(\theta) = \sum_{n=1}^{4} \sqrt{E_n}\, e^{i(n\theta + \phi_n)}\)
+    における次数 \(n\) と位相座標 \(\theta\)
+    は\textbf{読出し側でスロット番号に割り当てた形式合成}であり、\texttt{FWHM\ =\ 0.228,\ P/avg\ =\ 4.00}
+    は等振幅 4
+    本のフーリエ合成（ディリクレ核）から数学的に導かれる値である（図 3
+    で虚 7
+    軸が相似形になるのも同一外側骨格の合成による）。したがって、\textbf{スロット
+    \(n\) の位相が基本波 1 周につき実際に \(n\) 周進む（時計比
+    \(2, 3, 4\) の）動的倍音状態を作れるかは今後の重要課題}である。
+  \end{itemize}
+\item
+  \textbf{1,000
+  ステップ長期スイープで判明した凍結と新しい四元数閉包固定点（図
+  2(c)）}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    対照群 \texttt{S2\_ctrl}, \texttt{S3\_ctrl} は 1,000
+    歩回転し続けた（\(\Theta_1 = 1528.9, 1610.1\text{ rad}\)）のに対し、注入した
+    4 ケースはすべて 100〜750
+    歩の間に位相回転が停止し、静止固定点へ着地した：
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{既存の第 4
+      層への転移前倒し}：\texttt{S2\_PatC\_windowed}（500--750
+      歩で停止）と \texttt{S2\_PatB1\_outer\_mod}（250--500
+      歩で停止）の終着点は
+      \texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.8658,\ x²/im\ ≈\ 0.656,\ e3·v3²\ ≈\ 0.001}
+      であり、無追加 Case 2 が約 6,400 歩で到達する既存の非 Fano 第 4
+      層（\texttt{S4/S5}:
+      \texttt{0.8655\ /\ 0.668\ /\ 0.0035}）とほぼ同一のアトラクタである。
+    \item
+      \textbf{新しい四元数閉包静止固定点の発見}：一方、\texttt{S2\_PatA\_eps1.00}（100--250
+      歩で停止、\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.796}）および
+      \texttt{S3\_PatC\_windowed}（100 歩未満で停止、低ノルム
+      \texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.408}）は、\texttt{S4/S5}
+      へ崩壊せず、\textbf{四元数閉包
+      \texttt{e3·v3²\ =\ 1.0000}・\texttt{x²/im\ =\ 0.9749}・\(W^2 = 0.02317\)・4
+      スロット共存比を保ったまま新しい静止固定点}へ着地し、step 1,000
+      まで完全安定維持した。
+    \end{itemize}
+  \item
+    また D3'\,' では全生存頂点が \texttt{N\ =\ 53〜64}・欠損辺
+    \texttt{54〜61\%} まで疎化し厳密な 1
+    負固有値（\texttt{{[}51,1,1{]},\ {[}62,1,1{]}}）が現れたが、\texttt{d\_eff\ =\ 14.4〜31.5}
+    と高次元に広がり 3D 多様体には至らなかった。
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. 3
+層創発モデルによる過去論文の再解釈と標準理論への示唆【解釈・示唆】}\label{ux5c64ux5275ux767aux30e2ux30c7ux30ebux306bux3088ux308bux904eux53bbux8ad6ux6587ux306eux518dux89e3ux91c8ux3068ux6a19ux6e96ux7406ux8ad6ux3078ux306eux793aux5506ux89e3ux91c8ux793aux5506}
+
+以上の検証結果を整理すると、これまで混在していた概念を以下の \textbf{3
+層} に切り分けることで全体が一貫する：
+
+{\def\LTcaptype{none} % do not increment counter
+{\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+層
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+物理的実体
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+複数周波数・局在
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本系 \(\mathrm{Tri}(T)\) での到達点
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{層①：内部状態としての粒子} & スピン・カイラリティ・3
+世代・ゲージ対称性・不変量 \(W\) &
+\textbf{不要}（非局在な単色波でも存在・読出し可能） & 第 1・2
+速報のプローブ選別、Part III--XI の 3 世代・\(E_8\) SSB
+{[}Syn{]}、\texttt{S3} の \texttt{rot}/\texttt{aniso} 共存で確立 \\
+\textbf{層②：時空の器} & 固定基底なしの四元数 3
+軸・内部位相・距離幾何の基盤 &
+\textbf{不要}（場の構造として先に自発創発） & 本速報 D1'（97.48\%
+四元数閉包）・D2'（\texttt{S3} 非同期共存）で確認。※D3' は正固有値
+10--24 本中の負 1 本にとどまり 3D 多様体・3+1 ローレンツ幾何は未達 \\
+\textbf{層③：位置 \((x, y, z)\) を持つ局在粒子} &
+層①の波が層②の中で複数周波数（倍音）を重ねて局在した波束 &
+\textbf{必須}（単一周波数 \(N=1\) では位置は未定義） & 本速報で直交 4
+スロット共存と形式合成局在を確認。動的倍音（時計比
+\(2,3,4\)）と並進軌道は未達 \\
+\end{longtable}}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{過去 18 論文の再解釈}：第 2 速報 {[}S2{]} §3
+  のプローブ選別（P4 \(\delta_{000}\) 等）や Part III--XI の代数骨格
+  {[}Syn{]}
+  は、時空や位置局在が未発生のまま\textbf{層①（内部状態空間）}だけで成立していた。「過去論文で粒子が読めたのに位置並進が読めない」ことは矛盾ではなく、\textbf{層①
+  \(\to\) 層② \(\to\) 層③ という階層的な創発順序}として理解できる。
+\item
+  \textbf{現代の標準理論への警鐘・問題提起}：相対論的量子論では、Newton--Wigner
+  {[}E1{]}
+  は質量のある粒子には位置演算子を構成した一方、\textbf{質量ゼロ・スピン
+  \(\ge 1\)
+  の粒子（光子等）には厳密な局在状態・位置演算子が存在しない}ことを示し、さらに
+  Malament の無局在定理 {[}E2{]}
+  は相対論的因果性と並進対称性の下で厳密に局在する粒子概念自体が成立しないことを証明した（空間局在は複数周波数の波束重ね合わせによってのみ近似的に構成される
+  {[}E3{]}）。場の量子論でも波束は扱われるが、定式化の出発点では背景時空
+  \((x, y, z, t)\)
+  の各点に局所場を置くため、層①（内部状態）・層②（時空の器）・層③（波束局在）の区別が見えにくい。単色光子が位置の定義を持たずともスピンを持つのと同様、\textbf{粒子の実体は「局在した点」ではなく「内部状態空間の自己無撞着構造（層①）」にあり、局在（層③）は二次的構造である}という視点は、背景独立な量子重力の定式化における重要な示唆となる。
+\item
+  \textbf{有限宇宙における動的相の寿命（作業仮説）}：\(N=64\) Case 2
+  は無追加でも約 6,400 歩で静止固定点へ至り、直交スロットへの注入は
+  100〜750 歩での静止固定点到達（第 4
+  層転移の前倒し、または新固定点への凍結）を引き起こした。ただし今回の 4
+  点は \texttt{S2} と
+  \texttt{S3}・別パターンを混在させた結果であり、サイズ依存も \(N=64\)
+  の 1 点のみであるため、「系の大きさ \(N\) やチャネル密度が動的相の寿命
+  \(\tau_{\mathrm{life}}\)
+  を支配する」という見立ては現段階では\textbf{作業仮説}にとどめ、今後の対照検証課題とする。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. \(N = 128\) 対照不成立記録と \(N = 64\)
+計算限界の確定【見積もり・限界】}{5. N = 128 対照不成立記録と N = 64 計算限界の確定【見積もり・限界】}}\label{n-128-ux5bfeux7167ux4e0dux6210ux7acbux8a18ux9332ux3068-n-64-ux8a08ux7b97ux9650ux754cux306eux78baux5b9aux898bux7a4dux3082ux308aux9650ux754c}
+
+系サイズのスケーリングを調べるため、\(N=64\)（\(O_8 \otimes O_8\)）と同一手順（\texttt{U{[}0,1,0{]}\ +=\ 1e-4}
+\(\to\) 200 歩 \(\to\) SVD 再構成 \(\to\) 1,000
+歩無改変スイープ）を、周期 2 結晶のテンソル積である
+\textbf{\(N=128\)（\(O_8 \otimes H_4 \otimes H_4\)）}
+に適用した（\texttt{tri\_loop\_n128\_case2\_init\_save\_v0.py},
+\texttt{tri\_loop\_n128\_case2\_sweep\_save\_v0.py}、総所要時間 17.6
+分）。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{結果【確かめた】}：\(N=128\) でも 200 歩で 512
+  マス結晶が析出したが、\texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.091251}・\texttt{d1\ =\ 0.6614}（厳密周期
+  2 ロック）の極めて安定な状態となり、SVD
+  丸め誤差種（\texttt{\textasciitilde{}1e-16}）を弾き返して
+  \textbf{1,000
+  ステップ間一度も解凍せず完全等方（\texttt{12.50\%\ ×\ 8}）を維持}した（内側代数が
+  \(O_8\) ではなく \(H_4 \otimes H_4\)
+  である違いが関与している可能性があるが、原因の切り分け自体は未検証）。
+\item
+  \textbf{計算限界の見積もり【見積もり・限界】}：十六元数 \(O_{16}\)
+  は単体で自壊するため
+  {[}S1{]}、\(K=2\)（\(N=64 = O_8^{\otimes 2}\)）に対する厳密な対照スケールは
+  \textbf{\(K=3\)（\(N=512 = O_8^{\otimes 3}\)）のみ}である。しかし無改変・圧縮なしのフル
+  \(512^3\) 計算は、1 ステップあたり倍精度
+  \textbf{\(4 N^5 \approx 1.4 \times 10^{14}\) FLOP（140
+  兆回の浮動小数点演算／ステップ）}、現行一括展開でメモリ 512 GB〜1
+  TB（添字分割でも VRAM 数 GB＋\(1.4 \times 10^{14}\)
+  FLOP/step）を要する見積もりとなる（フル \(512^3\)
+  の無改変実走自体は未実施）。一方、速度のための部分空間圧縮や切り取り改変は丸め順と微弱漏れを変えて軌道を別アトラクタへ逸脱させるため厳禁である（実際に
+  \(O_8 \otimes O_8 \otimes M_8\) を \(128^3\) に切り取った圧縮エンジン
+  \texttt{tri\_loop\_n512\_thaw\_long\_run\_v0.py}
+  では、\(\tau \approx 190\) で非ゼロ成分が 32
+  個へ崩壊し、同圧縮エンジン上の \(N=64\) 対照も \(\tau = 1000\) で
+  \texttt{\textbar{}\textbar{}P\textbar{}\textbar{}\ =\ 0.3775} と厳密版
+  \texttt{0.4310} から逸脱した）。以上より、\textbf{現ローカル CPU
+  環境で無改変長期スイープを実行できる実質的上限は
+  \(N = 64\)（\(K=2\)）と見積もられる}。\(K=3\)（\(N=512\)）の長期無改変実験には、データセンター級
+  GPU（FP64 高性能機）環境が必要である。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6.
+再現手順（全スクリプト・生データ・図化プログラム、乱数ゼロ）}\label{ux518dux73feux624bux9806ux5168ux30b9ux30afux30eaux30d7ux30c8ux751fux30c7ux30fcux30bfux56f3ux5316ux30d7ux30edux30b0ux30e9ux30e0ux4e71ux6570ux30bcux30ed}
+
+作業ディレクトリ
+\texttt{次元の生成構造/三次元正方配列の積と自己無撞着\_20261127/}
+にて、Python 3（NumPy, SciPy,
+Matplotlib）により以下を実行すれば、本速報の全数値・全 12 図（日英
+PNG/SVG）を再現できる：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{tri\_loop\_n64\_tau10000\_sweep\_save\_v0.py\ -\/-case\ 2\ -\/-max-tau\ 10000}（Case
+  2 厳密状態 \texttt{.npz} 生成、0-diff 検証済み）
+\item
+  \texttt{tri\_loop\_case2\_all\_states\_atlas\_v0.py}（生
+  \texttt{(i,j,k)} 主台帳・全状態地図、\texttt{6.4s}）
+\item
+  \texttt{tri\_loop\_D1\_case2\_thawed\_relational\_axes\_v0.py}（Step
+  D1' 四元数 3 軸 \& \(G_2\) 不変性、\texttt{12.1s}）
+\item
+  \texttt{tri\_loop\_D2\_case2\_thawed\_clocks\_and\_W\_v0.py}（Step D2'
+  2 モード非同期共存 \& \(W^2\)、\texttt{12.4s}）
+\item
+  \texttt{tri\_loop\_D3\_case2\_thawed\_mds\_gram\_v0.py}（Step D3'
+  対数距離 MDS グラム、\texttt{7.6s}）
+\item
+  \texttt{tri\_loop\_D4\_case2\_integrated\_xyzt\_readout\_v0.py}（Step
+  D4' 統合読出し監査、\texttt{20.9s}）
+\item
+  \texttt{tri\_loop\_case2\_harmonics\_search\_v0.py}（256
+  歩倍音探索、\texttt{49.9s}）
+\item
+  \texttt{tri\_loop\_case2\_harmonic\_channel\_injection\_v0.py}（直交
+  \(j\) チャネル 60 歩共存テスト、\texttt{31.1s}）
+\item
+  \texttt{tri\_loop\_D1\_to\_D4\_harmonic\_injected\_v0.py}（直交チャネル注入
+  D1'\,`〜D4'\,' 1,000 歩長期スイープ、\texttt{199.4s}）
+\item
+  \texttt{tri\_loop\_n128\_case2\_init\_save\_v0.py} \&
+  \texttt{tri\_loop\_n128\_case2\_sweep\_save\_v0.py\ -\/-max-tau\ 1000}（\(N=128\)
+  対照不成立記録、計 \texttt{17.6\ min}）
+\item
+  \texttt{plot\_D\_xyzt\_and\_harmonics\_figures\_v0.py}（図 1〜図 3
+  日英 PNG/SVG 全 12 ファイル生成、\texttt{4s}）
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{A. 自己引用}\label{a.-ux81eaux5df1ux5f15ux7528}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}T14{]}} 木原範昭,
+  \emph{第十四思考実験：なぜ異なる対称性は、完全には整合できないのか？}
+  (\emph{The Fourteenth Thought Experiment: Why Can Different Symmetries
+  Never Be Fully Reconciled? - Non-commensurability, Pull-in and
+  Metastability of Integer-Selecting Symmetries, and Readout along the
+  Direction of Evolution}), Zenodo (2026-10-12), Concept DOI:
+  \texttt{10.5281/zenodo.23315557} / Version DOI:
+  \texttt{10.5281/zenodo.23315558}.
+\item
+  \textbf{{[}S1{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（速報）}
+  (\emph{Spontaneous Selection of Quaternionic and Octonionic Crystals,
+  Cascade Melting, and Bimodal View-Angle Splitting under the
+  Triangle-Loop Product on Cubic Arrays}), Zenodo (2026-11-28), Concept
+  DOI: \texttt{10.5281/zenodo.24614040} / Version DOI:
+  \texttt{10.5281/zenodo.24614041}.
+\item
+  \textbf{{[}S2{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における過冷却時間結晶背景、プローブ選別、および
+  4 段階・倍々エンタングルメント相転移（第 2 速報）} (\emph{Supercooled
+  Time-Crystal Background, Probe Selection, and Four-Stage Doubling
+  Entanglement Phase Transitions in the 3D Triangle-Loop Product}),
+  Zenodo (2026-11-28), Concept DOI: \texttt{10.5281/zenodo.24618399} /
+  Version DOI: \texttt{10.5281/zenodo.24618400}.
+\item
+  \textbf{{[}P3{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積における時空・内部空間読出し接続仮説（Part
+  III）} (\emph{Spacetime and Internal-Space Readout Connection
+  Hypothesis in the 3D Triangle-Loop Product}), Zenodo (2026-11-28),
+  Concept DOI: \texttt{10.5281/zenodo.24625962} / Version DOI:
+  \texttt{10.5281/zenodo.24625963}.
+\item
+  \textbf{{[}Syn{]}} 木原範昭,
+  \emph{三次元正方配列の三角形ループ積による統一構造の総括と既存 18
+  論文の自己再査読} (\emph{Synthesis of Unified Structures in the 3D
+  Cubic Triangle-Loop Product and Self-Review Audit of 18 Prior
+  Papers}), Zenodo (2026-11-30), Concept DOI:
+  \texttt{10.5281/zenodo.24667653} / Version DOI:
+  \texttt{10.5281/zenodo.24667654}.
+\item
+  \textbf{{[}RJ{]}} 木原範昭, \emph{三角形ループ積の一般 Casimir
+  表現選択定理・114D/122D
+  厳密有理閉包・単一セクター自発停止不存在証明および表現間競合・SM
+  破れ凍結機構（速報 J）} (\emph{General Casimir Representation
+  Selection Theorem, Exact 114D/122D Rational Closures, Non-Existence of
+  Single-Sector Spontaneous Stopping, and Inter-Representation
+  Competition \& SM-Breaking Freezing in the Triangle-Loop Product}),
+  Zenodo (2026-12-03), Concept DOI: \texttt{10.5281/zenodo.24766801} /
+  Version DOI: \texttt{10.5281/zenodo.24766802}.
+\end{itemize}
+
+\subsubsection{B.
+外部一次文献}\label{b.-ux5916ux90e8ux4e00ux6b21ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} T. D. Newton and E. P. Wigner, \emph{Localized
+  States for Elementary Systems}, Rev.~Mod. Phys. \textbf{21}, 400--406
+  (1949).
+\item
+  \textbf{{[}E2{]}} D. B. Malament, \emph{In Defense of Dogma: Why There
+  Cannot Be a Relativistic Quantum Mechanics of (Localizable)
+  Particles}, in \emph{Perspectives on Quantum Reality}, ed.~R. Clifton,
+  Kluwer Academic Publishers, pp.~1--10 (1996).
+\item
+  \textbf{{[}E3{]}} I. Białynicki-Birula, \emph{Exponential Localization
+  of Photons}, Phys. Rev.~Lett. \textbf{80}, 5247--5250 (1998).
+\item
+  \textbf{{[}E4{]}} S. W. Hawking, A. R. King, and P. J. McCarthy,
+  \emph{A new topology for curved space-time which incorporates the
+  causal, differential, and conformal structures}, J. Math. Phys.
+  \textbf{17}, 174--181 (1976); D. B. Malament, \emph{The class of
+  continuous timelike curves determines the topology of spacetime}, J.
+  Math. Phys. \textbf{18}, 1399--1404 (1977).
+\item
+  \textbf{{[}E5{]}} L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin,
+  \emph{Space-Time as a Causal Set}, Phys. Rev.~Lett. \textbf{59},
+  521--524 (1987); O. C. Stoica, \emph{Spacetime Causal Structure and
+  Dimension from Horismotic Relation}, Adv. Math. Phys. \textbf{2016},
+  6151726 (2016).
+\item
+  \textbf{{[}E6{]}} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+  Soc. \textbf{39}(2), 145--205 (2002), arXiv:math/0105155.
+\item
+  \textbf{{[}E7{]}} C. Furey,
+  \emph{\(SU(3)_C \times SU(2)_L \times U(1)_Y (\times U(1)_X)\) as a
+  symmetry of division algebraic ladder operators}, Eur. Phys. J. C
+  \textbf{78}, 375 (2018), arXiv:1806.00612.
+\item
+  \textbf{{[}E8{]}} I. J. Schoenberg, \emph{Remarks to Maurice Fréchet's
+  article ``Sur la définition axiomatique d'une classe d'espace
+  distanciés vectoriellement applicable sur l'espace de Hilbert''}, Ann.
+  of Math. \textbf{36}(3), 724--732 (1935).
+\end{itemize}
+
+\end{document}
