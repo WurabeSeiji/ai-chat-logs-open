@@ -29,21 +29,51 @@ BASE = os.path.join(HOME, '.gemini', 'antigravity')
 SVC = '/exa.language_server_pb.LanguageServerService/'
 
 
+_HUB = None
+
+
+def _post(url, tok, name, body, timeout):
+    req = urllib.request.Request(
+        url + SVC + name, data=json.dumps(body).encode(),
+        headers={'Content-Type': 'application/json', 'x-codeium-csrf-token': tok})
+    return json.load(urllib.request.urlopen(req, timeout=timeout))
+
+
 def hub():
-    files = sorted(glob.glob(os.path.join(BASE, 'daemon', 'hub_*.json')), key=os.path.getmtime)
+    """会話を持っているハブを選ぶ。
+
+    ハブが複数動いていることがある（2026-12-04：新しく起動した側は会話が 0 件で、
+    会話は古い側にあった）。接続情報が新しい順に試し、会話が 1 件以上あるものを使う。
+    どれにも会話が無ければ、応答した中でいちばん新しいものを使う。
+    """
+    global _HUB
+    if _HUB:
+        return _HUB
+    files = sorted(glob.glob(os.path.join(BASE, 'daemon', 'hub_*.json')), key=os.path.getmtime, reverse=True)
     if not files:
         sys.exit('ハブの接続情報がありません（Antigravity が起動していない）')
-    d = json.load(open(files[-1]))
-    return 'http://127.0.0.1:%d' % d['httpPort'], d['csrfToken']
+    alive = None
+    for f in files:
+        try:
+            d = json.load(open(f))
+            cand = ('http://127.0.0.1:%d' % d['httpPort'], d['csrfToken'])
+            n = len(_post(cand[0], cand[1], 'GetAllCascadeTrajectories', {}, 10).get('trajectorySummaries', {}))
+        except Exception:
+            continue
+        if n:
+            _HUB = cand
+            return _HUB
+        alive = alive or cand
+    if not alive:
+        sys.exit('応答するハブがありません（Antigravity が起動していない）')
+    _HUB = alive
+    return _HUB
 
 
 def rpc(name, body, timeout=120):
     url, tok = hub()
-    req = urllib.request.Request(
-        url + SVC + name, data=json.dumps(body).encode(),
-        headers={'Content-Type': 'application/json', 'x-codeium-csrf-token': tok})
     try:
-        return json.load(urllib.request.urlopen(req, timeout=timeout))
+        return _post(url, tok, name, body, timeout)
     except urllib.error.HTTPError as e:
         sys.exit('RPC %s 失敗: %s %s' % (name, e.code, e.read().decode('utf-8', 'replace')[:800]))
 
