@@ -70,9 +70,9 @@ def make_fig1(lang: str):
 
     # Panel (a): O8 real 448 zero-defects (tau=150): float64 vs bigexp v2.0
     cats = (
-        ["8マス崩壊\n(丸め偽像)", "32マス優勢\n(厳密分岐)", "48マス優勢\n(厳密分岐)"]
+        ["8マス崩壊\n(丸め偽像)", "32マス優勢\n(分岐1)", "48マス優勢\n(分岐2)"]
         if ja else
-        ["8-cell collapse\n(rounding alias)", "32-cell dom.\n(exact branch)", "48-cell dom.\n(exact branch)"]
+        ["8-cell collapse\n(rounding alias)", "32-cell dom.\n(branch 1)", "48-cell dom.\n(branch 2)"]
     )
     old_vals = [448, 0, 0]
     new_vals = [0, 336, 112]
@@ -81,7 +81,7 @@ def make_fig1(lang: str):
     b1 = ax1.bar(x - w / 2, old_vals, w, color="#d95f02", alpha=0.85,
                  label="旧 float64（第1速報）" if ja else "Old float64 (Rapid 1)")
     b2 = ax1.bar(x + w / 2, new_vals, w, color="#1b9e77", alpha=0.90,
-                 label="新 v2.0（256/512 bit 完全一致）" if ja else "New v2.0 (256 & 512 bit match)")
+                 label="新 v2.0（256/512 bit 一致）" if ja else "New v2.0 (256 & 512 bit match)")
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
@@ -102,9 +102,9 @@ def make_fig1(lang: str):
     bits_8 = [817, 9817, 19817, 99817]
 
     ax2.plot(taus_8, bits_8, "o-", color="#2b8cbe", lw=2.2, ms=6,
-             label="N=8 I1 (nz=128 完全保存, 10万歩)" if ja else "N=8 I1 (exact nz=128, 100k steps)")
+             label="N=8 I1 (nz=128 保存, 10万歩)" if ja else "N=8 I1 (nz=128 preserved, 100k steps)")
     ax2.plot(taus_64, bits_64, "s--", color="#7570b3", lw=2.2, ms=6,
-             label="N=64 C2 (nz=1024 完全保存, 2万歩)" if ja else "N=64 C2 (exact nz=1024, 20k steps)")
+             label="N=64 C2 (nz=1024 保存, 2万歩)" if ja else "N=64 C2 (nz=1024 preserved, 20k steps)")
     ax2.axhline(63, color="#e7298a", ls=":", lw=1.6,
                 label="64-bit 指数上限 (63 bit ≒ 63歩で破綻)" if ja else "64-bit exp limit (63 bit, fails ~63 steps)")
     ax2.axhline(10, color="#d95f02", ls="-.", lw=1.4,
@@ -113,7 +113,7 @@ def make_fig1(lang: str):
     ax2.set_yscale("log")
     ax2.set_xlabel("反復歩数 τ" if ja else "Iteration step τ")
     ax2.set_ylabel("最大 |指数| のビット長（log2(|e|)）" if ja else "Max |exponent| bit-length")
-    ax2.set_title("(b) 二重指数減衰 2^(-2^τ) における無制限指数の完全追跡" if ja else "(b) Unlimited-Exponent Tracking under 2^(-2^τ) Decay")
+    ax2.set_title("(b) 二重指数減衰 2^(-2^τ) における無制限指数の追跡" if ja else "(b) Unlimited-Exponent Tracking under 2^(-2^τ) Decay")
     ax2.legend(loc="upper left", fontsize=8)
 
     fig.tight_layout()
@@ -149,7 +149,7 @@ def make_fig2(lang: str):
     ax1.set_xticklabels([f"ε = {e:.3f}\n({'未崩壊' if e<0.273 else '崩壊相'})" if ja else f"ε = {e:.3f}\n({'uncollapsed' if e<0.273 else 'collapsed'})" for e in eps])
     ax1.set_ylim(0, 3.55)
     ax1.set_ylabel("CHSH 最大値 S_max" if ja else "CHSH S_max")
-    ax1.set_title("(a) Part 6 [SC-5b]：崩壊相でも S=2√2・purity=1 が完全維持" if ja else "(a) Part 6 [SC-5b]: S=2√2 & Purity=1 Survive Collapse")
+    ax1.set_title("(a) Part 6 [SC-5b]：崩壊相でも S=2√2・purity=1 維持" if ja else "(a) Part 6 [SC-5b]: S=2√2 & Purity=1 Survive Collapse")
     ax1.legend(loc="lower left", fontsize=8)
 
     # Panel (b): Part 4 Higgs ||W_1(U)|| monotonic decay (tau=10..200)
@@ -192,7 +192,7 @@ def make_fig3(lang: str):
              label="微小種あり (1e-5)：全 κ で鞍点離脱" if ja else "Seeded (1e-5): escapes O8* for ALL κ")
     ax1.axvline(0.763, color="#e7298a", ls="--", lw=1.6,
                 label="旧 Part 8 の偽境界 κ=0.763（丸め床）" if ja else "Old Part 8 fake edge κ=0.763 (rounding floor)")
-    ax1.axvline(5.0 / 6.0, color="#333333", ls=":", lw=1.4, label="厳密臨界 κ_c = 5/6" if ja else "Exact critical κ_c = 5/6")
+    ax1.axvline(5.0 / 6.0, color="#333333", ls=":", lw=1.4, label="臨界 κ_c = 5/6" if ja else "Critical κ_c = 5/6")
     ax1.set_xlabel("混合パラメータ κ" if ja else "Mixing parameter κ")
     ax1.set_ylabel("初期 O8 からの射影距離" if ja else "Projective distance from O8")
     ax1.set_ylim(0, 1.12)
@@ -263,7 +263,7 @@ def make_fig4(lang: str):
 
     # Panel (b): Top-3 outer Gram eigenvalues at tau=100 vs tau=20000 (256 vs 512 bit)
     labels = (
-        ["C1 (τ=20000)\n完全等方", "C2 (τ=100)\n1+3 四元数", "C2 (τ=20000)\n256 bit 終端", "C2 (τ=20000)\n512 bit 終端"]
+        ["C1 (τ=20000)\n等方", "C2 (τ=100)\n1+3 四元数", "C2 (τ=20000)\n256 bit 終端", "C2 (τ=20000)\n512 bit 終端"]
         if ja else
         ["C1 (τ=20000)\nIsotropic", "C2 (τ=100)\n1+3 Quat.", "C2 (τ=20000)\n256-bit end", "C2 (τ=20000)\n512-bit end"]
     )
@@ -326,8 +326,8 @@ def make_fig5(lang: str):
     ax1.set_xticks(x)
     ax1.set_xticklabels(algs, fontsize=8.5)
     ax1.set_ylim(0, 175)
-    ax1.set_ylabel("厳密結晶の一致桁数 (-log10 相対誤差)" if ja else "Exact crystal digits (-log10 rel err)")
-    ax1.set_title("(a) 厳密結晶定理（248D E8 含む）：512 bit で 154 桁厳密実証" if ja else "(a) Exact Crystal Theorems (incl. 248D E8): 154-Digit Match")
+    ax1.set_ylabel("結晶の一致桁数 (-log10 相対誤差)" if ja else "Crystal digits (-log10 rel err)")
+    ax1.set_title("(a) 結晶定理（248D E8 含む）：512 bit で 154 桁一致" if ja else "(a) Crystal Theorems (incl. 248D E8): 154-Digit Match")
     ax1.legend(loc="upper right", fontsize=8)
 
     # Panel (b): 54D (k=0.64, 0.70, tau=2000) & 114D (k=0.64, tau=1000) matter norm (256 vs 512 bit)
@@ -349,7 +349,7 @@ def make_fig5(lang: str):
     x2 = np.arange(len(conds))
     b1 = ax2.bar(x2 - w / 2, m256, w, color="#d95f02", alpha=0.88, label="256 bit（物質生存）" if ja else "256 bit (matter survives)")
     b2 = ax2.bar(x2 + w / 2, m512, w, color="#7570b3", alpha=0.92, label="512 bit（κ=0.70/114D で純ゲージ崩壊）" if ja else "512 bit (pure-gauge collapse)")
-    ax2.axhline(math.sqrt(6.0 / 7.0), color="#1b9e77", ls=":", lw=1.4, label="√(6/7) = 0.9258（厳密 1:6 比）" if ja else "√(6/7) = 0.9258 (exact 1:6)")
+    ax2.axhline(math.sqrt(6.0 / 7.0), color="#1b9e77", ls=":", lw=1.4, label="√(6/7) = 0.9258（1:6 比）" if ja else "√(6/7) = 0.9258 (1:6 ratio)")
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
@@ -394,11 +394,11 @@ def make_fig6(lang: str):
     ax1.set_xlim(0, cols)
     ax1.set_ylim(0, rows)
     ax1.axis("off")
-    ax1.set_title("(a) 全 33 論文の時系列仕分けマップ（S1〜RK）" if ja else "(a) Chronological Classification of All 33 Papers (S1–RK)")
+    ax1.set_title("(a) 既存 33 論文の時系列仕分けマップ（S1〜RK）" if ja else "(a) Chronological Classification of 33 Papers (S1–RK)")
     handles = [
-        mpatches.Patch(color="#1b9e77", label="有効・厳密確認 (9本)" if ja else "Valid / Confirmed (9)"),
-        mpatches.Patch(color="#e6ab02", label="要修正・核は生存 (19本)" if ja else "Needs Revision / Core Intact (19)"),
-        mpatches.Patch(color="#d95f02", label="全面キャンセル (5本: P2,P3,P5,P6,RK)" if ja else "Full Cancel (5: P2,P3,P5,P6,RK)"),
+        mpatches.Patch(color="#1b9e77", label="有効 (9本)" if ja else "Valid (9)"),
+        mpatches.Patch(color="#e6ab02", label="要修正・核は残る (19本)" if ja else "Needs Revision / Core Intact (19)"),
+        mpatches.Patch(color="#d95f02", label="キャンセル (5本: P2,P3,P5,P6,RK)" if ja else "Cancel (5: P2,P3,P5,P6,RK)"),
     ]
     ax1.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.22), ncol=1, fontsize=8.5, frameon=False)
 
@@ -414,7 +414,7 @@ def make_fig6(lang: str):
     x = np.arange(len(groups))
     ax2.bar(x, v_cnt, 0.52, color="#1b9e77", label="有効" if ja else "Valid")
     ax2.bar(x, m_cnt, 0.52, bottom=v_cnt, color="#e6ab02", label="要修正" if ja else "Revise")
-    ax2.bar(x, c_cnt, 0.52, bottom=v_cnt + m_cnt, color="#d95f02", label="全面キャンセル" if ja else "Cancel")
+    ax2.bar(x, c_cnt, 0.52, bottom=v_cnt + m_cnt, color="#d95f02", label="キャンセル" if ja else "Cancel")
     for i in range(len(groups)):
         if v_cnt[i] > 0:
             ax2.text(x[i], v_cnt[i] / 2, str(v_cnt[i]), ha="center", va="center", color="white", fontweight="bold")
