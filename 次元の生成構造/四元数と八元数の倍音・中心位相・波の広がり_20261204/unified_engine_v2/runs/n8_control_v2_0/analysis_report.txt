@@ -1,0 +1,101 @@
+================================================================================
+N=8 Multiprecision Control Experiment Analysis (Unified Engine v2.0)
+================================================================================
+
+[1] Exact Integer Verification (I0, tau = 0..8)
+  [I0_prec256]
+    tau=0: E=    0 | bit_exact=True  | max_rel_err=0.0
+    tau=1: E=    3 | bit_exact=True  | max_rel_err=0.0
+    tau=2: E=   11 | bit_exact=True  | max_rel_err=0.0
+    tau=3: E=   34 | bit_exact=True  | max_rel_err=0.0
+    tau=4: E=  104 | bit_exact=True  | max_rel_err=0.0
+    tau=5: E=  313 | bit_exact=True  | max_rel_err=0.0
+    tau=6: E=  941 | bit_exact=False | max_rel_err=2.6459943e-78
+    tau=7: E= 2826 | bit_exact=False | max_rel_err=1.4743263e-77
+    tau=8: E= 8479 | bit_exact=False | max_rel_err=4.4904059e-77
+  [I0_prec512]
+    tau=0: E=    0 | bit_exact=True  | max_rel_err=0.0
+    tau=1: E=    3 | bit_exact=True  | max_rel_err=0.0
+    tau=2: E=   11 | bit_exact=True  | max_rel_err=0.0
+    tau=3: E=   34 | bit_exact=True  | max_rel_err=0.0
+    tau=4: E=  104 | bit_exact=True  | max_rel_err=0.0
+    tau=5: E=  313 | bit_exact=True  | max_rel_err=0.0
+    tau=6: E=  941 | bit_exact=False | max_rel_err=6.8706227e-155
+    tau=7: E= 2826 | bit_exact=False | max_rel_err=2.7273239e-154
+    tau=8: E= 8479 | bit_exact=False | max_rel_err=8.2284437e-154
+
+[2] E(tau)/3^tau vs (1/2)*log2(6) (mpmath dps=200)
+  target 1/2*log2(6) = 1.29248125036057809072686947197390825437990720384624053022788
+  [I0_prec256] tau=1000: diff=9.0164052e-81    | matching_digits=80.04
+  [I0_prec512] tau=1000: diff=1.7780429e-157   | matching_digits=156.75
+  [I1_prec256] tau= 215: diff=8.6637067e-12    | matching_digits=11.06
+  [I1_prec512] tau= 376: diff=8.6637067e-12    | matching_digits=11.06
+
+[3] Two-Precision Verification (256 bit vs 512 bit)
+  [I0] common_steps=1001, first_k_diff=166, first_nz_diff=None
+    tau=   0: E_eq=True  | nz=(64,64) | max_rel_diff=0.0
+    tau=   5: E_eq=True  | nz=(64,64) | max_rel_diff=0.0
+    tau=  10: E_eq=True  | nz=(64,64) | max_rel_diff=3.74404467874e-76
+    tau=  50: E_eq=True  | nz=(64,64) | max_rel_diff=4.48664407221e-57
+    tau= 100: E_eq=True  | nz=(64,64) | max_rel_diff=3.22095275093e-33
+    tau= 200: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau= 500: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau=1000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+  [I1] recorded_steps=(256:215, 512:376), first_k_diff_tau=163
+    tau=   0: E_eq=True  | nz=(65, 65) | max_rel_diff=5.671702493e-79
+    tau=   1: E_eq=True  | nz=(86, 86) | max_rel_diff=2.364724194e-78
+    tau=   2: E_eq=True  | nz=(122, 128) | max_rel_diff=1.0
+    tau=   5: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau=  10: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau=  20: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau=  40: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau=  60: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau=  80: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau= 100: E_eq=True  | nz=(128, 128) | max_rel_diff=1.0
+    tau= 200: E_eq=False | nz=(128, 128) | max_rel_diff=1.0
+
+[4] Thread Determinism Check (I1_prec256 threads=8 vs threads=1, tau=0..200)
+  tau=  0: byte_identical=True (sha256=89a3fd7b93c9f7a9...)
+  tau= 10: byte_identical=True (sha256=e2cf4386cc332cde...)
+  tau= 50: byte_identical=True (sha256=58194b136f93cca3...)
+  tau=100: byte_identical=True (sha256=386e1fbc38b01fb5...)
+  tau=200: byte_identical=True (sha256=5a41a690653f59ac...)
+
+[5] 96-Automorphism Symmetry Audit & Pair Distribution for I1
+  Verified automorphisms fixing (e0, e1): 96
+  [I1_prec256]
+    tau=  0 | nz= 65 | max_break=0.0              | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau=  1 | nz= 86 | max_break=0.0              | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau=  2 | nz=122 | max_break=3.766546937e-78  | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau= 10 | nz=128 | max_break=2.381023163e-77  | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau= 20 | nz=128 | max_break=6.426480951e-77  | (0,1)=0.251781 (2,3)=0.249406 (4,5)=0.249406 (6,7)=0.249406
+    tau= 40 | nz=128 | max_break=1.307554897e-68  | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau= 60 | nz=128 | max_break=4.349404641e-59  | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau= 80 | nz=128 | max_break=1.547844559e-49  | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau=100 | nz=128 | max_break=5.542500379e-40  | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau=200 | nz=128 | max_break=1.414213562      | (0,1)=0.000000 (2,3)=0.000000 (4,5)=1.000000 (6,7)=0.000000
+  [I1_prec512]
+    tau=  0 | nz= 65 | max_break=0.0              | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau=  1 | nz= 86 | max_break=0.0              | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau=  2 | nz=128 | max_break=2.329416718e-155 | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau= 10 | nz=128 | max_break=2.15759679e-154  | (0,1)=0.250000 (2,3)=0.250000 (4,5)=0.250000 (6,7)=0.250000
+    tau= 20 | nz=128 | max_break=5.528522857e-154 | (0,1)=0.251781 (2,3)=0.249406 (4,5)=0.249406 (6,7)=0.249406
+    tau= 40 | nz=128 | max_break=1.022591074e-145 | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau= 60 | nz=128 | max_break=3.401785235e-136 | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau= 80 | nz=128 | max_break=1.210206063e-126 | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau=100 | nz=128 | max_break=4.332228497e-117 | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+    tau=200 | nz=128 | max_break=1.914846563e-69  | (0,1)=0.000000 (2,3)=0.333333 (4,5)=0.333333 (6,7)=0.333333
+
+[6] Double-Exponential Decay & Exponent-Limit Diagnosis (I1)
+  [I1_prec256] last_recorded_tau=215, onset(min_log2<-1000)=tau 181
+    tau= 211: nz=128 | min_nz_abs_log2=-838279192.5033
+    tau= 212: nz=128 | min_nz_abs_log2=-1676557347.1241
+    tau= 213: nz=128 | min_nz_abs_log2=-3353113681.2371
+    tau= 214: nz=128 | min_nz_abs_log2=-6706226329.0129
+    tau= 215: nz=128 | min_nz_abs_log2=-13412451642.2362
+  [I1_prec512] last_recorded_tau=376, onset(min_log2<-1000)=tau 181
+    tau= 372: nz=128 | min_nz_abs_log2=-222399161.6392
+    tau= 373: nz=128 | min_nz_abs_log2=-444796179.5397
+    tau= 374: nz=128 | min_nz_abs_log2=-889590201.7552
+    tau= 375: nz=128 | min_nz_abs_log2=-1779178257.1416
+    tau= 376: nz=128 | min_nz_abs_log2=-3558354363.0444
