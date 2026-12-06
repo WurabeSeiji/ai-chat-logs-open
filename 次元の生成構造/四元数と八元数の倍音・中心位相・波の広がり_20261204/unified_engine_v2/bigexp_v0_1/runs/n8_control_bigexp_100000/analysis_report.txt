@@ -1,0 +1,57 @@
+====================================================================================
+N=8 BigExp Milestone Analysis: n8_control_bigexp_100000
+====================================================================================
+
+[1] Runtime, Disk Usage, and E(tau)/3^tau vs (1/2)*log2(6) (mpmath dps=200)
+  [I0_prec256] tau=100000 | time= 10.850s | disk=  4.85 MB | E_bits=158497 | diff=6.5077305e-81   | digits=80.19
+  [I0_prec512] tau=100000 | time=  9.743s | disk=  4.88 MB | E_bits=158497 | diff=9.1790119e-158  | digits=157.04
+  [I1_prec256] tau=100000 | time= 82.512s | disk= 13.13 MB | E_bits=158497 | diff=8.6637067e-12   | digits=11.06
+  [I1_prec512] tau=100000 | time= 85.494s | disk= 13.16 MB | E_bits=158497 | diff=8.6637067e-12   | digits=11.06
+
+[2] Two-Precision Verification (256 bit vs 512 bit)
+  [I0] common_steps=100001, first_k_diff=166, first_nz_diff=None
+    tau=     0: E_eq=True  | nz=(64,64) | max_rel_diff=0.0
+    tau=   100: E_eq=True  | nz=(64,64) | max_rel_diff=2.32477267139e-33
+    tau=   200: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau=   500: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau=  1000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau= 10000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau= 20000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau= 50000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+    tau=100000: E_eq=False | nz=(64,64) | max_rel_diff=1.0
+  [I1] common_steps=100001, first_k_diff=163, first_nz_diff=None
+    tau=     0: E_eq=True  | nz=(65,65) | max_rel_diff=9.17171221061e-80
+    tau=   100: E_eq=True  | nz=(128,128) | max_rel_diff=1.0
+    tau=   200: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau=   500: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau=  1000: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau= 10000: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau= 20000: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau= 50000: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+    tau=100000: E_eq=False | nz=(128,128) | max_rel_diff=1.0
+
+[3] I1 Symmetry Audit, Exponent Growth & Final 8-Cell Ratio
+  [I1_prec256]
+    tau=     0 | nz= 65 (dom= 65) | min_e_bits=     4 | break=0.0             | (2,3)=0.2500 (4,5)=0.2500 (6,7)=0.2500
+    tau=   100 | nz=128 (dom= 48) | min_e_bits=     9 | break=5.122710308e-41 | (2,3)=0.3333 (4,5)=0.3333 (6,7)=0.3333
+    tau=   200 | nz=128 (dom=  8) | min_e_bits=    17 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau=   500 | nz=128 (dom=  8) | min_e_bits=   317 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau=  1000 | nz=128 (dom=  8) | min_e_bits=   817 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau= 10000 | nz=128 (dom=  8) | min_e_bits=  9817 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau= 20000 | nz=128 (dom=  8) | min_e_bits= 19817 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau= 50000 | nz=128 (dom=  8) | min_e_bits= 49817 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    tau=100000 | nz=128 (dom=  8) | min_e_bits= 99817 | break=1.414213562     | (2,3)=0.0000 (4,5)=1.0000 (6,7)=0.0000
+    -> nz(tau>=3)=[128] | final |e_min| ~ 10^30047.77 (99817 bits)
+    -> final 8-cell: indices=[0, 1, 4, 5] | ||M1||/||M0|| = 0.72769970219854958613
+  [I1_prec512]
+    tau=     0 | nz= 65 (dom= 65) | min_e_bits=     4 | break=0.0             | (2,3)=0.2500 (4,5)=0.2500 (6,7)=0.2500
+    tau=   100 | nz=128 (dom= 48) | min_e_bits=     9 | break=8.58200313e-118 | (2,3)=0.3333 (4,5)=0.3333 (6,7)=0.3333
+    tau=   200 | nz=128 (dom= 48) | min_e_bits=    11 | break=3.988148054e-70 | (2,3)=0.3333 (4,5)=0.3333 (6,7)=0.3333
+    tau=   500 | nz=128 (dom=  8) | min_e_bits=   155 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    tau=  1000 | nz=128 (dom=  8) | min_e_bits=   655 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    tau= 10000 | nz=128 (dom=  8) | min_e_bits=  9655 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    tau= 20000 | nz=128 (dom=  8) | min_e_bits= 19655 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    tau= 50000 | nz=128 (dom=  8) | min_e_bits= 49655 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    tau=100000 | nz=128 (dom=  8) | min_e_bits= 99655 | break=1.414213562     | (2,3)=0.0000 (4,5)=0.0000 (6,7)=1.0000
+    -> nz(tau>=3)=[128] | final |e_min| ~ 10^29999.07 (99655 bits)
+    -> final 8-cell: indices=[0, 1, 6, 7] | ||M1||/||M0|| = 0.72732313953306066448
