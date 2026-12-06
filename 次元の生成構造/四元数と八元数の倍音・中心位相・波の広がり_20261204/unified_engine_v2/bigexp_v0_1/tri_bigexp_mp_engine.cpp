@@ -739,12 +739,13 @@ static void antisymmetrize_tensor(const BigExpTensor& src, BigExpTensor& dst, un
 // -----------------------------------------------------------------------------
 // CLI Parsing
 // -----------------------------------------------------------------------------
-struct SeedSpec { int i, j, k; std::string val_str; };
+struct SeedSpec { int i, j, k; std::string val_str; bool is_imag = false; };
 
 struct Config {
     std::string init_builtin = "O8";
     std::string init_file;
     std::vector<SeedSpec> seeds;
+    bool complex_mode = false;
     unsigned long prec_bits = 256;
     long long steps = 1000;
     std::string kappa_str = "1";
@@ -776,13 +777,13 @@ static std::vector<long long> parse_save_steps(const std::string& spec) {
     return res;
 }
 
-static SeedSpec parse_seed(const std::string& spec) {
+static SeedSpec parse_seed(const std::string& spec, bool is_imag = false) {
     std::vector<std::string> parts;
     std::istringstream ss(spec);
     std::string item;
     while (std::getline(ss, item, ',')) parts.push_back(item);
     if (parts.size() != 4) throw std::runtime_error("Seed must be i,j,k,val_str: " + spec);
-    return {std::stoi(parts[0]), std::stoi(parts[1]), std::stoi(parts[2]), parts[3]};
+    return {std::stoi(parts[0]), std::stoi(parts[1]), std::stoi(parts[2]), parts[3], is_imag};
 }
 
 static void print_usage(const char* prog) {
@@ -813,7 +814,9 @@ static Config parse_args(int argc, char** argv) {
         if (arg == "--help" || arg == "-h") { print_usage(argv[0]); std::exit(0); }
         else if (arg == "--init") cfg.init_builtin = need(arg);
         else if (arg == "--init-file") cfg.init_file = need(arg);
-        else if (arg == "--seed") cfg.seeds.push_back(parse_seed(need(arg)));
+        else if (arg == "--seed") cfg.seeds.push_back(parse_seed(need(arg), false));
+        else if (arg == "--seed-imag") { cfg.seeds.push_back(parse_seed(need(arg), true)); cfg.complex_mode = true; }
+        else if (arg == "--complex") cfg.complex_mode = true;
         else if (arg == "--prec") cfg.prec_bits = std::stoul(need(arg));
         else if (arg == "--steps") cfg.steps = std::stoll(need(arg));
         else if (arg == "--kappa") cfg.kappa_str = need(arg);
@@ -843,6 +846,386 @@ static std::string json_escape(const std::string& s) {
     return oss.str();
 }
 
+// -----------------------------------------------------------------------------
+// Complex Mode: BigExpComplex (re, im) for imaginary defects / complex Tri
+// -----------------------------------------------------------------------------
+struct BigExpComplex {
+    BigExpFloat re;
+    BigExpFloat im;
+
+    inline bool is_zero() const { return re.is_zero && im.is_zero; }
+    void set_zero() { re.set_zero(); im.set_zero(); }
+    void set_from(const BigExpComplex& o) { re.set_from(o.re); im.set_from(o.im); }
+};
+
+static inline void bec_mul(BigExpComplex& out, const BigExpComplex& a, const BigExpComplex& b,
+                           unsigned long guard_bits, BigExpFloat& t1, BigExpFloat& t2,
+                           mpf_t tmp_m, mpz_t tmp_diff) {
+    if (a.is_zero() || b.is_zero()) {
+        out.set_zero();
+        return;
+    }
+    // re = a.re*b.re - a.im*b.im
+    bef_mul(t1, a.re, b.re);
+    bef_mul(t2, a.im, b.im);
+    t2.neg_inplace();
+    out.re.set_from(t1);
+    bef_add_inplace(out.re, t2, guard_bits, tmp_m, tmp_diff);
+
+    // im = a.re*b.im + a.im*b.re
+    bef_mul(t1, a.re, b.im);
+    bef_mul(t2, a.im, b.re);
+    out.im.set_from(t1);
+    bef_add_inplace(out.im, t2, guard_bits, tmp_m, tmp_diff);
+}
+
+static inline void bec_add_inplace(BigExpComplex& dst, const BigExpComplex& src,
+                                   unsigned long guard_bits, mpf_t tmp_m, mpz_t tmp_diff) {
+    bef_add_inplace(dst.re, src.re, guard_bits, tmp_m, tmp_diff);
+    bef_add_inplace(dst.im, src.im, guard_bits, tmp_m, tmp_diff);
+}
+
+struct BigExpComplexTensor {
+    int N = 0;
+    size_t total = 0;
+    BigExpComplex* data = nullptr;
+
+    BigExpComplexTensor() = default;
+    explicit BigExpComplexTensor(int n) { allocate(n); }
+    ~BigExpComplexTensor() { clear_mem(); }
+    BigExpComplexTensor(const BigExpComplexTensor&) = delete;
+    BigExpComplexTensor& operator=(const BigExpComplexTensor&) = delete;
+
+    void clear_mem() { delete[] data; data = nullptr; N = 0; total = 0; }
+    void allocate(int n) {
+        clear_mem();
+        N = n;
+        total = static_cast<size_t>(n) * n * n;
+        data = new BigExpComplex[total];
+    }
+    void set_zero() { for (size_t i = 0; i < total; ++i) data[i].set_zero(); }
+    inline size_t idx(int i, int j, int k) const { return (static_cast<size_t>(i) * N + j) * N + k; }
+    inline BigExpComplex& at(int i, int j, int k) { return data[idx(i, j, k)]; }
+    inline const BigExpComplex& at(int i, int j, int k) const { return data[idx(i, j, k)]; }
+    void swap_with(BigExpComplexTensor& o) { std::swap(N, o.N); std::swap(total, o.total); std::swap(data, o.data); }
+};
+
+static void compute_tri_complex(const BigExpComplexTensor& M, BigExpComplexTensor& P,
+                                unsigned long guard_bits, int num_threads) {
+    const int N = M.N;
+    P.set_zero();
+    std::vector<std::vector<EntryP>> ipq_by_iq(static_cast<size_t>(N) * N);
+    std::vector<std::vector<EntryRK>> rpk_by_p(N);
+    std::vector<std::vector<EntryJ>> qjr_by_qr(static_cast<size_t>(N) * N);
+    std::vector<uint8_t> has_qr(static_cast<size_t>(N) * N, 0);
+    std::vector<uint8_t> has_q(N, 0);
+
+    for (int a = 0; a < N; ++a)
+        for (int b = 0; b < N; ++b)
+            for (int c = 0; c < N; ++c) {
+                size_t fidx = M.idx(a, b, c);
+                if (M.data[fidx].is_zero()) continue;
+                ipq_by_iq[static_cast<size_t>(a) * N + c].push_back({b, fidx});
+                rpk_by_p[b].push_back({a, c, fidx});
+                size_t qr = static_cast<size_t>(a) * N + c;
+                qjr_by_qr[qr].push_back({b, fidx});
+                has_qr[qr] = 1;
+                has_q[a] = 1;
+            }
+
+    int T = std::max(1, std::min(num_threads, N));
+    std::atomic<int> next_i(0);
+
+    auto worker = [&]() {
+        const size_t N2 = static_cast<size_t>(N) * N;
+        BigExpComplex* acc = new BigExpComplex[N2];
+        std::vector<uint8_t> touched_flag(N2, 0);
+        std::vector<size_t> touched_list;
+        touched_list.reserve(N2);
+
+        BigExpComplex prod;
+        BigExpFloat t1, t2;
+        mpf_t tmp_m;
+        mpz_t tmp_diff;
+        mpf_init(tmp_m);
+        mpz_init(tmp_diff);
+
+        while (true) {
+            int i = next_i.fetch_add(1, std::memory_order_relaxed);
+            if (i >= N) break;
+
+            for (int q = 0; q < N; ++q) {
+                if (!has_q[q]) continue;
+                const auto& plist = ipq_by_iq[static_cast<size_t>(i) * N + q];
+                if (plist.empty()) continue;
+
+                for (size_t rk : touched_list) {
+                    acc[rk].set_zero();
+                    touched_flag[rk] = 0;
+                }
+                touched_list.clear();
+
+                const size_t q_off = static_cast<size_t>(q) * N;
+                for (const auto& ep : plist) {
+                    const BigExpComplex& a = M.data[ep.flat_idx];
+                    const auto& rklist = rpk_by_p[ep.p];
+                    for (const auto& erk : rklist) {
+                        if (!has_qr[q_off + erk.r]) continue;
+                        size_t rk = static_cast<size_t>(erk.r) * N + erk.k;
+                        bec_mul(prod, a, M.data[erk.flat_idx], guard_bits, t1, t2, tmp_m, tmp_diff);
+                        if (!touched_flag[rk]) {
+                            touched_flag[rk] = 1;
+                            touched_list.push_back(rk);
+                            acc[rk].set_from(prod);
+                        } else {
+                            bec_add_inplace(acc[rk], prod, guard_bits, tmp_m, tmp_diff);
+                        }
+                    }
+                }
+                if (touched_list.empty()) continue;
+                std::sort(touched_list.begin(), touched_list.end());
+
+                for (size_t rk : touched_list) {
+                    if (acc[rk].is_zero()) continue;
+                    int r = static_cast<int>(rk / N);
+                    int k = static_cast<int>(rk % N);
+                    const auto& jlist = qjr_by_qr[q_off + r];
+                    for (const auto& ej : jlist) {
+                        bec_mul(prod, acc[rk], M.data[ej.flat_idx], guard_bits, t1, t2, tmp_m, tmp_diff);
+                        bec_add_inplace(P.at(i, ej.j, k), prod, guard_bits, tmp_m, tmp_diff);
+                    }
+                }
+            }
+        }
+        mpf_clear(tmp_m);
+        mpz_clear(tmp_diff);
+        delete[] acc;
+    };
+
+    if (T == 1) worker();
+    else {
+        std::vector<std::thread> ths;
+        for (int t = 0; t < T; ++t) ths.emplace_back(worker);
+        for (auto& th : ths) th.join();
+    }
+}
+
+static bool find_max_exp_complex(const BigExpComplexTensor& X, mpz_t k_out, size_t& nz_out) {
+    bool found = false;
+    size_t nz = 0;
+    for (size_t i = 0; i < X.total; ++i) {
+        if (X.data[i].is_zero()) continue;
+        ++nz;
+        if (!X.data[i].re.is_zero) {
+            if (!found || mpz_cmp(X.data[i].re.e, k_out) > 0) { mpz_set(k_out, X.data[i].re.e); found = true; }
+        }
+        if (!X.data[i].im.is_zero) {
+            if (!found || mpz_cmp(X.data[i].im.e, k_out) > 0) { mpz_set(k_out, X.data[i].im.e); found = true; }
+        }
+    }
+    nz_out = nz;
+    return found;
+}
+
+static void scale_pow2_complex_inplace(BigExpComplexTensor& X, const mpz_t k) {
+    if (mpz_sgn(k) == 0) return;
+    for (size_t i = 0; i < X.total; ++i) {
+        if (!X.data[i].re.is_zero) mpz_sub(X.data[i].re.e, X.data[i].re.e, k);
+        if (!X.data[i].im.is_zero) mpz_sub(X.data[i].im.e, X.data[i].im.e, k);
+    }
+}
+
+static void save_bigexp_complex_state(const fs::path& path, const BigExpComplexTensor& M,
+                                      unsigned long prec_bits, long long tau, const mpz_t E) {
+    std::ofstream ofs(path);
+    if (!ofs) throw std::runtime_error("Cannot open for write: " + path.string());
+    size_t nz = 0;
+    for (size_t idx = 0; idx < M.total; ++idx) if (!M.data[idx].is_zero()) ++nz;
+    ofs << "# TRI_BIGEXP_STATE_V1\n";
+    ofs << "N " << M.N << "\n";
+    ofs << "PREC_BITS " << prec_bits << "\n";
+    ofs << "TAU " << tau << "\n";
+    ofs << "E_DEC " << mpz_to_dec(E) << "\n";
+    ofs << "NZ " << nz << "\n";
+    ofs << "FORMAT BIGEXP_COMPLEX_HEX\n";
+    const int N = M.N;
+    for (int i = 0; i < N; ++i)
+        for (int j = 0; j < N; ++j)
+            for (int k = 0; k < N; ++k) {
+                const auto& v = M.at(i, j, k);
+                if (!v.is_zero()) {
+                    ofs << i << ' ' << j << ' ' << k << ' '
+                        << (v.re.is_zero ? "0" : mpf_to_hex_token(v.re.m)) << ' '
+                        << (v.re.is_zero ? "0" : mpz_to_dec(v.re.e)) << ' '
+                        << (v.im.is_zero ? "0" : mpf_to_hex_token(v.im.m)) << ' '
+                        << (v.im.is_zero ? "0" : mpz_to_dec(v.im.e)) << '\n';
+                }
+            }
+}
+
+static BigExpStats measure_complex_tensor(const BigExpComplexTensor& X, unsigned long guard_bits) {
+    BigExpStats st;
+    mpz_t e_max, e_min, diff;
+    mpz_init(e_max); mpz_init(e_min); mpz_init(diff);
+    bool found = false;
+    auto consider = [&](const BigExpFloat& f) {
+        if (f.is_zero) return;
+        if (!found) { mpz_set(e_max, f.e); mpz_set(e_min, f.e); found = true; }
+        else {
+            if (mpz_cmp(f.e, e_max) > 0) mpz_set(e_max, f.e);
+            if (mpz_cmp(f.e, e_min) < 0) mpz_set(e_min, f.e);
+        }
+    };
+    for (size_t i = 0; i < X.total; ++i) {
+        if (X.data[i].is_zero()) continue;
+        ++st.nz;
+        consider(X.data[i].re);
+        consider(X.data[i].im);
+    }
+    if (found) {
+        st.max_e_bitlen = (mpz_sgn(e_max) == 0) ? 0 : mpz_sizeinbase(e_max, 2);
+        st.min_e_sign = mpz_sgn(e_min);
+        st.min_e_bitlen = (st.min_e_sign == 0) ? 0 : mpz_sizeinbase(e_min, 2);
+        st.min_e_log10_abs = mpz_log10_abs(e_min);
+        mpf_t sum_sq, scaled, sq;
+        mpf_init_set_ui(sum_sq, 0); mpf_init(scaled); mpf_init(sq);
+        unsigned long sq_guard = (guard_bits / 2) + 64;
+        auto add_sq = [&](const BigExpFloat& f) {
+            if (f.is_zero) return;
+            mpz_sub(diff, e_max, f.e);
+            if (mpz_cmp_ui(diff, sq_guard) > 0) return;
+            unsigned long sh = mpz_get_ui(diff);
+            if (sh == 0) mpf_set(scaled, f.m); else mpf_div_2exp(scaled, f.m, sh);
+            mpf_mul(sq, scaled, scaled);
+            mpf_add(sum_sq, sum_sq, sq);
+        };
+        for (size_t i = 0; i < X.total; ++i) {
+            if (X.data[i].is_zero()) continue;
+            add_sq(X.data[i].re);
+            add_sq(X.data[i].im);
+        }
+        if (mpf_sgn(sum_sq) > 0) {
+            long es = 0;
+            double ms = mpf_get_d_2exp(&es, sum_sq);
+            st.norm_log2 = 0.5 * (static_cast<double>(es) + std::log2(ms)) + mpz_get_d(e_max);
+        }
+        mpf_clear(sum_sq); mpf_clear(scaled); mpf_clear(sq);
+    }
+    mpz_clear(e_max); mpz_clear(e_min); mpz_clear(diff);
+    return st;
+}
+
+static int run_complex_mode(const Config& cfg, unsigned long actual_prec, unsigned long guard_bits) {
+    auto t_start = std::chrono::steady_clock::now();
+    fs::path out_dir(cfg.out_dir);
+    fs::path states_dir = out_dir / "states";
+    fs::create_directories(states_dir);
+
+    BigExpTensor Mr;
+    mpz_t E;
+    mpz_init_set_ui(E, 0);
+    long long tau_start = 0;
+    if (!cfg.init_file.empty()) load_bigexp_state(cfg.init_file, Mr, E, tau_start);
+    else init_builtin_tensor(cfg.init_builtin, Mr);
+
+    BigExpComplexTensor M(Mr.N);
+    for (size_t idx = 0; idx < Mr.total; ++idx) {
+        if (!Mr.data[idx].is_zero) M.data[idx].re.set_from(Mr.data[idx]);
+    }
+    Mr.clear_mem();
+
+    {
+        mpf_t seed_mpf, tmp_m;
+        mpz_t tmp_diff;
+        mpf_init(seed_mpf); mpf_init(tmp_m); mpz_init(tmp_diff);
+        BigExpFloat seed_bef;
+        for (const auto& sd : cfg.seeds) {
+            if (sd.i < 0 || sd.i >= M.N || sd.j < 0 || sd.j >= M.N || sd.k < 0 || sd.k >= M.N)
+                throw std::runtime_error("Seed index out of range");
+            mpf_set_from_dec_or_rat(seed_mpf, sd.val_str);
+            seed_bef.set_from_mpf(seed_mpf);
+            if (sd.is_imag) bef_add_inplace(M.at(sd.i, sd.j, sd.k).im, seed_bef, guard_bits, tmp_m, tmp_diff);
+            else bef_add_inplace(M.at(sd.i, sd.j, sd.k).re, seed_bef, guard_bits, tmp_m, tmp_diff);
+        }
+        mpf_clear(seed_mpf); mpf_clear(tmp_m); mpz_clear(tmp_diff);
+    }
+
+    BigExpComplexTensor P(M.N);
+    auto should_save = [&](long long tau) -> bool {
+        if (cfg.save_every > 0 && (tau % cfg.save_every == 0)) return true;
+        return std::binary_search(cfg.save_steps.begin(), cfg.save_steps.end(), tau);
+    };
+    auto snap_path = [&](long long tau) -> fs::path {
+        std::ostringstream oss;
+        oss << "state_tau_" << std::setw(6) << std::setfill('0') << tau << ".tri2";
+        return states_dir / oss.str();
+    };
+
+    std::ofstream traj(out_dir / "trajectory.tsv");
+    traj << "tau\tk_tri\tk_mix\tE_bitlen\tnz\tmax_e_bitlen\tmin_e_sign\tmin_e_bitlen\tmin_e_log10_abs\tnorm_log2\n";
+    traj << std::setprecision(17);
+
+    mpz_t k_tri, zero_z;
+    mpz_init_set_ui(k_tri, 0); mpz_init_set_ui(zero_z, 0);
+    auto write_row = [&](long long tau, const mpz_t kt, const BigExpStats& st) {
+        traj << tau << "\t" << mpz_to_dec(kt) << "\t0\t"
+             << ((mpz_sgn(E) == 0) ? 0 : mpz_sizeinbase(E, 2)) << "\t"
+             << st.nz << "\t" << st.max_e_bitlen << "\t"
+             << st.min_e_sign << "\t" << st.min_e_bitlen << "\t"
+             << st.min_e_log10_abs << "\t" << st.norm_log2 << "\n";
+        traj.flush();
+    };
+
+    BigExpStats st0 = measure_complex_tensor(M, guard_bits);
+    write_row(tau_start, zero_z, st0);
+    if (should_save(tau_start)) save_bigexp_complex_state(snap_path(tau_start), M, actual_prec, tau_start, E);
+
+    std::string stopped_reason = "completed";
+    long long final_tau = tau_start;
+    for (long long step = 1; step <= cfg.steps; ++step) {
+        long long tau = tau_start + step;
+        compute_tri_complex(M, P, guard_bits, cfg.threads);
+        size_t nz_p = 0;
+        if (!find_max_exp_complex(P, k_tri, nz_p)) {
+            stopped_reason = "all_zero_tri";
+            final_tau = tau;
+            break;
+        }
+        scale_pow2_complex_inplace(P, k_tri);
+        M.swap_with(P);
+        mpz_mul_ui(E, E, 3);
+        mpz_add(E, E, k_tri);
+
+        BigExpStats st = measure_complex_tensor(M, guard_bits);
+        write_row(tau, k_tri, st);
+        if (should_save(tau)) save_bigexp_complex_state(snap_path(tau), M, actual_prec, tau, E);
+        final_tau = tau;
+    }
+
+    mpz_clear(k_tri); mpz_clear(zero_z);
+    {
+        std::ofstream ef(out_dir / "E_final.txt");
+        ef << "tau=" << final_tau << "\nE_bitlen=" << ((mpz_sgn(E) == 0) ? 0 : mpz_sizeinbase(E, 2))
+           << "\nE_dec=" << mpz_to_dec(E) << "\n";
+    }
+    double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
+    {
+        std::ofstream mf(out_dir / "run_meta.json");
+        mf << "{\n  \"engine\": \"tri_bigexp_mp_engine_v0_1_complex\",\n"
+           << "  \"gmp_version\": \"" << gmp_version << "\",\n"
+           << "  \"complex_mode\": true,\n  \"N\": " << M.N << ",\n"
+           << "  \"prec_bits_actual\": " << actual_prec << ",\n"
+           << "  \"final_tau\": " << final_tau << ",\n"
+           << "  \"stopped_reason\": \"" << stopped_reason << "\",\n"
+           << "  \"elapsed_sec\": " << std::fixed << std::setprecision(6) << elapsed << "\n}\n";
+    }
+    mpz_clear(E);
+    std::cout << "Done [bigexp-complex]: N=" << M.N << " prec=" << actual_prec
+              << " final_tau=" << final_tau << " status=" << stopped_reason
+              << " elapsed=" << std::fixed << std::setprecision(3) << elapsed << "s\n";
+    return 0;
+}
+
 int main(int argc, char** argv) {
     try {
         Config cfg = parse_args(argc, argv);
@@ -850,6 +1233,10 @@ int main(int argc, char** argv) {
         mpf_set_default_prec(cfg.prec_bits);
         unsigned long actual_prec = mpf_get_default_prec();
         unsigned long guard_bits = actual_prec + 128;
+
+        if (cfg.complex_mode) {
+            return run_complex_mode(cfg, actual_prec, guard_bits);
+        }
 
         auto t_start = std::chrono::steady_clock::now();
 
