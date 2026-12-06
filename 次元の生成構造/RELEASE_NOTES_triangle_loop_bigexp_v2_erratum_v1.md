@@ -6,6 +6,9 @@
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24886183`（https://doi.org/10.5281/zenodo.24886183）
 - **Version DOI（v1.0）**：`10.5281/zenodo.24886184`（https://doi.org/10.5281/zenodo.24886184）
 - **Zenn 記事**：`articles/triangle-loop-bigexp-v2-reverification-and-33paper-erratum.md`
+- **note 追記記事**：
+  - 日本語版：https://note.com/kiharanoriaki/n/nfb9099bf9f48
+  - 英語版：https://note.com/kiharanoriaki/n/ncd88139353ee
 - **関連する先行論文**：
   - Hexagon 第 2 論文（v1.0/v1.1、本監査で【有効】確認）：`10.5281/zenodo.24734462`
   - 第 2 次総括論文（18 論文自己再査読）：`10.5281/zenodo.24667653`
