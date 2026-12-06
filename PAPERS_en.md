@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 200**
+**Papers: 201**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -717,6 +717,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    三次元正方配列の三角形ループ積における関係 3 軸フレーム・2 モード脱同期・直交チャネル共存と新固定点、および 3 層創発の整理（速報 K）  
    DOI [10.5281/zenodo.24784350](https://doi.org/10.5281/zenodo.24784350) · Concept [10.5281/zenodo.24784349](https://doi.org/10.5281/zenodo.24784349) · 2026-12-03 · v1.0 · [PDF en](https://zenodo.org/records/24784350/files/triangle_loop_relational_3axis_two_mode_desync_orthogonal_slots_3layer_rapidK_en.pdf) [PDF ja](https://zenodo.org/records/24784350/files/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E9%96%A2%E4%BF%823%E8%BB%B8%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%BB2%E3%83%A2%E3%83%BC%E3%83%89%E8%84%B1%E5%90%8C%E6%9C%9F%E3%83%BB%E7%9B%B4%E4%BA%A4%E3%83%81%E3%83%A3%E3%83%8D%E3%83%AB%E5%85%B1%E5%AD%98%E3%81%A83%E5%B1%A4%E5%89%B5%E7%99%BA_%E9%80%9F%E5%A0%B1K_20261203.pdf)  
    folder: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_rapidK_relational_3axis_3layer_v1.md)
+85. **Re-Verification of the 3D Cubic Triangle-Loop Product Without Per-Step Norm Normalization Using an Unlimited-Exponent Multiprecision Engine, and Erratum Audit of 33 Prior Papers**  
+   三次元正方配列の三角形ループ積における毎歩ノルム正規化廃止・無制限指数多倍長エンジンによる再検証と既存 33 論文の訂正総括  
+   DOI [10.5281/zenodo.24886184](https://doi.org/10.5281/zenodo.24886184) · Concept [10.5281/zenodo.24886183](https://doi.org/10.5281/zenodo.24886183) · 2026-12-06 · v1.0 · [PDF en](https://zenodo.org/records/24886184/files/triangle_loop_bigexp_v2_reverification_and_33paper_erratum_20261206_en.pdf) [PDF ja](https://zenodo.org/records/24886184/files/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%AF%8E%E6%AD%A9%E3%83%8E%E3%83%AB%E3%83%A0%E6%AD%A3%E8%A6%8F%E5%8C%96%E5%BB%83%E6%AD%A2%E3%83%BB%E7%84%A1%E5%88%B6%E9%99%90%E6%8C%87%E6%95%B0%E5%A4%9A%E5%80%8D%E9%95%B7%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3%E3%81%AB%E3%82%88%E3%82%8B%E5%86%8D%E6%A4%9C%E8%A8%BC%E3%81%A8%E6%97%A2%E5%AD%9833%E8%AB%96%E6%96%87%E3%81%AE%E8%A8%82%E6%AD%A3%E7%B7%8F%E6%8B%AC_20261206.pdf)  
+   folder: [次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_1/reports](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E5%9B%9B%E5%85%83%E6%95%B0%E3%81%A8%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E5%80%8D%E9%9F%B3%E3%83%BB%E4%B8%AD%E5%BF%83%E4%BD%8D%E7%9B%B8%E3%83%BB%E6%B3%A2%E3%81%AE%E5%BA%83%E3%81%8C%E3%82%8A_20261204/unified_engine_v2/bigexp_v0_1/reports) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_bigexp_v2_erratum_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 
