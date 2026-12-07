@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""第 1 論文の図の英語版のための、図中の文字の対訳表。
+
+plot_paper1_figures_en_20261207.py が使う（作図スクリプト本体は変えない）。数値・配置・データは日本語版と同じで、
+図に書かれた文字（題・軸・凡例・注記）だけをこの表で置き換える。
+置き換えは「長い語句から順に、部分文字列を置換」で行い、最後に日本語の文字が 1 字でも残れば止まる。
+"""
+import re
+
+# (日本語, 英語)。順序は translate() が長さの降順に並べ直す。
+PAIRS = [
+    # ---- 図の題 -------------------------------------------------------------------------
+    ("図 2-1：τ = 0 で、追加した状態と背景が外側の位置 (A, B, C) のどこにあるか（512 ビット）",
+     "Figure 2-1: Where the added state and the background sit among the outer positions (A, B, C) at τ = 0 (512-bit)"),
+    ("図 2-2：背景を作った走行での、内側の 3 つの対のエネルギー（N = 64、O8×O8 ＋ 種 (0,1,0) = 1/10000）",
+     "Figure 2-2: Energy of the 3 inner pairs in the run that produced the background (N = 64, O8×O8 + seed (0,1,0) = 1/10000)"),
+    ("図 2-3：256 ビットと 512 ビットの比較（系列 1C、13 条件。条件は (ε_re, ε_im, φ0)）",
+     "Figure 2-3: Comparison of 256-bit and 512-bit (Series 1C, 13 conditions; a condition is (ε_re, ε_im, φ0))"),
+    ("図 3-1：4 段階の状態を置いたあとの経過（系列 1A、振幅 3 通り、2 精度）",
+     "Figure 3-1: Evolution after placing states of the 4 stages (Series 1A, 3 amplitudes, two precisions)"),
+    ("図 3-2：実部だけで置いた H4 の状態、振幅 25 通り（系列 1B、τ = 100、512 ビット）。赤い帯は ε = ",
+     "Figure 3-2: H4 state placed with real part only, 25 amplitudes (Series 1B, τ = 100, 512-bit). The red band is between ε = "),
+    ("図 3-3：系列 1B の確かめ（25 通り）", "Figure 3-3: Checks for Series 1B (25 amplitudes)"),
+    ("図 4-1：スライスの長さの 2 通りの読み方（基準条件 ",
+     "Figure 4-1: Two ways of reading the slice length (base condition "),
+    ("図 4-2：τ = 0 の位相の読出しと初期値の式の比較（系列 1C。条件は (ε_re, ε_im, φ0)）",
+     "Figure 4-2: Phase readout at τ = 0 compared with the initial-value formula (Series 1C; a condition is (ε_re, ε_im, φ0))"),
+    ("図 4-3：追加した状態のある位置（基準条件 ", "Figure 4-3: Positions occupied by the added state (base condition "),
+    ("図 4-4：位置ごとの長さと位相の経過（基準条件 ",
+     "Figure 4-4: Evolution of per-position length and phase (base condition "),
+    ("図 4-5：位置ごとの読出しの、13 条件のまとめ（系列 1C、512 ビット）",
+     "Figure 4-5: Summary of the per-position readout over 13 conditions (Series 1C, 512-bit)"),
+    ("図 5-1：軌道の広がる方向の数（系列 1C、偶数歩、τ = ",
+     "Figure 5-1: Number of directions over which the orbit spreads (Series 1C, even steps, τ = "),
+    ("図 5-2：s_1 の軌道（系列 1C、13 条件、τ = ", "Figure 5-2: Orbit of s_1 (Series 1C, 13 conditions, τ = "),
+    ("〜400、512 ビット。黒丸が始点、白丸が τ = 400）",
+     "–400, 512-bit. Filled circle: start; open circle: τ = 400)"),
+    ("〜400、512 ビット）", "–400, 512-bit)"),
+    ("：一様な背景に対して読んだスライスの位相の変化 — ",
+     ": Change of the slice phase read against the uniform background — "),
+    ("（系列 1C、512 ビット）", " (Series 1C, 512-bit)"),
+    ("図 6-4：2 歩ごとの位相の進み（系列 1C、512 ビット。条件は (ε_re, ε_im, φ0)）",
+     "Figure 6-4: Phase advance per 2 steps (Series 1C, 512-bit; a condition is (ε_re, ε_im, φ0))"),
+    ("図 6-5：虚部を入れる向きを変えた 4 例（12/6 の走行 h4_asym_imag_v1、512 ビット）\n（2 列目は第 1 論文の基準条件と同じ置き方だが、τ = 0 で背景の ",
+     "Figure 6-5: 4 cases with different directions of the imaginary part (earlier run h4_asym_imag_v1 [N2], 512-bit)\n(Column 2 is placed in the same way as the base condition of this paper, but at τ = 0, "),
+    (" 成分が最大 2^", " background components differ by up to 2^"),
+    (" 違い、τ = 40 以降は別の状態になる。比較は readout の imag_direction）",
+     ", and from τ = 40 on it is a different state. Comparison: imag_direction of the readout)"),
+    ("図 7-1：位相の 1 歩の変化の大きさと、τ = 4,000 までの値（系列 1C）",
+     "Figure 7-1: Size of the one-step phase change, and values up to τ = 4,000 (Series 1C)"),
+    ("図 7-2：背景の辺の比と、スライス 1 の位相を同じ歩で並べる（系列 1C、512 ビット）",
+     "Figure 7-2: Background edge ratio and slice-1 phase at the same steps (Series 1C, 512-bit)"),
+    ("図 8-1：置く向き 5 通り × 振幅 3 通りでの背景の値（系列 1D、512 ビット）",
+     "Figure 8-1: Background values for 5 placement directions × 3 amplitudes (Series 1D, 512-bit)"),
+    ("図 9-1：振幅が最も大きい条件と基準条件（系列 1C、512 ビット。条件は (ε_re, ε_im, φ0)）",
+     "Figure 9-1: The largest-amplitude condition and the base condition (Series 1C, 512-bit; a condition is (ε_re, ε_im, φ0))"),
+    ("図 9-2：大きさ N を変えた保存済みの走行（12/4〜12/6 の走行。N = 64 の 2 本は成分の数が重なる）",
+     "Figure 9-2: Saved runs with different size N (earlier saved runs [N2]; the 2 runs with N = 64 overlap in the number of components)"),
+    # ---- 条件の組 -----------------------------------------------------------------------
+    ("振幅を変える（比 2:1、φ0 = 90°）", "Varying the amplitude (ratio 2:1, φ0 = 90°)"),
+    ("実部と虚部の比を変える（φ0 = 90°）", "Varying the real/imaginary ratio (φ0 = 90°)"),
+    ("φ0 を変える（振幅 0.16, 0.08）", "Varying φ0 (amplitude 0.16, 0.08)"),
+    ("条件 (ε_re, ε_im, φ0) と始点の値", "Condition (ε_re, ε_im, φ0) and starting value"),
+    ("条件 (ε_re, ε_im, φ0)", "Condition (ε_re, ε_im, φ0)"),
+    # ---- 図 2-3 -------------------------------------------------------------------------
+    ("実効ノルム（eff_tri_norm）、対数軸", "Effective norm (eff_tri_norm), log axis"),
+    (" ビットの走行：実効ノルム", "-bit run: effective norm"),
+    ("2 精度の差：スライス 1 の長さ amp_1", "Difference between the two precisions: slice-1 length amp_1"),
+    ("2 精度の差：スライス 1 の位相 arg s_1", "Difference between the two precisions: slice-1 phase arg s_1"),
+    ("|256 ビットの値 − 512 ビットの値|（度）", "|256-bit value − 512-bit value| (deg)"),
+    ("|256 ビットの値 − 512 ビットの値|", "|256-bit value − 512-bit value|"),
+    # ---- 図 3-1 -------------------------------------------------------------------------
+    ("置いた波形との重なり\n（init_ov）", "Overlap with the placed waveform\n(init_ov)"),
+    ("置いた範囲の中にある割合\n（in_sub）", "Fraction inside the placed range\n(in_sub)"),
+    ("優勢な成分の数\n（dom）", "Number of dominant components\n(dom)"),
+    ("追加した側のエネルギーの割合\n（E_pr）", "Energy fraction of the added side\n(E_pr)"),
+    ("（512 ビット）", " (512-bit)"),
+    ("（256 ビット）", " (256-bit)"),
+    # ---- 図 3-2, 3-3 --------------------------------------------------------------------
+    ("t：背景のうち元の形のままの部分", "t: part of the background that keeps its original shape"),
+    ("R：背景の変形した部分", "R: deformed part of the background"),
+    ("Q：追加した状態", "Q: added state"),
+    ("長さ（t, R, Q）", "Length (t, R, Q)"),
+    ("実効ノルム ‖Tri‖（norm_Tri_T）", "Effective norm ‖Tri‖ (norm_Tri_T)"),
+    ("優勢な成分の数（dom_nz）", "Number of dominant components (dom_nz)"),
+    ("優勢な成分の数", "Number of dominant components"),
+    ("置いた振幅 ε", "Placed amplitude ε"),
+    (" の前後を拡大）", " enlarged)"),
+    ("（全範囲）", " (full range)"),
+    ("t・R・Q", "t, R, Q"),
+    (" の間", ""),
+    (" と ", " and "),
+    ("t + R の 1 からのずれ（τ = 100）", "Deviation of t + R from 1 (τ = 100)"),
+    ("|256 ビット − 512 ビット|", "|256-bit − 512-bit|"),
+    ("2 精度の ‖Tri‖ の差（τ = 100）", "Difference of ‖Tri‖ between the two precisions (τ = 100)"),
+    ("|τ = 40 の値 − τ = 100 の値|", "|value at τ = 40 − value at τ = 100|"),
+    ("‖Tri‖ の τ = 40 と τ = 100 の差（512 ビット）", "Difference of ‖Tri‖ between τ = 40 and τ = 100 (512-bit)"),
+    # ---- 図 4-1 -------------------------------------------------------------------------
+    ("同じ参照で読んだ背景の長さ |bg_u|", "Background length read with the same reference |bg_u|"),
+    ("固定した参照で読んだ、追加した状態の長さ", "Length of the added state read with the fixed reference"),
+    ("固定した参照 1 本で読んだ長さ：", "Length read with a single fixed reference: "),
+    ("（点 1 個が 1 歩）", " (1 dot = 1 step)"),
+    ("参照 2 本で読んだ長さ amp_m：", "Length amp_m read with 2 references: "),
+    ("だけ、τ = ", " only, τ = "),
+    ("、512 ビット）", ", 512-bit)"),
+    ("偶数歩", "even steps"),
+    ("奇数歩", "odd steps"),
+    ("毎歩", "every step"),
+    # ---- 図 4-2 -------------------------------------------------------------------------
+    ("初期値の式の偏角（度）", "Argument from the initial-value formula (deg)"),
+    ("読出し arg s_1、τ = 0（度）", "Readout arg s_1, τ = 0 (deg)"),
+    ("読出しと式（点線は両者が等しい線）", "Readout vs. formula (dotted line: equality)"),
+    ("読出し − 式（度）", "Readout − formula (deg)"),
+    ("差", "Difference"),
+    # ---- 図 4-3, 4-4, 2-1, 6-5 ----------------------------------------------------------
+    ("：背景に対する位相（度）", ": phase against the background (deg)"),
+    ("τ = 200：背景に対する位相（度）", "τ = 200: phase against the background (deg)"),
+    ("：長さ（", ": length ("),
+    (" か所）", " positions)"),
+    ("外側の位置 C", "Outer position C"),
+    ("外側の位置 A", "Outer position A"),
+    ("位相（度）", "Phase (deg)"),
+    ("B = 1 の位置", "Positions with B = 1"),
+    ("B ≠ 1 の位置", "Positions with B ≠ 1"),
+    ("τ = 0 では空だった位置にあるエネルギーの割合", "Fraction of energy at positions that were empty at τ = 0"),
+    ("τ = 0 では空だった位置にある分", "Part at positions that were empty at τ = 0"),
+    ("τ = 0 では空だった位置", "Positions empty at τ = 0"),
+    ("τ = 0 で置いた位置", "Positions placed at τ = 0"),
+    ("の長さ：偶数歩", " length: even steps"),
+    ("の長さ：奇数歩", " length: odd steps"),
+    ("の、背景に対する位相：毎歩", " phase against the background: every step"),
+    ("、512 ビット、全 ", ", 512-bit, all "),
+    ("背景", "Background"),
+    ("追加した状態", "Added state"),
+    # ---- 図 5-1, 5-2 --------------------------------------------------------------------
+    ("s_1 の実部", "Real part of s_1"),
+    ("s_1 の虚部", "Imaginary part of s_1"),
+    ("スライス 4 枚（8 次元）：平均を引かない", "4 slices (8 dimensions): mean not subtracted"),
+    ("全位置（64 次元）：平均を引かない", "All positions (64 dimensions): mean not subtracted"),
+    ("スライス 4 枚（8 次元）：平均を引いた", "4 slices (8 dimensions): mean subtracted"),
+    ("全位置（64 次元）：平均を引いた", "All positions (64 dimensions): mean subtracted"),
+    ("方向の番号（大きい順、最初の 10 本）", "Direction index (in decreasing order, first 10)"),
+    ("その方向の割合", "Fraction in that direction"),
+    # ---- 図 6-1〜6-4 --------------------------------------------------------------------
+    ("：値なし", ": no value"),
+    (" の位相の、τ = ", " phase, change from τ = "),
+    (" からの変化：", ": "),
+    (" の変化（度）", " change (deg)"),
+    ("2 歩での arg s_1 の進み（度）", "Advance of arg s_1 over 2 steps (deg)"),
+    # ---- 図 7-1, 7-2 --------------------------------------------------------------------
+    ("1 歩での変化の最大", "Maximum change in 1 step"),
+    ("2 歩での変化の最大", "Maximum change in 2 steps"),
+    ("|arg s_1 の変化|の最大（度）", "Maximum of |change of arg s_1| (deg)"),
+    ("1 歩・2 歩での位相の変化の最大（τ = ", "Maximum phase change in 1 step and in 2 steps (τ = "),
+    (" 以降。点線は 180°）", " onward. Dotted line: 180°)"),
+    ("arg s_1（度）", "arg s_1 (deg)"),
+    ("τ = 4,000 までの位相（線は 512 ビット、白抜きの四角は 256 ビット）",
+     "Phase up to τ = 4,000 (lines: 512-bit; open squares: 256-bit)"),
+    ("τ = 4,000 までの長さ", "Length up to τ = 4,000"),
+    ("\n背景の辺の比（bg_011_over_022）：偶数歩", "\nBackground edge ratio (bg_011_over_022): even steps"),
+    ("arg s_1 の、τ = ", "arg s_1, change from τ = "),
+    (" からの変化：偶数歩", ": even steps"),
+    ("辺 (0,1,1) と辺 (0,2,2) のエネルギーの比", "Energy ratio of edge (0,1,1) to edge (0,2,2)"),
+    ("arg s_1 の変化（度）", "Change of arg s_1 (deg)"),
+    ("τ（偶数歩）", "τ (even steps)"),
+    ("τ（奇数歩）", "τ (odd steps)"),
+    ("τ（毎歩）", "τ (every step)"),
+    ("τ（偶数歩、τ = ", "τ (even steps, τ = "),
+    ("τ（奇数歩、τ = ", "τ (odd steps, τ = "),
+    ("τ（毎歩、τ = ", "τ (every step, τ = "),
+    (" 以降）", " onward)"),
+    # ---- 図 8-1 -------------------------------------------------------------------------
+    ("」：背景の変形した部分の長さ R", "\": length R of the deformed part of the background"),
+    ("」：軸ごとの値（τ = 200）", "\": value per axis (τ = 200)"),
+    ("振幅の組「", "Amplitude set \""),
+    ("（軸 ", " (axis "),
+    ("状態を置いた向き", "Direction in which the state was placed"),
+    # ---- 図 9-1 -------------------------------------------------------------------------
+    ("スライス 1 の長さ", "Slice-1 length"),
+    ("スライス 1 の位相", "Slice-1 phase"),
+    ("追加した側のエネルギーの割合", "Energy fraction of the added side"),
+    ("実効ノルム", "Effective norm"),
+    ("：偶数歩", ": even steps"),
+    # ---- 図 2-2 -------------------------------------------------------------------------
+    ("} と対 {", "} and pair {"),
+    ("} の差", "}: difference"),
+    ("対 {", "Pair {"),
+    (" ビット：対どうしの差の桁\n（元の走行との照合：trajectory ",
+     "-bit: digits of the difference between pairs\n(check against the original run: trajectory "),
+    ("、保存済みの状態 ", ", saved states "),
+    (" 一致）", " match)"),
+    ("不一致", "mismatch"),
+    ("一致", "match"),
+    (" ビット：各対の割合 f_k", "-bit: fraction f_k of each pair"),
+    # ---- 図 4-5 -------------------------------------------------------------------------
+    ("長さのある位置の数", "Number of positions with nonzero length"),
+    ("τ（実線：偶数歩、破線：奇数歩）", "τ (solid: even steps; dashed: odd steps)"),
+    ("位置ごとの位相の 最大 − 最小（度）", "Max − min of the per-position phase (deg)"),
+    ("位置ごとの位相の動いた幅（τ = ", "Range over which the per-position phase moved (τ = "),
+    (" 以降、全位置で最大のもの）", " onward; maximum over all positions)"),
+    # ---- 図 9-2 -------------------------------------------------------------------------
+    (" ビット（", "-bit ("),
+    (" ビット\n", "-bit\n"),
+    (" 歩", " steps"),
+    ("成分の数（nz）", "Number of components (nz)"),
+    ("成分の数", "Number of components"),
+    ("τ（保存された歩）", "τ (saved steps)"),
+    ("1 歩あたりの秒数", "Seconds per step"),
+    ("1 歩あたりの時間（各走行の run_meta.json の走行時間 ÷ 歩数）",
+     "Time per step (run time ÷ number of steps, from run_meta.json of each run)"),
+    # ---- 読出しデータに入っているラベル（init_layout.json、imag_direction.json） -----------
+    ("1C 基準", "1C base"),
+    ("虚部なし", "No imaginary part"),
+    ("虚部を B = 1（置いた 4×4 の内側）に", "Imaginary part into B = 1 (inside the placed 4×4)"),
+    ("虚部を B = 4（外の 4×4 へ向かう向き）に", "Imaginary part into B = 4 (direction toward the outer 4×4)"),
+    ("虚部を傾いた H4' {0,1,4,5} に", "Imaginary part into the tilted H4' {0,1,4,5}"),
+    ("図 ", "Figure "),
+    # ---- 短い語（最後に効く） -----------------------------------------------------------
+    ("スライス ", "Slice "),
+    ("長さ", "Length"),
+    ("τ（", "τ ("),
+    ("（B = ", " (B = "),
+    ("：τ = ", ": τ = "),
+    (" で ", " at "),
+    ("（", " ("),
+    ("）", ")"),
+    ("：", ": "),
+    ("、", ", "),
+    ("〜", "–"),
+    ("「", "\""),
+    ("」", "\""),
+    ("。", ". "),
+]
+
+_CJK = re.compile(r"[぀-ヿ一-鿿＀-￯　-〿]")
+_ORDERED = sorted(PAIRS, key=lambda p: -len(p[0]))
+
+
+def translate(s: str) -> str:
+    """図の中の 1 つの文字列を英語にする。日本語が残れば ValueError。"""
+    if not _CJK.search(s):
+        return s
+    out = s
+    for ja, en in _ORDERED:
+        if ja in out:
+            out = out.replace(ja, en)
+    out = re.sub(r"[ ]{2,}", " ", out)
+    out = re.sub(r"\( ", "(", out)
+    if _CJK.search(out):
+        raise ValueError("untranslated figure text: %r -> %r" % (s, out))
+    return out

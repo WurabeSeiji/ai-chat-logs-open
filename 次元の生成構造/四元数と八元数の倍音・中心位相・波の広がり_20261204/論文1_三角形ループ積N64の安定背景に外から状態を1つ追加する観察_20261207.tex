@@ -1,0 +1,5961 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup[figure]{labelformat=empty}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}
+\usepackage{float}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={三次元正方配列の三角形ループ積（N = 64）の安定背景に外から状態を 1 つ追加する観察実験},
+  pdfauthor={木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{三次元正方配列の三角形ループ積（\(N = 64\)）の安定背景に外から状態を
+1 つ追加する観察実験}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{―
+壊れない局在、外側の位置の半分への広がり、同じ歩の背景に対して読む中心位相の次元・移動・折り返し
+―}
+\author{木原 範昭（株式会社WFシステム）　ORCID 0009-0004-6753-4020}
+\date{2026年12月7日　Version DOI 10.5281/zenodo.24932091}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\textbf{著者}：木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID}：0009-0004-6753-4020\\
+\textbf{日付}：2026年12月7日（v1.0・観察論文 3 部作 第 1 報）\\
+\textbf{Version DOI}：10.5281/zenodo.24932091\\
+\textbf{Concept DOI}：10.5281/zenodo.24932090\\
+\textbf{ライセンス}：CC BY 4.0\\
+\textbf{位置づけ}：三角形ループ積 \(\mathrm{Tri}(T)\)
+の系について、毎歩ノルム正規化を廃止した無制限指数多倍長エンジン
+v2.0（\texttt{bigexp\_v0\_1}）で既存 33
+論文すべてを再検証した訂正総括論文 {[}Err{]}（Version DOI:
+\texttt{10.5281/zenodo.24886184}）の直接の続編であり、観察論文 3
+部作の第 1 報（単一状態の追加）である。{[}Err{]}
+と同一の無正規化・多倍長走行系を用い、安定した背景状態に外から状態を 1
+つ追加する幅広い条件群（4 系列 65 条件・2 精度 130 本＋長期走行 10
+本＋背景再検証 2 本、計 142
+本）について、局在保存・強結合相転移・空間広がり・中心位相の次元と移動・折り返し・3
+軸応答・\(N = 64\)
+の限界、および毎歩ノルム正規化で失われていた情報の影響を包括的に記録する。倍音を追加する実験（第
+2 報）と、中心位相の異なる 2 つの状態を追加する実験（第 3
+報）は、同じ走行系で別に報告する。\\
+\textbf{リポジトリ（エンジン・測定・読出し・図化のプログラム、生データ、図
+23
+枚と図ごとの数値）}：\texttt{次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり\_20261204/unified\_engine\_v2/bigexp\_v0\_1/}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{動機}\label{ux52d5ux6a5f}
+
+八元数を用いた三角形ループ積の系について研究し、高対称な八元数の集合を自己相互作用させるだけで複雑な構造が生まれることまでは解析してきた。しかし、初期の低精度な数値実験（IEEE
+倍精度および毎歩のノルム除算による正規化）では計算上のエイリアスを物理現象と誤認するケースがあったため、毎歩ノルム正規化を廃止した無制限指数・多倍長の計算系を構築して既存
+33 論文すべてを再テスト・再検証し、うち 5
+本をキャンセル（一旦撤回）する訂正総括 {[}Err{]} を公開した。
+
+とくに毎歩のノルム正規化を廃止した背景には、単なる丸め誤差の低減にとどまらず、毎歩の割り算によって捨てていた量（累積
+2 進指数 \(E(\tau)\)
+や倍精度でゼロに潰れていた抑制セクター）の中に、倍音の判定・巻数（およびその反転）・ひいては時空
+\((x, y, z, t)\)
+の読出し（ラピディティ・対数スケール・時計）に必要な基礎情報そのものが含まれていた可能性が高いという問題意識がある
+{[}N1{]}。さらにその後の精査 {[}R1{]} では、生スケール不変量
+\(\|\mathrm{Tri}(\hat T)\|\)・臨界脱出半径
+\(R_{\mathrm{crit}}\)・抑制セクターのトロピカル固有階層といった構造も確認されている。
+
+現在の最大の課題は、この構造から時空 \((x, y, z, t)\)
+や粒子を読み出す方法が見つけられていないことである。状態自身からそれを読み出すアプローチには限界があったため、一旦制約を緩めて、安定した背景状態に外から状態を追加し、その応答と動きを幅広い条件で追跡する実験方法を取った。この実験系は初期値に敏感なので、外から状態を追加すること自身が系を破壊する心配があったが、予想以上に系は安定であった。現在使える
+CPU リソースの限界により \(N = 64\)
+の場合しか実験ができておらず、充分な分解能がなく広域に平坦な近似にはなっていないのが課題であるが、\(N = 512\)
+程度までは大規模な CPU
+を使えば実験可能な目処があるため、今後の追加試験対象として検討する。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{本稿の性格}\label{ux672cux7a3fux306eux6027ux683c}
+
+本稿は観察論文である。時空 \((x, y, z, t)\)
+や粒子の読出しに答えを出す論文ではない。そこへ進むための土台として、外から状態を
+1 つ追加したときに系がどう振る舞うかを、条件を変えながら詳しく記録する。
+
+本文では、主張を次の 3 種類に分けて書く。
+
+\begin{itemize}
+\tightlist
+\item
+  【確認済】保存データから直接読める事実。256 ビットと 512 ビットの 2
+  精度で一致したもの。数値は、図と同じ名前の
+  \texttt{.tsv}、測定スクリプトの
+  \texttt{summary.json}、読出しプログラムの \texttt{.json} から引いた。
+\item
+  【解釈】確認済の事実の読み方。別の読み方の余地がある。
+\item
+  【未確定】本稿の実験では決められないこと。決めるのに必要な実験も書く。
+\end{itemize}
+
+反復の回数 \(\tau\) は「歩」と呼ぶ。\(\tau\)
+は時間ではない。また、測定スクリプトが使う変数名
+\(t\)（背景のうち元の形のままの部分の長さ）も時間ではない。どちらも本稿では時間の意味で使わない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+八元数を使った三角形ループ積
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r=0}^{N-1} T_{ipq}\, T_{qjr}\, T_{rpk} \tag{1}\]
+の系では、高対称な八元数の集合を自己相互作用させるだけで複雑な構造が生まれる。しかし初期の倍精度・毎歩ノルム正規化に基づく数値実験では計算エイリアスを物理と誤認する箇所が生じたため、毎歩のノルム正規化を廃止した無制限指数多倍長エンジンを構築して既存
+33 論文を再検証し、5 本をキャンセル（一旦撤回）する訂正総括 {[}Err{]}
+を公開した。残る最大の課題は、この構造自身から時空 \((x, y, z, t)\)
+や粒子を読み出す方法が見つかっていない点にある。そこで本稿は {[}Err{]}
+の直接の続編として、状態自身からの直接読出しという制約を一旦緩め、安定した背景状態に外から状態を
+1
+つ追加してその応答と動きを追跡する観察実験を行い、あわせて毎歩ノルム正規化によって捨てられていた生スケールおよび抑制セクターの挙動を記録した。
+
+\textbf{実験の内容}：背景には、\(N = 64\) の \(O_8 \times O_8\)
+に小さな種を足して 400 歩走らせた安定状態 \(H\) を使った
+{[}Err{]}。この背景に、外から状態を 1 つ追加した。追加の仕方は 65
+通りで、4 つの系列に分けた。各条件を 256 ビットと 512
+ビットで独立に走らせ、計 130 本を走らせた。ほかに、系列 1C の 5 条件を
+\(\tau = 4{,}000\) まで 2 精度で走らせた（10 本）。
+
+\begin{itemize}
+\tightlist
+\item
+  系列 1A：Hurwitz の 4 段階 \(R_1, C_2, H_4, O_8\) × 振幅 3 通り。
+\item
+  系列 1B：実部だけの \(H_4\) × 振幅 25 通り。
+\item
+  系列 1C：虚部を片寄せて入れた \(H_4\) × 13 条件。\(\tau = 0\)〜\(400\)
+  を毎歩読み、うち 5 条件は \(\tau = 4{,}000\) まで走らせた。
+\item
+  系列 1D：虚部を入れる向き 5 通り × 振幅 3 通り。
+\end{itemize}
+
+読出しでは、追加した状態の位相を、同じ歩の背景に対して読むことにした（中心位相
+\(s_m\)、式
+(14)）。こう読むと、全体に掛かる位相の不定性は打ち消される。また走行系では毎歩のノルム除算を廃止し、累積
+2 進指数 \(E(\tau)\)・生スケール不変量
+\(\|\mathrm{Tri}(\hat T)\|\)・非零成分数 \texttt{nz} を保存した。
+
+本稿は、単一状態の追加に関する 5 つの問い（1.8
+節）に沿って以下を確かめた。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{壊れなかった}【確認済】
+
+  \begin{itemize}
+  \tightlist
+  \item
+    背景は、追加した振幅 \(\varepsilon \le 0.72\)
+    では壊れなかった。\(t + R = 1\) が \(10^{-15}\)
+    の桁で成り立ち、毎歩正規化で捨てられていた生スケール不変量
+    \(\|\mathrm{Tri}(\hat T)\|\) は \(0.046874984236\)（\(3/64\) に 6
+    桁一致、臨界脱出半径
+    \(R_{\mathrm{crit}} = \|\mathrm{Tri}(\hat T)\|^{-1/2} \approx 8/\sqrt{3}\)）に保たれた。
+  \item
+    \(\varepsilon = 0.72\) と \(0.73\)
+    の間で、背景は不連続に別の状態へ移った（優勢成分数 \texttt{dom} が
+    \(768 \to 256\)、\(\|\mathrm{Tri}(\hat T)\|\) が \(3/64 \to 1/16\)
+    に 6 桁一致、\(R/t = \sqrt{3}\) に 15
+    桁一致）。ただし無制限指数下では 64 辺のうち低い 48
+    辺も厳密には消滅せず、非零成分数 \texttt{nz} \(= 768\)
+    が維持された。
+  \item
+    4 段階のうち \(R_1\)
+    だけは、置いた位置に残らず薄まった。\(\varepsilon = 0.32\)
+    では逆に背景を壊し \texttt{dom} \(= 16\) に縮んだが、ここでも
+    \texttt{nz} \(= 576\) が非零のまま残存した。
+  \item
+    \(H_4\) は 3 通りの振幅すべてで、置いた波形との重なりが
+    \(0.707107\)、置いた範囲の中の割合が \(0.5\) に固定された（3 節）。
+  \end{itemize}
+\item
+  \textbf{外側の位置の半分に広がる}【確認済】
+
+  \begin{itemize}
+  \tightlist
+  \item
+    追加した \(H_4\) は、\(\tau = 0\) に外側の位置 \((A, C)\) の 16
+    か所に置いた。1 歩目で、対角に向かい合うもう 1 つの \(4 \times 4\)
+    の区画へ広がり、32 か所になった。32 か所は \((A, C)\) の 64
+    か所のちょうど半分である。
+  \item
+    エネルギーの約半分が新しい区画へ移り、以後 \(\tau = 400\)
+    まで保たれた。
+  \item
+    位置ごとに同じ位置の背景に対して読んだ位相は、\(\tau = 10\)
+    以降ほとんど動かない（全条件で \(5 \times 10^{-4}\) 度以下）。置いた
+    \(B = 1\) の位置は \(43.44^\circ\)、それ以外は \(1.14^\circ\)
+    だった（基準条件）。一方、一様な背景に対して和で読むスライス中心位相
+    \(\arg s_1\) は \(\tau = 10 \to 400\) で最大 \(10.46^\circ\)
+    滑らかに移動する（4 節、6 節）。
+  \item
+    「半球」を位置の半分と読むかどうかは【解釈】である（4 節）。
+  \end{itemize}
+\item
+  \textbf{中心位相は何次元で読めるか}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    スライス 4 枚の \(s_m\)（実数 8
+    次元）の軌道が広がる向きは、大きい順に 2 本、続く 2 本（割合
+    \(10^{-5}\)〜\(10^{-8}\)）、残り 4 本（\(10^{-30}\) 以下）の 3
+    群に分かれた【確認済】。
+  \item
+    動きの大部分は 1 枚の平面（\(S^1\)
+    の回転として読める次元）にあり、ほかに 2
+    方向の小さな成分がある。合わせて実数 4 次元を超えない。
+  \item
+    \(S^1\) か \(S^3\) かは、\(N = 64\)・\(\tau \le 400\)
+    では決めきれない【未確定】（5 節）。
+  \end{itemize}
+\item
+  \textbf{虚数部の方向で中心位相が動き、等速ではない}【確認済】
+
+  \begin{itemize}
+  \tightlist
+  \item
+    スライス 1 の位相が \(\tau = 10\) から \(400\)
+    までに動いた量は、条件によって \(0.005^\circ\)（弱い振幅）から
+    \(10.46^\circ\)（強い振幅）まで違った。
+  \item
+    動きは初めに速く、後で遅くなる。値は一定の値に近づいていく。
+  \item
+    \(\phi_0 = +90^\circ\) と \(-90^\circ\)
+    は、符号を反転した鏡像になった。
+  \item
+    偶数歩で動く向きが反転したのは、基準条件（\(\tau \approx 67\)）、強い振幅（\(\tau \approx 15\)）、\(\phi_0 = 60^\circ\)（\(\tau \approx 115\)）と、その鏡像の
+    \(\phi_0 = -90^\circ\) だった。反転は、どれも 1 回だけだった。
+  \item
+    2 歩ごとの進み（ピッチ）の最大は、\(4.5 \times 10^{-5}\) 度から
+    \(1.29\) 度までだった。
+  \item
+    虚部を外の区画に向けると、広がる位置と位置ごとの位相の模様が変わった（6
+    節）。
+  \end{itemize}
+\item
+  \textbf{反対位相まで行って戻るように見える動きは、折り返しか、巻数が読めないための見かけか}【確認済】＋【解釈】
+
+  \begin{itemize}
+  \tightlist
+  \item
+    背景に対して読むと、スライス 1 の位相の 1 歩の変化は、13
+    条件の最大でも \(16.6^\circ\) で、\(180^\circ\)
+    に遠く及ばない。したがって巻数は一意に読める。
+  \item
+    その上で、スライス 0（\(B = 0\)）の位相は、毎歩 \(180^\circ\)
+    近く入れ替わる（偶数歩で \(\approx 0^\circ\)、奇数歩で
+    \(\approx -178^\circ\)）。「反対位相まで行って戻る」動きは、ゆっくり進んで反射するものではない。2
+    歩周期の入れ替わりとして毎歩起きている。
+  \item
+    \(\tau = 4{,}000\)
+    まで走らせても、ゆっくりした動きが反対位相に達して戻ることはなかった。
+  \item
+    {[}N2{]} で「\(\tau = 280\) の折り返し、\(\tau = 340\) の
+    \(45^\circ\) ロック」と読んだ現象について：
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \(\tau = 280\) の折り返しは、背景の 2
+      辺の比の極小である。中心位相の折り返しではない。
+    \item
+      \(\tau = 340\) のロックと \(\|\mathrm{Tri}\|\) の 2
+      倍の跳びは、256 ビットでは \(\tau \approx 170\)、512 ビットでは
+      \(\tau \approx 330\)
+      に起きた。精度で決まる出来事である。中心位相は、この出来事の前後で
+      2 精度が \(10^{-13}\) 度以内で一致した（7 節）。
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+背景そのものも初期値の小さな違いに敏感だった。背景を作る走行では、内側の
+3 つの対の差が、計算精度の桁（\(2^{-256}\)、\(2^{-512}\)）から毎歩およそ
+3 倍（常用対数で 0.477
+桁）ずつ育った。どの対が残るかは精度で変わった（256 ビットで
+\(\{4,5\}\)、512 ビットで \(\{2,3\}\)。2.3
+節）。それでも、追加した状態を同じ歩の背景に対して読む量は、2
+精度で一致した。
+
+\(N\) を大きくした保存済みの走行も調べた。これらは \(N = 64\) の外にもう
+1 段の積表を重ねたもので、格子を細かくしたものではない。\(N = 256\)
+では、優勢な成分が \(N = 64\) の背景と同じ 512 個に縮んだ。\(N = 128\)
+では 4 個のままだった。\(N = 512\) は 1 歩に 12 秒かかり、2
+歩しか走らせていない。広い範囲で平らと見なせる分解能には、\(N = 64\)
+では届いていない（9 節）。
+
+\textbf{動機に対して}：外から状態を追加しても系は壊れず、追加した状態の位相は、同じ歩の背景に対して読めば毎歩・巻数つきで追える量になった。状態そのものからは読めなかった「動き」を、外から足した状態を通して読む道は開いた。ただし、本稿で追えたのは位相の動きであり、追加した状態が外側の位置の上を移動する軌道ではない。時空や粒子を読み出すには、\(N\)
+を大きくして分解能を上げた実験（\(N = 512\) 程度）が要る（10.6 節）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{主張パネル（表
+0）}\label{ux4e3bux5f35ux30d1ux30cdux30ebux8868-0}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+番号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主張
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種類
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+根拠（図・表）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+反証の条件（11 節）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & 振幅 \(\varepsilon \le 0.72\) の \(H_4\)
+を追加しても背景は壊れない（\(t+R=1\)、\(\Vert{}\mathrm{Tri}(\hat T)\Vert{} = 0.0468749842\)）。0.72
+と 0.73 の間で不連続に別の状態へ移る & 確認済 & 図 3-2、3-3、表 3-2 & 2
+精度または \(\tau = 40\) と \(100\) で値が食い違う。0.72 と 0.73
+の間に中間の値が出る \\
+C2 & \(H_4\) は置いた波形との重なり \(0.707107\)、範囲内の割合 \(0.5\)
+に、振幅によらず固定される。\(R_1\) は薄まる & 確認済 & 図 3-1、表 3-1 &
+振幅で値が変わる。2 精度で食い違う \\
+C3 & 追加した \(H_4\) は 1 歩で外側の位置の 16 か所から 32
+か所（\((A,C)\) の半分）へ広がり、エネルギーの約半分が新しい区画へ移る &
+確認済 & 図 4-3、4-4、4-5 &
+位置の数が条件で連続的に変わる。新しい区画の割合が 0.5 から離れていく \\
+C4 & 位置ごとの、背景に対する位相は \(\tau = 10\)
+以降ほぼ凍結する（動きの幅 \(< 5\times10^{-4}\) 度） & 確認済 & 図
+4-4、4-5 & 長い走行で幅が育つ \\
+C5 & スライスで読む中心位相の動きは、実数 4 方向に収まる（2 本が主、2
+本が小、残り 4 本は \(10^{-30}\) 以下） & 確認済（次元の意味は未確定） &
+図 5-1、表 5-1 & 5 本目以降の割合が分解能の床を超えて育つ \\
+C6 &
+中心位相は等速では動かず、一定の値に近づく。動く量は虚部の大きさ・比・\(\phi_0\)
+で決まり、\(\pm 90^\circ\) で鏡像になる & 確認済 & 図 6-1〜6-4、表 6-1 &
+\(\pm 90^\circ\) が鏡像にならない。長い走行で一様に進み続ける \\
+C7 & 背景に対して読むと、1 歩の位相の変化は最大 \(16.6^\circ\)
+で、巻数は一意に読める。「反対位相への往復」は、スライス 0 の 2 歩周期の
+\(\approx 180^\circ\) の入れ替わりである & 確認済＋解釈 & 図 7-1、表
+6-1、表 7-1 & 1 歩の変化が \(180^\circ\) に近づく条件が見つかる \\
+C8 & {[}N2{]} の「\(\tau = 340\) の \(45^\circ\) ロックと
+\(\Vert{}\mathrm{Tri}\Vert{}\) の 2
+倍」は精度で決まる出来事で、中心位相は影響を受けない & 確認済 & 図
+2-3、図 9-1、表 2-3 & 跳ぶ歩が精度によらない。中心位相が出来事の前後で 2
+精度で食い違う \\
+C9 & 背景 \(H\) の内側の向きは、計算精度の桁の差から選ばれる & 確認済 &
+図 2-2 & 2 精度で同じ対が残る \\
+C10 & 先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）は、\(\tau = 0\)
+の \(2^{-61.2}\) の違いが毎歩約 \(\log_2 3\)
+ビットずつ育ち、\(\tau \approx 40\)
+で成分と同じ大きさになる。それでも位置ごとの位相の模様は同じ &
+確認済＋解釈 & 図 6-5、表 6-3 & 育ち方が毎歩 3
+倍から外れる。位相の模様が変わる \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 導入：動機と訂正総括 {[}Err{]}
+からの位置づけ}\label{ux5c0eux5165ux52d5ux6a5fux3068ux8a02ux6b63ux7dcfux62ec-err-ux304bux3089ux306eux4f4dux7f6eux3065ux3051}
+
+\subsubsection{1.1
+研究の動機と、毎歩ノルム正規化廃止による全面再検証からの接続}\label{ux7814ux7a76ux306eux52d5ux6a5fux3068ux6bceux6b69ux30ceux30ebux30e0ux6b63ux898fux5316ux5ec3ux6b62ux306bux3088ux308bux5168ux9762ux518dux691cux8a3cux304bux3089ux306eux63a5ux7d9a}
+
+冒頭の「動機」で述べたとおり、本研究の出発点は次の 4 つの柱からなる。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{自己相互作用による構造生成と、毎歩ノルム正規化廃止による全面再検証}：高対称な八元数の集合を三角形ループ積で自己相互作用させるだけで複雑な構造が生まれることまでは従来の研究で解析してきた。しかし初期の
+  float64＋毎歩ノルム正規化に基づく実験では計算エイリアスを物理現象と誤認する事例が生じたため、毎歩ノルム正規化を廃止した無制限指数多倍長エンジン（\texttt{tri\_bigexp\_mp\_engine}）を構築して既存
+  33 論文すべてを再テストし、誤認を訂正する総括論文 {[}Err{]}
+  を公開してうち 5 本をキャンセル（一旦撤回）した。
+\item
+  \textbf{毎歩ノルム正規化が失っていたものの影響の解明}：毎歩の
+  \texttt{Tri(T)\ /\ \textbar{}\textbar{}Tri(T)\textbar{}\textbar{}}
+  による正規化廃止は、単なる丸め誤差対策ではない。毎歩の割り算は、(a)
+  累積 2 進指数 \(E(\tau)\) と生スケール不変量
+  \(\|\mathrm{Tri}(\hat T)\|\)・臨界脱出半径 \(R_{\mathrm{crit}}\)
+  {[}Err, R1{]}、(b) 倍精度アンダーフロー（最小非正規化数
+  \(2^{-1074}\)、最小正規化数
+  \(2^{-1022}\)）の下に沈む抑制セクターのトロピカル固有階層（\(0:-E:-2E\)）と内部の最大もつれ状態
+  {[}R1{]}、を毎歩消去していたほか、(c) 倍音の判定・巻数・時空
+  \((x, y, z, t)\)
+  読出し（ラピディティ・対数スケール・時計）に関わる基礎情報そのものを失わせていた可能性がある
+  {[}N1{]}。本稿は {[}Err{]}
+  の直接の続編として、すべての実験を毎歩ノルム正規化なしの統一エンジンで実行し、正規化が失っていたこれらの要素が観察結果にどう現れるかを明示的に記録する。
+\item
+  \textbf{時空・粒子読出しの壁を越えるための実験方法の転換と、予想以上の安定性}：現在の最大の課題は、この構造から時空
+  \((x, y, z, t)\)
+  や粒子を読み出す方法が見つかっていないことである。状態自身だけから読み出すアプローチには限界があったため、一旦制約を緩め、安定した背景状態に外から状態を追加してその応答と動きを幅広く追跡する実験（4
+  系列 65 条件・計 142
+  本）を行った。初期値に敏感な系であるため外からの追加が系を破壊する懸念があったが、実際の挙動は予想以上に安定であった。
+\item
+  \textbf{\(N = 64\) の分解能の限界と \(N = 512\) への展望}：現在使える
+  CPU リソースの限界から実験は \(N = 64\)
+  に限られており、充分な分解能がなく広域に平坦な近似にはなっていない。しかし
+  \(N = 512\) 程度までは大規模な CPU
+  資源を用いれば実験可能な目処があるため、今後の追加試験対象として位置づける。
+\end{enumerate}
+
+以下、1.2 節〜1.7
+節でこの動機の各要素に対応する背景事実と本稿の扱い方を述べ、1.8
+節で本稿が検証する 5 つの問いを示す。
+
+\subsubsection{1.2
+これまでの研究：自己相互作用だけで複雑な構造が生まれる}\label{ux3053ux308cux307eux3067ux306eux7814ux7a76ux81eaux5df1ux76f8ux4e92ux4f5cux7528ux3060ux3051ux3067ux8907ux96d1ux306aux69cbux9020ux304cux751fux307eux308cux308b}
+
+三角形ループ積 (1) は、3 階の配列 \(T\) を自分自身と 3 回縮約する 3
+次の写像である。\(T\) の外側に八元数の積表 \(O_8\)
+を置くと、乱数も外力も入れずに、自己相互作用だけで多段の構造が現れた。この系列は
+2026 年 11 月 28 日から 12 月 3 日に 33 本の論文として公開した。
+
+このうち、{[}Err{]} の再検証のあとも有効と判定された論文がある。
+
+\begin{itemize}
+\tightlist
+\item
+  Hurwitz 4 段階の局在の選別を報告した第 6 速報 {[}S6{]}。
+\item
+  三角形ループ積を、ほかの 3 次の自己縮約と比べた速報 B {[}RB{]}。
+\end{itemize}
+
+これらは、高い対称性を持つ八元数の集合が、自己相互作用だけで段階的な構造を選ぶことを示している。本稿の系列
+1A（4 段階の追加）は、{[}S6{]} の「4
+段階の選別」を、外から状態を追加する実験として確かめ直すものである。ただし、{[}S6{]}
+を前提にはしない（3 節で独立に測る）。
+
+\subsubsection{1.3
+計算エイリアスの誤認と取り下げ}\label{ux8a08ux7b97ux30a8ux30a4ux30eaux30a2ux30b9ux306eux8aa4ux8a8dux3068ux53d6ux308aux4e0bux3052}
+
+33 本の論文の数値実験は、IEEE
+倍精度（float64）で行った。毎歩、フロベニウスノルムで割って正規化していた。3
+次の写像は、反復ごとに大きさを 3 乗の桁で動かす。そのため、次の 4
+つが反復で増幅された {[}Err{]}。
+
+\begin{itemize}
+\tightlist
+\item
+  丸め誤差とアンダーフロー。
+\item
+  平方根と割り算の誤差。
+\item
+  人工的な下限値。
+\item
+  支えの外への丸めの漏れ。
+\end{itemize}
+
+これらを物理と誤認した箇所が生じた。
+
+{[}Err{]} では、指数を無制限の整数で持ち、割り算の正規化を 2
+の冪のシフトに置き換えた多倍長エンジン \texttt{tri\_bigexp\_mp\_engine}
+を作った。これで主要な実験を 256 ビット・512
+ビットでやり直し、次のように判定した。
+
+\begin{itemize}
+\tightlist
+\item
+  全面キャンセル（取り下げ）：5 本（Part II、III、V、VI、速報 K）。
+\item
+  有効：9 本。
+\item
+  要修正：19 本。
+\end{itemize}
+
+本稿の走行系は、{[}Err{]} のエンジンと背景をそのまま使う。
+
+\subsubsection{1.4
+課題：構造から時空や粒子を読み出す方法が見つかっていない}\label{ux8ab2ux984cux69cbux9020ux304bux3089ux6642ux7a7aux3084ux7c92ux5b50ux3092ux8aadux307fux51faux3059ux65b9ux6cd5ux304cux898bux3064ux304bux3063ux3066ux3044ux306aux3044}
+
+取り下げた 5 本の多くは、時空 \((x, y, z, t)\)
+を読み出そうとした論文だった（{[}Err{]} の監査台帳で、Part III
+は「\(xyzt\) 読出しの震源」とされた）。固定した基底
+\(\{e_1, e_2, e_3\}\)
+を外の三次元空間と読む方法は、背景の位相が歩ごとに回るため成り立たなかった（{[}Err{]}
+の台帳、Part II
+の判定）。構造そのものはあるが、その中から時空や粒子を読む方法がまだない。これが現在の最大の課題である。
+
+\subsubsection{1.5
+方法の転換：外から状態を追加して、その動きを追跡する}\label{ux65b9ux6cd5ux306eux8ee2ux63dbux5916ux304bux3089ux72b6ux614bux3092ux8ffdux52a0ux3057ux3066ux305dux306eux52d5ux304dux3092ux8ffdux8de1ux3059ux308b}
+
+状態そのものから読むやり方には限界があった。そこで本研究では、一旦その制約を緩めた。安定した背景状態に、外から（外部摂動として）状態を
+1 つ追加する。そして、その状態がどこへ行き、どう動くかを毎歩追跡する。
+
+小さな閉じた系に外から働きかけて、その応答を読む実験系である。
+
+【解釈・本研究の作業仮説】標準理論は内部状態空間（準位）を読むので、準位の間を移る途中の軌道は読めない。この系は決定論的に動いているので、途中の軌道を毎歩読める可能性がある。本稿は、その可能性を確かめる最初の段階として、1
+つの状態の軌道を詳しく記録する。
+
+\subsubsection{1.6
+心配と結果：初期値に敏感な系で、追加は系を壊すか}\label{ux5fc3ux914dux3068ux7d50ux679cux521dux671fux5024ux306bux654fux611fux306aux7cfbux3067ux8ffdux52a0ux306fux7cfbux3092ux58caux3059ux304b}
+
+この系は初期値に敏感である。本稿でも、次の 2 つの実例を確かめた。
+
+\begin{itemize}
+\tightlist
+\item
+  背景を作る走行で、3 つの対の差が計算精度の桁から毎歩約 3
+  倍で育ち、どれが残るかが精度で変わる（2.3 節、図 2-2）。
+\item
+  先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）では、\(\tau = 0\)
+  の背景が \(2^{-61.2}\) だけ違うだけで、\(\tau \approx 40\)
+  で成分と同じ大きさの違いになった（6.5 節、図 6-5）。
+\end{itemize}
+
+そのため、外から状態を足すこと自体が系を壊すことを心配していた。
+
+結果は、予想以上に安定だった。\(H_4\) の状態を振幅
+\(\varepsilon \le 0.72\)
+で足しても背景は壊れなかった。追加した状態は、置いた形の半分を保ったまま、外側の位置の半分に広がって定常になった（3
+節、4 節）。
+
+\subsubsection{\texorpdfstring{1.7
+計算資源の限界：\(N = 64\)}{1.7 計算資源の限界：N = 64}}\label{ux8a08ux7b97ux8cc7ux6e90ux306eux9650ux754cn-64}
+
+現在の計算資源では、本格的に実験できるのは \(N = 64\) だけである。
+
+\begin{itemize}
+\tightlist
+\item
+  保存済みの \(N = 128\)、\(256\) の走行は、\(N = 64\) の外にもう 1
+  段の積表を重ねたものである。\(N = 256\) でも、優勢な成分は \(N = 64\)
+  の背景と同じ 512 個に縮んだ。\(N = 128\) は 4 個のままだった（9 節、図
+  9-2）。
+\item
+  \(N = 512\) は、本実験の計算環境（10 スレッド）で 1 歩 12 秒かかり、2
+  歩しか走らせていない。
+\end{itemize}
+
+\(N = 64\) では外側の位置が \(8 \times 8 \times 8\)
+しかなく、広い範囲で平らと見なせる近似になっていない。\(N = 512\)
+程度までは、大規模な計算機を使えば走らせる目処があり、今後の追加試験の対象とする（12
+節）。
+
+\subsubsection{1.8 本稿が扱う 5
+つの問いと構成}\label{ux672cux7a3fux304cux6271ux3046-5-ux3064ux306eux554fux3044ux3068ux69cbux6210}
+
+\(N = 64\) の系に外から状態を 1
+つ追加したときに何が起きているかを明らかにするため、本稿では時空
+\((x, y, z, t)\) や粒子への解釈より前に、以下の 5 つの観察主題を 3〜7
+節の骨格に据える。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{系の安定性}：安定した背景状態の系に、外部から状態を 1
+  つ追加しても系は壊れないか（3 節）。
+\item
+  \textbf{空間的な広がりと中心位相}：状態を 1
+  つ追加すると、半球を覆う波として見え、中心位相が意味を持つか（4 節）。
+\item
+  \textbf{中心位相の次元}：その中心位相は何次元で読めるか（\(S^1\)
+  なのか、\(S^3\) なのか）（5 節）。
+\item
+  \textbf{虚数部による移動とピッチ}：虚数部の方向によって中心位相が等速でなく移動するとき、移動の細かな構造と
+  \(\tau\) ごとの移動ピッチはどうなっているか（6 節）。
+\item
+  \textbf{反射・折り返しと巻数}：反対位相まで移動して反射・折り返しをするように見える動きは、実際の折り返しなのか、巻数が読めないための見かけなのか（7
+  節）。
+\end{enumerate}
+
+これらに加え、8 節で背景の 3 つの軸の応答（系列 1D）、9 節で \(N = 64\)
+の限界と大きな \(N\) の保存走行、10 節で考察と
+{[}Err{]}（毎歩ノルム正規化で捨てられていた項）との接続および動機に対する到達点、11〜16
+節で反証性・課題・言えないこと・引用関係・再現手順・全走行一覧をまとめる。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+節
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+検証する問い・主題
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+使う実験
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+図
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 安定した状態の系に外部から状態を 1 つ追加しても系は壊れないか &
+1A、1B、1C & 3-1〜3-3 \\
+4 & 状態を 1 つ追加すると半球を覆う波として見え、中心位相が意味を持つか
+& 1A、1C & 2-1、4-1〜4-5 \\
+5 & 中心位相は何次元で読めるか（\(S^1\) か \(S^3\) か） & 1C &
+5-1、5-2 \\
+6 & 虚数部の方向による中心位相の非等速移動と \(\tau\) ごとの移動ピッチ &
+1C、先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}） & 6-1〜6-5 \\
+7 & 反対位相での反射・折り返しに見える動きの正体と巻数 &
+1C（\(\tau = 4{,}000\) を含む） & 7-1、7-2 \\
+8 & 背景の応答：虚部の向きと背景の 3 つの軸 & 1D & 8-1 \\
+9 & \(N = 64\) の限界と大きな \(N\) への拡張性 & 1C の最大振幅、\(N\)
+を変えた走行 & 9-1、9-2 \\
+\end{longtable}}
+}
+
+\subsubsection{1.9 これまでの予想（{[}N1{]}・{[}N2{]}
+の思考実験メモ）}\label{ux3053ux308cux307eux3067ux306eux4e88ux60f3n1n2-ux306eux601dux8003ux5b9fux9a13ux30e1ux30e2}
+
+本稿の実験の前に、次の予想があった。結果との照合は 10.4 節で行う。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{半球を覆う波}（{[}N1{]} 1.4 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    倍音のないベース波（\(N = 1\)）は、中心位相 \(\theta_0\) のまわりに
+    \(\cos\) の正の山として局在する。広がりは
+    \(-90^\circ\)〜\(+90^\circ\)、つまり半球を覆う幅 \(\pi\) である。
+  \item
+    \(\mathbb{C}\)（\(S^1\)）なら半円周、\(\mathbb{H}\)（\(S^3\)）なら 3
+    次元の半球、\(\mathbb{O}\)（\(S^7\)）なら 7 次元の半球を覆う。
+  \end{itemize}
+\item
+  \textbf{中心位相}（{[}N1{]} 1.2、2.2 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    ベース波の位相 \(\theta_0\) がそのまま中心位相になる。
+  \item
+    \(\mathbb{H}\) では、中心位相のデータはスカラー角 \(\theta_0\)
+    と虚軸 \(\mathbf{n} \in S^2\) の組になる。
+  \end{itemize}
+\item
+  \textbf{巻数は 1 個の数からは読めない}（{[}N1{]} 3.1 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(z = a + ib\) から \((A, \theta)\)
+    を読むときは、巻数がなくベース波長 \(m = 1\)
+    である、という仮定が隠れている。
+  \end{itemize}
+\item
+  \textbf{非対称な虚部の走行}（{[}N2{]} 2.1 節、\texttt{H4-B}）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    等間隔の往復にはならない。\(\tau = 280\) で 1 回折り返す。
+  \item
+    \(\tau = 340\) で実部と虚部が \(1:1\)（\(45^\circ\)）にロックする。
+  \item
+    以降は \(1/(\tau + \tau_0)\) のべき乗で減速する。
+  \end{itemize}
+\item
+  \textbf{対蹠エイリアス仮説}（{[}N2{]} 2.2 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    ベース波は \(180^\circ\)
+    反対側に逆符号の像を伴う。自分の像との相互作用で折り返して見える、という仮説。
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 系と方法}\label{ux7cfbux3068ux65b9ux6cd5}
+
+\subsubsection{2.1
+三角形ループ積と走行系}\label{ux4e09ux89d2ux5f62ux30ebux30fcux30d7ux7a4dux3068ux8d70ux884cux7cfb}
+
+複素 3 階配列 \(T \in \mathbb{C}^{N \times N \times N}\) に式 (1) の
+\(\mathrm{Tri}\) を毎歩掛ける。式 (1) は 3
+次の斉次式である。複素数の積は共役を取らない正則な積である（エンジン
+\texttt{bec\_mul}、\(\mathrm{re} = a_r b_r - a_i b_i\)、\(\mathrm{im} = a_r b_i + a_i b_r\)）。
+
+そのため、全体に掛かる位相 \(e^{i\alpha}\)
+について、定義からただちに次が成り立つ。
+\[\mathrm{Tri}(e^{i\alpha} T) = e^{3i\alpha}\, \mathrm{Tri}(T) \tag{2}\]
+
+式 (2) は 2.8 節と 6.5 節で使う。
+
+走行系は {[}Err{]} と同じものを、変更せずに使った。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{エンジン}：\texttt{tri\_bigexp\_mp\_engine}（C++20、GMP
+  {[}E3{]}。実行ファイル sha256 \texttt{550aab2c8f652579…}、ソース
+  \texttt{tri\_bigexp\_mp\_engine.cpp} sha256
+  \texttt{41ed46647c1e2b53…}）。
+\item
+  \textbf{数の持ち方}：非零の成分を、仮数 \(m\)（GMP
+  \texttt{mpf\_t}、精度 256 または 512 ビット）と、無制限の整数の指数
+  \(e\)（\texttt{mpz\_t}）の組 \(m \cdot 2^e\)
+  で持つ。固定幅の指数によるアンダーフローは起きない。指数と仮数を分けて持つ設計は、Arb
+  {[}E1{]} と MPFR {[}E2{]} の考え方を参考にした。
+\item
+  \textbf{正規化}：毎歩のノルムによる割り算はしない。最大指数から決まる整数
+  \(k_{\mathrm{tri}}(\tau)\) だけ、2
+  の冪でシフトする。これで値の比はビット単位で保たれる。
+\item
+  \textbf{乱数}：使わない。人工的な下限値も置かない。同じ入力からは同じ出力が出る（15
+  節の再現テストで確かめた）。
+\end{itemize}
+
+\subsubsection{2.2
+添字の分け方}\label{ux6dfbux5b57ux306eux5206ux3051ux65b9}
+
+\(N = 64\) の添字 \(i, j, k \in \{0, \dots, 63\}\) を、外側の添字
+\(A, B, C \in \{0, \dots, 7\}\) と内側の添字
+\(a, b, c \in \{0, \dots, 7\}\) に分ける。
+\[i = 8A + a,\quad j = 8B + b,\quad k = 8C + c \tag{3}\]
+
+外側は八元数の積表の添字である。本稿で「位置」と言うときは外側の
+\((A, B, C)\) を指す。図では \((A, C)\) を縦横に並べ、\(B\)
+をマスの文字で示す。
+
+内側の 2 番目の添字 \(b\) は、2 つの通り道（チャネル）に分ける。
+
+\begin{itemize}
+\tightlist
+\item
+  背景のチャネル：\(b \in \{0, 1\}\)。
+\item
+  追加した状態のチャネル：\(b \in \{4, 5\}\)（測定スクリプトの
+  \texttt{probe\_b}）。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{2.3 背景 \(H\)
+の作り方と、その成り立ち（図
+2-2）}{2.3 背景 H の作り方と、その成り立ち（図 2-2）}}\label{ux80ccux666f-h-ux306eux4f5cux308aux65b9ux3068ux305dux306eux6210ux308aux7acbux3061ux56f3-2-2}
+
+背景は、{[}Err{]} の走行
+\texttt{runs/n64\_control\_bigexp\_500/I1\_prec512} の \(\tau = 400\)
+の状態である。初期値は \(O_8 \times O_8\) に、種として内側 \((0, 1, 0)\)
+に \(1/10000\) を足したものである。この走行の状態ファイル
+\texttt{state\_tau\_000400.tri2}（sha256
+\texttt{da60236454e9001c…}）から、次の手順で背景を作る。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \((A, B, C) = (0, 0, 0)\) の区画の優勢な成分（最大の指数から 20
+  ビット以内）から、内側の 8 成分の型 \(M_8(a, b, c)\) を取り出す。600
+  ビットの \texttt{mpmath} で、フロベニウスノルム 1
+  に正規化する（\(\hat M_8\)）。
+\item
+  このとき現れる内側の向きは、\(a, c \in \{2, 3\}\)、\(b \in \{0, 1\}\)
+  である（\texttt{active\_ac} \(= \{2, 3\}\)）。
+\item
+  外側の積表 \(O_8 \in \{0, \pm 1\}^{8 \times 8 \times 8}\)
+  {[}E8{]}{[}E9{]}（非零 64
+  成分、\(\|O_8\|_F = 8\)）とのテンソル積で、背景を作る。
+  \[H(8A + a, 8B + b, 8C + c) = \tfrac{1}{8}\, O_8(A, B, C)\, \hat M_8(a, b, c) \tag{4}\]
+  \(\|H\|_F = 1\)、非零成分は 512 個。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 2-2：背景を作った走行での、内側の 3 つの対のエネルギー（N = 64、O8×O8 ＋ 種 (0,1,0) = 1/10000）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig2_2_bg_generation.png}
+\caption{図 2-2：背景を作った走行での、内側の 3 つの対のエネルギー（N =
+64、O8×O8 ＋ 種 (0,1,0) = 1/10000）}
+\end{figure}
+
+\textbf{図 2-2 の読み方と結果}
+
+背景を作る走行を、毎歩の状態を保存する形で 256 ビット・512
+ビットとも走らせ直した。
+
+\begin{itemize}
+\tightlist
+\item
+  元の走行との照合：trajectory は同一。元の走行が保存していた 16
+  個の状態は 16 個とも同一（\texttt{bg\_generation.json}）。
+\item
+  下段：内側の 3 つの対 \(\{2,3\}\)、\(\{4,5\}\)、\(\{6,7\}\)
+  のエネルギーの割合 \(f_k\)。
+\item
+  上段：対どうしの差の桁 \(\log_{10}|f_p - f_q|\)。
+\end{itemize}
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  3 つの対の割合は、\(\tau \approx 36\) で \(1/3\) ずつにそろう。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    その差は、最初はその走行の精度の桁にある（256 ビットで
+    \(\log_{10} 2^{-256} \approx -77\)、512 ビットで
+    \(\approx -154\)）。
+  \item
+    差はそこから、対数でほぼ一定の傾きで育つ。512 ビットでは
+    \(\tau = 100\) で \(-122.4\)、\(\tau = 300\) で \(-27.4\)。200
+    歩で約 95 桁、1 歩あたり約 0.475
+    桁である（\texttt{fig2\_2\_bg\_generation.tsv} の 2
+    つの値の差を歩数で割った）。
+  \item
+    256 ビットでは \(\tau = 40\) で \(-74.3\)、\(\tau = 150\) で
+    \(-22.2\)。110 歩で約 52 桁である。
+  \end{itemize}
+\item
+  1 つの対だけが残る歩は、256 ビットで
+  \(\tau \approx 198\)〜\(200\)、512 ビットで
+  \(\tau \approx 357\)〜\(360\)。
+\item
+  残る対は、256 ビットで \(\{4, 5\}\)、512 ビットで \(\{2, 3\}\)
+  である。
+\end{itemize}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  1 歩あたり 0.477 桁は、\(\log_{10} 3\) に一致する。式 (1) が 3
+  次なので、ある種の差は毎歩 3 倍に増幅される、と読める。
+\item
+  背景 \(H\)
+  の内側の向き（\(\{2, 3\}\)）は、物理的な理由で決まったのではない。計算精度の桁の差が
+  3 倍ずつ育った結果として選ばれた。3
+  つの対は対称な関係にあるので、どれが残っても背景としては同等と考えられる。ただし、同等であることは本稿では確かめていない（12
+  節の課題 6）。
+\item
+  {[}Err{]} の監査台帳が挙げた「類型 8：内側添字 \(\{4,5\}\)
+  の決め打ち（256 ビットで \(\{4,5\}\)、512 ビットで
+  \(\{2,3\}\)）」は、この図と同じ事実である。
+\end{itemize}
+
+本稿では背景を 512
+ビットの走行から作り、追加する状態のチャネルをそれと直交する
+\(b \in \{4, 5\}\) に置いた。256 ビットの走行でも、同じ背景（512
+ビットから作ったもの）を初期値に使う。
+
+\subsubsection{2.4 追加する状態（図
+2-1）}\label{ux8ffdux52a0ux3059ux308bux72b6ux614bux56f3-2-1}
+
+追加する状態の内側の型は、背景の内側の型を \(b\) だけ \(\{4, 5\}\)
+へ移したものである。
+\[\hat M_{\mathrm{probe}}(a, b, c) = \hat M_8(a, \mathrm{idx}_b, c),\quad a, c \in \{2, 3\},\ b = \texttt{probe\_b}[\mathrm{idx}_b] \in \{4, 5\} \tag{5}\]
+
+外側の型は、Hurwitz の 4 つの部分代数 {[}E8{]}{[}E9{]}
+に合わせる。\(d \in \{1, 2, 4, 8\}\)（\(R_1, C_2, H_4, O_8\)）について、\(O_8\)
+を \(0 \le A, B, C < d\) に制限し、ノルム 1 にする。
+\[P_d(A, B, C) = \frac{O_8(A, B, C)\, \mathbf{1}_{A, B, C < d}}{\sqrt{\sum_{A', B', C' < d} O_8(A', B', C')^2}} \tag{6}\]
+
+非零の数は \(d^2\) である。\(H_4\) の中の \(B = m\)
+の切り口（スライス）も使う。
+\[P_4^{(B = m)}(A, B, C) = \tfrac{1}{2}\, O_8(A, m, C)\, \delta_{B, m}\, \mathbf{1}_{A, C < 4},\quad m \in \{0, 1, 2, 3\} \tag{7}\]
+
+各スライスの非零は 4 個で、ノルムは 1 である。
+
+【理論を利用】4 段階を \(R_1, C_2, H_4, O_8\) にしたのは、Hurwitz の定理
+{[}E8{]}
+による。ノルムを保つ積を持つ実数上の代数（ノルム多元体）は、次元
+1、2、4、8 の 4 つしかない。\(O_8\)
+の積表に含まれる閉じた部分代数として、この 4 つを順に置いた {[}E9{]}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 2-1：\textbackslash tau = 0 で、追加した状態と背景が外側の位置 (A, B, C) のどこにあるか（512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig2_1_initial_layout.png}
+\caption{図 2-1：\(\tau\) = 0 で、追加した状態と背景が外側の位置 (A, B,
+C) のどこにあるか（512 ビット）}
+\end{figure}
+
+\textbf{図 2-1 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  上段：追加した状態の長さ。その \((A, C)\) の \(B\)
+  について二乗和の平方根を取ったもの。
+\item
+  下段：背景の長さ。
+\item
+  列：系列 1A の 4 段階（\(\varepsilon = 0.16\)）と、系列 1C
+  の基準条件。
+\end{itemize}
+
+【確認済】\(\tau = 0\)
+で追加した状態が占める位置の数は次のとおり（\texttt{init\_layout.json}）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+状態 & 位置の数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(R_1\) & 1 \\
+\(C_2\) & 4 \\
+\(H_4\) & 16 \\
+\(O_8\) & 64 \\
+1C 基準 & 16 \\
+\end{longtable}}
+}
+
+1C の基準条件では、\(B = 1\) の 4
+か所だけが他より長い。そこに虚部を足しているためである。背景は 64
+か所に一様にある。
+
+\subsubsection{2.5 4
+つの系列の初期値}\label{ux3064ux306eux7cfbux5217ux306eux521dux671fux5024}
+
+初期値のファイル（\texttt{.tri2}）と、虚部を与える引数
+\texttt{-\/-seed-imag} は、600 ビットの \texttt{mpmath} で計算した。値は
+170 桁の 10
+進数で書き出した。初期値はすべて有限の有理数の振幅と、上の厳密な型だけで決まる。乱数は使っていない。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{系列 1A}（4 段階 × 振幅 3 通り × 2 精度、\(\tau = 200\)）
+  \[T^{(1A)}_{d, \varepsilon}(0) = H + \varepsilon\, \big(P_d \otimes \hat M_{\mathrm{probe}}\big),\quad d \in \{1, 2, 4, 8\},\ \varepsilon \in \{\tfrac{8}{100}, \tfrac{16}{100}, \tfrac{32}{100}\} \tag{8}\]
+\item
+  \textbf{系列 1B}（実部だけの \(H_4\) × 振幅 25 通り × 2
+  精度、\(\tau = 100\)）
+  \[T^{(1B)}_{\varepsilon}(0) = H + \varepsilon\, \big(P_4 \otimes \hat M_{\mathrm{probe}}\big) \tag{9}\]
+
+  \begin{itemize}
+  \tightlist
+  \item
+    振幅 \(\varepsilon\) の 23 点：0.00, 0.05, 0.10, 0.16, 0.22, 0.27,
+    0.35, 0.50, 0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86,
+    0.88, 0.90, 1.00, 1.20, 1.50, 2.00。
+  \item
+    測定スクリプトが値の跳ぶ区間を自動で細分して足した 2 点：0.03,
+    0.73。
+  \item
+    計 25 点。
+  \end{itemize}
+\item
+  \textbf{系列 1C}（虚部を片寄せた \(H_4\) × 13 条件 × 2 精度。512
+  ビットで \(\tau = 0\)〜\(400\) を毎歩、256 ビットで照合。5 条件は
+  \(\tau = 4{,}000\) まで）
+  \[T^{(1C)}_{\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0}(0) = H + \varepsilon_{\mathrm{re}}\, \big(P_4 \otimes \hat M_{\mathrm{probe}}\big) + \varepsilon_{\mathrm{im}}\, e^{i\phi_0}\, \big(P_4^{(B = 1)} \otimes \hat M_{\mathrm{probe}}\big) \tag{10}\]
+\item
+  \textbf{系列 1D}（虚部を入れる向き 5 通り × 振幅 3 通り × 2
+  精度、\(\tau = 200\)）
+  \[T^{(1D)}_{\varepsilon_{\mathrm{re}}, a_{\mathrm{im}}, \boldsymbol v}(0) = H + \varepsilon_{\mathrm{re}}\, \big(P_4 \otimes \hat M_{\mathrm{probe}}\big) + i\, a_{\mathrm{im}} \sum_{m=1}^{3} v_m\, \big(P_4^{(B = m)} \otimes \hat M_{\mathrm{probe}}\big) \tag{11}\]
+
+  \begin{itemize}
+  \tightlist
+  \item
+    振幅の組
+    \((\varepsilon_{\mathrm{re}}, a_{\mathrm{im}})\)：\((0.08, 0.04)\)（weak）、\((0.16, 0.08)\)（base）、\((0.32, 0.16)\)（strong）。
+  \item
+    単位方向
+    \(\boldsymbol v\)：\((1,0,0)\)、\((0,1,0)\)、\(\tfrac{1}{\sqrt 2}(1,1,0)\)、\(\tfrac15(3,4,0)\)、\(\tfrac{1}{\sqrt 3}(1,1,1)\)。
+  \end{itemize}
+\end{itemize}
+
+系列 1C の 13 条件は次のとおり。条件は
+\((\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0)\)
+で示す。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+組
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+条件名
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ねらい
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+振幅 & \texttt{amp\_weak\_2to1\_p90} & \((0.08, 0.04, 90^\circ)\) & 比
+2:1 のまま全体を半分に \\
+振幅 & \texttt{amp\_base\_2to1\_p90}（基準） &
+\((0.16, 0.08, 90^\circ)\) & 基準 \\
+振幅 & \texttt{amp\_strong\_2to1\_p90} & \((0.32, 0.16, 90^\circ)\) & 比
+2:1 のまま全体を 2 倍に \\
+比 & \texttt{ratio\_4to1\_p90} & \((0.16, 0.04, 90^\circ)\) &
+虚部を半分に \\
+比 & \texttt{ratio\_1to1\_p90} & \((0.16, 0.16, 90^\circ)\) & 虚部を 2
+倍に \\
+最大振幅 & \texttt{strong\_phase\_ref} & \((1.00, 0.20, 90^\circ)\) &
+強結合の側（9 節） \\
+\(\phi_0\) & \texttt{phi\_0deg} & \((0.16, 0.08, 0^\circ)\) &
+虚部なし（実数の対照） \\
+\(\phi_0\) & \texttt{phi\_30deg} & \((0.16, 0.08, 30^\circ)\) & \\
+\(\phi_0\) & \texttt{phi\_45deg} & \((0.16, 0.08, 45^\circ)\) & \\
+\(\phi_0\) & \texttt{phi\_60deg} & \((0.16, 0.08, 60^\circ)\) & \\
+\(\phi_0\) & \texttt{phi\_120deg} & \((0.16, 0.08, 120^\circ)\) & \\
+\(\phi_0\) & \texttt{phi\_180deg} & \((0.16, 0.08, 180^\circ)\) &
+スライス 1 の係数が 0 になる対照 \\
+\(\phi_0\) & \texttt{phi\_m90deg} & \((0.16, 0.08, -90^\circ)\) &
+\(+90^\circ\) の鏡像の対照 \\
+\end{longtable}}
+}
+
+\(\tau = 4{,}000\)
+まで走らせたのは、\texttt{amp\_weak}、\texttt{amp\_base}、\texttt{amp\_strong}、\texttt{ratio\_1to1}、\texttt{phi\_60deg}
+の 5 条件である。
+
+\subsubsection{2.6
+読出しの定義}\label{ux8aadux51faux3057ux306eux5b9aux7fa9}
+
+読出しは、走った状態を後から読む。走行には一切手を加えない。状態はフロベニウスノルム
+1 に直してから読む（2.7 節で申告する）。
+
+\textbf{(a) 背景の分け方 \((t, R, Q)\)}（系列 1B、1D）
+
+単位状態 \(\hat T\) を 3 つに分ける。
+
+\begin{itemize}
+\tightlist
+\item
+  背景チャネルのうち、一様な \(O_8\) の型に沿う部分の長さ \(t\)。
+\item
+  背景チャネルのうち、それ以外（背景の変形した部分）の長さ \(R\)。
+\item
+  追加した状態のチャネルの長さ \(Q\)。
+\end{itemize}
+
+\(t^2 + R^2 + Q^2 = 1\) が成り立つ。\(t\)
+は測定スクリプトの変数名で、時間ではない。
+
+あわせて次を記録した。
+
+\begin{itemize}
+\tightlist
+\item
+  \(\|\mathrm{Tri}(\hat T)\|\)（\texttt{norm\_Tri\_T}）。
+\item
+  背景の 64
+  辺の振幅が高い辺と低い辺の数（\texttt{bg\_64edge\_n\_high}、\texttt{n\_low}）。
+\item
+  3 つの軸の値 \(d_{Bm} = 1 - \mathrm{diag}_{Bm}\)（\(B_m = (0, m, m)\)
+  の辺）。
+\end{itemize}
+
+\textbf{(b) 波形の残り方}（系列 1A）
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{init\_ov}：追加したチャネルの第 1 特異ベクトルと、\(\tau = 0\)
+  のそれとの重なり。
+\item
+  \texttt{in\_sub}：置いた \(d \times d \times d\)
+  の範囲の中にあるエネルギーの割合。
+\item
+  \texttt{E\_pr}：追加したチャネルのエネルギーの割合。
+\item
+  \texttt{dom}：優勢な成分の数（最大成分の 2 進指数 \texttt{emax} から
+  20 ビット以内、すなわち \(2^{-20}\) 倍以上にある非零成分の数）。
+\end{itemize}
+
+\textbf{(c) 位置ごとの読出し}（系列 1C の 13 条件、512 ビット、毎歩）
+
+外側の位置 \((A, B, C)\)（\(8 \times 8 \times 8\)）ごとに、次の 10
+項目を記録した。
+
+\begin{itemize}
+\tightlist
+\item
+  追加したチャネルのエネルギー \texttt{pr\_e}。
+\item
+  背景チャネルのエネルギー \texttt{bg\_e}。
+\item
+  両チャネルを、内側の型 \(W = \hat M_8\) と、それを内側の添字 \(a\) で
+  \(J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\) だけ回した
+  \(W_J\) に射影した複素数
+  \(z_{\mathrm{pr}}, z^J_{\mathrm{pr}}, z_{\mathrm{bg}}, z^J_{\mathrm{bg}}\)。
+\end{itemize}
+
+同じ位置の背景に対して読んだ量を、次で定める。
+\[s(A,B,C) = z_{\mathrm{pr}}\, \overline{z_{\mathrm{bg}}} + z^J_{\mathrm{pr}}\, \overline{z^J_{\mathrm{bg}}},\qquad \mathrm{amp}(A,B,C) = \sqrt{|z_{\mathrm{pr}}|^2 + |z^J_{\mathrm{pr}}|^2} \tag{12}\]
+
+位置ごとの位相は \(\arg s\) である。
+
+\textbf{(d) スライスの長さと中心位相}（系列 1C、毎歩）
+
+スライス \(m\)（式 (7)）への射影を、固定した参照 \(q_m\) と、内側を
+\(J\) で回した参照 \(q^J_m\) の 2 本で取る。一様な背景
+\(O_8 \otimes \hat M_8\) の同じ 2 本の射影を \(g\)、\(g_J\) とする。
+\[\mathrm{amp}_m = \sqrt{|q_m|^2 + |q^J_m|^2} \tag{13}\]
+\[s_m = q_m\, \overline{g} + q^J_m\, \overline{g_J},\qquad \text{中心位相} = \arg s_m \tag{14}\]
+
+\(s_m = 0\) の歩は値なしとする。\(\phi_0 = 180^\circ\) では \(s_1 = 0\)
+になる。
+
+\textbf{なぜ参照を 2 本にし、背景に対して読むのか}
+
+初期の読出し方式（固定参照 1 本の読出し）では、固定した参照 1 本への射影
+\(q_m\)
+だけで長さと位相を読んでいた。しかし、保存した状態を調べると、内側の
+\(2 \times 2\) の区画は \(\alpha I + \beta J\)
+の形をしていた。しかもその内側の角度は、背景でも歩ごとに変わっていた（2.3
+節）。固定した参照 1 本で読むと、長さと符号がこの角度に引きずられる（図
+4-1 左）。
+
+参照を 2 本にすると、内側の角度によらない長さが読める（式 (13)、図 4-1
+右）。同じ歩の背景との積を取ると、背景に対する相対の位相が読める（式
+(14)）。
+
+【確認済・定義から】式 (14) は、状態全体に位相 \(e^{i\alpha}\)
+を掛けても変わらない（\(q_m, q^J_m, g, g_J\) がすべて \(e^{i\alpha}\)
+倍になり、共役との積で打ち消し合う）。式 (12) も同じである。式 (2)
+で見たように全体の位相は毎歩 3 倍になるので、この性質は 2.8 節と 6.5
+節で意味を持つ。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 4-1：スライスの長さの 2 通りの読み方（基準条件 (0.16, 0.08, 90°)、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig4_1_readout_method.png}
+\caption{図 4-1：スライスの長さの 2 通りの読み方（基準条件 (0.16, 0.08,
+90°)、512 ビット）}
+\end{figure}
+
+\textbf{図 4-1 の読み方と結果}
+
+\begin{itemize}
+\tightlist
+\item
+  左列：固定した参照 1
+  本で読んだ追加した状態の長さ（縦軸）を、同じ参照で読んだ背景の長さ
+  \(|g|\)（横軸）に対して描いた。点 1 個が 1 歩である。
+\item
+  右列：参照 2 本で読んだ長さ \(\mathrm{amp}_m\) を、\(\tau\)
+  に対して描いた。
+\end{itemize}
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  左列では、点がほぼ 1
+  本の直線に乗る。固定参照で読んだ長さは、追加した状態の性質よりも、その歩で背景の内側の角度がどこを向いているかで決まっている。
+\item
+  右列の \(\mathrm{amp}_m\) は滑らかで、偶数歩と奇数歩で別の値を取る。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    偶数歩：\(\mathrm{amp}_1\) が 0.0570（\(\tau = 10\)）から
+    0.0559（\(\tau = 400\)）。
+  \item
+    奇数歩：\(\mathrm{amp}_1\) が 0.0592 から 0.0600。
+  \item
+    スライス 0、2、3 は互いに等しく、約 0.040
+    である（\texttt{fig4\_1\_readout\_method.tsv}）。
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 4-2：\textbackslash tau = 0 の位相の読出しと初期値の式の比較（系列 1C）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig4_2_readout_check_tau0.png}
+\caption{図 4-2：\(\tau\) = 0 の位相の読出しと初期値の式の比較（系列
+1C）}
+\end{figure}
+
+\textbf{図 4-2：読出しの検算}
+
+式 (10) から、\(\tau = 0\) のスライス 1 の係数は
+\(\varepsilon_{\mathrm{re}}/2 + \varepsilon_{\mathrm{im}}\, e^{i\phi_0}\)
+である。\(H_4\) の 4 枚のスライスに \(\varepsilon_{\mathrm{re}}\)
+が等しく分かれ、スライス 1 にだけ \(\varepsilon_{\mathrm{im}}\)
+が足される。
+
+【確認済】この式の偏角と、読出し \(\arg s_1\)（\(\tau = 0\)）の差は、12
+条件すべてで \(7 \times 10^{-15}\) 度以下だった。たとえば基準条件は
+\(0.08 + 0.08i\) で \(45^\circ\)、\texttt{ratio\_1to1} は
+\(63.43^\circ\)、\texttt{phi\_m90deg} は
+\(-45^\circ\)。\(\phi_0 = 180^\circ\) は係数が 0 で、値なし。
+
+式 (14) の中心位相は、置いた初期値の位相を正しく読む。
+
+\subsubsection{2.7
+割り算・正規化・変換の申告、および毎歩ノルム正規化廃止との関係}\label{ux5272ux308aux7b97ux6b63ux898fux5316ux5909ux63dbux306eux7533ux544aux304aux3088ux3073ux6bceux6b69ux30ceux30ebux30e0ux6b63ux898fux5316ux5ec3ux6b62ux3068ux306eux95a2ux4fc2}
+
+次の箇所では、割り算か正規化をしている。どれも\textbf{走行系には一切入っておらず}、保存済み状態を読み出す側と図の上だけである。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  読出しの前に、状態をフロベニウスノルム 1
+  に直す（\texttt{load\_complex\_or\_real\_array}）。中心位相 (14)
+  は全体の大きさによらないので、この正規化の影響を受けない。長さ
+  (12)、(13) は正規化後の値である。正規化前の大きさは、エンジンの
+  \texttt{trajectory.tsv}（累積 2 進指数
+  \texttt{E\_bitlen}、\texttt{norm\_log2}、\(k_{\mathrm{tri}}\)）に毎歩残している。
+\item
+  図 2-2 の \(f_k\)：対のエネルギー ÷ 全体。
+\item
+  図 4-5 の「空だった位置の割合」：その位置のエネルギー ÷
+  追加した状態の全エネルギー。
+\item
+  図 5-1：特異値の二乗 ÷ その合計。
+\item
+  図 7-2 の \texttt{bg\_011\_over\_022}：測定スクリプトが割った比。
+\item
+  系列 1B の \texttt{R\_over\_t}：測定スクリプトが割った比。
+\item
+  図 9-2：走行時間 ÷ 歩数。
+\item
+  本文中で「1 歩あたり」「約
+  1/2」などと書いた数は、保存データの値どうしの差か比を、その場で書いたものである。その都度、どの値から出したかを書く。
+\end{enumerate}
+
+\textbf{走行での正規化廃止と読出しでの正規化の切り分け（{[}Err{]}
+からの接続）}
+
+従来の倍精度実験では、毎歩の走行そのものにフロベニウスノルム除算を入れていたため、(i)
+生の 3 次斉次スケール \(T_\tau^{\mathrm{raw}} = 2^{E(\tau)} M_\tau\)
+が持つ累積 2 進指数 \(E(\tau)\) と局所収縮率
+\(\sigma(\tau) = \log_2 \|\mathrm{Tri}(\hat T_{\tau-1})\|\)、(ii)
+臨界崩壊や強結合下で主流から大きく離れて減衰する抑制セクターの非零成分（float64
+で 0.0 に切断される成分）、の 2 つが走行の途中で消去されていた
+{[}Err{]}。
+
+本稿の走行系では毎歩ノルム正規化を廃止したため、これら 2
+つがそのまま保持される。実際に基準条件 \texttt{amp\_base\_2to1\_p90} の
+\texttt{trajectory.tsv} では、累積 2 進指数 \(E(\tau)\) のビット長
+\texttt{E\_bitlen} は \(\tau = 0, 10, 100, 200, 400\) でそれぞれ
+\textbf{0, 17, 160, 319, 636 ビット}（256 ビットと 512
+ビットで完全一致）、\(\tau = 4{,}000\) では \textbf{6,341
+ビット}（\(|E(\tau)| \sim 3^\tau\) のスケール）に達する。また 3
+節で示す通り、系列 1A の \texttt{R1\_eps0.32}（\texttt{dom\ =\ 16}
+に対し \texttt{nz\ =\ 576}）や系列 1B の
+\(\varepsilon \ge 0.73\)（\texttt{dom\ =\ 256} に対し
+\texttt{nz\ =\ 768}）では、読出し側の倍精度正規化では 0
+に見える非優勢成分が、走行状態の上では 1
+成分も消滅せずに非零のまま残存している。走行から正規化を除いて生の状態を正確に保ち、読出しの段階でのみ明示的な正規化（比の読出し）を行うことで、生スケール側の現象（\(\|\mathrm{Tri}(\hat T)\|\)
+の跳躍、精度依存の 2
+倍跳び、非優勢セクターの残存）と、比・位相側の現象（中心位相の緩和、位置の半分への広がり）を混同せずに分離できる。
+
+\subsubsection{2.8 精度の有効範囲：256 ビットと 512 ビットの比較（図
+2-3）}\label{ux7cbeux5ea6ux306eux6709ux52b9ux7bc4ux56f2256-ux30d3ux30c3ux30c8ux3068-512-ux30d3ux30c3ux30c8ux306eux6bd4ux8f03ux56f3-2-3}
+
+【方法として元にした】同じ初期値を 2
+つの精度で独立に走らせる。結果が一致する範囲だけを、計算結果として信頼する。これは、カオス的な系の数値解の信頼性を確かめる
+Clean Numerical Simulation の方法 {[}E4{]}
+と、高精度計算による力学系の検証 {[}E5{]} の考え方である。float64
+の誤差の基礎は {[}E6{]} による。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 2-3：256 ビットと 512 ビットの比較（系列 1C、13 条件。条件は (\textbackslash varepsilon\_re, \textbackslash varepsilon\_im, φ0)）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig2_3_precision_range.png}
+\caption{図 2-3：256 ビットと 512 ビットの比較（系列 1C、13 条件。条件は
+(\(\varepsilon\)\_re, \(\varepsilon\)\_im, φ0)）}
+\end{figure}
+
+\textbf{図 2-3 の読み方と結果}
+
+上段は、実効ノルム（\texttt{eff\_tri\_norm}、\(\|\mathrm{Tri}(\hat T)\|\)
+に当たる量）の毎歩の値である。左が 256 ビット、右が 512 ビット。
+
+【確認済】実効ノルムは、ある歩で不連続に跳ぶ。跳ぶ歩は精度で違う（\texttt{fig2\_3\_precision\_range.tsv}）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+256 ビットで跳ぶ歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+512 ビットで跳ぶ歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+跳ぶ前 \(\to\) 後
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+基準 \((0.16, 0.08, 90^\circ)\) & \(\tau = 168\)〜\(173\) &
+\(\tau = 327\)〜\(332\) & \(0.04656 \to 0.09313\)（2 倍） \\
+最大振幅 \((1.00, 0.20, 90^\circ)\) & \(\tau = 161\)〜\(168\) &
+\(\tau = 323\)〜\(330\) & \(0.12020 \to 0.48081\)（4 倍） \\
+\(\phi_0 = 0^\circ\)、\(180^\circ\) & 跳ばない & 跳ばない &
+\(0.04686\)、\(0.04687\) のまま \\
+\end{longtable}}
+}
+
+\emph{表 2-3：精度で決まる出来事}
+
+\begin{itemize}
+\tightlist
+\item
+  2 精度の跳ぶ歩の差は約 160 歩である。精度の差は 256 ビット。1 歩に
+  \(\log_2 3 \approx 1.585\)
+  ビットずつ失うとすると、\(256 / \log_2 3 \approx 161.5\)
+  歩になる（割り算をした見積もり）。図 2-2 で 3 つの対の差が毎歩 3
+  倍に育ったのと同じ割合である。
+\item
+  跳んだ後は、虚部のエネルギーの割合 \texttt{pr\_im\_frac} が \(0.5\)
+  に固定される。256 ビットでは \(0.5\) との差が \(10^{-79}\)、512
+  ビットでは \(10^{-154}\) だった（\texttt{summary.json} の
+  \texttt{hp\_lock\_*}）。
+\item
+  虚部を入れない \(\phi_0 = 0^\circ\) と、スライス 1 の係数が 0 の
+  \(\phi_0 = 180^\circ\) では、この出来事は起きなかった。
+\end{itemize}
+
+下段は、スライス 1 の長さ \(\mathrm{amp}_1\) と中心位相 \(\arg s_1\)
+の、2 精度の差である（\(\tau = 200\) と \(400\)）。
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  最大振幅の条件を除く 12 条件で、差は \(\mathrm{amp}_1\) が
+  \(2.4 \times 10^{-16}\) 以下、\(\arg s_1\) が \(1.2 \times 10^{-13}\)
+  度以下だった。
+\item
+  \(\tau = 200\) は、256 ビットでは出来事の後、512
+  ビットでは出来事の前にあたる。それでも一致している。
+\end{itemize}
+
+つまり、実効ノルムの 2 倍の跳びと \(45^\circ\)
+のロックは、中心位相と長さには影響しない。
+
+\begin{itemize}
+\tightlist
+\item
+  最大振幅の条件 \texttt{strong\_phase\_ref} だけは、\(\tau = 200\) で
+  \(\mathrm{amp}_1\) が 0.248、位相が \(2.68^\circ\)
+  食い違った。この条件の読出しは精度に依存する（9 節で別に扱う）。
+\end{itemize}
+
+【解釈】精度で決まる出来事の中身を、式 (2) と式 (14) から考える。
+
+\begin{itemize}
+\tightlist
+\item
+  全体の位相の小さな違いは、式 (2) により毎歩 3 倍になる。
+\item
+  精度の桁にある違いは、約 \(\mathrm{prec}/\log_2 3\)
+  歩で成分と同じ大きさになる。
+\item
+  中心位相は全体の位相によらない（2.6 節 (d)）。
+\end{itemize}
+
+この 3 つは、「中心位相は 2
+精度で一致するのに、実効ノルムや虚部の割合は精度で決まる歩で変わる」ことと矛盾しない。ただし、実効ノルムが
+2 倍（4
+倍）になる仕組みそのものは、全体の位相だけでは説明できない。全体の位相を掛けてもノルムは変わらないからである。精度の桁から育つのは全体の位相だけとは限らない。その中身は【未確定】で、12
+節の課題 4 に挙げる。
+
+本稿では、この出来事より後の値を、精度によらない結果としては使わない。例外は、2
+精度で一致を確かめた中心位相と長さ（下段）である。
+
+\subsubsection{2.9
+実験の順序と、なぜその実験をしたか}\label{ux5b9fux9a13ux306eux9806ux5e8fux3068ux306aux305cux305dux306eux5b9fux9a13ux3092ux3057ux305fux304b}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+順
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+実験
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+なぜ行ったか
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+何を調べたか
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 背景の走り直し（図 2-2） & 背景 \(H\)
+の内側の向きが精度で違う、という {[}Err{]} 台帳の指摘（類型
+8）を、毎歩で確かめるため & 内側の 3 つの対の割合と差の桁 \\
+1 & 系列 1A &
+外から足した状態が壊れずに残るか、どの形なら残るかを、Hurwitz の 4
+段階で比べるため & 重なり、範囲内の割合、エネルギーの割合、成分の数 \\
+2 & 系列 1B & どこまで強く足しても背景が壊れないかを、実部だけの \(H_4\)
+で調べるため & \(t, R, Q\)、\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\)、64
+辺の高低 \\
+3 & 系列 1C &
+虚部を片寄せて入れたときに、中心位相がどう動くかを毎歩調べるため。振幅・比・\(\phi_0\)
+を 1 つずつ変えた & 位置ごとの読出し、スライスの長さと中心位相、背景の 2
+辺の比 \\
+4 & 系列 1C の長い走行 &
+「反対位相まで行って戻る」動きが長い歩で起きるかを見るため &
+\(\tau = 4{,}000\) までの中心位相と長さ \\
+5 & 系列 1D & 虚部を入れる向きが、背景の 3 つの軸にどう出るかを見るため
+& \(R\)、\(d_{B1}, d_{B2}, d_{B3}\) \\
+6 & 先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）の読み直し（図 6-5）
+&
+虚部の向き（置いた区画の内か外か）で動きが変わるかを見るため。新しい走行はせず、保存済みの状態を読んだ
+& 位置ごとの長さと位相、第 1 論文の基準条件との状態の差 \\
+7 & 保存済みの大きな \(N\) の走行（図 9-2） & \(N = 64\)
+の限界と、\(N = 512\) の見込みを示すため & 成分の数、優勢な成分の数、1
+歩の時間 \\
+\end{longtable}}
+}
+
+走行系（エンジン、背景、初期値の作り方、実験条件）は、上の全部で同一である。
+
+測定スクリプトは、rev 2 から rev 5 まで読出しの記録だけを足した。
+
+\begin{itemize}
+\tightlist
+\item
+  rev 3：中心位相のための 2 本目の参照。
+\item
+  rev 4：位置ごとの読出し。
+\item
+  rev 5：位置ごとの読出しを 13 条件に広げ、圧縮 npz で保存。
+\end{itemize}
+
+どの版でも値の計算は変えていない。rev 5 の出力は、rev 2
+の出力と全項目一致した（15.3 節）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 安定性の検証：外部から状態を 1
+つ追加しても系は壊れないか}\label{ux5b89ux5b9aux6027ux306eux691cux8a3cux5916ux90e8ux304bux3089ux72b6ux614bux3092-1-ux3064ux8ffdux52a0ux3057ux3066ux3082ux7cfbux306fux58caux308cux306aux3044ux304b}
+
+\textbf{検証する問い}：安定した背景状態の系に、外部から状態を 1
+つ追加しても系は壊れないか。
+
+\subsubsection{3.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b}
+
+1.6 節で書いたとおり、この系は初期値に敏感である。安定した背景 \(H\)
+に外から状態を足すことは、それ自体が系を壊すかもしれない。そこで次の 3
+つを調べた。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  足した状態が、置いた形のまま残るか（系列 1A）。
+\item
+  どこまで強く足しても、背景が壊れないか（系列 1B）。
+\item
+  虚部を入れても、壊れないか（系列 1C）。
+\end{enumerate}
+
+\subsubsection{3.2 実験と条件}\label{ux5b9fux9a13ux3068ux6761ux4ef6}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{系列 1A}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(R_1, C_2, H_4, O_8\) の 4 段階を、振幅
+    \(\varepsilon = 0.08, 0.16, 0.32\) で置いた（式 (8)）。
+  \item
+    \(\tau = 200\) まで、256 ビットと 512 ビットで走らせた。
+  \item
+    \(\tau = 0, 10, 40, 200\) の状態を読んだ。計 24 本。
+  \end{itemize}
+\item
+  \textbf{系列 1B}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    実部だけの \(H_4\) を、振幅 25 通りで置いた（式 (9)）。
+  \item
+    \(\tau = 100\) まで 2 精度で走らせ、\(\tau = 40\) と \(100\)
+    を読んだ。計 50 本。
+  \end{itemize}
+\item
+  \textbf{系列 1C}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    13 条件（式 (10)）を、512 ビットで毎歩、256 ビットで照合した。
+  \item
+    本節では、追加した側のエネルギーの割合と、位置の数だけを使う。
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{3.3 結果：4 段階で残り方が違う（系列
+1A）}\label{ux7d50ux679c4-ux6bb5ux968eux3067ux6b8bux308aux65b9ux304cux9055ux3046ux7cfbux5217-1a}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 3-1：4 段階の状態を置いたあとの経過（系列 1A、振幅 3 通り、2 精度）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig3_1_stages_survival.png}
+\caption{図 3-1：4 段階の状態を置いたあとの経過（系列 1A、振幅 3 通り、2
+精度）}
+\end{figure}
+
+\textbf{図 3-1 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  行：置いた波形との重なり \texttt{init\_ov}、置いた範囲の中にある割合
+  \texttt{in\_sub}、追加した側のエネルギーの割合
+  \texttt{E\_pr}、優勢な成分の数 \texttt{dom}。
+\item
+  横軸：記録した 4 つの歩を、等間隔に並べた（時間の目盛りではない）。
+\item
+  塗りつぶしの丸が 512 ビット、白抜きの四角が 256 ビット。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+段階
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{init\_ov}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{in\_sub}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{E\_pr}（\(\tau = 0 \to 200\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{dom}（\(\tau = 0 \to 200\)）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(R_1\) & 0.08 & 0.369283 & 0.136370 & \(\to\) 0.000681 & 520 \(\to\)
+576 \\
+\(R_1\) & 0.16 & 0.381620 & 0.145634 & 0.024961 \(\to\) 0.001513 & 520
+\(\to\) 576 \\
+\(R_1\) & 0.32 & 1 & 1 & \(\to\) 0.957909 & 520 \(\to\) 16 \\
+\(C_2\) & 0.08 & 0.501915 & 0.251918 & \(\to\) 0.001588 & 544 \(\to\)
+640 \\
+\(C_2\) & 0.16 & 0.507594 & 0.257652 & 0.024961 \(\to\) 0.006214 & 544
+\(\to\) 640 \\
+\(C_2\) & 0.32 & 0.529399 & 0.280263 & \(\to\) 0.022902 & 544 \(\to\)
+640 \\
+\(H_4\) & 0.08 & 0.707107 & 0.500000 & \(\to\) 0.003204 & 640 \(\to\)
+768 \\
+\(H_4\) & 0.16 & 0.707107 & 0.500000 & 0.024961 \(\to\) 0.012850 & 640
+\(\to\) 768 \\
+\(H_4\) & 0.32 & 0.707107 & 0.500000 & \(\to\) 0.051330 & 640 \(\to\)
+768 \\
+\(O_8\) & 0.08 & 1 & 1 & 0.006359 \(\to\) 0.006359 & 1024 \(\to\)
+1024 \\
+\(O_8\) & 0.16 & 1 & 1 & 0.024961 \(\to\) 0.024961 & 1024 \(\to\)
+1024 \\
+\(O_8\) & 0.32 & 1 & 1 & 0.092888 \(\to\) 0.092888 & 1024 \(\to\)
+1024 \\
+\end{longtable}}
+}
+
+\emph{表 3-1：系列 1A の \(\tau = 200\) の値（512
+ビット。\texttt{fig3\_1\_stages\_survival.tsv}）。\texttt{E\_pr} の
+\(\tau = 0\) の値は \(\varepsilon = 0.16\) と \(O_8\) だけ示した。全 12
+条件で、256 ビットと 512 ビットの \texttt{init\_ov} の差は
+0（\texttt{summary.json} の
+\texttt{tau200\_init\_ov\_diff\_256v512}）。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(H_4\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    3 つの振幅すべてで、\texttt{init\_ov}
+    \(= 0.707107\)、\texttt{in\_sub} \(= 0.500000\) に固定された。
+  \item
+    \(\tau = 10\) ですでに \texttt{init\_ov}
+    \(= 0.70711\)、\texttt{in\_sub} \(= 0.50001\) で、\(\tau = 40\)
+    以降は 6 桁まで動かない。
+  \item
+    振幅を 4 倍にしても、この 2 つの値は変わらない。
+  \end{itemize}
+\item
+  \textbf{\(C_2\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{in\_sub} が約 0.25 で止まり、\texttt{init\_ov} が約 0.50
+    で止まった。
+  \item
+    止まる値は、振幅にわずかに依存した（0.2519、0.2577、0.2803）。
+  \end{itemize}
+\item
+  \textbf{\(O_8\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    置いた形のまま変わらなかった（\texttt{init\_ov} \(=\)
+    \texttt{in\_sub} \(= 1\)、\texttt{E\_pr} も不変）。
+  \item
+    \(O_8\) の型は背景の外側の型と同じなので、背景と同じ形で一緒に動く。
+  \end{itemize}
+\item
+  \textbf{\(R_1\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\varepsilon = 0.08\)、\(0.16\) では、\texttt{in\_sub} が 0.14
+    前後まで下がった。\texttt{E\_pr} は \(\tau = 0\) の値の 1/10
+    以下（0.0250 \(\to\)
+    0.0015）になった。置いた位置に残らず、薄まった。
+  \item
+    \(\varepsilon = 0.32\) では逆に、\texttt{E\_pr} が
+    0.958、\texttt{dom} が 16
+    になった。背景が壊れ、追加した状態が系のほとんどを占めた。ただし無制限指数下での非零成分数
+    \texttt{nz} は \(\tau = 10, 40, 200\) を通じて \textbf{576}
+    のまま維持されており（\texttt{summary.json}）、残り 560
+    成分が非優勢成分として残存している。最小成分の 2 進指数は
+    \(\tau = 40\) で約 \(-1.8 \times 10^{12}\)、\(\tau = 200\) で約
+    \(-2.6 \times 10^{60}\)
+    に達し（\texttt{trajectory.tsv}）、倍精度（最小非正規化数
+    \(2^{-1074}\)）では表せない大きさで非零のまま生き続けている。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\item
+  \texttt{dom} の増え方（\(\tau = 0 \to 200\)）は、背景の 512
+  成分を差し引くと次のとおりになる。
+
+  {\def\LTcaptype{none} % do not increment counter
+  {\scriptsize\begin{longtable}[]{@{}ll@{}}
+  \toprule\noalign{}
+  段階 & 追加した側の成分（\(\tau = 0 \to 200\)） \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  \(R_1\) & 8 \(\to\) 64 \\
+  \(C_2\) & 32 \(\to\) 128 \\
+  \(H_4\) & 128 \(\to\) 256 \\
+  \(O_8\) & 512 のまま \\
+  \end{longtable}}
+  }
+
+  内側の型は 8
+  成分（\(a, c \in \{2,3\}\)、\(b \in \{4,5\}\)）なので、位置の数に直すと
+  \(R_1\) が 1 \(\to\) 8、\(C_2\) が 4 \(\to\) 16、\(H_4\) が 16 \(\to\)
+  32、\(O_8\) が 64 のまま、となる。ただし、背景の成分数が 512
+  のままだという仮定を置いた見積もりである。
+\item
+  \texttt{in\_sub} の値（\(R_1\) 約 0.14、\(C_2\) 約 0.25、\(H_4\)
+  0.5、\(O_8\) 1）は、位置の数の比（置いた数 ÷ 広がった数）の
+  1/8、1/4、1/2、1
+  に近い。足した状態は、広がった位置にほぼ均等に分かれた、と読める。
+\item
+  4 段階のうち、置いた形を半分以上保つのは \(H_4\) と \(O_8\)
+  である。そのうち背景と別の形を持つのは \(H_4\) だけである。
+\end{itemize}
+
+\subsubsection{3.4 結果：どこまで強く足しても背景が壊れないか（系列
+1B）}\label{ux7d50ux679cux3069ux3053ux307eux3067ux5f37ux304fux8db3ux3057ux3066ux3082ux80ccux666fux304cux58caux308cux306aux3044ux304bux7cfbux5217-1b}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 3-2：実部だけで置いた H4 の状態、振幅 25 通り（系列 1B、\textbackslash tau = 100、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig3_2_real_amplitude_sweep.png}
+\caption{図 3-2：実部だけで置いた H4 の状態、振幅 25 通り（系列
+1B、\(\tau\) = 100、512 ビット）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 3-3：系列 1B の確かめ（25 通り）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig3_3_sweep_checks.png}
+\caption{図 3-3：系列 1B の確かめ（25 通り）}
+\end{figure}
+
+\textbf{図 3-2・3-3 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  図 3-2 上段：全範囲。
+\item
+  図 3-2 下段：\(\varepsilon = 0.72\) と \(0.73\) の前後の拡大。
+\item
+  赤い帯：\(\|\mathrm{Tri}\|\) が最も大きく跳ぶ 2
+  点の間。値から自動で選んだ。
+\item
+  図 3-3：左から \(t + R - 1\)、2 精度の \(\|\mathrm{Tri}\|\)
+  の差、\(\tau = 40\) と \(100\) の \(\|\mathrm{Tri}\|\) の差。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(t\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(Q\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(t + R - 1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+優勢な成分の数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+64 辺（高 / 低）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.00 & 1.000000 & \(8.9 \times 10^{-16}\) & 0 & \(4.4 \times 10^{-16}\)
+& 0.046874984236 & 512 & 64 / 0 \\
+0.03 & 0.999775 & 0.000225 & 0.021215 & \(8.9 \times 10^{-16}\) &
+0.046874984236 & 768 & 32 / 32 \\
+0.16 & 0.993533 & 0.006467 & 0.113356 & \(-2.2 \times 10^{-16}\) &
+0.046874984236 & 768 & 32 / 32 \\
+0.50 & 0.935592 & 0.064408 & 0.347160 & \(2.2 \times 10^{-16}\) &
+0.046874984236 & 768 & 32 / 32 \\
+0.70 & 0.879240 & 0.120760 & 0.460819 & \(1.3 \times 10^{-15}\) &
+0.046874984236 & 768 & 32 / 32 \\
+0.72 & 0.873101 & 0.126899 & 0.470736 & \(-1.0 \times 10^{-15}\) &
+0.046874984236 & 768 & 32 / 32 \\
+\textbf{0.73} & \textbf{0.370009} & \textbf{0.640874} &
+\textbf{0.672588} & \textbf{\(+1.09 \times 10^{-2}\)} &
+\textbf{0.062499978982} & \textbf{256} & \textbf{16 / 48} \\
+0.74 & 0.366904 & 0.635496 & 0.679358 & \(+2.4 \times 10^{-3}\) &
+0.062499978982 & 256 & 16 / 48 \\
+0.80 & 0.348079 & 0.602891 & 0.717888 & \(-4.9 \times 10^{-2}\) &
+0.062499978982 & 256 & 16 / 48 \\
+0.90 & 0.316825 & 0.548757 & 0.773620 & \(-1.3 \times 10^{-1}\) &
+0.062499978982 & 256 & 16 / 48 \\
+1.00 & 0.287428 & 0.497840 & 0.818255 & \(-2.1 \times 10^{-1}\) &
+0.062499978982 & 256 & 16 / 48 \\
+1.50 & 0.185834 & 0.321874 & 0.928366 & \(-4.9 \times 10^{-1}\) &
+0.062499978982 & 256 & 16 / 48 \\
+2.00 & 0.134570 & 0.233083 & 0.963101 & \(-6.3 \times 10^{-1}\) &
+0.062499978982 & 256 & 16 / 48 \\
+\end{longtable}}
+}
+
+\emph{表 3-2：系列 1B の \(\tau = 100\) の値（512 ビット。25 点のうち 13
+点を示した。全点は
+\texttt{fig3\_2\_real\_amplitude\_sweep.tsv}、\texttt{fig3\_3\_sweep\_checks.tsv}。64
+辺の高低は \texttt{summary.json} の \(\tau = 40\)）。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{2 精度の一致}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    25 点すべてで、\(\|\mathrm{Tri}(\hat T)\|\) の 2 精度の差は 0
+    だった（\texttt{d256\_norm\_Tri\_tau100}）。
+  \item
+    \(\tau = 40\) と \(\tau = 100\) の差は
+    \(2.1 \times 10^{-17}\)〜\(2.9 \times 10^{-16}\) で、\(\tau = 40\)
+    までに定常になっている。
+  \end{itemize}
+\item
+  \textbf{\(\varepsilon = 0.00\) から \(\varepsilon = 0.03\)
+  への立ち上がり、および \(\varepsilon \le 0.72\) の側}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\varepsilon = 0.00\)（背景のみ）では優勢成分数 \texttt{dom}
+    \(= 512\)、背景 64 辺はすべて均一の \texttt{64\ /\ 0}
+    である。\(\varepsilon = 0.03\) を足した時点で \texttt{dom}
+    \(= 768\)（背景 512 ＋ 追加 256）、背景 64 辺は高い辺 32 本と低い辺
+    32 本（\texttt{32\ /\ 32}）へ分かれ、この構造が
+    \(\varepsilon = 0.72\) まで保たれる。
+  \item
+    \(t + R - 1\) が \(|\cdot| \le 1.3 \times 10^{-15}\)
+    だった。\(t^2 + R^2 + Q^2 = 1\) と合わせると、\(2Rt = Q^2\)
+    と同じことである（\texttt{two\_R\_t\_minus\_Q2} は
+    \(\le 8 \times 10^{-16}\)）。
+  \item
+    \(\|\mathrm{Tri}(\hat T)\| = 0.046874984236\)
+    は振幅によらず、\(3/64 = 0.046875\) に 6
+    桁まで近い値で定常になる（相対差約
+    \(3.4 \times 10^{-7}\)、厳密な有理値かどうかは未確認）。これは従来の毎歩正規化が捨てていた生スケール収縮率であり、対応する臨界脱出半径
+    \(R_{\mathrm{crit}} = \|\mathrm{Tri}(\hat T)\|^{-1/2}\) は実測
+    \(4.61880293\)（\(8/\sqrt{3} = 4.61880215\dots\)）で一定に保たれる。
+  \end{itemize}
+\item
+  \textbf{\(\varepsilon \ge 0.73\) の側}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(t + R = 1\) が崩れた。
+  \item
+    \(\|\mathrm{Tri}(\hat T)\| = 0.062499978982\)
+    に跳んだ（\(1/16 = 0.0625\) に 6 桁まで近い値で定常、相対差約
+    \(3.4 \times 10^{-7}\)、厳密な有理値かどうかは未確認）。対応する臨界脱出半径は
+    \(R_{\mathrm{crit}} = 4.00000067\)（\(4\) に 6
+    桁まで近い値）へ不連続に縮み、この値も振幅によらない。
+  \item
+    64 辺のうち 48 本が低い側に落ち、16 本だけが高い。優勢な成分の数
+    \texttt{dom} は 256 になった。一方、無制限指数状態での非零成分数
+    \texttt{nz} は \(\varepsilon = 0.73, 1.00\) でも \textbf{768}
+    のまま減っておらず（\texttt{summary.json}）、倍精度読出し（\texttt{bg\_64edge\_amp\_min\ =\ 0.0}）で消えて見える非優勢
+    512 成分（背景の低い 48 辺の 384
+    成分および追加側の非優勢成分を含む）は厳密 0
+    ではなく残存している（\(\varepsilon = 0.73, \tau = 100\)
+    の最小成分の 2 進指数は約 \(-4.8 \times 10^{26}\)
+    であり、倍精度では表せない大きさである、\texttt{trajectory.tsv}）。
+  \item
+    \(R/t\) は、0.73 以上のすべての点で
+    \(\sqrt 3 = 1.7320508075688772\dots\) と 15 桁一致した（実測
+    \(1.7320508075688759\)〜\(1.7320508075688776\)、\texttt{summary.json}
+    の \texttt{R\_over\_t}）。
+  \end{itemize}
+\item
+  \textbf{跳ぶ位置}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    0.72 と 0.73 の間に、中間の値は現れなかった。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  背景は、追加した状態の振幅が 0.72
+  までなら壊れない。足した分は、背景の変形 \(R\) と追加した状態 \(Q\) が
+  \(2Rt = Q^2\) の関係を保つ形で受け止められる。
+\item
+  0.73
+  を超えると、背景は別の状態に移る。移った先も振幅によらない値（\(\|\mathrm{Tri}\| \approx 1/16\)、\(R = \sqrt 3\, t\)）を持つ。
+\item
+  「壊れる」というより、別の安定な状態に移ると読める。その移った先の状態の性質は、本稿の問いの外にある（12
+  節の課題 7）。
+\end{itemize}
+
+\subsubsection{3.5 結果：虚部を入れても壊れない（系列
+1C）}\label{ux7d50ux679cux865aux90e8ux3092ux5165ux308cux3066ux3082ux58caux308cux306aux3044ux7cfbux5217-1c}
+
+系列 1C の 13 条件のうち、最大振幅
+\texttt{strong\_phase\_ref}（\(\varepsilon_{\mathrm{re}} = 1.00\)）を除く
+12 条件について。
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  追加した状態の位置の数は、\(\tau = 400\) まで \(\tau = 1\)
+  のときの数を保った（4 節の図 4-5）。
+\item
+  追加した側のエネルギーの割合 \texttt{pr\_tot} は、基準条件で
+  \(\tau = 0\) の 0.0310 から \(\tau = 1\) の 0.0179
+  へ下がった。その後は 0.016
+  前後で一定だった（\texttt{fig9\_1\_large\_amplitude.tsv}）。
+\item
+  最大振幅の条件は、\(\tau = 8\) までに \texttt{pr\_tot} が 0.717
+  に上がった。追加した状態が系の大半を占め、位置の数は 16 \(\to\) 4
+  に縮んだ（9 節）。
+\end{itemize}
+
+\subsubsection{3.6
+条件を変えたら何が変わったか}\label{ux6761ux4ef6ux3092ux5909ux3048ux305fux3089ux4f55ux304cux5909ux308fux3063ux305fux304b}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+変えたもの
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変えた範囲
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変わったこと
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変わらなかったこと
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+段階（形） & \(R_1, C_2, H_4, O_8\) & 置いた範囲に残る割合（約
+0.14、0.25、0.5、1）。\(R_1\) は薄まる & \(H_4\) の 0.707107 と 0.5 \\
+振幅（1A） & 0.08〜0.32 & \(R_1\) は 0.32 で背景を壊す。\(C_2\)
+の止まる値がわずかに変わる & \(H_4\)、\(O_8\) の値 \\
+振幅（1B） & 0〜2.00 & 0.72 と 0.73 の間で背景が不連続に別の状態へ移る &
+各側の \(\Vert{}\mathrm{Tri}\Vert{}\) の値（振幅によらない） \\
+虚部（1C） & 12 条件 & 中心位相の動き（6 節） &
+壊れないこと、位置の数 \\
+\end{longtable}}
+}
+
+\subsubsection{3.7
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(N = 64\) の背景 \(H\) に、\(H_4\) の形の状態を振幅 0.72
+    まで足しても、背景は壊れない。
+  \item
+    足した状態は、置いた形の半分を保って定常になる。
+  \item
+    これは 2 精度で一致し、\(\tau = 40\) までに定常に達する。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    なぜ \(H_4\) だけが「半分」で止まるのか。{[}S6{]} は 4
+    段階の選別を報告しているが、本稿は {[}S6{]}
+    を前提にせず、事実だけを記録した。\(O_8\)
+    の積表の部分代数としての閉じ方と関係する、という見方は【解釈】の候補である。
+  \item
+    0.72 と 0.73 の間の正確な位置と、その仕組み（課題 7）。
+  \item
+    \(N\) を大きくしても同じか（課題 1）。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4.
+空間的広がりと中心位相：半球を覆う波として見え、中心位相が意味を持つか}\label{ux7a7aux9593ux7684ux5e83ux304cux308aux3068ux4e2dux5fc3ux4f4dux76f8ux534aux7403ux3092ux8986ux3046ux6ce2ux3068ux3057ux3066ux898bux3048ux4e2dux5fc3ux4f4dux76f8ux304cux610fux5473ux3092ux6301ux3064ux304b}
+
+\textbf{検証する問い}：状態を 1
+つ追加すると、半球を覆う波として見え、中心位相が意味を持つか。
+
+\subsubsection{4.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-1}
+
+{[}N1{]}
+の思考実験は、倍音のないベース波は中心位相のまわりに半球を覆う幅で局在する、と予想した（1.9
+節）。追加した状態が実際にどこにあり、どう広がるのかを位置ごとに読み、この予想と比べた。中心位相（式
+(14)）が意味のある量として読めるかも、あわせて確かめた。
+
+\subsubsection{4.2 実験と条件}\label{ux5b9fux9a13ux3068ux6761ux4ef6-1}
+
+\begin{itemize}
+\tightlist
+\item
+  系列 1C の 13 条件を 512 ビットで毎歩走らせ、位置ごとの読出し（2.6 節
+  (c)、10 項目）を全歩で記録した（rev 4・rev 5）。
+\item
+  配列の大きさは
+  \(401 \times 8 \times 8 \times 8 \times 10\)。条件ごとに圧縮 npz
+  で保存した。
+\item
+  位置の数と区画の分け方は、系列 1A の \(H_4\) とも照合した。
+\end{itemize}
+
+\subsubsection{4.3 結果：1
+歩で外側の位置の半分に広がる}\label{ux7d50ux679c1-ux6b69ux3067ux5916ux5074ux306eux4f4dux7f6eux306eux534aux5206ux306bux5e83ux304cux308b}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 4-3：追加した状態のある位置（基準条件 (0.16, 0.08, 90°)、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig4_3_block_maps.png}
+\caption{図 4-3：追加した状態のある位置（基準条件 (0.16, 0.08, 90°)、512
+ビット）}
+\end{figure}
+
+\textbf{図 4-3 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  マスは外側の位置 \((A, C)\)。マスの文字は、長さを持つ \(B\)。
+\item
+  上段：長さ \(\mathrm{amp}\)（\(B\) について二乗和の平方根）。
+\item
+  下段：同じ位置の背景に対して読んだ位相（度）。長さ 0 の位置は白。
+\end{itemize}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(\tau = 0\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    追加した状態は \(A, C \in \{0, \dots, 3\}\) の \(4 \times 4\)
+    の区画の 16 か所にある（\(H_4\) の積表の非零の位置）。
+  \item
+    \(B = 1\) の 4 か所は長さ 0.0557、位相 \(45^\circ\)。
+  \item
+    それ以外の 12 か所は長さ 0.0394、位相 \(0^\circ\)。
+  \end{itemize}
+\item
+  \textbf{\(\tau = 1\)}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    対角に向かい合う \(A, C \in \{4, \dots, 7\}\) の \(4 \times 4\)
+    の区画にも長さが現れ、32 か所になった。
+  \item
+    新しい区画の \(B\)
+    の並びは、元の区画と同じ型をしている（\(B = 0, 1, 2, 3\)
+    の配置が同じ）。
+  \end{itemize}
+\item
+  \textbf{\(\tau = 2\) 以降}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    32 か所のまま変わらない。\(\tau = 400\) でも 32 か所である。
+  \item
+    残りの 2 つの \(4 \times 4\) の区画（\(A < 4 \le C\) と
+    \(C < 4 \le A\)）には、\(\tau = 400\) まで一度も長さが現れなかった。
+  \end{itemize}
+\item
+  \textbf{長さ（\(\tau = 400\)）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(B = 1\) の位置が 0.0279、それ以外が
+    0.0200（\texttt{fig4\_3\_block\_maps.tsv}）。
+  \item
+    新しい区画の同じ \(B\) の位置も同じ値で、2
+    つの区画は同じ大きさを持つ。
+  \end{itemize}
+\item
+  \textbf{位相}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\tau = 1\)：\(B = 1\) が \(41.79^\circ\)、それ以外が
+    \(3.64^\circ\)。
+  \item
+    \(\tau = 2\)：\(43.6^\circ\) と
+    \(0.4^\circ\)（元の区画）、\(43.2^\circ\) と
+    \(1.9^\circ\)（新しい区画）。
+  \item
+    \(\tau = 10\) 以降：両区画とも \(43.44^\circ\) と \(1.14^\circ\)
+    にそろい、\(\tau = 400\) までその値を保つ。
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 4-4：位置ごとの長さと位相の経過（基準条件 (0.16, 0.08, 90°)、512 ビット、全 32 か所）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig4_4_block_timeseries.png}
+\caption{図 4-4：位置ごとの長さと位相の経過（基準条件 (0.16, 0.08,
+90°)、512 ビット、全 32 か所）}
+\end{figure}
+
+\textbf{図 4-4 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  32 か所を 4 組に色分けした：\(B = 1\) か \(B \ne 1\) か、\(\tau = 0\)
+  に置いた位置か空だった位置か。同じ組の線は重なる。
+\item
+  偶数歩と奇数歩を別の枠に描いた（この系は 2
+  歩周期で値が入れ替わるので、同じ枠に重ねない）。
+\end{itemize}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{長さの入れ替わり}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(B = 1\) の位置の長さは、偶数歩では、置いた位置（0.0285 \(\to\)
+    0.0279）より空だった位置（0.0296 \(\to\) 0.0300）が長い。
+  \item
+    奇数歩では、これがちょうど入れ替わる。
+  \item
+    \(B \ne 1\)
+    の位置も同じで、置いた位置と空だった位置が毎歩入れ替わる。
+  \item
+    2 つの区画は、1 歩ごとにエネルギーを渡し合っている。
+  \end{itemize}
+\item
+  \textbf{長さのゆっくりした変化}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    4 組とも、\(\tau = 250\)〜\(270\) 付近で極値を持つ。等速ではない。
+  \end{itemize}
+\item
+  \textbf{位相の凍結}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(B = 1\) の位置は \(43.437843^\circ\) に、\(B \ne 1\) の位置は
+    \(1.140861^\circ\) に、\(\tau \approx 15\) までに収まった。
+  \item
+    以後、\(\tau = 400\) まで \(10^{-6}\) 度の桁でも動かない。
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 4-5：位置ごとの読出しの、13 条件のまとめ（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig4_5_blocks_all_conditions.png}
+\caption{図 4-5：位置ごとの読出しの、13 条件のまとめ（系列 1C、512
+ビット）}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 0\) の位置数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 400\) の位置数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+空だった位置の割合（\(\tau = 399\) / \(400\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+位相の動いた幅の最大（\(\tau \ge 10\)、度）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 16 & 32 & 0.4989 / 0.5011 &
+\(4.7 \times 10^{-5}\) \\
+\((0.16, 0.08, 90^\circ)\) 基準 & 16 & 32 & 0.4922 / 0.5078 &
+\(1.7 \times 10^{-4}\) \\
+\((0.32, 0.16, 90^\circ)\) & 16 & 32 & 0.4914 / 0.5086 &
+\(4.4 \times 10^{-4}\) \\
+\((0.16, 0.04, 90^\circ)\) & 16 & 32 & 0.4995 / 0.5005 &
+\(8.0 \times 10^{-5}\) \\
+\((0.16, 0.16, 90^\circ)\) & 16 & 32 & 0.4811 / 0.5189 &
+\(4.3 \times 10^{-4}\) \\
+\((1.00, 0.20, 90^\circ)\) & 16 & \textbf{4} & 0 / 0 &
+\(2.8 \times 10^{-14}\) \\
+\((0.16, 0.08, 0^\circ)\) & 16 & 32 & 0.5099 / 0.4901 & 0 \\
+\((0.16, 0.08, 30^\circ)\) & 16 & 32 & 0.5106 / 0.4895 &
+\(1.2 \times 10^{-4}\) \\
+\((0.16, 0.08, 45^\circ)\) & 16 & 32 & 0.5115 / 0.4885 &
+\(1.7 \times 10^{-4}\) \\
+\((0.16, 0.08, 60^\circ)\) & 16 & 32 & 0.5131 / 0.4869 &
+\(1.9 \times 10^{-4}\) \\
+\((0.16, 0.08, 120^\circ)\) & 16 & 32 & 0.4993 / 0.5007 &
+\(7.7 \times 10^{-5}\) \\
+\((0.16, 0.08, 180^\circ)\) & \textbf{12} & \textbf{24} & 0.5054 /
+0.4946 & 0 \\
+\((0.16, 0.08, -90^\circ)\) & 16 & 32 & 0.4922 / 0.5078 &
+\(1.7 \times 10^{-4}\) \\
+\end{longtable}}
+}
+
+\emph{表 4-5：系列 1C
+の位置ごとの読出し（\texttt{fig4\_5\_blocks\_all\_conditions.tsv}。「空だった位置の割合」は割り算をした値で、2.7
+節で申告した）。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{位置の数}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    13 条件のうち 11 条件で、\(\tau = 0\) の 16 か所が 32 か所になった。
+  \item
+    \(\phi_0 = 180^\circ\) は、スライス 1 の係数
+    \(\varepsilon_{\mathrm{re}}/2 + \varepsilon_{\mathrm{im}} e^{i\pi} = 0.08 - 0.08 = 0\)
+    で、\(B = 1\) の 4 か所が空く。そのため \(12 \to 24\)
+    か所になり、ちょうど 2 倍になる点は同じである。
+  \item
+    最大振幅の条件だけは \(16 \to 4\) か所に縮んだ。
+  \end{itemize}
+\item
+  \textbf{空だった位置の割合}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    最大振幅以外の 12 条件で、追加した状態のエネルギーのうち
+    \(\tau = 0\) に空だった区画にある割合は、0.48〜0.52
+    の間で偶数歩と奇数歩で入れ替わった。2 歩の平均は 0.5 に近い。
+  \end{itemize}
+\item
+  \textbf{位相の凍結}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    位置ごとの位相の、\(\tau = 10\) 以降の動いた幅は、全条件で
+    \(4.5 \times 10^{-4}\) 度以下だった。
+  \item
+    虚部のない \(\phi_0 = 0^\circ\) と、スライス 1 が空く \(180^\circ\)
+    では、厳密に 0 だった。
+  \end{itemize}
+\end{enumerate}
+
+系列 1A の \(H_4\) で \texttt{in\_sub} が 0.5 に固定されたこと（3.3
+節）は、位置で見た「エネルギーの半分が新しい区画へ移る」ことと同じ事実を、別の読出しで見たものである。
+
+\subsubsection{4.4
+「半球を覆う波」と読めるか}\label{ux534aux7403ux3092ux8986ux3046ux6ce2ux3068ux8aadux3081ux308bux304b}
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  追加した \(H_4\) は、外側の位置 \((A, C)\) の \(8 \times 8 = 64\)
+  か所のうち、対角に向かい合う 2 つの \(4 \times 4\) の区画、ちょうど 32
+  か所（半分）を占める。
+\item
+  置いた区画と新しい区画は、同じ型と同じ大きさを持つ。両者は 1
+  歩ごとにエネルギーを渡し合う。
+\item
+  残りの半分には一度も現れない。
+\end{itemize}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  1.8
+  節の問いにある「半球を覆う波」は、本稿の観察範囲では「外側の位置の半分を覆う」ことと読める。
+\item
+  {[}N1{]} の予想は、ベース波が \(\pm 90^\circ\)、つまり幅 \(\pi\)
+  の半球を覆う、というものだった。位置の数で半分という点は合う。
+\item
+  ただし、{[}N1{]} の予想は \(S^3\)
+  の上の角度の広がりであり、本稿の観察は外側の位置の格子の上の数である。両者を同じものと見るには、外側の位置
+  \((A, C)\) と \(S^3\)
+  の上の角度との対応が要る。その対応は本稿では作っていない。
+\item
+  そのため、「半球」は 2 つの意味で使える。
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{確認済の意味}：外側の位置の半分。
+  \item
+    \textbf{予想の意味}：\(S^3\) の上で幅 \(\pi\)。
+  \end{enumerate}
+
+  本稿が確かめたのは 1 だけである。2 との関係は【未確定】で、12 節の課題
+  2 とする。
+\end{itemize}
+
+\subsubsection{4.5
+中心位相は意味を持つか}\label{ux4e2dux5fc3ux4f4dux76f8ux306fux610fux5473ux3092ux6301ux3064ux304b}
+
+【確認済】中心位相（式 (14)）について、次が成り立った。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{初期値の位相を正しく読む}：\(\tau = 0\)
+  の読出しは、初期値の式の偏角と \(7 \times 10^{-15}\)
+  度以内で一致した（図 4-2）。
+\item
+  \textbf{精度によらない}：12 条件で、\(\tau = 200\)、\(400\) の 2
+  精度の差は \(1.2 \times 10^{-13}\) 度以下（図
+  2-3）。実効ノルムが跳ぶ出来事の前後をまたいでも一致した。
+\item
+  \textbf{全体の位相によらない}：定義から、状態全体に位相を掛けても変わらない（2.6
+  節 (d)）。
+\item
+  \textbf{位置で見ても一貫している}：位置ごとの位相は、\(B = 1\) と
+  \(B \ne 1\) の 2 つの値にそろい、凍結する（図 4-4）。
+\item
+  \textbf{固定参照 1 本の読み方との違い}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    固定参照 1 本の読出しによる全体位相 \texttt{theta\_q0} は、1
+    歩で中央値 \(104.7^\circ\)、最大 \(179.8^\circ\)
+    跳び、巻数が定まらなかった（基準条件、\texttt{summary.json} の
+    \texttt{winding\_theta\_q0\_all}）。
+  \item
+    式 (14) で読むと、1 歩の変化は最大 \(4.32^\circ\)
+    だった（同じ条件、7 節）。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  「中心位相が意味を持つ」は、次の意味で確認された：同じ歩の背景に対して読めば、置いた位相が読め、精度によらず、毎歩なめらかに追える量になる。
+\item
+  固定した参照 1
+  本で読むと、背景の内側の角度が歩ごとに回る分が混ざり、意味のある量にならなかった。
+\item
+  {[}N1{]} の予想が中心位相を「ベース波の位相
+  \(\theta_0\)」としていたのに対し、本稿の中心位相は「背景に対する相対の位相」である。相手（背景）がなければ読めない量であり、分解能や読出しの基準を観測側（相手）との関係として置く考え方
+  {[}Res{]} とも整合する。
+\item
+  \textbf{位置ごとの位相の凍結（図 4-4）とスライス中心位相の移動（6
+  節）の関係}：位置ごとの読出し（式 (12)）では同じ位置の背景に対して
+  \(\tau = 10\)〜\(400\) で位相が凍結する（幅 \(< 5 \times 10^{-4}\)
+  度）のに対し、一様な背景に対してスライス全体で読む中心位相
+  \(\arg s_1\)（式 (14)）は、同じ \(\tau = 10 \to 400\)
+  の偶数歩で基準条件 \(-1.53^\circ\)、強い振幅では最大 \(-10.46^\circ\)
+  動く（6 節）。両者は読出しの基準が異なるため矛盾しない。式 (14) の
+  \(s_1\) は、式 (7) のとおり置いた区画（\(A, C < 4\)）における
+  \(B = 1\) スライス成分と、一様な背景 \(g, g_J\)
+  との内積和である。【解釈・未確認】各位置での局所背景に対する相対位相が一定でも、置いた区画内の位置ごとの長さ配分（4.3
+  節）および背景側の 64 辺の重み配分（3.4 節、7.6 節）が \(\tau\)
+  とともに変化すれば、一様背景という共通基準に対する合成複素数 \(s_1\)
+  の偏角は移動しうる。どの位置の寄与が \(\arg s_1\)
+  の移動を決めているかの位置別分解は本稿では未実施であり、課題 13
+  とする。
+\end{itemize}
+
+\subsubsection{4.6
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    追加した \(H_4\) は 1 歩で外側の位置の半分（対角の 2
+    区画）に広がり、エネルギーを半分ずつ持って、2 歩周期で渡し合う。
+  \item
+    位置ごとの、背景に対する位相は凍結する。
+  \item
+    スライスの中心位相は、背景に対して読めば精度によらない量になる。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    対角の 2 区画を選ぶ理由。\(O_8\)
+    の積表の構造から来ると予想されるが、導いてはいない。
+  \item
+    「位置の半分」と「\(S^3\) の半球」の対応（課題 2）。
+  \item
+    外側の位置の格子そのものを空間と読めるか（本稿では読まない）。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. 中心位相の次元：\(S^1\)
+で読めるのか、\(S^3\)
+で読めるのか}{5. 中心位相の次元：S\^{}1 で読めるのか、S\^{}3 で読めるのか}}\label{ux4e2dux5fc3ux4f4dux76f8ux306eux6b21ux5143s1-ux3067ux8aadux3081ux308bux306eux304bs3-ux3067ux8aadux3081ux308bux306eux304b}
+
+\textbf{検証する問い}：追加した状態の中心位相は何次元で読めるのか（\(S^1\)
+なのか、\(S^3\) なのか）。
+
+\subsubsection{5.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-2}
+
+{[}N1{]} では、四元数の中心位相のデータはスカラー角 \(\theta_0\) と虚軸
+\(\mathbf n \in S^2\) の組になる（合わせて
+\(S^3\)）と予想した。一方、本稿の式 (14) は、スライスごとに複素数 1
+つ（\(S^1\) の角度）として読む。中心位相の動きが、1
+枚の平面の中の回転（\(S^1\)）で尽きるのか、それとも 3 次元の球面 \(S^3\)
+にあたる広がりを持つのかを、軌道の広がる方向の数で調べた。
+
+\subsubsection{5.2 方法}\label{ux65b9ux6cd5}
+
+\begin{itemize}
+\tightlist
+\item
+  系列 1C の 13 条件について、偶数歩（\(\tau = 10\)〜\(400\)）のスライス
+  4 枚の \(s_m\) を並べる。複素数 4 つなので、実数 8 次元である。この
+  \(196 \times 8\) の行列の特異値を計算した。
+\item
+  平均を引かないもの：原点からの向きの広がり。
+\item
+  平均を引いたもの：動きそのものの広がり。
+\item
+  同じことを、長さのある全位置の \(s(A,B,C)\)（実数 64
+  次元）でも行った。
+\item
+  特異値の二乗を合計で割った割合を、大きい順に並べる（割り算、2.7
+  節で申告）。
+\item
+  計算は読出しプログラム
+  \texttt{readout\_paper1\_supplement\_20261207.py\ orbit\_spread}
+  で行い、結果を \texttt{orbit\_spread.json} に保存した。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 5-1：軌道の広がる方向の数（系列 1C、偶数歩、\textbackslash tau = 10〜400、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig5_1_orbit_spread.png}
+\caption{図 5-1：軌道の広がる方向の数（系列 1C、偶数歩、\(\tau\) =
+10〜400、512 ビット）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 5-2：s\_1 の軌道（系列 1C、13 条件、\textbackslash tau = 10〜400、512 ビット。黒丸が始点、白丸が \textbackslash tau = 400）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig5_2_orbits.png}
+\caption{図 5-2：s\_1 の軌道（系列 1C、13 条件、\(\tau\) = 10〜400、512
+ビット。黒丸が始点、白丸が \(\tau\) = 400）}
+\end{figure}
+
+\subsubsection{5.3 結果}\label{ux7d50ux679c}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 本目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 本目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3 本目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4 本目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+5 本目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+6 本目
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 1.0 & \(3.0 \times 10^{-4}\) &
+\(8.6 \times 10^{-5}\) & \(3.4 \times 10^{-13}\) &
+\(1.4 \times 10^{-34}\) & \(2.9 \times 10^{-37}\) \\
+\((0.16, 0.08, 90^\circ)\) 基準 & 0.90 & 0.10 & \(5.3 \times 10^{-7}\) &
+\(4.5 \times 10^{-8}\) & \(2.6 \times 10^{-33}\) &
+\(9.5 \times 10^{-39}\) \\
+\((0.32, 0.16, 90^\circ)\) & 0.83 & 0.17 & \(3.1 \times 10^{-5}\) &
+\(3.7 \times 10^{-6}\) & \(4.1 \times 10^{-33}\) &
+\(7.2 \times 10^{-36}\) \\
+\((0.16, 0.04, 90^\circ)\) & 1.0 & \(1.7 \times 10^{-3}\) &
+\(1.9 \times 10^{-6}\) & \(1.4 \times 10^{-11}\) &
+\(1.9 \times 10^{-34}\) & \(6.8 \times 10^{-40}\) \\
+\((0.16, 0.16, 90^\circ)\) & 0.93 & \(7.5 \times 10^{-2}\) &
+\(1.4 \times 10^{-6}\) & \(5.9 \times 10^{-8}\) &
+\(4.6 \times 10^{-35}\) & \(6.2 \times 10^{-38}\) \\
+\((1.00, 0.20, 90^\circ)\) & 0.97 & \(2.6 \times 10^{-2}\) &
+\(2.3 \times 10^{-5}\) & \(1.1 \times 10^{-7}\) &
+\(5.2 \times 10^{-12}\) & \(5.4 \times 10^{-30}\) \\
+\((0.16, 0.08, 0^\circ)\) & 1.0 & \(6.4 \times 10^{-7}\) &
+\(4.9 \times 10^{-34}\) & \(1.7 \times 10^{-64}\) & 0 & 0 \\
+\((0.16, 0.08, 30^\circ)\) & 0.97 & \(3.4 \times 10^{-2}\) &
+\(4.0 \times 10^{-8}\) & \(2.2 \times 10^{-8}\) &
+\(6.4 \times 10^{-35}\) & \(1.0 \times 10^{-40}\) \\
+\((0.16, 0.08, 45^\circ)\) & 0.91 & \(9.0 \times 10^{-2}\) &
+\(5.2 \times 10^{-7}\) & \(3.0 \times 10^{-8}\) &
+\(7.6 \times 10^{-35}\) & \(5.3 \times 10^{-39}\) \\
+\((0.16, 0.08, 60^\circ)\) & 0.78 & 0.22 & \(3.5 \times 10^{-6}\) &
+\(4.8 \times 10^{-7}\) & \(5.9 \times 10^{-35}\) &
+\(3.6 \times 10^{-37}\) \\
+\((0.16, 0.08, 120^\circ)\) & 0.99 & \(1.1 \times 10^{-2}\) &
+\(3.1 \times 10^{-7}\) & \(3.8 \times 10^{-9}\) &
+\(3.7 \times 10^{-35}\) & \(2.6 \times 10^{-40}\) \\
+\((0.16, 0.08, 180^\circ)\) & 1.0 & \(1.8 \times 10^{-32}\) &
+\(3.0 \times 10^{-64}\) & \(3.0 \times 10^{-66}\) & 0 & 0 \\
+\((0.16, 0.08, -90^\circ)\) & 0.90 & 0.10 & \(5.3 \times 10^{-7}\) &
+\(4.5 \times 10^{-8}\) & \(2.6 \times 10^{-33}\) &
+\(9.5 \times 10^{-39}\) \\
+\end{longtable}}
+}
+
+\emph{表 5-1：スライス 4 枚の \(s_m\)（実数 8
+次元）の、平均を引いた軌道の特異値の二乗の割合（偶数歩、\(\tau = 10\)〜\(400\)。\texttt{orbit\_spread.json}）。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{3 つの群}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    虚部を入れた 10 条件（最大振幅を除く）では、方向の割合が 3
+    つの群にはっきり分かれた。
+
+    \begin{itemize}
+    \tightlist
+    \item
+      1〜2 本目：主（2 本目は \(10^{-4}\)〜\(0.22\)）。
+    \item
+      3〜4 本目：小（\(10^{-5}\)〜\(10^{-13}\)）。
+    \item
+      5 本目以降：\(10^{-33}\) 以下。
+    \end{itemize}
+  \item
+    5 本目と 4 本目の間には、どの条件でも 20 桁以上の段差がある。
+  \item
+    平均を引かない場合も同じ段差を持つ（図 5-1 左上）。
+  \end{itemize}
+\item
+  \textbf{虚部の有無}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    虚部のない \(\phi_0 = 0^\circ\) は、主が 1 本だけで、2 本目は
+    \(6.4 \times 10^{-7}\)、3 本目以降は \(10^{-34}\) 以下だった。
+  \item
+    \(\phi_0 = 180^\circ\) は、1 本目だけで、2 本目以降は \(10^{-32}\)
+    以下だった。
+  \end{itemize}
+\item
+  \textbf{最大振幅の条件}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    5 本目が \(5.2 \times 10^{-12}\) 残り、段差が 6 本目に移った。
+  \end{itemize}
+\item
+  \textbf{位置で見た場合}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    長さのある全位置の \(s\)（実数 64
+    次元）でも、同じく少数の方向に集中した。
+  \item
+    基準条件の割合は、1.0、\(3.6 \times 10^{-3}\)、\(8.8 \times 10^{-7}\)、\(1.0 \times 10^{-8}\)、\(4.5 \times 10^{-12}\)、\(6.2 \times 10^{-19}\)
+    と続き、はっきりした段差は 5〜6 本目にあった（図 5-1 右）。
+  \end{itemize}
+\item
+  \textbf{\(s_1\) の軌道}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    基準条件では、偶数歩・奇数歩それぞれが、短い弧を描いた（図 5-2）。
+  \item
+    強い振幅 \((0.32, 0.16)\) と \((0.16, 0.16)\)
+    では弧が長く、半円に近い形を描いた。
+  \item
+    \(\phi_0 = 0^\circ\) では実軸の上の 2
+    点（偶数歩と奇数歩）にとどまった。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{5.4 \(S^1\) か \(S^3\)
+か}{5.4 S\^{}1 か S\^{}3 か}}\label{s1-ux304b-s3-ux304b}
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  スライスで読む中心位相の動きは、実数 8 次元のうち 4 方向を超えない。
+\item
+  そのうち主な動きは 2 方向（1 枚の平面）にある。
+\end{itemize}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  主な動きが 1 枚の平面にあることは、\(S^1\)
+  の回転として読むことと合う。
+\item
+  しかし、3〜4 本目の方向が \(10^{-5}\)〜\(10^{-8}\)
+  の桁で確かにある。これは、5 本目以降の \(10^{-33}\) 以下（512
+  ビットの丸めの桁よりはずっと大きいが、他と比べて 20
+  桁以上小さい）とははっきり区別される。
+\item
+  実数 4 次元は、単位四元数の \(S^3\)
+  がその中に入る次元である。そのため、動きが「平面の回転（\(S^1\)）＋それに直交する
+  2 方向の小さな揺れ」の形をしていることは、\(S^3\)
+  の中の小さな運動と見ることもできる。
+\item
+  まとめると、本稿のデータは次のように言える。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    主な動きは \(S^1\) で読める。
+  \item
+    しかし動きの次元は \(S^1\) に収まりきらず、4 次元（\(S^3\)
+    が入る次元）までは広がる。
+  \item
+    4 次元を超えることはない。
+  \end{itemize}
+\end{itemize}
+
+【未確定】\(S^1\) か \(S^3\) かを決めるには、次が要る。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  小さい 2
+  方向の振幅が、振幅や歩とともにどう育つか、または消えるか（今回の 10
+  条件では、振幅を上げると 3 本目の割合が増えた：弱
+  \(8.6 \times 10^{-5}\) を除き、基準 \(5.3 \times 10^{-7}\) \(\to\) 強
+  \(3.1 \times 10^{-5}\)）。
+\item
+  小さい 2 方向を、四元数の虚軸 \(\mathbf n \in S^2\)
+  の回転として読めるかどうか。
+\item
+  \(N\) を大きくして分解能を上げたときに、この段差が保たれるか。
+\end{enumerate}
+
+\subsubsection{5.5
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-2}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    中心位相の動きは、実数 4 方向に収まる。その中で 2 方向が主、2
+    方向が小。
+  \item
+    虚部がないときは 1 方向、スライス 1 の係数が 0 のときは 1
+    方向だけになる。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    4 方向が \(S^3\) の座標になっているかどうか。
+  \item
+    小さな 2 方向の意味（課題 3）。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. 虚数部の方向による中心位相の非等速移動と
+\(\tau\)
+ごとの移動ピッチ}{6. 虚数部の方向による中心位相の非等速移動と \textbackslash tau ごとの移動ピッチ}}\label{ux865aux6570ux90e8ux306eux65b9ux5411ux306bux3088ux308bux4e2dux5fc3ux4f4dux76f8ux306eux975eux7b49ux901fux79fbux52d5ux3068-tau-ux3054ux3068ux306eux79fbux52d5ux30d4ux30c3ux30c1}
+
+\textbf{検証する問い}：虚数部の方向によって中心位相は等速でなく移動するか。そのときの細かな動き方、および
+\(\tau\) ごとの移動ピッチはどうなっているか。
+
+\subsubsection{6.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-3}
+
+先行走行 {[}N2{]} では、虚部を片寄せて入れた \(H_4\)
+の位相が動き、その動きは等速ではなかった。ただし {[}N2{]}
+の読み方は固定参照 1 本によるもので、4.5
+節で見たとおり、背景の内側の角度が回る分が混ざっていた。そこで、背景に対して読む中心位相（式
+(14)）で、次の 4 つを調べ直した。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  虚部の入れ方（振幅・実部と虚部の比・\(\phi_0\)）を 1
+  つずつ変えると、動きはどう変わるか。
+\item
+  動きは等速か。
+\item
+  1 歩・2 歩ごとの進み（ピッチ）はどれだけか。
+\item
+  虚部を入れる位置（置いた区画の内か外か）で、動きは変わるか。
+\end{enumerate}
+
+「次元」の問いは 5 節で扱った。本節は、主な動きの向き（スライス 1
+の偏角）を追う。
+
+\subsubsection{6.2 実験と条件}\label{ux5b9fux9a13ux3068ux6761ux4ef6-2}
+
+\begin{itemize}
+\tightlist
+\item
+  系列 1C の 13 条件（2.5 節の表）。512 ビットで \(\tau = 0\)〜\(400\)
+  を毎歩読んだ。
+\item
+  条件は 3 つの組に分けた。基準条件 \((0.16, 0.08, 90^\circ)\)
+  は、どの組にも入る。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    振幅の組：比 2:1、\(\phi_0 = 90^\circ\) のまま、全体を 0.5 倍、1
+    倍、2 倍にした。
+  \item
+    比の組：\(\varepsilon_{\mathrm{re}} = 0.16\)、\(\phi_0 = 90^\circ\)
+    のまま、\(\varepsilon_{\mathrm{im}}\) を 0.04、0.08、0.16 にした。
+  \item
+    \(\phi_0\) の組：振幅 \((0.16, 0.08)\) のまま、\(\phi_0\) を
+    \(0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ, 120^\circ, 180^\circ, -90^\circ\)
+    にした。
+  \end{itemize}
+\item
+  虚部を入れる位置を変えた比較には、新しい走行はしなかった。{[}N2{]}
+  の保存済みの先行走行 \texttt{runs/h4\_asym\_imag\_v1}（4 例、2
+  精度、\(\tau \le 200\)）を、同じ読出しで読み直した（6.5 節）。
+\item
+  この系は 2 歩周期で値が入れ替わる（4.3
+  節）。そのため、偶数歩と奇数歩を別の系列として扱った。偶数歩は
+  \(\tau = 10\)、奇数歩は \(\tau = 11\) を始点にした。\(\tau < 10\)
+  は立ち上がりとして除いた（\texttt{T\_START\ =\ 10}）。
+\end{itemize}
+
+\subsubsection{6.3 結果：位相の動き方（図
+6-1〜6-3）}\label{ux7d50ux679cux4f4dux76f8ux306eux52d5ux304dux65b9ux56f3-6-16-3}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 6-1：一様な背景に対して読んだスライスの位相の変化 --- 振幅を変える（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig6_1_phase_vs_amplitude.png}
+\caption{図 6-1：一様な背景に対して読んだスライスの位相の変化 ---
+振幅を変える（系列 1C、512 ビット）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 6-2：一様な背景に対して読んだスライスの位相の変化 --- 実部と虚部の比を変える（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig6_2_phase_vs_ratio.png}
+\caption{図 6-2：一様な背景に対して読んだスライスの位相の変化 ---
+実部と虚部の比を変える（系列 1C、512 ビット）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 6-3：一様な背景に対して読んだスライスの位相の変化 --- φ0 を変える（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig6_3_phase_vs_phi0.png}
+\caption{図 6-3：一様な背景に対して読んだスライスの位相の変化 --- φ0
+を変える（系列 1C、512 ビット）}
+\end{figure}
+
+\textbf{図 6-1〜6-3 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  上段：スライス 1（虚部を入れたスライス）の位相
+  \(\arg s_1\)。下段：スライス 0 の位相 \(\arg s_0\)。
+\item
+  左列が偶数歩、右列が奇数歩。
+\item
+  各線は始点（\(\tau = 10\) または
+  \(11\)）の値を引いた変化である。始点の値は凡例に書いた。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件 \((\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+偶数歩 \(\tau = 10\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+偶数歩 \(\tau = 400\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+偶数歩の変化
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+奇数歩 \(\tau = 11\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+奇数歩 \(\tau = 399\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+奇数歩の変化
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+偶数歩で向きが反転する歩
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 45 & 44.8027 & 44.8079 & \(+0.0052\) &
+43.7225 & 43.7191 & \(-0.0034\) & なし \\
+\((0.16, 0.08, 90^\circ)\) 基準 & 45 & 44.3670 & 42.8339 & \(-1.533\) &
+40.0926 & 41.5356 & \(+1.443\) & \(\tau = 66 \to 68\) \\
+\((0.32, 0.16, 90^\circ)\) & 45 & 45.1639 & 34.7029 & \(-10.46\) &
+28.7024 & 34.8594 & \(+6.157\) & \(\tau = 14 \to 16\) \\
+\((0.16, 0.04, 90^\circ)\) & 26.5651 & 26.2000 & 26.3656 & \(+0.166\) &
+24.0963 & 23.9556 & \(-0.141\) & なし \\
+\((0.16, 0.16, 90^\circ)\) & 63.4349 & 62.3989 & 57.4395 & \(-4.959\) &
+54.3343 & 57.4470 & \(+3.113\) & なし \\
+\((0.16, 0.08, 0^\circ)\) & 0 & 0 & 0 & 0 & 0 & 0 & 0 & --- \\
+\((0.16, 0.08, 30^\circ)\) & 15.0000 & 13.9634 & 12.6119 & \(-1.352\) &
+10.3839 & 12.0891 & \(+1.705\) & なし \\
+\((0.16, 0.08, 45^\circ)\) & 22.5000 & 21.3543 & 19.4279 & \(-1.926\) &
+16.4677 & 18.6913 & \(+2.224\) & なし \\
+\((0.16, 0.08, 60^\circ)\) & 30.0000 & 28.9718 & 26.5747 & \(-2.397\) &
+23.4985 & 25.9885 & \(+2.490\) & \(\tau = 114 \to 116\) \\
+\((0.16, 0.08, 120^\circ)\) & 60.0000 & 59.7274 & 59.1282 & \(-0.599\) &
+57.9019 & 58.4071 & \(+0.505\) & なし \\
+\((0.16, 0.08, 180^\circ)\) & 値なし & 値なし & 値なし & --- & 値なし &
+値なし & --- & --- \\
+\((0.16, 0.08, -90^\circ)\) & \(-45\) & \(-44.3670\) & \(-42.8339\) &
+\(+1.533\) & \(-40.0926\) & \(-41.5356\) & \(-1.443\) &
+\(\tau = 66 \to 68\) \\
+\end{longtable}}
+}
+
+\emph{表 6-1：スライス 1 の位相 \(\arg s_1\)（度、512
+ビット。\texttt{fig7\_2\_bg\_ratio\_and\_phase.tsv}、\texttt{fig6\_1}〜\texttt{fig6\_3}
+の \texttt{.tsv}）。「変化」は表の 2
+つの値の差。「向きが反転する歩」は、2 歩ごとの進み（6.4
+節）の符号が変わる偶数歩の組（\texttt{fig6\_4\_pitch.tsv}）。最大振幅
+\((1.00, 0.20, 90^\circ)\) は精度に依存するので 9 節で扱う。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{虚部がないと動かない}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\phi_0 = 0^\circ\)（虚部なし）では、スライス 1 の位相は
+    \(\tau = 0\) から \(400\) まで厳密に \(0^\circ\) だった。
+  \item
+    \(\phi_0 = 180^\circ\) では、スライス 1 の係数が 0 で、値がない（2.6
+    節）。
+  \end{itemize}
+\item
+  \textbf{虚部を入れると動く。動く量は条件で大きく違う}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    偶数歩の \(\tau = 10 \to 400\) の変化は、弱い振幅の
+    \(+0.0052^\circ\) から、強い振幅の \(-10.46^\circ\) まで、3
+    桁以上違った。
+  \item
+    全体の振幅を 2 倍にすると、変化は約 7 倍（基準 \(-1.53^\circ\)
+    \(\to\) 強
+    \(-10.46^\circ\)）になった。半分にすると、向きまで変わった（\(+0.0052^\circ\)）。
+  \item
+    虚部だけを 2 倍にすると（比 1:1）、\(-4.96^\circ\)。半分にすると（比
+    4:1）、向きが変わって \(+0.17^\circ\)。
+  \end{itemize}
+\item
+  \textbf{\(\pm 90^\circ\) は鏡像}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\phi_0 = -90^\circ\) の値は、表 6-1 のすべての欄で \(+90^\circ\)
+    の値の符号を反転したものだった（表示した桁まで一致）。
+  \item
+    スライス 0 の位相も符号が反転する（図 6-3 下段）。
+  \end{itemize}
+\item
+  \textbf{偶数歩と奇数歩は逆向きに動き、互いに近づく}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\phi_0\) の組の 4
+    条件（\(30^\circ, 45^\circ, 60^\circ, 120^\circ\)）と、基準（\(\phi_0 = 90^\circ\)）・強い振幅・比
+    1:1 では、偶数歩の位相が下がるとき、奇数歩の位相は上がった。
+  \item
+    その結果、偶数歩と奇数歩の差は縮んだ。
+
+    \begin{itemize}
+    \tightlist
+    \item
+      基準：\(4.27^\circ\)（\(\tau = 10/11\)）\(\to\)
+      \(1.30^\circ\)（\(\tau = 400/399\)）。
+    \item
+      強い振幅：\(16.46^\circ\) \(\to\)
+      \(-0.16^\circ\)（入れ替わった）。
+    \item
+      比 1:1：\(8.06^\circ\) \(\to\) \(-0.01^\circ\)。
+    \end{itemize}
+  \item
+    弱い振幅と比 4:1
+    では、逆に偶数歩と奇数歩が離れる向きに、わずかに動いた（弱：\(1.080^\circ\)
+    \(\to\) \(1.089^\circ\)、比 4:1：\(2.104^\circ\) \(\to\)
+    \(2.410^\circ\)）。
+  \end{itemize}
+\item
+  \textbf{スライス 0 は 2 歩周期でほぼ反対向き}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    スライス 0 の位相は、偶数歩で \(0^\circ\) 付近、奇数歩で
+    \(-180^\circ\) 付近にある（基準：\(\tau = 10\) で
+    \(0.57^\circ\)、\(\tau = 11\) で \(-177.94^\circ\)）。
+  \item
+    偶数歩の値は、\(\tau = 400\) で \(1.08^\circ\)
+    まで、ゆっくり動いた。
+  \item
+    \(\phi_0 = 0^\circ\) と \(180^\circ\) では、偶数歩が厳密に
+    \(0^\circ\)、奇数歩が厳密に \(180^\circ\) だった。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  動く向きと量を決めるのは、虚部の「大きさ」だけではない。比 2:1
+  のまま全体を半分にすると向きが変わり、比を 4:1
+  にしても向きが変わる。実部と虚部の両方が関わる。
+\item
+  偶数歩と奇数歩が近づく条件では、2
+  歩周期の入れ替わりの振幅が小さくなっていく、と読める。7
+  節で見る長い走行では、その近づき方がさらに遅くなる。
+\end{itemize}
+
+\subsubsection{6.4 結果：等速か、ピッチはいくらか（図
+6-4）}\label{ux7d50ux679cux7b49ux901fux304bux30d4ux30c3ux30c1ux306fux3044ux304fux3089ux304bux56f3-6-4}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 6-4：2 歩ごとの位相の進み（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig6_4_pitch.png}
+\caption{図 6-4：2 歩ごとの位相の進み（系列 1C、512 ビット）}
+\end{figure}
+
+\textbf{図 6-4 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  縦軸：\(\arg s_1\) の、2
+  歩前の値との差（度）。偶数歩は偶数歩どうし、奇数歩は奇数歩どうしで比べる。
+\item
+  列：条件の 3 つの組。上段が偶数歩、下段が奇数歩。
+\end{itemize}
+
+この系では 1
+歩ごとに偶数歩と奇数歩の値が入れ替わる。そのため、本稿では「ピッチ」を 2
+歩ごとの進みで定めた。1 歩の変化は、主にこの入れ替わりの大きさを表す（7
+節）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 12\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 50\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 100\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 150\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 200\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 250\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 300\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 400\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 歩の最大
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & \(+4\!\times\!10^{-5}\) &
+\(+3\!\times\!10^{-5}\) & \(+3\!\times\!10^{-5}\) &
+\(+3\!\times\!10^{-5}\) & \(+3\!\times\!10^{-5}\) &
+\(+2\!\times\!10^{-5}\) & \(+2\!\times\!10^{-5}\) &
+\(+2\!\times\!10^{-5}\) & \(4.5\!\times\!10^{-5}\) \\
+基準 & \(+0.0032\) & \(+0.0012\) & \(-0.0033\) & \(-0.0093\) &
+\(-0.0134\) & \(-0.0137\) & \(-0.0115\) & \(-0.0065\) & 0.0140 \\
+\((0.32, 0.16, 90^\circ)\) & \(+0.1733\) & \(-0.0803\) & \(-0.0068\) &
+\(-0.0020\) & \(-0.0009\) & \(-0.0005\) & \(-0.0003\) & \(-0.0001\) &
+1.289 \\
+\((0.16, 0.04, 90^\circ)\) & \(+0.0008\) & \(+0.0008\) & \(+0.0008\) &
+\(+0.0008\) & \(+0.0009\) & \(+0.0009\) & \(+0.0009\) & \(+0.0009\) &
+0.0009 \\
+\((0.16, 0.16, 90^\circ)\) & \(-0.1505\) & \(-0.1005\) & \(-0.0217\) &
+\(-0.0077\) & \(-0.0037\) & \(-0.0021\) & \(-0.0013\) & \(-0.0006\) &
+0.192 \\
+\(\phi_0 = 0^\circ\) & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\(\phi_0 = 30^\circ\) & \(-0.0165\) & \(-0.0152\) & \(-0.0113\) &
+\(-0.0079\) & \(-0.0054\) & \(-0.0038\) & \(-0.0028\) & \(-0.0016\) &
+0.0197 \\
+\(\phi_0 = 45^\circ\) & \(-0.0046\) & \(-0.0111\) & \(-0.0171\) &
+\(-0.0163\) & \(-0.0121\) & \(-0.0082\) & \(-0.0056\) & \(-0.0028\) &
+0.0210 \\
+\(\phi_0 = 60^\circ\) & \(+0.0112\) & \(+0.0120\) & \(+0.0062\) &
+\(-0.0274\) & \(-0.0473\) & \(-0.0238\) & \(-0.0110\) & \(-0.0034\) &
+0.0637 \\
+\(\phi_0 = 120^\circ\) & \(-0.0049\) & \(-0.0046\) & \(-0.0040\) &
+\(-0.0035\) & \(-0.0030\) & \(-0.0026\) & \(-0.0022\) & \(-0.0016\) &
+0.0049 \\
+\(\phi_0 = -90^\circ\) & \(-0.0032\) & \(-0.0012\) & \(+0.0033\) &
+\(+0.0093\) & \(+0.0134\) & \(+0.0137\) & \(+0.0115\) & \(+0.0065\) &
+0.0140 \\
+\end{longtable}}
+}
+
+\emph{表 6-2：偶数歩の 2
+歩ごとの進み（度。\texttt{fig6\_4\_pitch.tsv}）。「2 歩の最大」は
+\(\tau \ge 10\)
+の偶数歩・奇数歩を通した絶対値の最大（\texttt{fig7\_1\_step\_size\_and\_long\_run.tsv}
+の \texttt{max\_step} の v2）。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{等速ではない}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    13 条件のどれも、2 歩ごとの進みは一定ではなかった。
+  \item
+    比 4:1 だけは、\(+0.00077^\circ\) から \(+0.00090^\circ\)
+    へ、ほぼ一定の値でわずかに増えた。
+  \end{itemize}
+\item
+  \textbf{3 つの型}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{減速して止まる型}：強い振幅、比
+    1:1、\(\phi_0 = 30^\circ, 120^\circ\)。初めが最も速く、その後は単調に遅くなる。強い振幅では、\(\tau = 12\)
+    の \(0.17^\circ\) から \(\tau = 400\) の \(0.00014^\circ\) まで、3
+    桁遅くなった。
+  \item
+    \textbf{加速してから減速する型}：基準、\(\phi_0 = 45^\circ, 60^\circ, -90^\circ\)。進みの大きさが途中で最大になる。基準では
+    \(\tau \approx 250\)（\(-0.0137^\circ\)）、\(\phi_0 = 60^\circ\)
+    では \(\tau \approx 200\)（\(-0.0473^\circ\)）。
+  \item
+    \textbf{ほぼ一定の型}：弱い振幅と比 4:1。
+  \end{itemize}
+\item
+  \textbf{向きの反転}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    偶数歩で進みの符号が変わったのは 4 条件だった。
+
+    \begin{itemize}
+    \tightlist
+    \item
+      基準：\(\tau = 66 \to 68\)（進み \(+2.1 \times 10^{-5}\) \(\to\)
+      \(-1.5 \times 10^{-4}\) 度）。
+    \item
+      強い振幅：\(\tau = 14 \to 16\)。
+    \item
+      \(\phi_0 = 60^\circ\)：\(\tau = 114 \to 116\)（\(+5.4 \times 10^{-4}\)
+      \(\to\) \(-5.0 \times 10^{-4}\) 度）。
+    \item
+      \(\phi_0 = -90^\circ\)：基準の鏡像で、\(\tau = 66 \to 68\)。
+    \end{itemize}
+  \item
+    奇数歩では、基準と \(\phi_0 = -90^\circ\) が
+    \(\tau = 31 \to 33\)、\(\phi_0 = 60^\circ\) が
+    \(\tau = 137 \to 139\)
+    で符号を変えた。偶数歩と奇数歩で、反転する歩は違う。
+  \item
+    どの条件でも、反転は 1 回だけだった（\(\tau \le 400\)）。
+  \end{itemize}
+\item
+  \textbf{ピッチの大きさの範囲}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    2 歩ごとの進みの絶対値の最大は、弱い振幅の \(4.5 \times 10^{-5}\)
+    度から、強い振幅の \(1.29\) 度までだった。
+  \item
+    基準条件では最大 \(0.014\) 度で、\(360^\circ\) を回るには少なくとも
+    5
+    万歩かかる速さである（\(360/0.014 \times 2\)。割り算をした見積もり）。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  中心位相の動きは、一定の速さで回る運動ではない。初めの数十〜数百歩で決まる向きへ動いたあと、一定の値に近づく「緩和」に近い。
+\item
+  加速してから減速する型があるので、単純な指数の減衰でもない。{[}N2{]}
+  は、減速を \(1/(\tau + \tau_0)\)
+  のべきとしたが、本稿では関数の形を当てはめていない（12 節の課題 5）。
+\item
+  反転は 1 回だけで、往復を繰り返すことはなかった。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{6.5
+結果：虚部を入れる位置で動きが変わるか（図 6-5、先行走行
+\texttt{h4\_asym\_imag\_v1}
+の読み直し）}{6.5 結果：虚部を入れる位置で動きが変わるか（図 6-5、先行走行 h4\_asym\_imag\_v1 の読み直し）}}\label{ux7d50ux679cux865aux90e8ux3092ux5165ux308cux308bux4f4dux7f6eux3067ux52d5ux304dux304cux5909ux308fux308bux304bux56f3-6-5ux5148ux884cux8d70ux884c-h4_asym_imag_v1-ux306eux8aadux307fux76f4ux3057}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 6-5：虚部を入れる向きを変えた 4 例（参考：先行走行 h4\_asym\_imag\_v1、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig6_5_imag_direction.png}
+\caption{図 6-5：虚部を入れる向きを変えた 4 例（参考：先行走行
+h4\_asym\_imag\_v1、512 ビット）}
+\end{figure}
+
+先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）は、振幅
+\((\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}) = (0.16, 0.08)\)
+の \(H_4\) に、虚部を次の 4
+通りに入れたものである（\texttt{imag\_direction.json} の
+\texttt{desc}）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+例
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+虚部の入れ方
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 虚部なし（対照） \\
+B & 虚部を \(B = 1\) に（置いた \(4 \times 4\) の区画の内側。本稿の系列
+1C と同じ置き方） \\
+C & 虚部を \(B = 4\) に（外の \(4 \times 4\) の区画へ向かう向き） \\
+D & 虚部を、傾いた \(H_4' = \{0, 1, 4, 5\}\) に \\
+\end{longtable}}
+}
+
+\textbf{図 6-5 の読み方}：\(\tau = 200\)
+の位置ごとの長さ（上段）と、背景に対する位相（下段）。マスの並べ方は図
+4-3 と同じ。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+例 & 長さのある位置の数 & 位相の値（度）と、その位置の数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 32 & \(0\)（32） \\
+B & 32 & \(43.43784\)（8）、\(1.14086\)（24） \\
+C & 40 & \(0\)（32）、\(90.0000\)（8） \\
+D & 48 & \(0.5478\)（16）、\(26.0005\)（16）、\(90.5987\)（16） \\
+\end{longtable}}
+}
+
+\emph{表 6-3a：先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）の
+\(\tau = 200\) の位置ごとの読出し（512
+ビット。\texttt{fig6\_5\_imag\_direction.tsv}）}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A（虚部なし）}：32 か所すべてが同じ長さ（0.020039）で、位相は
+  \(0^\circ\)。
+\item
+  \textbf{B（置いた区画の内側）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    32 か所。位相は \(43.43784^\circ\) と \(1.14086^\circ\) の 2
+    つの値。
+  \item
+    これは、本稿の基準条件の値（4.3
+    節、\(43.437843^\circ\)、\(1.140861^\circ\)）と同じである。
+  \end{itemize}
+\item
+  \textbf{C（外の区画へ向かう向き）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    40 か所に増えた。32 か所は位相 \(0^\circ\)、8 か所は位相
+    \(90.0000^\circ\)。
+  \item
+    実部が広がった位置と、虚部が広がった位置が分かれ、両者は
+    \(\tau = 200\) でも混ざらなかった。位相は \(0^\circ\) と
+    \(90^\circ\) のまま動かない。
+  \end{itemize}
+\item
+  \textbf{D（傾いた \(H_4'\)）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    48 か所に増えた。位相は 3 つの値を取った。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{先行走行 \texttt{h4\_asym\_imag\_v1} の B
+と、本稿の基準条件は同じ状態か}
+
+B
+の置き方は、本稿の基準条件と同じである。そこで、保存した状態どうしを比べた（\texttt{imag\_direction.json}
+の \texttt{B\_vs\_paper1\_base}。比べた相手は
+\texttt{runs/paper1\_s3\_precision\_v1/series\_1C\_asym\_matrix/amp\_base\_2to1\_p90\_1step\_p512}）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\tau\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+異なる成分の数 / 全成分
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+差の最大（\(\log_2\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+成分の最大（\(\log_2\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+和の最大（\(\log_2\)）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 128 / 640 & \(-61.17\) & \(-4.11\) & \(-3.11\) \\
+10 & 768 / 768 & \(-46.47\) & \(-0.48\) & \(0.52\) \\
+40 & 768 / 768 & \(-0.85\) & \(-0.83\) & \(-0.57\) \\
+100 & 768 / 768 & \(-1.38\) & \(-0.56\) & \(0.28\) \\
+200 & 768 / 768 & \(-0.38\) & \(-0.56\) & \(-0.58\) \\
+\end{longtable}}
+}
+
+\emph{表 6-3b：先行走行 \texttt{h4\_asym\_imag\_v1} の B
+と、本稿の基準条件の状態の差（512 ビット）}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\tau = 0\) で、背景の 128 成分が最大 \(2^{-61.2}\)
+  だけ違っていた。先行走行 \texttt{h4\_asym\_imag\_v1} は、背景 \(H\)
+  を別の手順で書き出していたためである。
+\item
+  この差は、\(\tau = 10\) で \(2^{-46.5}\) に育った。10 歩で 14.7
+  ビット、1 歩あたり 1.47 ビットである（表の 2
+  つの値の差を歩数で割った）。毎歩 3 倍なら \(\log_2 3 = 1.585\)
+  ビットである。
+\item
+  \(\tau = 40\)
+  以降は、差の大きさが成分の大きさと同じ程度になった。和も同じ程度なので、全体の符号が逆なだけではない。
+\item
+  それでも、\(\tau = 200\)
+  の位置ごとの読出しは、本稿の基準条件と一致した（\texttt{fig4\_4\_block\_timeseries.tsv}
+  と \texttt{fig6\_5\_imag\_direction.tsv} の \(\tau = 200\)）。
+
+  \begin{itemize}
+  \tightlist
+  \item
+    長さ：\(0.0300555265836658\)、\(0.0279249837666673\)、\(0.0200450588810659\)、\(0.0195590807902010\)
+    が、15 桁一致。
+  \item
+    位相：\(43.4378431977388^\circ\)、\(1.14086071680174^\circ\) が、14
+    桁一致。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  状態そのものは、成分と同じ大きさで違う。それでも、背景に対して読む量は
+  15 桁一致する。これは、2 つの状態の違いが、式 (12)
+  が打ち消す種類の違い（全体に掛かる位相など）であることと矛盾しない。式
+  (2) により、全体の位相の違いは毎歩 3 倍になる。1.47 ビット／歩は、その
+  1.585 ビット／歩に近い。
+\item
+  ただし、違いが全体の位相だけであることは、本稿では確かめていない（状態の比
+  \(T_a / T_b\) を成分ごとに取る比較はしていない）。
+\item
+  このことから、次の 2 つが言える。
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    先行走行 \texttt{h4\_asym\_imag\_v1} の B
+    の状態を、本稿の基準条件の状態の代わりに使うことはできない。成分ごとの値が違う。
+  \item
+    背景に対して読む量（中心位相・長さ）に限れば、先行走行 B
+    の結果と本稿の基準条件の結果は同じものとして比べてよい。
+  \end{enumerate}
+\item
+  C
+  の結果は、虚部を置いた区画の外へ向けると、実部と虚部が別の位置に分かれ、位相が動かないことを示す。中心位相が動くには、虚部が実部と同じ位置にあって混ざる必要がある、と読める。
+\end{itemize}
+
+\subsubsection{6.6
+条件を変えたら何が変わったか}\label{ux6761ux4ef6ux3092ux5909ux3048ux305fux3089ux4f55ux304cux5909ux308fux3063ux305fux304b-1}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+変えたもの
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変わったこと
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変わらなかったこと
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+全体の振幅（0.5、1、2 倍） & 動く量が 3 桁以上違う。0.5
+倍では向きも変わる。強いほど初めが速く、早く止まる & 2 歩周期 \\
+虚部の比（4:1、2:1、1:1） & 4:1 では向きが変わり、ほぼ一定の速さ。1:1
+では大きく動いて早く止まる & 2 歩周期 \\
+\(\phi_0\) & 動く量と型（減速型か、加速してから減速か）。\(60^\circ\) は
+\(\tau \approx 115\) で反転 & \(\pm 90^\circ\) は鏡像 \\
+虚部の位置（先行走行 \texttt{h4\_asym\_imag\_v1} の 4 例） &
+内側なら動く。外へ向けると広がる位置が増え、位相は \(0^\circ\) と
+\(90^\circ\) のまま動かない & --- \\
+\end{longtable}}
+}
+
+\subsubsection{6.7
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-3}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    背景に対して読む中心位相は、虚部を入れたときだけ動く。動きは等速ではなく、一定の値に近づく。
+  \item
+    2 歩ごとの進み（ピッチ）は条件で \(4.5 \times 10^{-5}\)〜\(1.29\)
+    度。\(\tau \le 400\) で、向きの反転は多くて 1 回。
+  \item
+    \(\phi_0 = \pm 90^\circ\) は鏡像。
+  \item
+    虚部を外の区画へ向けると、位相は動かない。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    動く向きと量を、初期値から予言する式（課題 5）。
+  \item
+    止まる値（漸近値）が何で決まるか。
+  \item
+    「中心位相の移動」を、外側の位置の上の移動として読めるか。本稿の中心位相はスライスの偏角であり、位置の移動ではない。4.3
+    節で見たとおり、位置ごとの位相は凍結し、長さのある位置も 32
+    か所のまま変わらない。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+反対位相での反射・折り返しに見える動きの正体と巻数}\label{ux53cdux5bfeux4f4dux76f8ux3067ux306eux53cdux5c04ux6298ux308aux8fd4ux3057ux306bux898bux3048ux308bux52d5ux304dux306eux6b63ux4f53ux3068ux5dfbux6570}
+
+\textbf{検証する問い}：反対位相まで移動すると反射して戻ってくるように見え、元の位置まで戻ると再び反射するように見える動きは、実際の折り返しなのか、巻数が読めないための見かけなのか。
+
+\subsubsection{7.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-4}
+
+{[}N1{]} は、\(z = a + ib\) の 1
+個の数から位相を読むときには、巻数がない（\(m = 1\)）という仮定が隠れていると指摘した。もし
+1 歩の位相の変化が \(180^\circ\) を超えるなら、\(\arg\) は
+\((-180^\circ, 180^\circ]\)
+に折り返されるので、実際には回り続けている動きが、反対位相で反射して戻るように見える。{[}N2{]}
+の「\(\tau = 280\) の折り返し」も、この見かけかもしれない。
+
+この問いに答えるには、次の 3 つを確かめればよい。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  1 歩の位相の変化が \(180^\circ\)
+  より十分小さいか（そうなら、巻数は一意に読める）。
+\item
+  長い走行で、反対位相に達して戻る動きが起きるか。
+\item
+  {[}N2{]} で「折り返し」と読んだ \(\tau = 280\) で、何が起きているか。
+\end{enumerate}
+
+\subsubsection{7.2 実験と条件}\label{ux5b9fux9a13ux3068ux6761ux4ef6-3}
+
+\begin{itemize}
+\tightlist
+\item
+  1 歩の変化：系列 1C の 13 条件、512 ビット、\(\tau = 10\)〜\(400\)
+  の毎歩。
+\item
+  長い走行：5 条件（弱い振幅、基準、強い振幅、比
+  1:1、\(\phi_0 = 60^\circ\)）を \(\tau = 4{,}000\)
+  まで走らせ、\(\tau = 340, 400, 500, 1{,}000, 2{,}000, 3{,}000, 4{,}000\)
+  で読んだ。\(\tau = 1{,}000\) と \(4{,}000\) は 256 ビットでも読んだ。
+\item
+  背景の 2 辺の比：測定スクリプトの \texttt{bg\_011\_over\_022}（辺
+  \((0,1,1)\) と辺 \((0,2,2)\)
+  のエネルギーの比。測定スクリプトが割った値、2.7 節）を毎歩記録した。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{7.3 結果：1 歩の変化は \(180^\circ\)
+に遠く及ばない（図 7-1
+左）}{7.3 結果：1 歩の変化は 180\^{}\textbackslash circ に遠く及ばない（図 7-1 左）}}\label{ux7d50ux679c1-ux6b69ux306eux5909ux5316ux306f-180circ-ux306bux9060ux304fux53caux3070ux306aux3044ux56f3-7-1-ux5de6}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 7-1：位相の 1 歩の変化の大きさと、\textbackslash tau = 4,000 までの値（系列 1C）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig7_1_step_size_and_long_run.png}
+\caption{図 7-1：位相の 1 歩の変化の大きさと、\(\tau\) = 4,000
+までの値（系列 1C）}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+条件 & 1 歩の変化の最大（度） & 2 歩の変化の最大（度） \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 1.089 & \(4.5 \times 10^{-5}\) \\
+\((0.16, 0.08, 90^\circ)\) 基準 & 4.320 & 0.0140 \\
+\((0.32, 0.16, 90^\circ)\) & \textbf{16.63} & 1.289 \\
+\((0.16, 0.04, 90^\circ)\) & 2.410 & 0.00090 \\
+\((0.16, 0.16, 90^\circ)\) & 8.065 & 0.192 \\
+\((1.00, 0.20, 90^\circ)\) & 15.49 & 1.892 \\
+\(\phi_0 = 0^\circ\) & 0 & 0 \\
+\(\phi_0 = 30^\circ\) & 3.580 & 0.0197 \\
+\(\phi_0 = 45^\circ\) & 4.887 & 0.0210 \\
+\(\phi_0 = 60^\circ\) & 6.967 & 0.0637 \\
+\(\phi_0 = 120^\circ\) & 1.826 & 0.0049 \\
+\(\phi_0 = 180^\circ\) & 値なし & 値なし \\
+\(\phi_0 = -90^\circ\) & 4.320 & 0.0140 \\
+\end{longtable}}
+}
+
+\emph{表 7-1a：\(\arg s_1\) の 1 歩・2
+歩の変化の絶対値の最大（\(\tau \ge 10\)、512
+ビット。\texttt{fig7\_1\_step\_size\_and\_long\_run.tsv}）}
+
+【確認済】
+
+\begin{itemize}
+\tightlist
+\item
+  1 歩の変化の最大は、13 条件のうち最大でも
+  \(16.63^\circ\)（強い振幅）だった。\(180^\circ\) の 1/10 以下である。
+\item
+  1 歩の変化は、偶数歩と奇数歩の値の差（6.3 節の
+  4）とほぼ同じ大きさで、2 歩の変化よりずっと大きい。
+\end{itemize}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  背景に対して読むスライス 1 の位相は、1 歩で \(180^\circ\)
+  を越えない。したがって、偶数歩・奇数歩それぞれの値を順につなげば、巻数は一意に決まる。\(\tau \le 400\)
+  のどの条件でも、スライス 1 の位相が 1
+  周（\(360^\circ\)）回ったことはない。
+\item
+  4.5 節で見たように、固定参照 1 本の読出しによる位相は、1 歩で最大
+  \(179.8^\circ\)（基準条件）跳んでいた。この読出しで巻数が定まらなかった（4.5
+  節）原因は、{[}N1{]} 3.1 節の指摘（1
+  個の数からは巻数が読めない）そのものではなく、固定参照 1
+  本という読み方にあったと解釈できる。
+\end{itemize}
+
+\subsubsection{7.4 結果：「反対位相で戻る」動きの正体は、スライス 0 の 2
+歩周期}\label{ux7d50ux679cux53cdux5bfeux4f4dux76f8ux3067ux623bux308bux52d5ux304dux306eux6b63ux4f53ux306fux30b9ux30e9ux30a4ux30b9-0-ux306e-2-ux6b69ux5468ux671f}
+
+【確認済】（6.3 節の 5 の再掲と補足）
+
+\begin{itemize}
+\tightlist
+\item
+  スライス 0 の位相は、偶数歩で \(0^\circ\) 付近、奇数歩で
+  \(-180^\circ\) 付近（\(\phi_0 = -90^\circ\) では \(+180^\circ\)
+  付近）にある。毎歩、ほぼ反対位相へ行って戻る。
+\item
+  \(\phi_0 = 0^\circ\) と \(180^\circ\) では、厳密に \(0^\circ\) と
+  \(180^\circ\) の入れ替わりである。
+\item
+  虚部を入れた条件では、反対位相からのずれが少しある（基準：\(\tau = 11\)
+  で \(-177.94^\circ\)、\(\tau = 399\) で \(-178.42^\circ\)）。
+\item
+  スライス 1 にも同じ 2 歩周期があるが、入れ替わりの幅は
+  \(1^\circ\)〜\(16^\circ\) で、反対位相までは行かない。
+\end{itemize}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  1.8
+  節の問いにある「反対位相まで移動すると、反射して戻ってくるように見える動き」は、本稿の読み方では、スライス
+  0
+  の毎歩の入れ替わりとして見えている。ゆっくり進んで反対位相に達し、そこで反射するのではない。1
+  歩ごとに反対位相へ行き、次の 1 歩で戻る。
+\item
+  これは「折り返し」でも「巻数の見かけ」でもない、第 3
+  の答えである：\textbf{2 歩周期の入れ替わり}。
+\item
+  2 歩周期そのものは、背景の 2 辺の比にもある（7.6
+  節、偶数歩と奇数歩で比が大きく違う）。追加した状態の位置ごとの長さにもある（4.3
+  節）。式 (1) が 3 次なので、全体の符号 \(-1\) は 1 歩で
+  \((-1)^3 = -1\) になり、符号の入れ替わりは保たれる。スライス 0
+  が背景に対してほぼ反対向きに入れ替わるのは、追加した状態と背景の入れ替わりの位相が半周期ずれていることを意味する、と読める。この読みは【解釈】で、確かめていない。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{7.5 結果：\(\tau = 4{,}000\)
+まで、反対位相に達して戻る動きはない（図 7-1
+中・右）}{7.5 結果：\textbackslash tau = 4\{,\}000 まで、反対位相に達して戻る動きはない（図 7-1 中・右）}}\label{ux7d50ux679ctau-4000-ux307eux3067ux53cdux5bfeux4f4dux76f8ux306bux9054ux3057ux3066ux623bux308bux52d5ux304dux306fux306aux3044ux56f3-7-1-ux4e2dux53f3}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\tau = 340\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(400\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(500\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(1{,}000\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(2{,}000\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(3{,}000\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(4{,}000\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+256 ビットとの差（\(\tau = 4{,}000\)）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 44.80739 & 44.80792 & 44.80855 & 44.80608 &
+44.76412 & 44.67448 & 44.57242 & \(4.3 \times 10^{-14}\) \\
+基準 & 43.06772 & 42.83389 & 42.58932 & 42.23556 & 42.13745 & 42.11621 &
+42.10779 & 0 \\
+\((0.32, 0.16, 90^\circ)\) & 34.70795 & 34.70294 & 34.69791 & 34.69012 &
+34.68753 & 34.68691 & 34.68666 & \(2.8 \times 10^{-14}\) \\
+\((0.16, 0.16, 90^\circ)\) & 57.46198 & 57.43954 & 57.41671 & 57.38039 &
+57.36792 & 57.36487 & 57.36360 & \(1.4 \times 10^{-14}\) \\
+\(\phi_0 = 60^\circ\) & 26.71418 & 26.57466 & 26.46253 & 26.33411 &
+26.30188 & 26.29486 & 26.29205 & \(8.5 \times 10^{-14}\) \\
+\end{longtable}}
+}
+
+\emph{表 7-1b：長い走行の \(\arg s_1\)（度、偶数歩、512
+ビット。\texttt{fig7\_1\_step\_size\_and\_long\_run.tsv} の
+\texttt{long}。最後の列は同じ表の 256 ビットの値との差）}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+条件 & \(\tau = 340\) & \(1{,}000\) & \(4{,}000\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0.08, 0.04, 90^\circ)\) & 0.028329 & 0.028297 & 0.028199 \\
+基準 & 0.055782 & 0.056695 & 0.057380 \\
+\((0.32, 0.16, 90^\circ)\) & 0.116589 & 0.118496 & 0.119779 \\
+\((0.16, 0.16, 90^\circ)\) & 0.094582 & 0.096084 & 0.097117 \\
+\(\phi_0 = 60^\circ\) & 0.071319 & 0.069777 & 0.068992 \\
+\end{longtable}}
+}
+
+\emph{表 7-1c：長い走行のスライス 1 の長さ \(\mathrm{amp}_1\)（512
+ビット、同じ \texttt{.tsv}）}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{反対位相には行かない}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    5 条件とも、\(\tau = 400\) から \(4{,}000\) までの位相の変化は
+    \(1^\circ\)
+    未満だった（基準：\(42.834^\circ \to 42.108^\circ\)、\(-0.73^\circ\)）。反対位相（\(180^\circ\)
+    先）には遠く及ばない。
+  \end{itemize}
+\item
+  \textbf{止まりつつある}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    4 条件（基準、強い振幅、比
+    1:1、\(\phi_0 = 60^\circ\)）では、変化が歩とともに小さくなった。基準では、\(\tau = 1{,}000 \to 2{,}000\)
+    で \(-0.098^\circ\)、\(3{,}000 \to 4{,}000\) で \(-0.0084^\circ\)。
+  \end{itemize}
+\item
+  \textbf{弱い振幅だけは遅れて動き出した}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    弱い振幅は、\(\tau = 500\) まで \(+\)
+    の向きにわずかに動いた（\(44.8074^\circ \to 44.8086^\circ\)）。その後、\(\tau = 1{,}000\)
+    までに向きを変えた（\(44.8061^\circ\)）。\(\tau = 4{,}000\) では
+    \(44.5724^\circ\) まで下がり、変化は \(3{,}000 \to 4{,}000\) でも
+    \(-0.10^\circ\) と、止まる様子がない。
+  \item
+    向きの反転は、ここでも 1 回だけである。
+  \end{itemize}
+\item
+  \textbf{2 精度で一致}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\tau = 1{,}000\) と \(4{,}000\) の 256 ビットと 512
+    ビットの差は、位相で \(8.5 \times 10^{-14}\) 度以下、長さで
+    \(4 \times 10^{-17}\) 以下だった。
+  \item
+    256 ビットでは、\(\tau \approx 170\) に精度で決まる出来事（2.8
+    節）がすでに起きている。512 ビットでも \(\tau \approx 330\)
+    に起きている。それでも中心位相と長さは一致した。
+  \end{itemize}
+\item
+  \textbf{長さはゆっくり動く}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    基準・強い振幅・比 1:1 では長くなり、弱い振幅と
+    \(\phi_0 = 60^\circ\) では短くなった。\(\tau = 340 \to 4{,}000\)
+    の変化は、どれも 3.5\% 以下である。
+  \end{itemize}
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  \(\tau = 4{,}000\)
+  までの範囲では、中心位相がゆっくり進んで反対位相に達し、そこから戻る、という動きはない。動きは
+  1 回だけ向きを変える緩和である。
+\item
+  弱い振幅で遅れて動き出したことは、振幅が小さいほど、動きの時間の目盛り（何歩で動くか）が長くなることを示唆する。\(\tau = 4{,}000\)
+  でもまだ動いているので、この条件の止まる値は、本稿の範囲では読めない。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{7.6 結果：{[}N2{]} の「\(\tau = 280\)
+の折り返し」は、背景の 2 辺の比の極小（図
+7-2）}{7.6 結果：{[}N2{]} の「\textbackslash tau = 280 の折り返し」は、背景の 2 辺の比の極小（図 7-2）}}\label{ux7d50ux679cn2-ux306etau-280-ux306eux6298ux308aux8fd4ux3057ux306fux80ccux666fux306e-2-ux8fbaux306eux6bd4ux306eux6975ux5c0fux56f3-7-2}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 7-2：背景の辺の比と、スライス 1 の位相を同じ歩で並べる（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig7_2_bg_ratio_and_phase.png}
+\caption{図 7-2：背景の辺の比と、スライス 1 の位相を同じ歩で並べる（系列
+1C、512 ビット）}
+\end{figure}
+
+\textbf{図 7-2 の読み方}
+
+\begin{itemize}
+\tightlist
+\item
+  上段：背景の 2 辺の比
+  \texttt{bg\_011\_over\_022}（偶数歩）。丸印は、測定スクリプトが記録した比の最小の歩（偶数歩にある場合だけ）。
+\item
+  下段：同じ歩の \(\arg s_1\) の、\(\tau = 10\) からの変化（偶数歩）。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+比の最小（歩、値）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+比の最大（歩、値）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+偶数歩で位相の向きが反転する歩
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+基準 & \(\tau = 274\)、0.918625 & \(\tau = 253\)、1.127647 &
+\(\tau = 66 \to 68\) \\
+\((0.32, 0.16, 90^\circ)\) & \(\tau = 26\)、0.621537 &
+\(\tau = 19\)、1.516408 & \(\tau = 14 \to 16\) \\
+\((0.16, 0.16, 90^\circ)\) & \(\tau = 30\)、0.849290 &
+\(\tau = 21\)、1.370767 & なし \\
+\(\phi_0 = 45^\circ\) & \(\tau = 167\)、0.852037 &
+\(\tau = 150\)、1.077275 & なし \\
+\(\phi_0 = 60^\circ\) & \(\tau = 213\)、0.821427 &
+\(\tau = 202\)、1.150411 & \(\tau = 114 \to 116\) \\
+\(\phi_0 = 0^\circ\) & \(\tau = 11\)、0.807848 & \(\tau = 10\)、1.067664
+& --- \\
+\end{longtable}}
+}
+
+\emph{表 7-2：背景の 2 辺の比の極値（\(\tau = 0\)〜\(400\)
+の全歩。\texttt{summary.json} の
+\texttt{stats\_1step}）と、位相の反転の歩（表 6-2）}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  基準条件では、偶数歩の背景の比が \(\tau = 274\)
+  で最小（0.9186）になる。{[}N2{]} が「\(\tau = 280\) で 1
+  回折り返す」と読んだのは、この極小に当たる（先行走行
+  \texttt{h4\_asym\_imag\_v1} は 6.5
+  節のとおり状態が少し違うので、歩も少し違う）。
+\item
+  同じ歩の前後で、スライス 1 の位相は折り返していない。偶数歩の値は
+  \(\tau = 200\) で \(43.937^\circ\)、\(\tau = 280\) で
+  \(43.394^\circ\)、\(\tau = 400\) で \(42.834^\circ\)
+  と、同じ向きに動き続けた。
+\item
+  位相の向きが反転した歩（基準
+  \(\tau \approx 67\)、\(\phi_0 = 60^\circ\) で
+  \(\tau \approx 115\)、強い振幅
+  \(\tau \approx 15\)）は、背景の比の極値の歩（それぞれ
+  274、202〜213、19〜26）と一致しない。
+\item
+  背景の比の極値は奇数歩にあることもある（基準の最大
+  \(\tau = 253\)、\(\phi_0 = 60^\circ\) の最小
+  \(\tau = 213\)）。偶数歩と奇数歩で、比の値は大きく違う（基準：\(\tau = 398\)
+  で 0.926、\(\tau = 399\) で 1.117）。
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  {[}N2{]} の「\(\tau = 280\) の折り返し」は、背景の 2
+  辺のエネルギーの比の極小であって、中心位相の折り返しではない。
+\item
+  背景の比の動きと、中心位相の向きの反転は、別の時刻に起きる。両者の関係は、本稿では分からない。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{7.7 {[}N2{]} の「\(\tau = 340\) の
+\(45^\circ\)
+ロック」について}{7.7 {[}N2{]} の「\textbackslash tau = 340 の 45\^{}\textbackslash circ ロック」について}}\label{n2-ux306etau-340-ux306e-45circ-ux30edux30c3ux30afux306bux3064ux3044ux3066}
+
+{[}N2{]} は、\(\tau = 340\) で実部と虚部が
+\(1:1\)（\(45^\circ\)）にロックし、\(\|\mathrm{Tri}\|\) が 2
+倍になると読んだ。2.8 節で見たとおり、
+
+\begin{itemize}
+\tightlist
+\item
+  \(\|\mathrm{Tri}\|\)（実効ノルム）が 2 倍に跳ぶ歩は、256 ビットで
+  \(\tau = 168\)〜\(173\)、512 ビットで \(\tau = 327\)〜\(332\)
+  で、精度で決まる。
+\item
+  跳んだ後、虚部のエネルギーの割合が \(0.5\)
+  に固定される（「\(45^\circ\) のロック」はこれ）。
+\item
+  中心位相と長さは、この出来事の前後で 2 精度が一致する。
+\end{itemize}
+
+したがって、{[}N2{]} の「\(\tau = 340\) のロック」は、512
+ビットの走行で精度の桁の違いが育ちきった時刻に当たる。中心位相の動き（折り返し・ロック）とは関係しない【確認済】。
+
+\subsubsection{7.8
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-4}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    背景に対して読むと、1 歩の位相の変化は基準条件で最大
+    \(4.32^\circ\)（全条件最大 \(16.6^\circ\)）で、巻数は一意に読める。
+  \item
+    「反対位相まで行って戻る」動きは、スライス 0 の 2
+    歩周期の入れ替わりとして毎歩起きている。ゆっくりした往復ではない。
+  \item
+    \(\tau = 4{,}000\)
+    まで、中心位相が反対位相に達して戻ることはない。動きは 1
+    回だけ向きを変える緩和である。
+  \item
+    {[}N2{]} の「\(\tau = 280\)
+    の折り返し」は背景の比の極小、「\(\tau = 340\)
+    のロック」は精度で決まる出来事である。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    スライス 0 の入れ替わりの位相が、なぜ背景と半周期ずれるのか。
+  \item
+    弱い振幅の止まる値。
+  \item
+    \(\tau = 4{,}000\) より先で、もう一度向きが変わるか。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 背景の応答：虚部の向きと背景の 3 つの軸（系列
+1D）}\label{ux80ccux666fux306eux5fdcux7b54ux865aux90e8ux306eux5411ux304dux3068ux80ccux666fux306e-3-ux3064ux306eux8ef8ux7cfbux5217-1d}
+
+1.8 節に掲げた 5 つの問いは追加した状態側の挙動を中心としているが、3〜7
+節の結果を正確に読むためには、追加した状態が背景の 3
+つの軸をどのように変形させるかも押さえておく必要がある。そこで本節で系列
+1D の観察を記録する。
+
+\subsubsection{8.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-5}
+
+\(H_4\) のスライスは \(B = 1, 2, 3\) の 3
+枚が虚部を受けられる（\(B = 0\) は実の単位）。虚部を入れる向きを 3
+つのスライスの組み合わせ \(\boldsymbol v = (v_1, v_2, v_3)\)
+で変えると、背景の 3 つの辺 \(B_m = (0, m, m)\)
+がどう応えるかを調べた。{[}N2{]} の考察で、背景の 3 つの軸を空間の 3
+方向と読めるかが問題になったためである。本稿は空間とは読まない。応えの対称性だけを記録する。
+
+\subsubsection{8.2 実験と条件}\label{ux5b9fux9a13ux3068ux6761ux4ef6-4}
+
+式 (11)。振幅の組 3 通り × 向き 5 通り × 2 精度、\(\tau = 200\)
+まで走らせ、\(\tau = 40\) と \(200\) を読んだ。
+
+\subsubsection{8.3 結果}\label{ux7d50ux679c-1}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 8-1：置く向き 5 通り × 振幅 3 通りでの背景の値（系列 1D、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig8_1_three_axis.png}
+\caption{図 8-1：置く向き 5 通り × 振幅 3 通りでの背景の値（系列 1D、512
+ビット）}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+振幅
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+向き \(\boldsymbol v\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R\)（\(\tau = 40\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(R\)（\(\tau = 200\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(d_{B1}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(d_{B2}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(d_{B3}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+weak & \((1,0,0)\) & 0.0050817 & 0.0051294 & 0.010051 & 0.003116 &
+0.003116 \\
+weak & \((0,1,0)\) & 0.0050817 & 0.0051294 & 0.003116 & 0.010051 &
+0.003116 \\
+weak & \(\frac{1}{\sqrt2}(1,1,0)\) & 0.0041087 & 0.0041087 & 0.006387 &
+0.006387 & 0.003280 \\
+weak & \(\frac15(3,4,0)\) & 0.0041669 & 0.0041700 & 0.005463 & 0.007335
+& 0.003268 \\
+weak & \(\frac{1}{\sqrt3}(1,1,1)\) & 0.0031931 & 0.0032023 & 0.005351 &
+0.005351 & 0.005351 \\
+base & \((1,0,0)\) & 0.0205050 & 0.0214462 & 0.076206 & 0.000570 &
+0.000570 \\
+base & \((0,1,0)\) & 0.0205050 & 0.0214462 & 0.000570 & 0.076206 &
+0.000570 \\
+base & \(\frac{1}{\sqrt2}(1,1,0)\) & 0.0160950 & 0.0160950 & 0.025429 &
+0.025429 & 0.014049 \\
+base & \(\frac15(3,4,0)\) & 0.0163659 & 0.0165636 & 0.018240 & 0.034461
+& 0.013085 \\
+base & \(\frac{1}{\sqrt3}(1,1,1)\) & 0.0126992 & 0.0133649 & 0.022861 &
+0.022861 & 0.022861 \\
+strong & \((1,0,0)\) & 0.0629449 & 0.0472000 & 0.154064 & 0.066812 &
+0.066812 \\
+strong & \((0,1,0)\) & 0.0629449 & 0.0472000 & 0.066812 & 0.154064 &
+0.066812 \\
+strong & \(\frac{1}{\sqrt2}(1,1,0)\) & 0.0593508 & 0.0593508 & 0.100955
+& 0.100955 & 0.068959 \\
+strong & \(\frac15(3,4,0)\) & 0.0627086 & 0.0467236 & \(-0.026708\) &
+0.168413 & 0.094422 \\
+strong & \(\frac{1}{\sqrt3}(1,1,1)\) & 0.0593863 & 0.0405900 & 0.103171
+& 0.103171 & 0.103171 \\
+\end{longtable}}
+}
+
+\emph{表 8-1：系列 1D の背景の値（512 ビット。\(d_{Bm}\) は
+\(\tau = 200\)。\texttt{fig8\_1\_three\_axis.tsv}）。weak
+\(= (0.08, 0.04)\)、base \(= (0.16, 0.08)\)、strong
+\(= (0.32, 0.16)\)。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{2 精度の一致}：15 条件すべてで、\(\tau = 200\) の \(R\) の 2
+  精度の差は \(1 \times 10^{-16}\) 以下だった（\texttt{summary.json} の
+  \texttt{series\_1D}）。256 ビットの走行は \(\tau = 200\)
+  の時点で精度で決まる出来事の後にあり、\(\|\mathrm{Tri}(\hat T)\|\) は
+  2 精度で 2 倍違った（512 ビット 0.04656、256 ビット 0.09313、base の
+  \((1,0,0)\)）。それでも \(R\) は一致した。
+\item
+  \textbf{軸の入れ替え}：\((1,0,0)\) と \((0,1,0)\) は、\(R\)
+  が同じで、\(d_{B1}\) と \(d_{B2}\)
+  がちょうど入れ替わった（表示した桁まで。3 つの振幅すべて）。
+\item
+  \textbf{対称な向き}：\(\frac{1}{\sqrt3}(1,1,1)\)
+  では、\(d_{B1} = d_{B2} = d_{B3}\)。\(\frac{1}{\sqrt2}(1,1,0)\) では
+  \(d_{B1} = d_{B2}\)。
+\item
+  \textbf{虚部を入れない軸}：\((1,0,0)\) の \(d_{B2}, d_{B3}\)
+  は等しく、その値は振幅で weak 0.003116、base 0.000570、strong 0.066812
+  と変わった。
+\item
+  \textbf{\(R\) の大きさの順}：weak と base では、軸の向き \(>\)
+  \((3,4,0)\) \(>\) \((1,1,0)\) \(>\) \((1,1,1)\)。虚部を 1
+  つの軸に集めるほど、背景は大きく変形する。
+\item
+  \textbf{\((1,1,0)\) は \(\tau = 40\) で止まる}：3
+  つの振幅とも、\(\tau = 40\) と \(200\) の \(R\) が 15
+  桁一致した。ほかの向きでは、weak と base で \(R\)
+  がわずかに増え、strong で減った。
+\item
+  \textbf{strong の \((3,4,0)\)}：\(d_{B1}\)
+  が負（\(-0.0267\)）になった。辺 \(B_1\)
+  の値が、一様な背景の値を越えた。
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  応えは、3 つの軸の入れ替えの対称性を正確に保つ。軸 1 と軸 2
+  の入れ替え、3
+  軸の同等な向きでの等しさは、表示した桁で厳密に成り立った。
+\item
+  応えは向きについて線形ではない。たとえば weak の \((1,1,0)\) の
+  \(d_{B1} = 0.006387\) は、\((1,0,0)\) と \((0,1,0)\) の \(d_{B1}\)
+  の平均 0.0065835 に近いが、等しくない（2
+  つの値の平均をその場で計算した）。
+\item
+  本稿は、3
+  つの軸を空間の方向とは読まない。読むためには、外側の位置の格子と空間の対応が要る（4.4
+  節）。
+\end{itemize}
+
+\subsubsection{8.4
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-5}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}：背景の応えは、置く向きの入れ替えの対称性を保ち、虚部を
+  1 つの軸に集めるほど大きい。\((1,1,0)\) の向きでは、背景の変形は
+  \(\tau = 40\) までに止まる。
+\item
+  \textbf{まだ言えないこと}：応えの大きさを向きから予言する式。\((1,1,0)\)
+  だけが早く止まる理由。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{9. \(N = 64\)
+の限界}{9. N = 64 の限界}}\label{n-64-ux306eux9650ux754c}
+
+\subsubsection{9.1
+問いと、なぜ調べたか}\label{ux554fux3044ux3068ux306aux305cux8abfux3079ux305fux304b-6}
+
+1.1 節で述べたように、現在使える計算機資源の制約から実験は \(N = 64\)
+に限られており、広域に平坦な近似を得るに足る分解能には達していない。本節では、この限界が本稿の結果のどこに出ているかを
+2 つの面から記録する。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  振幅を大きくしたときに、\(N = 64\) の系がどう振る舞うか（系列 1C
+  の最大振幅）。
+\item
+  \(N\) を大きくした保存済みの走行が、どうなっているか。
+\end{enumerate}
+
+\subsubsection{9.2 振幅を大きくすると：最大振幅の条件（図
+9-1）}\label{ux632fux5e45ux3092ux5927ux304dux304fux3059ux308bux3068ux6700ux5927ux632fux5e45ux306eux6761ux4ef6ux56f3-9-1}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 9-1：振幅が最も大きい条件と基準条件（系列 1C、512 ビット）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig9_1_large_amplitude.png}
+\caption{図 9-1：振幅が最も大きい条件と基準条件（系列 1C、512 ビット）}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+\(\tau\) & \texttt{pr\_tot} & \(\mathrm{amp}_1\) & \(\arg s_1\)（度） &
+実効ノルム \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0.5098 & 0.3770 & 21.80 & --- \\
+1 & 0.6221 & 0.4207 & 5.06 & 0.03813 \\
+2 & 0.6370 & 0.4215 & 36.28 & 0.04687 \\
+4 & 0.6846 & 0.4451 & 42.92 & 0.06037 \\
+6 & 0.6868 & 0.4802 & 80.02 & 0.06512 \\
+8 & 0.7171 & 0.8411 & 29.61 & 0.12022 \\
+10 & 0.7172 & 0.8415 & 29.21 & 0.12022 \\
+50 & 0.7175 & 0.8449 & 25.25 & 0.12022 \\
+100 & 0.7176 & 0.8459 & 23.48 & 0.12021 \\
+200 & 0.7177 & 0.8465 & 21.99 & 0.12021 \\
+400 & 0.7178 & 0.5990 & 18.89 & 0.48081 \\
+\end{longtable}}
+}
+
+\emph{表 9-1：最大振幅の条件 \((1.00, 0.20, 90^\circ)\) の経過（512
+ビット、\texttt{fig9\_1\_large\_amplitude.tsv}）。基準条件の
+\texttt{pr\_tot} は \(\tau = 10\) で 0.01615、\(\tau = 400\) で
+0.01614。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  追加した状態のエネルギーの割合 \texttt{pr\_tot} は、\(\tau = 0\) の
+  0.51 から \(\tau = 8\) の 0.717
+  に上がり、以後ほぼ一定だった。追加した状態が系の 7 割を占める。
+\item
+  実効ノルムは、\(\tau = 8\) で 0.1202 に跳んだ。さらに
+  \(\tau = 326 \to 327 \to 328\) で 0.1372 \(\to\) 0.2503 \(\to\) 0.4599
+  と跳んだ（\(\tau = 400\) で
+  0.4808）。後者は精度で決まる出来事である（2.8 節、256 ビットでは
+  \(\tau = 161\)〜\(168\)）。
+\item
+  長さのある位置は、\(16 \to 4\) か所に縮んだ（表 4-5）。
+\item
+  2 精度の差は、\(\tau = 200\) で \(\mathrm{amp}_1\) が 0.248、位相が
+  \(2.68^\circ\) だった（2.8 節）。この条件の読出しは、精度に依存する。
+\item
+  軌道の 5 本目の方向が \(5.2 \times 10^{-12}\) 残った（表 5-1）。
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  最大振幅の条件では、追加した状態が背景を押しのけ、\((A, C)\) の 4
+  か所だけに集まった。これは 3.4 節の系列 1B で \(\varepsilon \ge 0.73\)
+  が別の状態に移ったことと同じ側の現象と考えられる。ただし、系列 1B
+  は実部だけ、本条件は虚部を含むので、同じ量としては扱わない。
+\item
+  この条件の中心位相は精度で変わるので、本稿の 5〜7
+  節の結論の根拠には使わない（表 6-1 から外した）。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{9.3 \(N\) を大きくした保存済みの走行（図
+9-2）}{9.3 N を大きくした保存済みの走行（図 9-2）}}\label{n-ux3092ux5927ux304dux304fux3057ux305fux4fddux5b58ux6e08ux307fux306eux8d70ux884cux56f3-9-2}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={図 9-2：大きさ N を変えた保存済みの走行（先行保存走行）}]{/tmp/tex_compile_paper1_20261207/figs_ja/fig9_2_large_n.png}
+\caption{図 9-2：大きさ N を変えた保存済みの走行（先行保存走行）}
+\end{figure}
+
+新しい走行はしていない。先行して保存済みの走行を読み直した（\texttt{large\_n.json}）。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(N\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+精度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+走らせた歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+成分の数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+優勢な成分の数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 歩の時間（秒）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+64 & \(O_8 \times O_8\) ＋ 種 & 512 & 500 & 8192（\(\tau \ge 10\)） &
+\(4097 \to 6992\)（\(\tau = 36\)）\(\to 3072\)（\(\tau = 45\)）\(\to 512\)（\(\tau = 400\)）
+& 0.036 \\
+64 & 同上 & 256 & 500 & 8192 & 同上、ただし
+\(1536\)（\(\tau = 200\)）\(\to 512\)（\(\tau = 300\)） & 0.025 \\
+128 & \(C_2 \times O_8 \times O_8\) ＋ 種 & 256 & 400 & 764 &
+4（\(\tau = 10\)〜\(400\)） & 0.016 \\
+256 & \(H_4 \times O_8 \times O_8\) ＋ 種 & 256 & 400 & 131072 &
+\(102752\)（\(\tau = 10\)）\(\to 6656\)（\(\tau = 36\)）\(\to 512\)（\(\tau \ge 45\)）
+& 2.82 \\
+512 & \(O_8 \otimes O_8 \otimes \hat M_8\) の解析的な背景 & 256 & 2 &
+32768 & 32768 & 12.3 \\
+\end{longtable}}
+}
+
+\emph{表 9-2：\(N\)
+を変えた保存済みの走行（\texttt{fig9\_2\_large\_n.tsv}、\texttt{large\_n.json}。「1
+歩の時間」は走行時間 ÷ 歩数で、本実験の計算環境・10
+スレッドの値）。種は内側 \((0,1,0)\) に \(1/10000\)。\(N = 128\)
+の走行は先行ベンチマーク
+\texttt{runs/repro\_20261206\_bench\_large\_N}、\(N = 256\) は
+\texttt{runs/n256\_vacuum\_control\_tau400}、\(N = 512\) は
+\texttt{runs/bench\_large\_N/run\_N512\_p256}。}
+
+【確認済】
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(N\) の大きくし方}：保存済みの走行の \(N = 128, 256, 512\)
+  は、\(N = 64\) の \(O_8 \times O_8\) の外にもう 1
+  段、\(C_2\)（2）、\(H_4\)（4）、\(O_8\)（8）の積表を重ねたものである。格子を細かくしたものではない。
+\item
+  \textbf{\(N = 128\)}：優勢な成分が \(\tau = 10\) から \(400\) まで 4
+  個のままだった。先行ベンチマーク
+  \texttt{repro\_20261206\_bench\_large\_N}
+  の説明文は、これを「\(\mathrm{Tri}(C_2) = 0\)
+  による崩壊の確認」としている。
+\item
+  \textbf{\(N = 256\)}：成分は 131072 個に広がったが、優勢な成分は
+  \(\tau = 45\) 以降 512 個に縮んだ。512 は、\(N = 64\) の背景 \(H\)
+  の非零成分の数と同じである。
+\item
+  \textbf{\(N = 512\)}：1 歩 12.3 秒かかり、2 歩しか走らせていない。
+\item
+  \textbf{\(N = 64\) の背景}：優勢な成分が 512 個になる歩は、512
+  ビットで \(\tau = 400\)、256 ビットで \(\tau = 300\) だった。図 2-2
+  の、1
+  つの対だけが残る歩（\(\tau \approx 357\)、\(\approx 198\)）と同じく、精度で違う。
+\end{enumerate}
+
+【解釈】
+
+\begin{itemize}
+\tightlist
+\item
+  外にもう 1 段の積表を重ねる大きくし方では、\(N = 256\)
+  でも、優勢な構造が \(N = 64\)
+  と同じ大きさに縮んだ。この方法では、分解能は上がらない。
+\item
+  「広域に平坦な近似」には、外側の位置の数そのものを増やす（同じ構造を細かい格子に置く）別の大きくし方が要ると考えられる。その初期値は本稿では作っていない（12
+  節の課題 1）。
+\item
+  \(N = 512\) の 1 歩 12.3 秒は、本実験の計算環境（10
+  スレッド）の値である。\(\tau = 400\) には約 80 分、\(\tau = 4{,}000\)
+  には約 14 時間かかる見積もりになる（12.3 秒 ×
+  歩数。走行の中身で成分の数が変われば変わる）。大規模な計算機資源を投入すれば、本稿と同じ系列を
+  \(N = 512\) まで拡張して追加試験を行える目処がある（1.1 節）。
+\end{itemize}
+
+\subsubsection{9.4
+言えること・まだ言えないこと}\label{ux8a00ux3048ux308bux3053ux3068ux307eux3060ux8a00ux3048ux306aux3044ux3053ux3068-6}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{言えること}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    本稿の結果は、すべて \(N = 64\)（外側の位置
+    \(8 \times 8 \times 8\)）のものである。
+  \item
+    振幅を \(1.00\) まで上げると、追加した状態が系の 7
+    割を占め、読出しが精度に依存する。
+  \item
+    保存済みの \(N = 128, 256\) の走行は、外にもう 1
+    段重ねたもので、優勢な構造は \(N = 64\) と同じ大きさ以下に縮んだ。
+  \end{itemize}
+\item
+  \textbf{まだ言えないこと}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    本稿の 3〜8 節の結果が、\(N\)
+    を大きくしても成り立つか。特に、「外側の位置の半分」が、位置の数を増やしたときに「半球」に近づくか（課題
+    1、2）。
+  \end{itemize}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. 考察}\label{ux8003ux5bdf}
+
+\subsubsection{10.1
+新しく分かったこと}\label{ux65b0ux3057ux304fux5206ux304bux3063ux305fux3053ux3068}
+
+本稿の実験で、初めて分かったことを挙げる。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{外から足した状態は、背景を壊さずに定常になる。壊れるときは不連続に別の状態へ移る}（3
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    振幅 0.72 までは、背景の変形 \(R\) と追加した状態 \(Q\) が
+    \(2Rt = Q^2\) を保つ形で受け止められ、\(\|\mathrm{Tri}(\hat T)\|\)
+    は振幅によらず \(3/64\) に近い値を保つ。
+  \item
+    0.73 以上では、\(\|\mathrm{Tri}(\hat T)\|\) が \(1/16\)
+    に近い値に跳び、\(R = \sqrt3\, t\) になる。この値も振幅によらない。
+  \item
+    中間の値は見つからなかった。
+  \end{itemize}
+\item
+  \textbf{追加した \(H_4\) は、1 歩で外側の位置の半分へ広がり、2
+  つの区画で毎歩エネルギーを渡し合う}（4 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    広がる先は、対角に向かい合う \(4 \times 4\)
+    の区画だけで、残りの半分には一度も現れない。
+  \item
+    位置ごとの、背景に対する位相は \(\tau \approx 15\) までに凍結する。
+  \end{itemize}
+\item
+  \textbf{位相は、同じ歩の背景に対して読むと意味のある量になる}（2.6、4.5
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    固定参照 1 本で読むと 1 歩で最大
+    \(179.8^\circ\)（基準条件）跳んでいた位相が、背景に対して読むと基準条件で最大
+    \(4.32^\circ\)（全 13 条件の最大でも \(16.6^\circ\)）になり、2
+    精度で \(10^{-13}\) 度まで一致した。
+  \item
+    先行走行
+    \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）は、状態そのものが成分と同じ大きさで違っていたのに、背景に対して読む長さと位相は
+    15 桁一致した（6.5 節）。
+  \end{itemize}
+\item
+  \textbf{中心位相の動きは実数 4 方向に収まり、そのうち 2 方向が主}（5
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    5 本目以降の方向は、4 本目より 20 桁以上小さい。
+  \end{itemize}
+\item
+  \textbf{中心位相は、虚部があるときだけ、一定の値へ向かって緩和する}（6、7
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    往復ではなく、向きの反転は \(\tau \le 4{,}000\) で多くて 1 回。
+  \item
+    2 歩周期の入れ替わりの幅は、多くの条件で小さくなっていく。
+  \item
+    虚部を置いた区画の外へ向けると、位相は動かない。
+  \end{itemize}
+\item
+  \textbf{「反対位相まで行って戻る」動きは、2 歩周期の入れ替わり}（7.4
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    スライス 0 の位相は、毎歩ほぼ反対位相へ行って戻る。
+  \end{itemize}
+\item
+  \textbf{背景の内側の向きは、計算精度の桁から選ばれる。精度で決まる出来事は、背景に対して読む量に影響しない}（2.3、2.8
+  節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    違いは毎歩およそ 3 倍（\(\log_{10} 3\)
+    桁）で育つ。その出来事の歩は、精度の差 256 ビットに対して約 160
+    歩ずれる。
+  \end{itemize}
+\item
+  \textbf{背景の応えは、置く向きの入れ替えの対称性を保つ}（8 節）
+\end{enumerate}
+
+\subsubsection{10.2
+読み方について分かったこと}\label{ux8aadux307fux65b9ux306bux3064ux3044ux3066ux5206ux304bux3063ux305fux3053ux3068}
+
+本稿の結果の多くは、読み方を変えたことで得られた。その要点を、方法の知見としてまとめる。
+
+\begin{itemize}
+\tightlist
+\item
+  背景の内側の \(2 \times 2\) の区画は \(\alpha I + \beta J\)
+  の形をしていて、その角度は歩ごとに回る。固定した参照 1
+  本で読むと、この回転が長さと位相に混ざる（図 4-1）。
+\item
+  参照を \(W\) と \(W_J\) の 2
+  本にすると、内側の角度によらない長さが読める（式 (13)）。
+\item
+  同じ歩の背景との積を取ると、全体の位相が打ち消され、背景に対する相対の位相が読める（式
+  (14)）。式 (2) により全体の位相の違いは毎歩 3
+  倍に育つので、この打ち消しがないと、精度の桁の違いが数百歩で読出しを支配する。
+\item
+  この読み方は、観測対象を単独ではなく基準（相手）との関係として読む考え方
+  {[}Res{]}
+  とも整合する。本稿の中心位相は、背景という相手に対する量として定義した。
+\item
+  4.5 節で確認した「位置ごとの相対位相の凍結（主張
+  C4、\(\tau = 10\)〜\(400\) で幅 \(5 \times 10^{-4}\) 度未満）」と、6
+  節で確認した「スライス中心位相 \(\arg s_1\) の緩和（主張
+  C6、\(\tau = 10 \to 400\) の偶数歩で基準条件
+  \(-1.53^\circ\)、強い振幅で最大
+  \(-10.46^\circ\)）」は、読出しの基準が異なるため矛盾しない。前者は\textbf{同じ位置にある局所的な背景成分の位相}を基準にした相対位相差であるのに対し、後者は\textbf{一様な背景参照
+  \(g, g_J\)} に対して置いた区画（\(A, C < 4\)）のスライス全体の加重和
+  \(q_m\)
+  の位相を読んだものである。【解釈・未確認】置いた区画内の位置ごとの振幅比および背景
+  2
+  辺の比が歩とともに変化することがスライス全体の加重平均位相を動かしている可能性がある（位置別の分解は課題
+  13）。
+\end{itemize}
+
+\subsubsection{10.3
+毎歩ノルム正規化が失っていたものと、それが実験・観察に及ぼしていた影響（{[}Err{]}・{[}R1{]}
+からの包括的接続）}\label{ux6bceux6b69ux30ceux30ebux30e0ux6b63ux898fux5316ux304cux5931ux3063ux3066ux3044ux305fux3082ux306eux3068ux305dux308cux304cux5b9fux9a13ux89b3ux5bdfux306bux53caux307cux3057ux3066ux3044ux305fux5f71ux97fferrr1-ux304bux3089ux306eux5305ux62ecux7684ux63a5ux7d9a}
+
+本研究では、既存 33
+論文のすべてを毎歩ノルム正規化なしの統一多倍長エンジン
+\texttt{tri\_bigexp\_mp\_engine} で再テストし
+{[}Err{]}、本稿の幅広い数値実験（4 系列 65 条件・計 142
+本）もすべて同一の無正規化エンジン上で実行した。従来の
+float64＋毎歩ノルム正規化が失っていた情報と、それが従来の解釈および本稿の観察にどう影響していたかは、以下の
+5 つの層に整理される。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{計算エイリアスによる偽の相転移・偽の崩壊・偽の切断の排除（{[}Err{]}
+  の 8 類型と本稿の切り分け）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    従来の
+    float64＋毎歩ノルム除算では、丸め誤差・アンダーフロー・平方根と割り算の誤差・コード代替値（\(\mathrm{tr} < 10^{-20} \to I/4\)
+    等）・SVD 丸め漏れが 3
+    次反復で増幅され、地平面エンタングルメント切断（Part 6：実際は
+    \(\mathrm{purity} = 1, S = 2\sqrt{2}\) 維持）、無改変 Case 2
+    解凍相（速報 K：実際は 20,000 歩未解凍）、\(\kappa = 0.763\)
+    丸め床境界（Part 8）、フル 64D の 2.08 倍共鳴跳躍（Part
+    9）、\(S_{16}\) step 36 自壊や \(O_8\) 実数 8 マス落ち（実際は
+    336:112 分岐）などの計算エイリアスが物理現象と誤認されていた
+    {[}Err{]}。
+  \item
+    本稿でも、毎歩ノルム正規化を廃止して 256/512 ビットの 2 精度照合を全
+    4 系列に通したことで、{[}N2{]} で現象と読まれていた「\(\tau = 340\)
+    の \(45^\circ\) ロックと \(\|\mathrm{Tri}\|\) の 2
+    倍跳び」が精度で決まる出来事（256 ビットで \(\tau \approx 170\)、512
+    ビットで
+    \(\tau \approx 330\)）であることを特定し、精度非依存の物理・幾何的観察量から明確に分離できた（2.8、7.7
+    節）。
+  \end{itemize}
+\item
+  \textbf{大域スケール因子 \(E(\tau)\)・3 次グリーン関数・臨界脱出半径
+  \(R_{\mathrm{crit}}\) の喪失と回復}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    三角形ループ積は 3 次斉次写像であり、生の軌道
+    \(T_\tau^{\mathrm{raw}} = 2^{E(\tau)} M_\tau\) は
+    \(\log_2 \|T_\tau^{\mathrm{raw}}\| = 3^\tau (\log_2 \|T_0^{\mathrm{raw}}\| + \sum_{m=1}^\tau \sigma(m)/3^m)\)
+    に従って成長・減衰する {[}R1{]}。ここで
+    \(\sigma(m) = \log_2 \|\mathrm{Tri}(\hat T_{m-1})\|\)
+    であり、臨界脱出半径は
+    \(R_{\mathrm{crit}} = \|\mathrm{Tri}(\hat T)\|^{-1/2}\)
+    で与えられる。毎歩ノルムで割る旧手法は、この累積 2 進指数
+    \(E(\tau)\)（本稿系列 1C 基準条件では
+    \(\tau = 0, 10, 100, 200, 400\) で 0・17・160・319・636
+    ビット、\(\tau = 4{,}000\) で 6,341
+    ビット）と臨界半径の絶対スケールを毎歩捨てていた。
+  \item
+    正規化廃止により、位相や基底に依存しない生スケール不変量
+    \(\|\mathrm{Tri}(\hat T)\|\) と \(R_{\mathrm{crit}}\)
+    の相ごとの値が観測可能になった。\(N = 64\)
+    系での対応は以下のとおりである（なお本稿の系列 1B の実測値は 512
+    ビットで \(3/64\) および \(1/16\) に 6
+    桁まで近い値で定常になるが、相対差約 \(3.4 \times 10^{-7}\)
+    が残っており、厳密な有理値かどうかは未確認である）：
+  \end{itemize}
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+状態・相
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+臨界脱出半径 \(R_{\mathrm{crit}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+出典・本稿の対応
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+初期 \(O_8 \otimes O_8\) & \(9/1024 \approx 0.008789\) &
+\(32/3 \approx 10.6667\) & {[}R1{]} \\
+背景真空 \(H\)・本稿 1B（\(\varepsilon \le 0.72\)） &
+\(3/64 = 0.046875\) に 6 桁まで近い値（実測 0.046874984236） &
+\(8/\sqrt{3} = 4.61880215\)（実測 \(4.61880293\)） & {[}R1{]}・本稿 3.4
+節 \\
+本稿 1B 強結合転移後（\(\varepsilon \ge 0.73\)） & \(1/16 = 0.0625\) に
+6 桁まで近い値（実測 0.062499978982） & \(4\)（実測 \(4.00000067\)） &
+本稿 3.4 節（\(R/t = \sqrt{3}\) が 15 桁一致） \\
+臨界崩壊相（\texttt{P4} \(\varepsilon \ge 0.275\)）・\texttt{C2} 凝縮相
+& \(1/2 = 0.5\) & \(\sqrt{2} \approx 1.4142\) & {[}R1{]} \\
+ランク 1 単極 & \(1\) & \(1\) & {[}R1{]} \\
+\end{longtable}}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  本稿系列 1B の \(\varepsilon = 0.72 \to 0.73\) にかけて起きた
+  \(\|\mathrm{Tri}(\hat T)\|\) の不連続跳躍は、臨界脱出半径
+  \(R_{\mathrm{crit}} = \|\mathrm{Tri}(\hat T)\|^{-1/2}\) で書き直せば
+  \(4.61880293\) から \(4.00000067\) への跳びに当たる。
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{抑制セクター（{[}Err,
+  R1{]}）と本稿の非優勢セクター（\texttt{nz\ \textgreater{}\ dom}）の切断回避}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    用語の区別として、本稿では {[}Err{]}・{[}R1{]}
+    でトロピカル固有階層や内部 Bell
+    状態まで解析済みの減衰領域を「抑制セクター」、本稿で非零成分数
+    \texttt{nz\ \textgreater{}\ dom}
+    と最小指数までを確認した減衰領域を「非優勢セクター」と呼び分ける。
+  \item
+    従来の float64＋毎歩正規化では、主流に対して最小非正規化数
+    \(2^{-1074}\)（最小正規化数
+    \(2^{-1022}\)）未満に減衰した成分はすべて 0.0
+    に切り捨てられ、「空間の遠方が消滅した」「因果が切断された」と誤読されていた
+    {[}Err{]}。しかし無制限指数下では成分は消滅しておらず、未公開の内部精査
+    {[}R1{]} では \texttt{P4} 臨界崩壊相（\(\tau = 60\), 512 ビット）の
+    64 辺すべて（\texttt{nz\ =\ 576}）が、中心 1 本・動径 21 本・Fano
+    接線 42 本の \texttt{0\ :\ -E\ :\ -2E}（ばらつき 0
+    ビット、トロピカル固有値
+    \(\lambda_{\mathrm{trop}} = 2\)）の厳密階層を保ち、\(2^{-4.54\times 10^{17}}\)
+    に沈んだ 42 辺の内部にも最大もつれ Bell 状態（特異値
+    \([1/\sqrt{2}, 1/\sqrt{2}, 0, 0]\)）が無傷で残存していることが報告されている。
+  \item
+    本稿の実験でも同様の非優勢残存が記録された。系列 1B の
+    \(\varepsilon \ge 0.73\) では優勢成分は \texttt{dom\ =\ 256}（64
+    辺中 16 辺）へ縮退し、残り 48 辺の最小値は float64 読出しで
+    \texttt{0.000e+00} に見えるが、512 ビット無制限指数エンジン内部では
+    \texttt{nz\ =\ 768} が維持され、非優勢 512 成分（背景の低い 48 辺の
+    384
+    成分および追加側の非優勢成分を含む）が非零のまま残存する（\(\varepsilon = 0.73, \tau = 100\)
+    の最小成分の 2 進指数は約 \(-4.8 \times 10^{26}\)
+    で、倍精度では表せない大きさ）。系列 1A の \texttt{R1\_eps0.32} でも
+    \texttt{dom\ =\ 16} に対して \texttt{nz\ =\ 576} が
+    \(\tau = 10, 40, 200\) を通じて保持される（最小成分の 2 進指数は
+    \(\tau = 40\) で約 \(-1.8 \times 10^{12}\)、\(\tau = 200\) で約
+    \(-2.6 \times 10^{60}\)）。毎歩正規化と倍精度の廃止により、積表の代数構造による「真のゼロ（1C
+    で一度も現れない外側 32
+    か所）」と、極小スケールへ沈んだ「非優勢セクター（\texttt{nz\ \textgreater{}\ dom}）」を厳密に区別できるようになった。
+  \end{itemize}
+\item
+  \textbf{倍音判定・巻数・時空 \((x, y, z, t)\)
+  読出し（ラピディティ・対数スケール・時計）の基礎情報との関係}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    毎歩ノルム正規化を廃止した根本動機は、毎歩の
+    \texttt{\textbar{}\textbar{}P\textbar{}\textbar{}}
+    による割り算が、対数スケール履歴 \(E(\tau)\)
+    や成分間の指数比といった「倍音判定・巻数・時空 \((x, y, z, t)\)
+    の読出し（ラピディティ・対数スケール・時計）に必要な基礎情報そのもの」を捨てていた可能性にある（動機、1.1
+    節、{[}N1{]}）。
+  \item
+    本稿で確かめられたことと未解決のことは明確に分かれる。本稿の単一状態追加（1C）では、無正規化エンジンで全歩の
+    \(E(\tau)\)
+    と生スケールを保存したうえで、同じ歩の背景に対する相対読出し（式
+    (12)〜(14)）を行うことで、\textbf{巻数は一意に読める}こと（基準条件で
+    1 歩最大 \(4.32^\circ\)、全条件最大
+    \(16.6^\circ\)）、および中心位相の移動が 4 方向（主 2 方向＋小 2
+    方向）の緩和であることを確定させた。一方、累積指数 \(E(\tau)\)
+    や抑制セクターの指数差を直接「時計・ラピディティ・空間距離」として読み出す手続きや、倍音列（第
+    2 報）・2 状態の位相差（第 3 報）・高分解能（\(N = 512\)、課題
+    1）における振る舞いは、本稿の範囲では未解決であり、続く第 2 報・第 3
+    報および \(N = 512\) 拡張実験へ引き継ぐ。
+  \end{itemize}
+\item
+  \textbf{走行系の無正規化と読出し段階の単位化・背景相対化の分離}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    本稿の設計原則は、時間発展（\(\mathrm{Tri}\)
+    の反復）からはノルム除算を完全に排除し（全歩の \(E(\tau)\)
+    と実効ノルムを \texttt{trajectory.tsv} に保存）、2.7
+    節に明記したとおり\textbf{読出し段階でのみ}明示的な単位化と背景比（式
+    (12)〜(14)）を適用する点にある。これにより、{[}Err{]} が特定した 8
+    類型の計算エイリアスや抑制セクターのゼロ切断を回避したうえで、背景の内側回転・精度桁選択（2.3、2.8
+    節）の影響を打ち消し、4 系列 65
+    条件という幅広い数値実験を同一基盤で比較・記録できた。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{10.4
+これまでの予想・先行論文との照合}\label{ux3053ux308cux307eux3067ux306eux4e88ux60f3ux5148ux884cux8ad6ux6587ux3068ux306eux7167ux5408}
+
+1.9
+節の予想と、関係する先行論文の結果を、本稿の結果と照らした。先行論文は前提にせず、比べる相手として扱った。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+これまでの予想・報告
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+出典
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿の結果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+判定
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & ベース波は中心位相のまわりに半球（幅 \(\pi\)）を覆って局在する &
+{[}N1{]} 1.4 節 & 外側の位置 \((A, C)\) の 64 か所のうち、ちょうど半分の
+32 か所を覆う。\(S^3\) の上の角度の幅としては確かめていない &
+位置の数で一致。角度の意味では未確定 \\
+2 & ベース波の位相 \(\theta_0\) がそのまま中心位相になる & {[}N1{]} 1.2
+節 & 背景に対する相対の位相として読むと、置いた位相を
+\(7 \times 10^{-15}\) 度で読む。固定参照の絶対の位相では読めない &
+相対の量として一致（修正） \\
+3 & \(\mathbb{H}\) では中心位相は \(\theta_0\) と虚軸
+\(\mathbf n \in S^2\) の組 & {[}N1{]} 2.2 節 & 動きは実数 4
+方向に収まり、主 2 方向＋小 2 方向 & 合う可能性がある。未確定 \\
+4 & 巻数は 1 個の数からは読めない & {[}N1{]} 3.1 節 &
+背景に対して読めば、1 歩の変化は基準条件で最大
+\(4.32^\circ\)（全条件最大
+\(16.6^\circ\)）で、巻数は一意に読める。読めなかったのは固定参照の読み方のため
+& 固定参照 1 本では不可。背景に対する連続追跡により解決 \\
+5 & 非対称な虚部で、等間隔の往復にならず、\(\tau = 280\) で 1 回折り返す
+& {[}N2{]} 2.1 節 & 等間隔の往復でないことは一致。\(\tau \approx 274\)
+にあるのは背景の 2
+辺の比の極小で、中心位相は折り返さない。中心位相の向きの反転は
+\(\tau \approx 67\)（基準）で、別の歩 & 差異 \\
+6 & \(\tau = 340\) で \(45^\circ\)
+にロックし、\(\Vert{}\mathrm{Tri}\Vert{}\) が 2 倍 & {[}N2{]} 2.1 節 &
+精度で決まる出来事（256 ビットで \(\tau \approx 170\)、512 ビットで
+\(\approx 330\)）。中心位相とは関係しない & 差異（現象としては撤回） \\
+7 & 以降は \(1/(\tau + \tau_0)\) のべきで減速 & {[}N2{]} 2.1 節 &
+減速は確認。ただし、加速してから減速する型もある。関数の形は当てはめていない
+& 一部一致 \\
+8 & ベース波は \(180^\circ\)
+反対側に逆符号の像を伴い、自分の像との相互作用で折り返して見える（対蹠エイリアス仮説）
+& {[}N2{]} 2.2 節 & スライス 0 の毎歩のほぼ \(180^\circ\)
+の入れ替わりは観測した。それが「自分の像との相互作用」かは調べていない &
+未確定 \\
+9 & Hurwitz 4 段階で局在の残り方が選別される & {[}S6{]} &
+外から足しても、\(R_1\) は薄まり、\(C_2\)・\(H_4\)・\(O_8\)
+は置いた範囲に 1/4・1/2・1 の割合で残る。段階で残り方が違う点は一致 &
+一致（置き方は違う） \\
+10 & \(C_2\) は 1 歩で消え、\(H_4\)・\(O_8\) は周期 2 &
+{[}S1{]}（{[}Err{]} で核は生存） & 本稿の \(C_2\)
+は、背景の中に足すと消えずに \texttt{in\_sub} 約 0.25 で残る。周期 2
+は、本稿でも位置ごとの長さと背景の比に見られる & 系が違う（{[}S1{]}
+は背景なしの自己相互作用）。周期 2 は一致 \\
+11 & 振幅を上げると臨界で崩壊する & {[}S5{]}（{[}Err{]}
+で臨界崩壊区間は生存） & 系列 1B で 0.72 と 0.73
+の間に不連続な移り変わり &
+置き方が違うので同じ量としない。現象の種類は合う \\
+12 & 背景に置いたプローブは衣（周りの成分）をまとう &
+{[}S2{]}（{[}Err{]} で生存） & 追加した状態は 1
+歩で対角の区画へ広がり、背景の 2 辺の比を変える &
+比べる量が違う。対応は未整理 \\
+13 & 外から状態を足すと、初期値に敏感な系が壊れる心配 & 1.1 節 & 振幅
+0.72 まで壊れない & 心配は外れた（予想以上に安定） \\
+\end{longtable}}
+}
+
+\emph{表 10-1：これまでの予想・報告との照合}
+
+\subsubsection{10.5
+結果の位置づけ}\label{ux7d50ux679cux306eux4f4dux7f6eux3065ux3051}
+
+本稿は、時空や粒子への読み替えをしない観察論文である（1.8
+節）。本稿の結果を、本研究の作業仮説（1.5
+節）に照らすと、次のように位置づけられる。
+
+\begin{itemize}
+\tightlist
+\item
+  「途中の軌道を毎歩読める可能性」について、1
+  つの状態の中心位相の軌道は、2
+  精度で一致する精度で、毎歩読めた。巻数も一意に読めた。
+\item
+  一方で、追加した状態の「位置」は 1
+  歩で決まり、その後は動かなかった。動いたのは、背景に対する位相（スライスの偏角）だけである。本稿の範囲では、状態が外側の位置の上を移動する軌道は観測していない。
+\item
+  中心位相の動きが緩和で止まること、虚部を外の区画に向けると動かないことは、第
+  2 論文（倍音の追加）と第 3 論文（2
+  つの状態の位相差）で、何を比べればよいかを決める基準になる。
+\end{itemize}
+
+\subsubsection{10.6
+導入の動機に対する本稿の到達点}\label{ux5c0eux5165ux306eux52d5ux6a5fux306bux5bfeux3059ux308bux672cux7a3fux306eux5230ux9054ux70b9}
+
+1.1
+節で述べた本研究の動機と問題意識を要素ごとに区切り、それぞれに対する本稿の到達点を対応させる。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+動機・問題意識の要素
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿の到達点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+節
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+高対称な八元数の集合を自己相互作用させるだけで複雑な構造が生まれる &
+背景 \(H\) は \(O_8 \times O_8\)
+と種から自己相互作用だけで生まれる。ただし、その内側の向きは計算精度の桁の差から選ばれた
+& 2.3 \\
+初期の低精度の数値実験では計算エイリアスを物理と誤認するケースがあった &
+本稿の全結果を 256 ビットと 512 ビットの 2 精度で照らした。{[}N2{]}
+で現象と読んだ「\(\tau = 340\) の \(45^\circ\)
+ロック」は、精度で決まる出来事だった。精度によらない量（背景に対して読む中心位相と長さ）だけを結論に使った
+& 2.8、7.7 \\
+毎歩ノルム正規化を廃止した高精度計算系で再検証し、既存論文を訂正・キャンセルした
+& 本稿は、{[}Err{]}（5
+本をキャンセル）の無正規化・無制限指数エンジンをそのまま使った最初の観察である。キャンセルした論文は根拠に使わず、毎歩正規化で捨てられていた累積指数
+\(E(\tau)\)・臨界脱出半径
+\(R_{\mathrm{crit}}\)・非優勢セクター（\texttt{nz\ \textgreater{}\ dom}）を明示的に記録した
+& 1.3、2.7、10.3、14 \\
+構造から時空 \((x, y, z, t)\) や粒子を読み出す方法が見つけられていない &
+本稿は時空・粒子への読み替えをしていない。その前の段階として、外から足した状態のどの量が精度によらず読めるかを確かめた：背景に対して読む位相と長さ、位置の数
+& 4.5、13 \\
+状態自身だけから読み出すアプローチには限界があった & 固定参照 1
+本で状態そのものを読むと、背景の内側の角度が混ざり、位相が 1 歩で最大
+\(179.8^\circ\)（基準条件）跳んだ。背景という相手に対して読むと、基準条件で最大
+\(4.32^\circ\)（全条件最大 \(16.6^\circ\)）で、巻数が一意に読めた &
+2.6、4.5、7.3 \\
+制約を緩め、外から状態を追加して動きを追跡する実験方法を取った & 65
+通りの追加（4 系列、2 精度で 130 本と長い走行 10
+本）を毎歩または要所で追跡した。追加した状態は 1
+歩で外側の位置の半分に広がり、位置は以後動かず、位相は虚部があるときだけ一定の値へ緩和した
+& 3〜8 \\
+初期値に敏感な系なので、外からの追加が系を破壊する懸念があった &
+初期値への敏感さは本稿でも確かめた。精度の桁の違いが毎歩約 3
+倍で育ち、{[}N2{]} の走行との \(2^{-61}\) の違いは \(\tau \approx 40\)
+で成分の大きさになった & 2.3、6.5 \\
+予想以上に系は安定だった & 振幅 0.72
+まで背景は壊れず、\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\) は振幅によらず
+\(3/64\) に 6 桁まで近い値を保った。\(H_4\)
+は置いた形の半分を保って定常になった。0.73
+以上では、壊れるのではなく、別の安定な状態（\(\Vert{}\mathrm{Tri}(\hat T)\Vert{} \approx 1/16\)、\(R = \sqrt{3}\, t\)）へ不連続に移った
+& 3 \\
+計算機資源の制約により \(N = 64\) の実験に限られている &
+本稿の結果はすべて \(N = 64\) のもの。保存済みの \(N = 128, 256\) は外に
+1 段重ねたもので、分解能を上げるものではなかった & 9 \\
+分解能が不十分で広域に平坦な近似にはなっていない &
+「半球を覆う波」は、\(N = 64\) では外側の位置 64 か所の半分（32
+か所）としてしか確かめられない。\(S^3\) の上の半球か、中心位相が \(S^1\)
+か \(S^3\) かも、この分解能では決まらない & 4.4、5.4 \\
+\(N = 512\) 程度まで大規模計算機による追加試験対象として検討する &
+本実験の計算環境（10 スレッド）で \(N = 512\) は 1 歩 12.3
+秒。本稿の系列を \(\tau = 400\) まで走らせるには 1 条件約 80
+分。格子を細かくする初期値を作ることを含め、課題 1 とした & 9.3、12 \\
+\end{longtable}}
+}
+
+\emph{表 10-2：導入の動機に対する本稿の到達点}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11.
+反証性の分析}\label{ux53cdux8a3cux6027ux306eux5206ux6790}
+
+本稿の主張（表
+0）が誤りであると示すには、何を観測すればよいかを書く。あわせて、本稿の中ですでに行った検査と、まだ行っていない検査を分ける。
+
+\subsubsection{11.1
+主張ごとの反証の条件}\label{ux4e3bux5f35ux3054ux3068ux306eux53cdux8a3cux306eux6761ux4ef6}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+主張
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+反証になる観測
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿で行った検査
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+まだ行っていない検査
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1（0.72 まで壊れない、0.73 で不連続に移る） & 2 精度、または
+\(\tau = 40\) と \(100\) で値が食い違う。0.72〜0.73 の間に中間の値が出る
+& 2 精度（差 0）、\(\tau = 40\) と \(100\)（差
+\(\le 2.9 \times 10^{-16}\)）、25 点 & 0.72〜0.73 の細分。1024
+ビット。\(\tau > 100\) \\
+C2（\(H_4\) は 0.707107 と 0.5 に固定） & 振幅で値が変わる。2
+精度で食い違う & 3 振幅、2 精度、\(\tau = 10, 40, 200\) & 振幅 0.32
+より上。\(\tau > 200\) \\
+C3（外側の位置の半分へ広がる） &
+位置の数が条件で連続的に変わる。新しい区画の割合が 0.5 から離れていく &
+13 条件、\(\tau \le 400\) の毎歩、本番と再現テストで配列が同一 &
+\(\tau > 400\) の位置ごとの読出し。背景の対が \(\{4,5\}\) の場合 \\
+C4（位置ごとの位相の凍結） & 長い走行で幅が育つ &
+\(\tau = 10\)〜\(400\)、13 条件 & \(\tau = 4{,}000\)
+の位置ごとの読出し（長い走行では位置ごとの記録をしていない） \\
+C5（動きは 4 方向に収まる） & 5 本目以降の割合が、4
+本目との段差を保たずに育つ & 13 条件、スライスと全位置の 2 通り &
+\(\tau > 400\)。\(N\) を大きくした場合 \\
+C6（緩和、\(\pm 90^\circ\) の鏡像） & \(\pm 90^\circ\)
+が鏡像にならない。長い走行で一様に進み続ける & 13 条件、5 条件で
+\(\tau = 4{,}000\)、2 精度 & 弱い振幅の
+\(\tau > 4{,}000\)（まだ動いている） \\
+C7（1 歩最大 \(16.6^\circ\)、往復は 2 歩周期） & 1 歩の変化が
+\(180^\circ\)
+に近づく条件が見つかる。ゆっくり進んで反対位相で戻る動きが見つかる & 13
+条件、\(\tau \le 4{,}000\) & 振幅 0.32〜1.00 の間。\(\phi_0\) の細分 \\
+C8（\(\tau = 340\) のロックは精度の出来事） &
+跳ぶ歩が精度によらない。中心位相が出来事の前後で 2 精度で食い違う & 2
+精度で跳ぶ歩が約 160 歩ずれる。中心位相は一致 & 1024 ビットで約 320
+歩後ろにずれるかの確認 \\
+C9（背景の向きは精度の桁から選ばれる） & 2 精度で同じ対が残る & 2
+精度の背景の走り直し & 1024 ビット。種の大きさを変えた場合 \\
+C10（先行走行 \texttt{h4\_asym\_imag\_v1}
+の状態差は育つが、背景に対する読出しは一致） & 育ち方が毎歩 3
+倍から大きく外れる。位置ごとの位相の模様が変わる & 5
+つの歩で状態差、\(\tau = 200\) で読出しの一致 &
+状態の比が全体の位相だけかの成分ごとの確認 \\
+\end{longtable}}
+}
+
+\emph{表 11-1：主張ごとの反証の条件}
+
+\subsubsection{11.2
+結果全体に関わる反証の可能性}\label{ux7d50ux679cux5168ux4f53ux306bux95a2ux308fux308bux53cdux8a3cux306eux53efux80fdux6027}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{読出しの正規化}：読出しの前に、状態をノルム 1
+  に直している（2.7
+  節）。中心位相はこれによらないが、長さ・割合はよる。正規化前の大きさは
+  \texttt{trajectory.tsv} に残しているので、確かめられる。
+\item
+  \textbf{背景の選び方}：背景は 512 ビットの走行の \(\{2,3\}\)
+  の対から作った。256 ビットの走行の \(\{4,5\}\)
+  の対から作った背景で同じ結果になるかは、確かめていない（課題
+  6）。結果が対の選び方で変わるなら、本稿の結論は「この背景で」に限られる。
+\item
+  \textbf{精度で決まる出来事の後の値}：本稿は、出来事の後の値を、中心位相と長さ以外は根拠に使っていない（2.8
+  節）。中心位相と長さも、1024 ビットで同じ値になるかは確かめていない。
+\item
+  \textbf{\(N = 64\)}：本稿の結果は、すべて \(N = 64\)
+  のものである。\(N\)
+  を大きくして結果が変わっても、本稿の観察そのものは誤りにならない。ただし、「位置の半分」を「半球」と読む解釈（4.4
+  節）は、\(N\) を大きくして位置の数の比が保たれなければ成り立たない。
+\item
+  \textbf{初期値の特定性}：本稿の結果は、2.5
+  節の特定の初期値で成り立つ。一般の初期値について主張しない。
+\end{enumerate}
+
+\subsubsection{11.3
+本稿の解釈の反証}\label{ux672cux7a3fux306eux89e3ux91c8ux306eux53cdux8a3c}
+
+【解釈】として書いたことのうち、反証できる形のものを挙げる。
+
+\begin{itemize}
+\tightlist
+\item
+  「\texttt{in\_sub} の値は、置いた位置の数 ÷ 広がった位置の数」（3.3
+  節）：\(N\) や段階を変えて、比が保たれなければ誤り。
+\item
+  「中心位相が動くには、虚部が実部と同じ位置にあって混ざる必要がある」（6.5
+  節）：虚部を外の区画に置いても位相が動く例が見つかれば誤り。
+\item
+  「先行走行 \texttt{h4\_asym\_imag\_v1} の B
+  と本稿の基準条件の違いは、読出しが打ち消す種類の違い」（6.5
+  節）：成分ごとの比が全体の位相 1
+  つで表せなければ、少なくとも「全体の位相だけ」という読みは誤り。
+\item
+  「スライス 0
+  の入れ替わりは、追加した状態と背景の入れ替わりの半周期のずれ」（7.4
+  節）：背景とスライス 0
+  の位相を別々に読んで、ずれが半周期でなければ誤り。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. 課題}\label{ux8ab2ux984c}
+
+本稿で答えられなかったこと、次に調べるべきことを、番号を付けて挙げる。本文中の「課題
+\(n\)」は、この番号を指す。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(N\) を大きくする}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    外側の位置の数そのものを増やす初期値（同じ構造を細かい格子に置くもの）を作り、\(N = 512\)
+    程度まで走らせる。本稿の保存済みの \(N = 128, 256\) は、外にもう 1
+    段重ねたもので、分解能を上げるものではなかった（9.3 節）。
+  \item
+    大規模な計算機が要る（\(N = 512\) で本実験の計算環境・10
+    スレッドでは 1 歩 12.3 秒）。
+  \end{itemize}
+\item
+  \textbf{「位置の半分」と「\(S^3\) の半球」の対応}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    外側の位置 \((A, C)\) と、\(S^3\) の上の角度との対応を作り、32
+    か所が \(S^3\) のどの範囲に当たるかを調べる。
+  \end{itemize}
+\item
+  \textbf{中心位相の次元（\(S^1\) か \(S^3\) か）}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    小さい 2 方向（5.3 節）の振幅が、振幅・歩・\(N\)
+    とともにどう変わるか。
+  \item
+    小さい 2 方向を、四元数の虚軸 \(\mathbf n \in S^2\)
+    の回転として読めるか。
+  \end{itemize}
+\item
+  \textbf{精度で決まる出来事の中身}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    実効ノルムが 2 倍（4
+    倍）に跳ぶ仕組み。全体の位相だけでは説明できない（2.8 節）。
+  \item
+    1024 ビットで、跳ぶ歩が約 320 歩後ろにずれるか。
+  \end{itemize}
+\item
+  \textbf{中心位相の動きの式}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    動く向き・量・止まる値を、初期値
+    \((\varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0)\)
+    から予言する式。
+  \item
+    減速の関数の形（{[}N2{]} の \(1/(\tau + \tau_0)\) を含めて）。
+  \item
+    弱い振幅の \(\tau > 4{,}000\) の動き。
+  \end{itemize}
+\item
+  \textbf{背景の 3 つの対の同等性}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    256 ビットの走行で残った \(\{4, 5\}\)
+    の対から背景を作り、本稿の結果が変わらないかを確かめる。
+  \end{itemize}
+\item
+  \textbf{0.72 と 0.73 の間の移り変わり}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    位置の細分と、移った先の状態（\(\|\mathrm{Tri}\| \approx 1/16\)、\(R = \sqrt3\, t\)、64
+    辺のうち 16 辺だけが高い）の性質。
+  \end{itemize}
+\item
+  \textbf{2 歩周期と、スライス 0 の半周期のずれ}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    背景と追加した状態の 2 歩周期の入れ替わりの位相を、別々に読む。
+  \item
+    {[}N2{]} の対蹠エイリアス仮説と照らす。
+  \end{itemize}
+\item
+  \textbf{\(H_4\) が半分で止まる理由と、対角の区画が選ばれる理由}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(O_8\) の積表の中で \(H_4\)
+    の区画が、対角の区画とどう結ばれているかを代数で調べる。
+  \end{itemize}
+\item
+  \textbf{背景の応えの式}（8 節）
+
+  \begin{itemize}
+  \tightlist
+  \item
+    置く向き \(\boldsymbol v\) から \(d_{Bm}\) と \(R\)
+    を予言する式。\((1,1,0)\) だけが \(\tau = 40\) で止まる理由。
+  \end{itemize}
+\item
+  \textbf{先行走行 \texttt{h4\_asym\_imag\_v1} の B
+  と本稿の基準条件の状態の違いの中身}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    成分ごとの比を取り、全体の位相 1 つで表せるかを確かめる。
+  \end{itemize}
+\item
+  \textbf{第 2 論文・第 3 論文への接続}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    倍音を足したとき（第 2 論文）と、2
+    つの状態を位相差を付けて足したとき（第 3
+    論文）に、本稿の「半分への広がり」「位相の凍結」「中心位相の緩和」がどう変わるか。
+  \end{itemize}
+\item
+  \textbf{位置ごとの位相凍結とスライス中心位相移動の位置別分解}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    置いた区画（\(A, C < 4\)）内の各位置が合成複素数 \(s_1\)
+    に寄与する振幅と位相を位置別に分解し、局所位相凍結（4.5 節）のもとで
+    \(\arg s_1\) が移動する機構を定量的に特定する。
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.
+本稿で言えないこと}\label{ux672cux7a3fux3067ux8a00ux3048ux306aux3044ux3053ux3068}
+
+本稿の結果から、次のことは言えない。誤読を避けるため、まとめて書く。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{時空・粒子}：本稿は、外側の位置を空間と読まず、背景の 3
+  つの軸を空間の 3
+  方向と読まず、中心位相の動きを粒子の運動と読まない。1.8
+  節の方針どおり、その解釈の前に挙動を記録した。
+\item
+  \textbf{\(\tau\) は時間ではない}：\(\tau\)
+  は写像を掛けた回数である。「速い」「遅い」「緩和」は、歩の数で数えた言い方である。測定スクリプトの変数
+  \(t\)（背景の一様な部分の長さ）も時間ではない。
+\item
+  \textbf{「移動」}：本稿で中心位相が「動く」と言うのは、スライスの偏角が変わることである。状態が外側の位置の上を移動することではない。
+\item
+  \textbf{\(S^1\) か \(S^3\) か}：決めていない（5 節）。
+\item
+  \textbf{「半球」}：確かめたのは「外側の位置の半分」であり、\(S^3\)
+  の上の半球ではない（4.4 節）。
+\item
+  \textbf{\(N = 64\) 以外}：本稿の結果を、\(N\)
+  を大きくした場合に広げることはできない（9 節）。
+\item
+  \textbf{精度で決まる出来事の後の値}：中心位相と長さ以外の量（実効ノルム、虚部の割合など）は、出来事の後では計算精度で決まっている。物理の量として扱えない（2.8
+  節）。
+\item
+  \textbf{最大振幅の条件}：\((1.00, 0.20, 90^\circ)\)
+  の中心位相は精度に依存するので、結論の根拠にしていない（9.2 節）。
+\item
+  \textbf{先行走行
+  \texttt{h4\_asym\_imag\_v1}（{[}N2{]}）の状態}：本稿の基準条件の状態の代わりには使えない。比べてよいのは、背景に対して読む量だけである（6.5
+  節）。
+\item
+  \textbf{一般の初期値}：本稿の結果は、2.5
+  節の特定の初期値で成り立つことの記録である。一般の初期値についての定理ではない。
+\item
+  \textbf{仕組み}：本稿は、観察した性質（壊れないこと、半分への広がり、緩和、2
+  歩周期）の仕組みを導いていない。【解釈】として書いた読みは、すべて確かめていない仮説である。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{14.
+引用文献と本稿の関係}\label{ux5f15ux7528ux6587ux732eux3068ux672cux7a3fux306eux95a2ux4fc2}
+
+本稿で引いた文献を、本稿との関係で分ける。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{元にした}：本稿の走行系・方法として使ったもの。
+\item
+  \textbf{理論を利用した}：本稿の初期値の組み方に、その数学的な結果を使ったもの。
+\item
+  \textbf{比べる相手}：本稿の結果と照らしたもの。前提にはしていない。
+\item
+  \textbf{後で関連に気づいた}：本稿の実験を設計した後に、結果と関係があると気づいたもの。本稿の結果の根拠には使っていない。
+\item
+  \textbf{根拠に使わない}：撤回・要修正のもの。撤回の事実だけを
+  {[}Err{]} を引いて述べた。
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+文献
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+関係
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿のどこで、何に使ったか
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}Err{]} & 元にした & 走行系（エンジン
+\texttt{tri\_bigexp\_mp\_engine}）、背景 \(H\) の出典の走行、33
+論文の判定（1.3、2.1、2.3 節）。台帳の類型 8 は、図 2-2 と同じ事実（2.3
+節） \\
+{[}E1{]} Arb、{[}E2{]} MPFR & 元にした（設計の参考） &
+エンジンの、仮数と無制限の指数を分けて持つ設計（2.1 節） \\
+{[}E3{]} GMP & 元にした & エンジンの多倍長の数の演算（2.1 節） \\
+{[}E4{]} Liao（CNS） & 元にした（方法） & 同じ初期値を 2
+つの精度で走らせ、一致する範囲だけを信頼する方法（2.8 節） \\
+{[}E5{]} Bailey--Barrio--Borwein & 元にした（方法） &
+力学系の高精度計算による検証の考え方（2.8 節） \\
+{[}E6{]} Goldberg & 元にした（基礎） & float64 の丸めの基礎。33
+論文の誤認の原因の説明（2.8 節） \\
+{[}E8{]} Hurwitz & 理論を利用した & ノルム多元体が次元 1、2、4、8
+しかないこと。4 段階 \(R_1, C_2, H_4, O_8\) を選んだ根拠（2.4 節） \\
+{[}E9{]} Baez & 理論を利用した & 八元数の積表 \(O_8\)
+と、その部分代数（2.3、2.4 節） \\
+{[}S6{]} & 比べる相手 & Hurwitz 4 段階の選別（1.2 節、3.7 節、表 10-1 の
+9） \\
+{[}RB{]} & 比べる相手 & 三角形ループ積がほかの 3
+次の自己縮約と違うこと（1.2 節） \\
+{[}Res{]} & 参考（整合する考え方。{[}Err{]} の 33 論文監査対象外） &
+観測対象を単独ではなく基準（相手）との関係として読むという視点（4.5、10.2
+節） \\
+{[}R1{]} & 比べる相手（未公開の内部精査報告） &
+毎歩ノルム正規化で捨てられていた項の数学的構造（\(R_{\mathrm{crit}}\)、トロピカル階層
+\texttt{0:-E:-2E}、Bell 状態保存；1.1、10.3 節） \\
+{[}S1{]} & 比べる相手（{[}Err{]} で生存した核だけ） & \(C_2\)
+が消えること、周期 2（表 10-1 の 10） \\
+{[}S2{]} & 比べる相手（{[}Err{]} で生存した部分だけ） & プローブの衣（表
+10-1 の 12） \\
+{[}S5{]} & 比べる相手（{[}Err{]} で生存した部分だけ） &
+振幅を上げたときの崩壊（表 10-1 の 11） \\
+{[}N1{]} & 比べる相手（未公開の思考実験メモ） &
+半球を覆う波、中心位相、巻数（1.9 節、4〜7 節、表 10-1 の 1〜4） \\
+{[}N2{]} & 比べる相手（未公開の思考実験メモ） & \(\tau = 280\)
+の折り返し、\(\tau = 340\) のロック、減速、対蹠エイリアス仮説（1.9
+節、6〜7 節、表 10-1 の 5〜8） \\
+{[}E7{]} Gentili--Prezelj--Vlacci & 後で関連に気づいた &
+四元数・八元数の対数を曲線に沿って接続し、巻数を定める仕事。本稿の 5
+節（\(S^3\) か）と 7
+節（巻数）の問いを、スライスの複素数ではなく四元数の値で問い直すときの手がかりになる \\
+{[}E10{]} Cho--Yang & 後で関連に気づいた &
+八元数の値を取る過程の巻き数の仕事。本稿の中心位相の巻数を、八元数の値の軌道として扱うときの比べる相手になりうる \\
+Part II、III、V、VI、速報 K & 根拠に使わない（全面キャンセル） &
+撤回の事実だけを {[}Err{]} を引いて述べた（1.3、1.4 節） \\
+{[}Syn{]}（18 論文の自己再査読） & 根拠に使わない（要修正） &
+引いていない。v2.0 以前の査読で float64
+のエイリアスを見落としていたため、根拠には {[}Err{]} を使った \\
+\end{longtable}}
+}
+
+\emph{表 14-1：引用文献と本稿の関係}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{15.
+再現に必要なもの}\label{ux518dux73feux306bux5fc5ux8981ux306aux3082ux306e}
+
+\subsubsection{15.1 プログラム}\label{ux30d7ux30edux30b0ux30e9ux30e0}
+
+作業フォルダは
+\texttt{次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり\_20261204/unified\_engine\_v2/bigexp\_v0\_1/}
+である。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+役割
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ファイル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sha256（先頭 16 桁）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変更
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+エンジン（実行ファイル） & \texttt{tri\_bigexp\_mp\_engine} &
+\texttt{550aab2c8f652579} & {[}Err{]} のまま、変更なし \\
+エンジン（ソース） & \texttt{tri\_bigexp\_mp\_engine.cpp} &
+\texttt{41ed46647c1e2b53} & 変更なし \\
+測定スクリプト rev 5（初期値の作成・走行・読出し） &
+\texttt{run\_paper1\_s3\_localization\_precision\_20261207.py} &
+\texttt{04d32f18875d7b46} & rev 2〜5 で読出しの記録だけを追加（2.9
+節） \\
+再現テスト & \texttt{test\_repro\_paper1\_rev3\_vs\_v1\_20261207.py} &
+\texttt{53e22ae2020e649b} & 新規 \\
+追加の読出し（背景の走り直し・初期配置・軌道の広がり・先行走行
+\texttt{h4\_asym\_imag\_v1}・大きな \(N\)・位置ごとの再現） &
+\texttt{readout\_paper1\_supplement\_20261207.py} &
+\texttt{79483ef0ea8a35ea} & 新規 \\
+図 23 枚と図ごとの \texttt{.tsv} &
+\texttt{plot\_paper1\_figures\_20261207.py} & \texttt{673886cfc6ca2fbc}
+& 新規 \\
+自己引用の整理表 &
+\texttt{make\_paper1\_selfcitation\_ledger\_20261207.py} &
+\texttt{75db2a94f74e217b} & 新規 \\
+先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}、6.5 節で読み直し） &
+\texttt{run\_and\_analyze\_h4\_asym\_imag.py} &
+\texttt{633cf8c6c54c8d7d} & 変更なし \\
+大きな \(N\) の先行ベンチマーク（9.3 節） &
+\texttt{bench\_large\_N\_and\_i1\_pretest\_20261206.py} &
+\texttt{e834f333b468f3f4} & 変更なし \\
+\(N = 256\) の先行走行（9.3 節） &
+\texttt{run\_and\_analyze\_n256\_vacuum\_control.py} &
+\texttt{9d7d5118af224fb7} & 変更なし \\
+\(N = 256\) の初期値 & \texttt{build\_n256\_init.py} &
+\texttt{4d9cf4a7218f7b3f} & 変更なし \\
+\end{longtable}}
+}
+
+\emph{表 15-1：プログラム一覧}
+
+各読出しの入力・出力・プログラムの sha256
+と実行環境は、\texttt{runs/paper1\_readouts\_v1/manifest\_\textless{}名前\textgreater{}.json}
+に残している。
+
+\subsubsection{15.2 手順}\label{ux624bux9806}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ 次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり\_20261204/unified\_engine\_v2/bigexp\_v0\_1}
+\ExtensionTok{/usr/bin/python3} \AttributeTok{{-}B}\NormalTok{ run\_paper1\_s3\_localization\_precision\_20261207.py }\AttributeTok{{-}{-}series}\NormalTok{ all      }\CommentTok{\# 走行と測定 → runs/paper1\_s3\_precision\_v2/（約 10 分）}
+\ExtensionTok{/usr/bin/python3} \AttributeTok{{-}B}\NormalTok{ test\_repro\_paper1\_rev3\_vs\_v1\_20261207.py }\AttributeTok{{-}{-}series}\NormalTok{ 1A 1B 1C 1D      }\CommentTok{\# v1 との再現テスト（約 10 分）}
+\ExtensionTok{/usr/bin/python3} \AttributeTok{{-}B}\NormalTok{ readout\_paper1\_supplement\_20261207.py all                          }\CommentTok{\# 追加の読出し → runs/paper1\_readouts\_v1/（約 2 分）}
+\ExtensionTok{/usr/bin/python3} \AttributeTok{{-}B}\NormalTok{ plot\_paper1\_figures\_20261207.py                                    }\CommentTok{\# 図 23 枚 → runs/paper1\_s3\_precision\_v2/figures/}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{readout\_paper1\_supplement\_20261207.py\ block\_repro}
+は再現テストの出力を使うので、再現テストの後に走らせる。時間は本実験の計算環境（10
+スレッド）の値である。
+
+\subsubsection{15.3 再現の確認}\label{ux518dux73feux306eux78baux8a8d}
+
+\begin{itemize}
+\item
+  \textbf{測定スクリプト rev 5 と、rev 2
+  の出力（\texttt{runs/paper1\_s3\_precision\_v1}）の比較}：4
+  系列とも食い違いは 0
+  件だった（\texttt{runs/repro\_test\_paper1\_rev3\_vs\_v1\_20261207/comparison.json}）。
+
+  {\def\LTcaptype{none} % do not increment counter
+  {\scriptsize\begin{longtable}[]{@{}lll@{}}
+  \toprule\noalign{}
+  系列 & 一致した値 & 一致したファイル \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  1A & 588 & 132 \\
+  1B & 2975 & 175 \\
+  1C & 95322 & 302 \\
+  1D & 2235 & 93 \\
+  \end{longtable}}
+  }
+
+  1C の rev 4・rev 5 で増えた 84 項目は、比較の対象外として別に数えた。
+\item
+  \textbf{位置ごとの読出し（13 条件の
+  npz）}：本番の出力と再現テストの出力で、配列は全部同一だった（\texttt{runs/paper1\_readouts\_v1/block\_repro.json}）。
+\item
+  \textbf{背景を作った走行}：毎歩保存で走らせ直した。\texttt{trajectory.tsv}
+  と、元の走行が保存していた 16 個の状態は、256 ビット・512
+  ビットとも元の走行と同一だった（\texttt{runs/paper1\_readouts\_v1/bg\_generation.json}）。
+\end{itemize}
+
+\subsubsection{15.4 データ}\label{ux30c7ux30fcux30bf}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+中身
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+場所（作業フォルダから）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 系列の走行（状態・\texttt{trajectory.tsv}・\texttt{run\_meta.json}） &
+\texttt{runs/paper1\_s3\_precision\_v2/series\_1A\_hurwitz/}、\texttt{series\_1B\_strong\_coupling/}、\texttt{series\_1C\_asym\_matrix/}、\texttt{series\_1D\_3axis/} \\
+測定の集計 &
+\texttt{runs/paper1\_s3\_precision\_v2/summary.json}、\texttt{report.txt} \\
+図 23 枚と図ごとの数値 &
+\texttt{runs/paper1\_s3\_precision\_v2/figures/*.png}、\texttt{*.tsv} \\
+追加の読出し &
+\texttt{runs/paper1\_readouts\_v1/*.json}、\texttt{*.npz} \\
+再現テスト &
+\texttt{runs/repro\_test\_paper1\_rev3\_vs\_v1\_20261207/} \\
+背景の出典の走行 &
+\texttt{runs/n64\_control\_bigexp\_500/I1\_prec512/}（{[}Err{]}） \\
+先行保存走行（{[}N2{]}・大きな \(N\)） &
+\texttt{runs/h4\_asym\_imag\_v1/}、\texttt{runs/repro\_20261206\_bench\_large\_N/}、\texttt{runs/n256\_vacuum\_control\_tau400/}、\texttt{runs/bench\_large\_N/run\_N512\_p256/} \\
+\end{longtable}}
+}
+
+本文の数値は、上のファイルから写した。本稿の md
+そのものはプログラムで生成していない。写した数値の出典は、表ごとに書いた。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{16.
+全走行の一覧}\label{ux5168ux8d70ux884cux306eux4e00ux89a7}
+
+本稿で使った走行と、使わなかった読み方を、すべて挙げる。「採否」は本稿の結論の根拠に使ったかどうかである。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+走行・読出し
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期値・条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+精度
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否と理由
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 背景の出典
+\texttt{n64\_control\_bigexp\_500/I1\_prec512}（{[}Err{]}） &
+\(O_8 \times O_8\) ＋ 種 \((0,1,0) = 1/10000\) & 512 & 500 & 1 &
+採用：\(\tau = 400\) の状態から背景 \(H\) を作った \\
+2 & 背景の走り直し（毎歩保存） & 同上 & 256、512 & 500 & 2 & 採用：図
+2-2。元の走行と同一を確認 \\
+3 & 系列 1A \texttt{series\_1A\_hurwitz} & 式 (8)、4 段階 × 振幅
+0.08、0.16、0.32 & 256、512 & 200 & 24 & 採用：3 節 \\
+4 & 系列 1B \texttt{series\_1B\_strong\_coupling} & 式 (9)、振幅 25 点 &
+256、512 & 100 & 50 & 採用：3 節 \\
+5 & 系列 1C \texttt{series\_1C\_asym\_matrix}（12 条件） & 式
+(10)、最大振幅を除く 12 条件 & 512（毎歩）、256（照合） & 400 & 24 &
+採用：4〜7 節 \\
+6 & 系列 1C の最大振幅 \texttt{strong\_phase\_ref} &
+\((1.00, 0.20, 90^\circ)\) & 512、256 & 400 & 2 &
+記録のみ：読出しが精度に依存するため 5〜7 節の根拠に使わない。9
+節で記録 \\
+7 & 系列 1C の長い走行 \texttt{*\_long4000\_*} &
+弱い振幅、基準、強い振幅、比 1:1、\(\phi_0 = 60^\circ\) & 256、512 &
+4,000 & 10 & 採用：7.5 節 \\
+8 & 系列 1D \texttt{series\_1D\_3axis} & 式 (11)、振幅 3 組 × 向き 5
+通り & 256、512 & 200 & 30 & 採用：8 節 \\
+9 & 先行走行 \texttt{h4\_asym\_imag\_v1}（{[}N2{]}、読み直し） &
+\(H_4\)、\((0.16, 0.08)\)、虚部の入れ方 4 通り & 256、512 & 200 & 8 &
+参考：背景に対して読む量だけを比べた。状態は本稿の基準条件と違う（6.5
+節） \\
+10 & 先行ベンチマーク \(N = 128\) & \(C_2 \times O_8 \times O_8\) ＋ 種
+& 256 & 400 & 1 & 参考：9.3 節 \\
+11 & 先行走行 \(N = 256\) & \(H_4 \times O_8 \times O_8\) ＋ 種 & 256 &
+400（と 10） & 2 & 参考：9.3 節 \\
+12 & 先行ベンチマーク \(N = 512\) & \(O_8 \otimes O_8 \otimes \hat M_8\)
+& 256 & 2 & 1 & 参考：9.3 節（時間の見積もりだけ） \\
+13 & 再現テスト \texttt{repro\_test\_paper1\_rev3\_vs\_v1\_20261207} &
+3〜8 と同じ & 256、512 & 同じ & 3〜8 と同数 & 採用：15.3
+節。値は本番と全部一致 \\
+14 & 固定参照 1 本による長さと位相（\texttt{theta\_q0}） & 系列 1C & 512
+& 400 & --- & 不採用：背景の内側の角度が混ざり、基準条件で 1 歩最大
+\(179.8^\circ\) 跳ぶ（4.5 節、図 4-1） \\
+15 & 初期予備解析（固定参照 1 本・5 図版構成）の数値と解釈 & --- & --- &
+--- & --- & 不採用：付録 A \\
+\end{longtable}}
+}
+
+\emph{表 16-1：全走行の一覧。本稿のために新しく走らせたのは 2〜8 と 13
+で、2〜8 の合計は 142 本（背景の走り直し 2 本を含む）。}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{自己引用（公開済み）}\label{ux81eaux5df1ux5f15ux7528ux516cux958bux6e08ux307f}
+
+題名・DOI・日付・版は、リポジトリの論文目録
+\texttt{PAPERS\_ja.md}（Zenodo の記録から自動生成）から写した。判定は
+{[}Err{]} の監査台帳による。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}Err{]}}
+  木原範昭『三次元正方配列の三角形ループ積における毎歩ノルム正規化廃止・無制限指数多倍長エンジンによる再検証と既存
+  33 論文の訂正総括』v1.0, Zenodo (2026-12-06). Version DOI:
+  10.5281/zenodo.24886184, Concept DOI: 10.5281/zenodo.24886183.
+\item
+  \textbf{{[}S6{]}} 木原範昭『三次元正方配列の三角形ループ積における
+  Hurwitz 4 段階局在質量階層と直積準同型による指数関数的階層則（第 6
+  速報）』Zenodo (2026-11-28). Version DOI: 10.5281/zenodo.24621454,
+  Concept DOI: 10.5281/zenodo.24621453.（{[}Err{]} の判定：有効）
+\item
+  \textbf{{[}S1{]}}
+  木原範昭『三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（速報）』v1.0,
+  Zenodo (2026-11-28). Version DOI: 10.5281/zenodo.24614041, Concept
+  DOI: 10.5281/zenodo.24614040.（{[}Err{]} の判定：要修正。核は生存）
+\item
+  \textbf{{[}S2{]}}
+  木原範昭『三次元正方配列の三角形ループ積における過冷却時間結晶背景、プローブ選別、および
+  4 段階・倍々エンタングルメント相転移（第 2 速報）』Zenodo
+  (2026-11-28). Version DOI: 10.5281/zenodo.24618400, Concept DOI:
+  10.5281/zenodo.24618399.（{[}Err{]} の判定：要修正。§4 Case 1/2
+  は撤回要）
+\item
+  \textbf{{[}S5{]}}
+  木原範昭『三次元正方配列の三角形ループ積における球対称空間計量歪み、離散曲率勾配、スピン
+  2 時空引きずり、および臨界質量崩壊（第 5 速報）』Zenodo (2026-11-28).
+  Version DOI: 10.5281/zenodo.24621139, Concept DOI:
+  10.5281/zenodo.24621138.（{[}Err{]} の判定：要修正）
+\item
+  \textbf{{[}RB{]}} 木原範昭『三角形ループ積と別の 3
+  次自己縮約の比較：四面体テンソル模型・メロン型・三角形ループ族 216
+  変種（速報 B）』Zenodo (2026-11-30). Version DOI:
+  10.5281/zenodo.24672930, Concept DOI:
+  10.5281/zenodo.24672929.（{[}Err{]} の判定：有効）
+\item
+  \textbf{{[}Res{]}} 木原範昭『観測者の分解能はゲージである』v1.0,
+  Zenodo (2026-11-10). Version DOI: 10.5281/zenodo.24097612, Concept
+  DOI: 10.5281/zenodo.24097611.
+\end{itemize}
+
+\subsubsection{未公開の作業メモ・内部報告（比べる相手）}\label{ux672aux516cux958bux306eux4f5cux696dux30e1ux30e2ux5185ux90e8ux5831ux544aux6bd4ux3079ux308bux76f8ux624b}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}N1{]}}
+  『思考実験：四元数と八元数における倍音・中心位相・波の広がりの整理』（2026-12-04）。\texttt{次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり\_20261204/思考実験\_四元数と八元数における倍音・中心位相・波の広がりの整理\_20261204.md}
+\item
+  \textbf{{[}N2{]}} 『思考実験：局在 \(S^3\)・視野角・合計曲率からの時間
+  \(t_2\) 分離の検討』（2026-12-06）。同じフォルダの
+  \texttt{思考実験\_局在S3・視野角・合計曲率からの時間t2分離の検討\_20261206.md}
+\item
+  \textbf{{[}R1{]}}
+  『精査報告：毎歩のノルム正規化によって捨てられていた項の数学的・物理的構造（v2.0
+  検証）』（未公開内部報告、2026-12-06）。\texttt{次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり\_20261204/unified\_engine\_v2/bigexp\_v0\_1/reports/精査報告\_毎歩ノルム正規化で捨てられていた項の数学的構造\_v2\_0.md}
+\end{itemize}
+
+\subsubsection{外部文献}\label{ux5916ux90e8ux6587ux732e}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}E1{]}} F. Johansson, ``Arb: Efficient Arbitrary-Precision
+  Midpoint-Radius Interval Arithmetic,'' \emph{IEEE Transactions on
+  Computers} \textbf{66}(8), 1281--1292 (2017). DOI:
+  10.1109/TC.2017.2690633
+\item
+  \textbf{{[}E2{]}} L. Fousse, G. Hanrot, V. Lefèvre, P. Pélissier, and
+  P. Zimmermann, ``MPFR: A Multiple-Precision Binary Floating-Point
+  Library with Correct Rounding,'' \emph{ACM Transactions on
+  Mathematical Software} \textbf{33}(2), Article 13 (2007). DOI:
+  10.1145/1236463.1236468
+\item
+  \textbf{{[}E3{]}} T. Granlund and the GMP Development Team, \emph{GNU
+  MP: The GNU Multiple Precision Arithmetic Library}, Version 6.3.0
+  (2023). https://gmplib.org/
+\item
+  \textbf{{[}E4{]}} S. Liao, ``On the reliability of computed chaotic
+  solutions of non-linear differential equations,'' \emph{Tellus A}
+  \textbf{61}(4), 550--564 (2009). DOI: 10.1111/j.1600-0870.2009.00402.x
+\item
+  \textbf{{[}E5{]}} D. H. Bailey, R. Barrio, and J. M. Borwein,
+  ``High-precision computation: Mathematical physics and dynamics,''
+  \emph{Applied Mathematics and Computation} \textbf{218}(20),
+  10106--10121 (2012). DOI: 10.1016/j.amc.2012.03.087
+\item
+  \textbf{{[}E6{]}} D. Goldberg, ``What Every Computer Scientist Should
+  Know About Floating-Point Arithmetic,'' \emph{ACM Computing Surveys}
+  \textbf{23}(1), 5--48 (1991). DOI: 10.1145/103162.103163
+\item
+  \textbf{{[}E7{]}} G. Gentili, J. Prezelj, and F. Vlacci, ``On a
+  continuation of quaternionic and octonionic logarithm along curves and
+  the winding number,'' arXiv:2307.14047 (2023).
+\item
+  \textbf{{[}E8{]}} A. Hurwitz, ``Ueber die Composition der
+  quadratischen Formen von beliebig vielen Variabeln,''
+  \emph{Nachrichten von der Gesellschaft der Wissenschaften zu
+  Göttingen, Mathematisch-Physikalische Klasse}, 309--316 (1898).
+\item
+  \textbf{{[}E9{]}} J. C. Baez, ``The Octonions,'' \emph{Bulletin of the
+  American Mathematical Society} \textbf{39}(2), 145--205 (2002). DOI:
+  10.1090/S0273-0979-01-00934-X
+\item
+  \textbf{{[}E10{]}} S. Cho and J. Yang, ``Octonionic Brownian
+  Windings,'' arXiv:2008.10116 (2020).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+A：読出し方式の改訂と初期予備解析からの変更点}\label{ux4ed8ux9332-aux8aadux51faux3057ux65b9ux5f0fux306eux6539ux8a02ux3068ux521dux671fux4e88ux5099ux89e3ux6790ux304bux3089ux306eux5909ux66f4ux70b9}
+
+本稿の執筆過程では、最初に固定参照 1 本による位相読出し・図 5
+枚構成に基づく初期予備稿を作成した。その後、背景の内側回転の混入を解消する背景相対読出し（式
+(12)〜(14)）へ切り替え、一次データから本文と図版を全面的に書き直した。主な変更点は以下のとおりである。
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期予備解析（固定参照 1 本）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿（背景に対する読出し）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+変更の理由
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 節立てが測定スクリプトの出力順（系列 1A〜1D） & 1.8 節の 5
+つの問いに沿って節を立て、背景応答と \(N = 64\) の限界を別節に整理 &
+問いと証拠の対応を明確にするため \\
+2 & 研究動機と {[}Err{]} からの接続が簡略 & 冒頭「動機」・1.1 節・10.3
+節で研究動機と毎歩ノルム正規化が失っていた 5 層の影響を詳述 & {[}Err{]}
+の直接の続編としての位置づけを明確にするため \\
+3 & \(R_1\) の非零成分数 \texttt{nz} を 768 と誤記 &
+\texttt{nz\ =\ 576}、優勢成分数 \texttt{dom\ =\ 16}（表 3-1） &
+\texttt{summary.json} の実測値に合わせて修正 \\
+4 & 固定参照 1 本で読んだ位相から巻数・反転を論じた &
+背景に対して読む中心位相（式 (14)）で読み直し、固定参照は不採用（表 16-1
+の 14） & 固定参照では背景の内側の角度が混ざり、基準条件で 1 歩最大
+\(179.8^\circ\) 跳ぶため（4.5 節） \\
+5 & 自己引用に {[}Syn{]}（18 論文の自己再査読）を使用 & {[}Syn{]}
+を根拠から外し、{[}Err{]} を基準に採用 & {[}Syn{]} は {[}Err{]}
+で要修正と判定されたため \\
+6 & 外部文献に Kraußhar (2020) を記載 & 削除 &
+本文の読出し量との直接の対応を確認できなかったため \\
+7 & 図 5 枚 & 図 23 枚（すべて保存データから作図し、数値を \texttt{.tsv}
+に保存） & 各問いと 2
+精度照合・空間分布・長期挙動の証拠を網羅するため \\
+8 & 強結合転移前後の無正規化スケール不変量・非優勢セクターの記述なし &
+\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\) の \(3/64\)・\(1/16\) への 6
+桁近接・\(R/t = \sqrt{3}\) の 15 桁一致・\(R_{\mathrm{crit}}\)
+の跳び・\texttt{nz\ =\ 768} 対 \texttt{dom\ =\ 256}
+の非優勢セクターを追記 &
+毎歩正規化廃止による観察事実を定量記録するため（3.4、10.3 節） \\
+\end{longtable}}
+}
+
+\emph{表 A-1：初期予備解析（固定参照 1
+本）から本稿（背景に対する読出し）への主な変更点}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+B：記号と用語}\label{ux4ed8ux9332-bux8a18ux53f7ux3068ux7528ux8a9e}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号・用語
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(T\) & 複素 3 階配列（\(N \times N \times N\)）。系の状態 \\
+\(\mathrm{Tri}\) & 三角形ループ積（式 (1)） \\
+\(\tau\) & \(\mathrm{Tri}\) を掛けた回数（歩）。時間ではない \\
+\(A, B, C\) & 外側の添字（\(0\)〜\(7\)）。本稿の「位置」 \\
+\(a, b, c\) & 内側の添字（\(0\)〜\(7\)） \\
+\(O_8\) & 八元数の積表（\(\{0, \pm1\}^{8 \times 8 \times 8}\)、非零
+64） \\
+\(R_1, C_2, H_4, O_8\) &
+実数・複素数・四元数・八元数の部分代数に当たる、\(O_8\) の
+\(d \times d \times d\) の部分（式 (6)） \\
+\(H\) & 背景（式 (4)） \\
+\(\hat M_8\)、\(\hat M_{\mathrm{probe}}\) &
+背景と追加した状態の内側の型（式 (5)） \\
+\(P_d\)、\(P_4^{(B=m)}\) & 追加する状態の外側の型と、そのスライス（式
+(6)、(7)） \\
+\(\varepsilon, \varepsilon_{\mathrm{re}}, \varepsilon_{\mathrm{im}}, \phi_0\)
+& 追加する状態の振幅と、虚部の位相（式 (8)〜(10)） \\
+\(t, R, Q\) & 単位状態の 3 つの部分の長さ（2.6 節 (a)）。\(t\)
+は時間ではない \\
+\texttt{init\_ov}、\texttt{in\_sub}、\texttt{E\_pr}、\texttt{dom} & 系列
+1A の読出し（2.6 節 (b)） \\
+\(s(A,B,C)\)、\(\mathrm{amp}(A,B,C)\) &
+位置ごとの、背景に対する読出し（式 (12)） \\
+\(s_m\)、\(\mathrm{amp}_m\) & スライス \(m\) の中心位相と長さ（式
+(13)、(14)） \\
+\texttt{pr\_tot} & 追加したチャネルのエネルギーの割合 \\
+実効ノルム \texttt{eff\_tri\_norm} &
+\(\Vert{}\mathrm{Tri}(\hat T)\Vert{}\) に当たる量 \\
+\texttt{bg\_011\_over\_022} & 背景の辺 \((0,1,1)\) と辺 \((0,2,2)\)
+のエネルギーの比 \\
+\(d_{Bm}\) & 背景の辺 \((0, m, m)\)
+の、一様な値からのずれ（\(1 - \mathrm{diag}_{Bm}\)） \\
+2 精度 & 同じ初期値を 256 ビットと 512 ビットで独立に走らせること \\
+精度で決まる出来事 & 実効ノルムが跳び、虚部の割合が \(0.5\)
+に固定される歩。精度の差 256 ビットで約 160 歩ずれる（2.8 節） \\
+ピッチ & 2 歩ごとの \(\arg s_1\) の進み（6.4 節） \\
+\end{longtable}}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{改訂履歴}\label{ux6539ux8a02ux5c65ux6b74}
+
+{\def\LTcaptype{none} % do not increment counter
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+版
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+v0.9 & 2026-12-07 & 初稿（公開前。DOI は未取得） \\
+v1.0 & 2026-12-07 & {[}Err{]} 続編としての書式統一、冒頭「動機」および
+1.1 節への研究動機と毎歩ノルム正規化廃止の根本動機（{[}Err{]}・{[}N1{]}
+§3.8）の明示、10.3 節での毎歩ノルム正規化が失っていた 5
+層の影響の包括的整理と出典 {[}R1{]} の分離、C4・C6 整合説明と課題 13
+の追加、数値・出典・表記の精査 \\
+\end{longtable}}
+}
+
+\end{document}
