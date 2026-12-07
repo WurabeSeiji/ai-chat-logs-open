@@ -1,0 +1,127 @@
+--- /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_1/runs/repro_test_paper1_rev3_vs_v1_20261207/programs_snapshot/rev2_original/plot_paper1_figures_20261207.py	2026-12-07 13:54:26
++++ /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_1/runs/repro_test_paper1_rev3_vs_v1_20261207/programs_snapshot/plot_paper1_figures_20261207.py	2026-12-07 15:18:35
+@@ -1,7 +1,9 @@
+ #!/usr/bin/env python3
+ """
+-Generate publication-quality figures (Fig. 1 - Fig. 5) for Paper 1 (rev 2)
+-dynamically from runs/paper1_s3_precision_v1/summary.json and trajectory.tsv files.
++Generate publication-quality figures (Fig. 1 - Fig. 6) for Paper 1 (rev 3)
++dynamically from runs/paper1_s3_precision_v2/summary.json and trajectory.tsv files.
++rev 3: reads the rev 3 run outputs (paper1_s3_precision_v2) and adds Fig. 6 (center-phase readout).
++Fig. 1 - Fig. 5 code is unchanged.
+ """
+ 
+ import json
+@@ -17,7 +19,7 @@
+ sys.path.insert(0, SCRIPT_DIR)
+ import tri_bigexp_io as tbio
+ 
+-RUN_DIR = os.path.join(SCRIPT_DIR, "runs", "paper1_s3_precision_v1")
++RUN_DIR = os.path.join(SCRIPT_DIR, "runs", "paper1_s3_precision_v2")  # rev 3
+ SUMMARY_PATH = os.path.join(RUN_DIR, "summary.json")
+ FIG_DIR = os.path.join(RUN_DIR, "figures")
+ os.makedirs(FIG_DIR, exist_ok=True)
+@@ -417,6 +419,95 @@
+     fig.suptitle(f"Fig. 5: Series 1D — 3-Axis Vector Symmetry ($S_3$) & Lattice Anisotropy (max 256/512-bit diff = {max_d256:.1e})", fontsize=11.5, fontweight="bold")
+     fig.tight_layout(rect=[0, 0, 1, 0.93])
+     out = os.path.join(FIG_DIR, "fig5_3axis_anisotropy.png")
++    fig.savefig(out)
++    plt.close(fig)
++    return out
++
++
++def center_phase_series(entry: dict) -> dict:
++    """rev 3: quantities derived only from traj_1step_aux of one Series 1C case (no fitted or hand-typed numbers).
++    q_m, qJ_m : projections of the probe slice m onto the fixed inner reference and onto its J-rotated partner
++    g, gJ     : the same pair for the uniform background
++    amp_m = sqrt(|q_m|^2 + |qJ_m|^2)                 (does not depend on the inner angle of the fixed reference)
++    s_m   = q_m * conj(g) + qJ_m * conj(gJ)          (probe slice m read against the background of the same step)
++    """
++    aux = entry["traj_1step_aux"]
++    n = len(aux["q_re"])
++    q = np.array([[complex(aux["q_re"][t][m], aux["q_im"][t][m]) for m in range(4)] for t in range(n)])
++    qJ = np.array([[complex(aux["qJ"][t][m][0], aux["qJ"][t][m][1]) for m in range(4)] for t in range(n)])
++    g = np.array([complex(aux["bg_u"][t][0], aux["bg_u"][t][1]) for t in range(n)])
++    gJ = np.array([complex(aux["bg_uJ"][t][0], aux["bg_uJ"][t][1]) for t in range(n)])
++    amp = np.sqrt(np.abs(q) ** 2 + np.abs(qJ) ** 2)
++    s = q * np.conj(g)[:, None] + qJ * np.conj(gJ)[:, None]
++    ph = np.degrees(np.angle(s))
++    return {"amp": amp, "s": s, "phase_deg": ph, "q_fixed_norm": np.sqrt(np.sum(np.abs(q) ** 2, axis=1))}
++
++
++def make_fig6(data: dict) -> str:
++    """rev 3: center-phase readout of Series 1C (all quantities from summary.json traj_1step_aux)."""
++    s1c = data["series_1C"]
++    taus = np.arange(401)
++    cases = [
++        ("amp_weak_2to1_p90", "weak (0.08, 0.04)", "#4C78A8"),
++        ("amp_base_2to1_p90", "base (0.16, 0.08)", "#E45756"),
++        ("amp_strong_2to1_p90", "strong (0.32, 0.16)", "#F58518"),
++        ("ratio_1to1_p90", "1:1 (0.16, 0.16)", "#54A24B"),
++        ("phi_60deg", "$\\phi_0 = 60^\\circ$", "#B279A2"),
++    ]
++    cps = {k: center_phase_series(s1c[k]) for k, _, _ in cases}
++    base = cps["amp_base_2to1_p90"]
++
++    fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.8))
++
++    # (a) base case: fixed-reference length (rev 2 q_norm) vs amplitudes that do not depend on the inner reference angle
++    ax = axes[0, 0]
++    ax.plot(taus[1:], base["q_fixed_norm"][1:], lw=0.8, color="gray", alpha=0.7, label="fixed inner reference: $\\|q\\|$ (rev 2 q_norm)")
++    for m, col in zip(range(4), ["#4C78A8", "#E45756", "#54A24B", "#F58518"]):
++        ax.plot(taus[1:], base["amp"][1:, m], lw=1.4, color=col, label=f"amp$_{m}$ (slice $B={m}$)")
++    ax.set_xlabel("Iteration step $\\tau$ (every step)")
++    ax.set_ylabel("projection length (unit-norm state)")
++    ax.set_title("(a) base: probe slice amplitudes with and without the J-rotated reference")
++    ax.legend(loc="best")
++
++    # (b) phase of probe slice 1 and slice 0 read against the background of the same step (base, every step)
++    ax = axes[0, 1]
++    for m, col in [(0, "#4C78A8"), (1, "#E45756")]:
++        ax.plot(taus[10::2], base["phase_deg"][10::2, m], lw=1.6, color=col, label=f"arg $s_{m}$, even steps")
++        ax.plot(taus[11::2], base["phase_deg"][11::2, m], lw=0.9, linestyle="--", color=col, alpha=0.55, label=f"arg $s_{m}$, odd steps")
++    ax.set_xlabel("Iteration step $\\tau$ (solid = even, dashed = odd)")
++    ax.set_ylabel("phase against background (deg)")
++    ax.set_title("(b) base: probe slice phase read against the background")
++    ax.legend(loc="best")
++
++    # (c) size of the one-step change of arg s_1 for each case (needed before any winding count: must stay below 180 deg)
++    ax = axes[1, 0]
++    for k, lbl, col in cases:
++        ph1 = cps[k]["phase_deg"][:, 1]
++        d = np.abs(((ph1[11:] - ph1[10:-1] + 180.0) % 360.0) - 180.0)
++        ax.plot(taus[11:], d, lw=0.9, color=col, label=f"{lbl}: max {float(np.max(d)):.2f}$^\\circ$")
++    ax.axhline(180.0, color="gray", linestyle=":", lw=0.8)
++    ax.set_xlabel("Iteration step $\\tau$ ($\\tau \\geq 11$)")
++    ax.set_ylabel("|one-step change of arg $s_1$| (deg)")
++    ax.set_title("(c) one-step change of the slice-1 phase against the background")
++    ax.legend(loc="best")
++
++    # (d) trajectory of s_1 / s_0 in the complex plane for each case (even and odd steps drawn separately)
++    ax = axes[1, 1]
++    for k, lbl, col in cases:
++        s = cps[k]["s"]
++        r = s[10:, 1] / s[10:, 0]
++        ax.plot(r.real[0::2], r.imag[0::2], lw=1.3, color=col, label=lbl)
++        ax.plot(r.real[1::2], r.imag[1::2], lw=0.8, linestyle="--", color=col, alpha=0.55)
++        ax.scatter([r.real[0]], [r.imag[0]], color=col, s=26, zorder=5, edgecolor="black", linewidth=0.6)
++    ax.set_xlabel("Re($s_1 / s_0$)")
++    ax.set_ylabel("Im($s_1 / s_0$)")
++    ax.set_title("(d) $s_1 / s_0$, $\\tau = 10 \\ldots 400$ (dot = $\\tau = 10$; solid = even, dashed = odd)")
++    ax.set_aspect("equal", adjustable="datalim")
++    ax.legend(loc="best")
++
++    fig.suptitle("Fig. 6: Series 1C — Center-Phase Readout Against the Background (rev 3 fields)", fontsize=12.5, fontweight="bold")
++    fig.tight_layout(rect=(0, 0, 1, 0.96))
++    out = os.path.join(FIG_DIR, "fig6_center_phase_readout.png")
+     fig.savefig(out)
+     plt.close(fig)
+     return out
+@@ -431,6 +522,7 @@
+         make_fig3(data),
+         make_fig4(data),
+         make_fig5(data),
++        make_fig6(data),
+     ]
+     for p in outs:
+         print("Saved:", p)

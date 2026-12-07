@@ -1,0 +1,260 @@
+--- /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_1/runs/repro_test_paper1_rev3_vs_v1_20261207/programs_snapshot/rev2_original/run_paper1_s3_localization_precision_20261207.py	2026-12-07 09:27:00
++++ /Users/kiharahanakira/GitHub/ai-chat-logs-open/次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_1/runs/repro_test_paper1_rev3_vs_v1_20261207/programs_snapshot/run_paper1_s3_localization_precision_20261207.py	2026-12-07 16:01:33
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """
+-Paper 1 Standalone Precision Measurement Script (2026-12-07, rev 2).
++Paper 1 Standalone Precision Measurement Script (2026-12-07, rev 3).
+ Title scope: Single-Body S3 (H4) Localization, Waveform Preservation, Strong-Coupling Phase Transition,
+              3-Axis Lattice Anisotropy, and Turnaround/Phase-Lock Dynamics on N=64 (O8 x O8).
+ 
+@@ -46,6 +46,25 @@
+    summary.json, intermediate .tri2 files other than milestones {0,10,40,100,200,280,340,400}
+    are pruned so the run directory stays compact (~25 MB instead of ~1.1 GB) while remaining
+    100% reproducible by re-running this script.
++
++8. (rev 3) Center-phase readout fields added to Series 1C (initial states, engine, precisions, steps unchanged):
++   On the stored rev 2 states of amp_base_2to1_p90 (tau = 0, 10, 40, 100, 200, 280), the inner 2x2 block over
++   (a, c) in active_ac of the sampled background and probe components has the form alpha*I + beta*J
++   (J = [[0, 1], [-1, 0]]), and this inner angle differs from step to step in the background as well.
++   The rev 2 projection q_B uses one fixed inner reference, so its length and sign follow that angle.
++   rev 3 records, for every step, the projection onto the J-rotated reference as well (qJ), and the same
++   pair of projections for the background (uniform: bg_u, bg_uJ; outer edges (0, m, m): bg_d, bg_dJ),
++   so that the probe can be read relative to the background of the same step.
++   All rev 2 output fields are kept as they are; the new fields are stored unrounded in
++   traj_1step_aux, aux_check_p256 and long4000[*].aux / aux_p256. Outputs go to paper1_s3_precision_v2.
++
++9. (rev 4) Per-outer-block readout added to Series 1C (initial states, engine, precisions, steps unchanged):
++   The slice projections q_B, qJ fold each slice into one complex number, so where the added state sits
++   inside and outside the slices is not recorded. rev 4 records, for every step of the 512-bit 1-step run
++   and for every outer block (A, B, C) (8 x 8 x 8), the energy of the probe channel (b in probe_b) and of the
++   background channel (b in {0, 1}), and the projections of both onto the inner pattern M8 and onto its
++   J-rotated partner. It is recorded only for the conditions listed in BLOCK_READOUT_TAGS and saved as
++   series_1C_asym_matrix/<tag>_block_readout_1step_p512.npy. All rev 2 / rev 3 output fields are kept as they are.
+ =============================================================================
+ 
+ Inputs:
+@@ -53,8 +72,8 @@
+   - tri_bigexp_mp_engine (unmodified binary)
+ 
+ Outputs:
+-  - runs/paper1_s3_precision_v1/summary.json
+-  - runs/paper1_s3_precision_v1/report.txt
++  - runs/paper1_s3_precision_v2/summary.json
++  - runs/paper1_s3_precision_v2/report.txt
+ """
+ 
+ from __future__ import annotations
+@@ -83,11 +102,92 @@
+ from analyze_n64_curvature_rt_20261206 import decompose_state
+ from analyze_xyzt_and_3axis_readings_20261206 import measure_3axis_bg_profile
+ 
+-OUT_BASE = os.path.join(SCRIPT_DIR, "runs", "paper1_s3_precision_v1")
++OUT_BASE = os.path.join(SCRIPT_DIR, "runs", "paper1_s3_precision_v2")  # rev 3: v1 outputs are kept untouched
+ O8 = make_mult_table(8)
+ KEEP_MILESTONES_1STEP = {0, 10, 40, 100, 200, 280, 340, 400}
++# rev 3: per-step fields added for the center-phase readout (stored unrounded)
++AUX_KEYS = ("pr_tot", "q_re", "q_im", "qJ", "bg_u", "bg_uJ", "bg_d", "bg_dJ")
++# rev 4: per-outer-block readout, recorded only for the conditions listed here
++BLOCK_READOUT_TAGS = ("amp_base_2to1_p90",)
++BLOCK_FIELDS = ("pr_e", "bg_e", "z_pr_re", "z_pr_im", "zJ_pr_re", "zJ_pr_im", "z_bg_re", "z_bg_im", "zJ_bg_re", "zJ_bg_im")
+ 
+ 
++def inner_rot90(flat: np.ndarray, active_ac: list[int]) -> np.ndarray:
++    """rev 3: apply J = [[0, 1], [-1, 0]] to the inner index a (a in active_ac) of a flat (64,64,64) reference."""
++    p, q = active_ac
++    a6 = flat.reshape(8, 8, 8, 8, 8, 8)  # axes (A, a, B, b, C, c) since i = 8A + a, j = 8B + b, k = 8C + c
++    out = np.zeros_like(a6)
++    out[:, p] = a6[:, q]
++    out[:, q] = -a6[:, p]
++    return out.ravel()
++
++
++def build_aux_refs(m8_unit: dict, active_ac: list[int], slice_refs: dict[int, np.ndarray]) -> dict:
++    """rev 3: unit-norm references for the center-phase readout.
++    slice_J[m] : inner_rot90 of the existing probe slice reference slice_refs[m]
++    bg_u, bg_uJ: uniform background O8 (x) M8 (b in {0, 1}) and its inner_rot90
++    bg_d[m], bg_dJ[m]: background outer edge (0, m, m) (x) M8 (b in {0, 1}) and its inner_rot90
++    """
++    def bg_ref(triples: list[tuple[int, int, int, int]]) -> np.ndarray:
++        arr = np.zeros((64, 64, 64), dtype=np.complex128)
++        for A, B, C, sgn in triples:
++            for a in active_ac:
++                for b in (0, 1):
++                    for c in active_ac:
++                        arr[A * 8 + a, B * 8 + b, C * 8 + c] = sgn * float(m8_unit[(a, b, c)])
++        arr /= np.linalg.norm(arr)
++        return arr.ravel()
++
++    all_edges = [(A, B, C, O8[A][B][C]) for A in range(8) for B in range(8) for C in range(8) if O8[A][B][C] != 0]
++    bg_u = bg_ref(all_edges)
++    bg_d = {m: bg_ref([(0, m, m, O8[0][m][m])]) for m in range(4)}
++    return {
++        "slice_J": {m: inner_rot90(slice_refs[m], active_ac) for m in range(4)},
++        "bg_u": bg_u,
++        "bg_uJ": inner_rot90(bg_u, active_ac),
++        "bg_d": bg_d,
++        "bg_dJ": {m: inner_rot90(bg_d[m], active_ac) for m in range(4)},
++    }
++
++
++def build_block_refs(m8_unit: dict, active_ac: list[int]) -> dict:
++    """rev 4: inner pattern W[a, b_index, c] = M8 (as given, no rescaling) and WJ = J applied to the index a
++    (the same J = [[0, 1], [-1, 0]] as inner_rot90)."""
++    W = np.zeros((8, 2, 8), dtype=np.float64)
++    for a in active_ac:
++        for bi in (0, 1):
++            for c in active_ac:
++                W[a, bi, c] = float(m8_unit[(a, bi, c)])
++    p, q = active_ac
++    WJ = np.zeros_like(W)
++    WJ[p] = W[q]
++    WJ[q] = -W[p]
++    return {"W": W, "WJ": WJ}
++
++
++def extract_block_readout(path: str, probe_b: list[int], block_refs: dict) -> np.ndarray:
++    """rev 4: readout per outer block (A, B, C) of the same unit-norm state as extract_step_observables (same loader).
++    pr_e, bg_e : sum of |component|^2 over the inner indices, probe channel (b in probe_b) / background channel (b in {0, 1})
++    z_pr, zJ_pr: sum over inner indices of W * component and WJ * component, probe channel
++    z_bg, zJ_bg: the same for the background channel
++    Returns a float64 array of shape (8, 8, 8, len(BLOCK_FIELDS)); no division, no sign factor is applied."""
++    T, _, _ = load_complex_or_real_array(path)
++    T6 = T.reshape(8, 8, 8, 8, 8, 8).transpose(0, 2, 4, 1, 3, 5)
++    B6 = T6[:, :, :, :, [0, 1], :]
++    P6 = T6[:, :, :, :, probe_b, :]
++    out = np.zeros((8, 8, 8, len(BLOCK_FIELDS)), dtype=np.float64)
++    out[..., 0] = np.sum(P6.real ** 2 + P6.imag ** 2, axis=(3, 4, 5))
++    out[..., 1] = np.sum(B6.real ** 2 + B6.imag ** 2, axis=(3, 4, 5))
++    col = 2
++    for X6 in (P6, B6):
++        for ref in (block_refs["W"], block_refs["WJ"]):
++            z = np.einsum("abc,ABCabc->ABC", ref, X6)
++            out[..., col] = z.real
++            out[..., col + 1] = z.imag
++            col += 2
++    return out
++
++
+ def run_engine(args: list[str]) -> str:
+     p = subprocess.run([ENGINE] + args, capture_output=True, text=True)
+     if p.returncode != 0:
+@@ -160,7 +260,7 @@
+         }
+ 
+ 
+-def extract_step_observables(path: str, probe_b: list[int], slice_refs: dict[int, np.ndarray]) -> dict:
++def extract_step_observables(path: str, probe_b: list[int], slice_refs: dict[int, np.ndarray], aux_refs: dict | None = None) -> dict:
+     """Fast per-step observables for 1-step trajectory analysis (Series 1C)."""
+     T, nz, dom = load_complex_or_real_array(path)
+     T6 = T.reshape(8, 8, 8, 8, 8, 8).transpose(0, 2, 4, 1, 3, 5)
+@@ -191,7 +291,7 @@
+     z_rel_10 = complex(q_re[1], q_im[1]) * np.conj(complex(q_re[0], q_im[0]))
+     rel_10_deg = math.degrees(math.atan2(z_rel_10.imag, z_rel_10.real)) if abs(z_rel_10) > 1e-30 else 0.0
+ 
+-    return {
++    out = {
+         "nz": nz,
+         "dom_nz": dom,
+         "bg_011_over_022": bg_011_over_022,
+@@ -207,8 +307,20 @@
+         "theta_q0_deg": theta_q0_deg,
+         "rel_q1_q0_deg": rel_10_deg,
+     }
++    if aux_refs is not None:
++        # rev 3: projections [re, im] onto the added references (same unit-norm state T, same np.vdot as q_B)
++        def proj(ref: np.ndarray) -> list[float]:
++            z = complex(np.vdot(ref, P_flat))
++            return [float(z.real), float(z.imag)]
+ 
++        out["qJ"] = [proj(aux_refs["slice_J"][m]) for m in range(4)]
++        out["bg_u"] = proj(aux_refs["bg_u"])
++        out["bg_uJ"] = proj(aux_refs["bg_uJ"])
++        out["bg_d"] = [proj(aux_refs["bg_d"][m]) for m in range(4)]
++        out["bg_dJ"] = [proj(aux_refs["bg_dJ"][m]) for m in range(4)]
++    return out
+ 
++
+ def analyze_uncentered_svd_and_winding(traj_rows: list[dict]) -> dict:
+     """Compute uncentered SVD great-circle ratio, angular span, and unwrapped winding / Nyquist check."""
+     # Evaluate steady segment tau >= 10 for great-circle & span (avoids tau=0..5 dress transient)
+@@ -399,6 +511,8 @@
+             arr[i, j, k] = float(v)
+         arr /= np.linalg.norm(arr)
+         slice_refs[B_idx] = arr.ravel()
++    aux_refs = build_aux_refs(m8_unit, active_ac, slice_refs)  # rev 3
++    block_refs = build_block_refs(m8_unit, active_ac)  # rev 4
+ 
+     triples_B1 = [(A, 1, C, O8[A][1][C]) for A in range(4) for C in range(4) if O8[A][1][C] != 0]
+     p_B1 = build_outer_subset_probe(triples_B1, m8_unit, active_ac, probe_b)
+@@ -457,13 +571,16 @@
+             eff_series.append(2.0 ** (tr_512[tau]["k_tri"] + tr_512[tau]["norm_log2"] - 3.0 * tr_512[tau - 1]["norm_log2"]))
+ 
+         traj_rows = []
++        blk_rows = []  # rev 4
+         for tau in range(401):
+             sp = os.path.join(od512, "states", f"state_tau_{tau:06d}.tri2")
+-            traj_rows.append(extract_step_observables(sp, probe_b, slice_refs))
++            traj_rows.append(extract_step_observables(sp, probe_b, slice_refs, aux_refs))
++            if tag in BLOCK_READOUT_TAGS:  # rev 4
++                blk_rows.append(extract_block_readout(sp, probe_b, block_refs))
+ 
+         stats = analyze_uncentered_svd_and_winding(traj_rows)
+-        r256_200 = extract_step_observables(os.path.join(od256, "states", "state_tau_000200.tri2"), probe_b, slice_refs)
+-        r256_400 = extract_step_observables(os.path.join(od256, "states", "state_tau_000400.tri2"), probe_b, slice_refs)
++        r256_200 = extract_step_observables(os.path.join(od256, "states", "state_tau_000200.tri2"), probe_b, slice_refs, aux_refs)
++        r256_400 = extract_step_observables(os.path.join(od256, "states", "state_tau_000400.tri2"), probe_b, slice_refs, aux_refs)
+         d256_200 = abs(traj_rows[200]["bg_011_over_022"] - r256_200["bg_011_over_022"])
+         d256_400 = abs(traj_rows[400]["bg_011_over_022"] - r256_400["bg_011_over_022"])
+ 
+@@ -501,8 +618,18 @@
+                 "q_re": [[round(x, 7) for x in r["q_re"]] for r in traj_rows],
+                 "q_im": [[round(x, 7) for x in r["q_im"]] for r in traj_rows],
+             },
++            # rev 3: unrounded per-step fields for the center-phase readout, and the same fields from the 256-bit check run
++            "traj_1step_aux": {k: [r[k] for r in traj_rows] for k in AUX_KEYS},
++            "aux_check_p256": {"200": {k: r256_200[k] for k in AUX_KEYS}, "400": {k: r256_400[k] for k in AUX_KEYS}},
+         }
+ 
++        if blk_rows:  # rev 4
++            blk_file = f"{tag}_block_readout_1step_p512.npy"
++            blk_arr = np.stack(blk_rows)
++            np.save(os.path.join(sdir, blk_file), blk_arr)
++            entry["block_readout_1step"] = {"file": blk_file, "shape": list(blk_arr.shape),
++                                            "axes": ["tau", "A", "B", "C", "field"], "fields": list(BLOCK_FIELDS)}
++
+         if do_long:
+             long_steps = [340, 400, 500, 1000, 2000, 3000, 4000]
+             l_str = ",".join(str(s) for s in long_steps)
+@@ -520,7 +647,7 @@
+             trL = tbio.load_trajectory(os.path.join(odL512, "trajectory.tsv"))
+             for s in long_steps:
+                 spL = os.path.join(odL512, "states", f"state_tau_{s:06d}.tri2")
+-                ob = extract_step_observables(spL, probe_b, slice_refs)
++                ob = extract_step_observables(spL, probe_b, slice_refs, aux_refs)
+                 hp = highprec_imag_frac_mpmath(spL, probe_b)
+                 eff_s = 2.0 ** (trL[s]["k_tri"] + trL[s]["norm_log2"] - 3.0 * trL[s - 1]["norm_log2"])
+                 row_l = {
+@@ -530,10 +657,12 @@
+                     "rel_q1_q0_deg": ob["rel_q1_q0_deg"],
+                     "eff_tri_norm": eff_s,
+                     "hp_lock_p512": hp,
++                    "aux": {k: ob[k] for k in AUX_KEYS},  # rev 3
+                 }
+                 if s in (1000, 4000):
+                     sp256 = os.path.join(odL256, "states", f"state_tau_{s:06d}.tri2")
+-                    ob256 = extract_step_observables(sp256, probe_b, slice_refs)
++                    ob256 = extract_step_observables(sp256, probe_b, slice_refs, aux_refs)
++                    row_l["aux_p256"] = {k: ob256[k] for k in AUX_KEYS}  # rev 3
+                     row_l["hp_lock_p256"] = highprec_imag_frac_mpmath(sp256, probe_b)
+                     row_l["d256_bg011"] = abs(ob["bg_011_over_022"] - ob256["bg_011_over_022"])
+                 long_info[str(s)] = row_l
+@@ -630,7 +759,7 @@
+         print(s, flush=True)
+ 
+     h_unit, m8_unit, active_ac, probe_b = extract_H_and_M8(H_SRC)
+-    log(f"Paper 1 Precision Measurement (rev 2) | active_ac={active_ac}, probe_b={probe_b}, series={args.series}")
++    log(f"Paper 1 Precision Measurement (rev 3) | active_ac={active_ac}, probe_b={probe_b}, series={args.series}")
+ 
+     summary = {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "series": args.series}
+     if args.series in ("all", "1A"):
