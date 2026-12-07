@@ -9,6 +9,8 @@
 - **note 記事（英語版）**：https://note.com/kiharanoriaki/n/na5e567034fc4 （原稿：`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_paper1_single_state_addition_en_v1.md`）
 - **Facebook 投稿（日本語版）**：https://www.facebook.com/kihara.noriaki/posts/pfbid02DwW2LUb8RZVPgQzSQVPuGxomMsNPhvVr4GVULZUNridSwjynHiX6W3UHRmkWaXVel （原稿：`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/fb_message_paper1_single_state_addition_ja.md`）
 - **Facebook 投稿（英語版）**：https://www.facebook.com/kihara.noriaki/posts/pfbid0tv9jrvW571wZ7mXL3LARMxCoarjWS79pCJXVuvkjKWxtq5wh6NeweAeqphwn32MUl （原稿：`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/fb_message_paper1_single_state_addition_en.md`）
+- **X 投稿（日本語版）**：https://x.com/NoriakiKihara/status/2129938554872910107 （原稿：`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/x_message_paper1_single_state_addition_ja.md`）
+- **X 投稿（英語版）**：https://x.com/NoriakiKihara/status/2129939046696997196 （原稿：`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/x_message_paper1_single_state_addition_en.md`）
 - **英語題**：Observation Experiment of Adding One State from Outside to a Stable Background of the 3D Cubic Triangle-Loop Product ($N = 64$)
 - **関連する先行論文**：
   - 訂正総括論文 [Err]（本稿はその直接の続編）：`10.5281/zenodo.24886184`
