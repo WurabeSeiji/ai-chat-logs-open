@@ -18,7 +18,9 @@
   spread_dom, log2_spread_dom, growth_dom, n_cells_dom, spread_all, ..., n_incomplete : 最外 64 ブロック間のばらつき（4 件目と同じ関数）
   log2_diff_p512_p1024, diff_growth : 512 bit と 1024 bit の同じ歩の状態を、それぞれ二乗和の平方根でそろえて引いた差の大きさ（log2）と 1 歩の比。
         全桁の整数で計算する（最外で一様に育つ向きもここには出る）。
-  log2_diff_uniform, log2_diff_nonuniform : その差を、最外 64 ブロックで同じ部分（O8 の符号を掛けて 64 ブロックで平均したもの）とそれ以外に分けた大きさ（log2）。
+  log2_diff_uniform, log2_diff_nonuniform : その差を、最外 64 ブロックで同じ部分（符号をそろえて 64 ブロックで平均したもの）とそれ以外に分けた大きさ（log2）。
+        符号は、その歩の 1024 bit の状態の各マスの符号から取る（最外ブロック (0,0,0) の同じ内側のマスと同じ向きにそろえる）。
+        訂正（2026-12-09）: 最初の版は固定の O8 の表の符号を使っていて、奇数歩（符号が Õ8 に反転する歩）の分け方が誤っていた。偶数歩の値は変わらない。
 20 歩ごと（cells.tsv）: 中段のブロックごと・内側のマスごとの重み。
 出力: runs/n512_O8xG8xG8_baseline_case6_20261209/
 """
@@ -140,8 +142,10 @@ def precision_diff(a: dict, b: dict) -> dict:
     # 最外 64 ブロックで同じ部分: O8 の符号を掛けて平均
     groups = {}
     for (i, j, k), v in num.items():
-        o = (i // 64, j // 64, k // 64)
-        sgn = int(anti.O8_DICT.get(o, 0))
+        # 符号は固定の O8 の表でなく、その歩の基準の状態 b から取る（Tri(O8) = 6·Õ8 で奇数歩は j = 0 面の符号が反転するため）。
+        # 最外ブロック (0,0,0) の同じ内側のマスと同じ符号にそろえる。
+        ref, ref0 = b.get((i, j, k), 0), b.get((i % 64, j % 64, k % 64), 0)
+        sgn = (1 if ref > 0 else -1) * (1 if ref0 > 0 else -1) if ref and ref0 else 0
         groups.setdefault((i % 64, j % 64, k % 64), []).append(v * sgn if sgn else None)
     uni = non = 0
     for vals in groups.values():
