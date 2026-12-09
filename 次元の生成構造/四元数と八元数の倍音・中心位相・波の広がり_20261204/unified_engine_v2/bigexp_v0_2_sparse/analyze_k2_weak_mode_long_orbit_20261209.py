@@ -12,6 +12,7 @@
     内側の区分の重みを出す。内側の区分は 1024 bit の軌道の τ = 100 の状態で決める:
       dom48 = 最大成分の 10^-6 より大きい 48 マス、pureC8 = 添字がすべて {0,1} の 8 マス、other = 残り 456 マス
       （other のうち、N = 8 の走行で非ゼロになる 72 マス〔other72〕とそれ以外〔zero384〕も分けて出す）。
+  - 上位 2 本の内側のマスごとの重みを top_mode_inner_weights.tsv に書く（2026-12-09 追加。他の出力は変えていない）。
 出力: runs/k2_weak_mode_long_orbit_20261209/
 """
 from __future__ import annotations
@@ -114,6 +115,20 @@ def main() -> None:
         wi = (x ** 2).sum(axis=0).reshape(8, 8, 8)
         comp.append({"rank": j + 1, "outer_types": dict(zip(L.TYPES, (wo / wo.sum()).tolist())),
                      "inner_classes": {k: float(wi[m].sum() / wi.sum()) for k, m in cls.items()}})
+    # 上位 2 本の内側のマスごとの重み（作業 (f-1) の欠陥の位置を選ぶのに使う）
+    cname = np.full((8, 8, 8), "", dtype=object)
+    for k, m in cls.items():
+        cname[m] = k
+    with open(OUT / "top_mode_inner_weights.tsv", "w", encoding="utf-8", newline="\n") as f:
+        f.write("a1\ta2\ta3\tclass\tweight_rank1\tweight_rank2\n")
+        ws = []
+        for j in (0, 1):
+            wi = (v[..., j] ** 2).sum(axis=0).reshape(8, 8, 8)
+            ws.append(wi / wi.sum())
+        for a in range(8):
+            for b in range(8):
+                for c in range(8):
+                    f.write(f"{a}\t{b}\t{c}\t{cname[a, b, c]}\t{ws[0][a, b, c]:.6e}\t{ws[1][a, b, c]:.6e}\n")
     summary = {"script": pathlib.Path(__file__).name, "eps_unif_str": cp.runb.eps_unif_string(), "tau_range": [T0, T1], "kvec": KVEC,
                "first_tau_1024_vs_512_diff_gt": first, "max_orbit_err_tri_vs_next_state": max_err,
                "inner_class_counts": counts, "growth_by_100": win100, "growth_by_50": win50, "top2_composition_at_tau500": comp}

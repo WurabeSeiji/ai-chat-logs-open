@@ -32,9 +32,13 @@ N = 512 の作業 (b)（run_n512_c3window_uniform_defect_tau100_20261209.py）�
   ref_pureC8_de_max, ref_other72_de_max（参照 N = 8 の同じ τ）
 |T| の log2 は 16 進の仮数の先頭 13 桁と 2 進指数から倍精度で計算する（相対 1e-15 程度の粗さ）。
 出力: runs/n64_c3window_uniform_defect_tau300_p1024_20261209/
+
+2026-12-09 追加（作業 (f-1)）: 引数 --defect-cell a1,a2,a3 と --out-name を付けると、欠陥を置く内側のマスを変えられる
+（欠陥は外側ブロック (0,0,0) の内側のマス (a1,a2,a3)、大きさは同じ 1/10000）。引数なしの動作は元のまま。
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import platform
@@ -77,6 +81,16 @@ def typ(c) -> str:
 
 
 def main() -> None:
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--defect-cell", default="0,1,0")
+    ap.add_argument("--out-name", default=None)
+    args = ap.parse_args()
+    dcell = tuple(int(x) for x in args.defect_cell.split(","))
+    if args.out_name:
+        OUT = HERE / "runs" / args.out_name
+    elif dcell != (0, 1, 0):
+        raise SystemExit("--defect-cell を変えるときは --out-name を付ける")
     OUT.mkdir(parents=True, exist_ok=True)
     eps = runb.eps_unif_string()
     eps_plus_def = format(Decimal(eps) + Decimal(1) / Decimal(10000), "f")
@@ -84,12 +98,14 @@ def main() -> None:
     od.mkdir(parents=True, exist_ok=True)
     cmd = [str(ENGINE), "--init", "O8xO8"]
     for (A1, A2, A3), vA in sorted(anti.O8_DICT.items()):
-        if (A1, A2, A3) == (0, 0, 0):
+        if (A1, A2, A3) == (0, 0, 0) and dcell == (0, 1, 0):
             assert int(vA) == 1
             val = eps_plus_def
         else:
             val = eps if int(vA) > 0 else "-" + eps
         cmd += ["--seed", f"{8 * A1},{8 * A2 + 1},{8 * A3},{val}"]
+    if dcell != (0, 1, 0):
+        cmd += ["--seed", f"{dcell[0]},{dcell[1]},{dcell[2]},0.0001"]
     cmd += ["--prec", str(PREC), "--steps", str(STEPS), "--threads", str(THREADS), "--save-every", "1", "--out-dir", str(od)]
     (od / "run_args.json").write_text(json.dumps(cmd, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -110,7 +126,7 @@ def main() -> None:
     summary = {"python": platform.python_version(), "platform": platform.platform(), "engine": ENGINE.name,
                "engine_sha256": anti.sha256(ENGINE), "script": pathlib.Path(__file__).name,
                "script_sha256": anti.sha256(pathlib.Path(__file__)), "eps_unif_str": eps, "eps_def": "1/10000",
-               "seed_value_at_0_1_0": eps_plus_def, "prec_bits": PREC, "steps_target": STEPS, "threads": THREADS,
+               "seed_value_at_0_1_0": eps_plus_def if dcell == (0, 1, 0) else eps, "defect_cell": list(dcell), "prec_bits": PREC, "steps_target": STEPS, "threads": THREADS,
                "keep_every": KEEP_EVERY, "dom_threshold": DOM, "reference_n8_orbit": str(REF.relative_to(HERE))}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
 
