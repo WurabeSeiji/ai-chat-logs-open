@@ -1,0 +1,650 @@
+// 三角形ループ積の状態 T_ijk（N x N x N の実数の配列）を 3D で見るタブ（Web 版、2026-12-12）。
+// Mac 版（次元の生成構造/.../unity_tri_state_viewer_20261212）と同じ表示を、公開用のタブとして作り直したもの。
+//   - N = 8 / 64 / 512 を選ぶ（初期は 64）。τ のスライダーは、状態が保存されている歩にだけ止まる。
+//   - Auto は初期が ON。一定の間隔で次の歩へ進む。スライダーを動かすと止まる。
+//   - 値のあるマス (i,j,k) に球を置く。赤がプラス、緑がマイナス。
+//   - 下の帯は、その歩の値の大きさの分布（横軸 d = その歩の最大から何ビット下か）。
+//     カットオフより小さいマスは 3D に出さない。球の半径 = 基準 x サイズ% x (1 - d / カットオフ)。
+//   - 球の基準の半径はマスの間隔の半分（N = 8, 64, 512 で 1 : 1/8 : 1/64）。
+// データは StreamingAssets/tri_states（変換スクリプト export_states_for_unity_viewer_20261212.py の
+// --max-d 2048 --gzip の出力）。歩ごとに必要になったときに HTTP で読む。
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+
+public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
+{
+    public string Id => "tri_state";
+    public string Title => "三角形ループ積の状態";
+
+    [Serializable] public class FrameInfo { public int tau; public string file; public int count; public int count_total; public float dmax; public string source_sha256; }
+    [Serializable] public class IndexInfo { public int N; public string desc; public string source_states; public float dmax; public FrameInfo[] frames; }
+
+    private const float AxisMaxBits = 2048f;   // 帯の右端
+    private const int Bins = 256;
+    private const float AutoInterval = 0.6f;
+    private const float DockHeight = 182f;
+    private static readonly int[] Sizes = { 8, 64, 512 };
+    private static readonly string[] Notes =
+    {
+        "N = 8：O8 の表 ＋ 種 (0,1,0) = 1/10000。前段の走行がないので τ = 0 だけ",
+        "N = 64：O8xO8 の表 ＋ 種 (0,1,0) = 1/10000、512 ビット",
+        "N = 512：O8xO8xO8 の表 ＋ 全区画に均一な種 1/640000、512 ビット",
+    };
+
+    private static readonly Color DockBg = new Color(0.05f, 0.06f, 0.09f, 0.94f);
+    private static readonly Color TextCol = new Color(0.92f, 0.94f, 0.97f, 1f);
+    private static readonly Color SubCol = new Color(0.66f, 0.70f, 0.78f, 1f);
+    private static readonly Color BtnOn = new Color(0.23f, 0.51f, 0.96f, 1f);
+    private static readonly Color BtnOff = new Color(0.22f, 0.25f, 0.32f, 1f);
+
+    private readonly Dictionary<int, IndexInfo> _indexes = new Dictionary<int, IndexInfo>();
+    private bool _indexRequested, _indexLoaded;
+    private int _sel = 1;                // Sizes の添字（初期は N = 64）
+    private int _frameIdx;
+    private bool _auto = true;
+    private float _autoTimer;
+    private bool _loading;
+    private int _reqSerial;
+    private float _cutoffS = 0.25f;      // カットオフ = AxisMaxBits * s^3（s = 0.25 で 32 ビット）
+    private float _sizePct = 100f;
+
+    private int _curN = 64, _curTau, _curCount, _curTotal, _shownCount;
+    private ushort[] _ijk = new ushort[0];
+    private float[] _dval = new float[0];
+    private sbyte[] _sgn = new sbyte[0];
+    private readonly int[] _hist = new int[Bins];
+    private Texture2D _histTex;
+
+    private GameObject _sceneRoot;
+    private Mesh _mesh;
+    private Material _pointMat;
+    private Vector3[] _verts = new Vector3[0];
+    private Vector2[] _uv0 = new Vector2[0];
+    private Vector2[] _uv1 = new Vector2[0];
+    private int[] _tris = new int[0];
+    private readonly List<Transform> _billboards = new List<Transform>();
+
+    private RectTransform _uiContainer;
+    private readonly List<Image> _sizeBtnImages = new List<Image>();
+    private Image _autoBtnImage;
+    private TextMeshProUGUI _autoBtnLabel, _tauLabel, _countLabel, _cutoffLabel, _sizeLabel, _noteLabel;
+    private Slider _tauSlider, _cutoffSlider, _sizeSlider;
+    private RectTransform _cutoffMarker;
+    private bool _suppress;
+
+    private Camera _camera;
+    private TMP_FontAsset _font;
+    private bool _active;
+
+    private float CutoffBits { get { float s = Mathf.Max(_cutoffS, 0.02f); return AxisMaxBits * s * s * s; } }
+    private IndexInfo CurIndex { get { IndexInfo x; return _indexes.TryGetValue(Sizes[_sel], out x) ? x : null; } }
+
+    public void Activate(RectTransform panelRoot, Camera mainCamera, TMP_FontAsset font)
+    {
+        _camera = mainCamera;
+        _font = font;
+        _active = true;
+
+        if (_camera != null)
+        {
+            _camera.clearFlags = CameraClearFlags.SolidColor;
+            _camera.backgroundColor = new Color(0.02f, 0.02f, 0.035f, 1f);
+            _camera.nearClipPlane = 0.02f;
+            var urpData = _camera.GetUniversalAdditionalCameraData();
+            if (urpData != null) urpData.renderPostProcessing = false;
+            var orbit = _camera.GetComponent<OrbitCameraController>();
+            if (orbit == null) orbit = _camera.gameObject.AddComponent<OrbitCameraController>();
+            orbit.minDistance = 0.15f;
+            orbit.maxDistance = 14f;
+            orbit.SetView(35f, 22f, 3.6f, new Vector3(0f, -0.28f, 0f));
+        }
+
+        if (_sceneRoot == null) BuildScene3D();
+        _sceneRoot.SetActive(true);
+        if (_uiContainer == null) BuildUI(panelRoot);
+        _uiContainer.gameObject.SetActive(true);
+
+        _auto = true;
+        _autoTimer = 0f;
+        RefreshButtons();
+        if (!_indexRequested)
+        {
+            _indexRequested = true;
+            StartCoroutine(LoadIndexes());
+        }
+        else if (_indexLoaded)
+        {
+            RequestFrame();
+        }
+    }
+
+    public void Deactivate()
+    {
+        _active = false;
+        _reqSerial++;
+        _loading = false;
+        if (_sceneRoot != null) _sceneRoot.SetActive(false);
+        if (_uiContainer != null) _uiContainer.gameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (!_active) return;
+        if (_camera != null)
+        {
+            Quaternion camRot = _camera.transform.rotation;
+            for (int i = 0; i < _billboards.Count; i++) _billboards[i].rotation = camRot;
+        }
+        if (_pointMat != null)
+        {
+            _pointMat.SetFloat("_Cutoff", CutoffBits);
+            _pointMat.SetFloat("_Radius", 0.5f / Mathf.Max(1, _curN) * _sizePct / 100f);
+        }
+        var ix = CurIndex;
+        if (_auto && _indexLoaded && !_loading && ix != null && ix.frames.Length > 1)
+        {
+            _autoTimer += Time.deltaTime;
+            float wait = (_frameIdx == ix.frames.Length - 1) ? AutoInterval * 4f : AutoInterval;
+            if (_autoTimer >= wait)
+            {
+                _autoTimer = 0f;
+                _frameIdx = (_frameIdx + 1) % ix.frames.Length;
+                RequestFrame();
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- データ
+
+    private static string Url(string rel)
+    {
+        string u = Application.streamingAssetsPath + "/" + rel;
+        if (!u.Contains("://")) u = "file://" + u;
+        return u;
+    }
+
+    private IEnumerator LoadIndexes()
+    {
+        foreach (int n in Sizes)
+        {
+            using (var rq = UnityWebRequest.Get(Url("tri_states/n" + n + "/index.json")))
+            {
+                yield return rq.SendWebRequest();
+                if (rq.result == UnityWebRequest.Result.Success)
+                {
+                    _indexes[n] = JsonUtility.FromJson<IndexInfo>(rq.downloadHandler.text);
+                }
+                else
+                {
+                    Debug.LogWarning("[TriState] index.json を読めません: n" + n + " " + rq.error);
+                }
+            }
+        }
+        _indexLoaded = true;
+        if (_active) RequestFrame();
+    }
+
+    private void RequestFrame()
+    {
+        var ix = CurIndex;
+        if (ix == null || ix.frames == null || ix.frames.Length == 0)
+        {
+            _curCount = 0; _curTotal = 0; _shownCount = 0; _curN = Sizes[_sel];
+            if (_mesh != null) _mesh.Clear();
+            Array.Clear(_hist, 0, Bins);
+            UpdateHistTexture();
+            SyncUI();
+            if (_tauLabel != null) _tauLabel.text = _indexLoaded ? "データがありません" : "読み込み中";
+            return;
+        }
+        _frameIdx = Mathf.Clamp(_frameIdx, 0, ix.frames.Length - 1);
+        _reqSerial++;
+        _loading = true;
+        SyncUI();
+        StartCoroutine(LoadFrame(ix, _frameIdx, _reqSerial));
+    }
+
+    private IEnumerator LoadFrame(IndexInfo ix, int idx, int serial)
+    {
+        var fi = ix.frames[idx];
+        using (var rq = UnityWebRequest.Get(Url("tri_states/n" + ix.N + "/" + fi.file)))
+        {
+            yield return rq.SendWebRequest();
+            if (serial != _reqSerial) yield break;
+            if (rq.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogWarning("[TriState] 歩のデータを読めません: " + fi.file + " " + rq.error);
+                _loading = false;
+                if (_tauLabel != null) _tauLabel.text = "データがありません";
+                yield break;
+            }
+            byte[] buf = rq.downloadHandler.data;
+            if (buf.Length > 2 && buf[0] == 0x1f && buf[1] == 0x8b) buf = Gunzip(buf);
+            ParseFrame(buf, fi);
+        }
+        _loading = false;
+        SyncUI();
+    }
+
+    private static byte[] Gunzip(byte[] src)
+    {
+        using (var input = new MemoryStream(src))
+        using (var gz = new GZipStream(input, CompressionMode.Decompress))
+        using (var output = new MemoryStream(src.Length * 4))
+        {
+            gz.CopyTo(output);
+            return output.ToArray();
+        }
+    }
+
+    private void ParseFrame(byte[] buf, FrameInfo fi)
+    {
+        if (buf.Length < 20 || buf[0] != (byte)'T' || buf[1] != (byte)'R' || buf[2] != (byte)'I' || buf[3] != (byte)'V')
+        {
+            Debug.LogWarning("[TriState] ファイルの形式が違います: " + fi.file);
+            return;
+        }
+        _curN = BitConverter.ToInt32(buf, 4);
+        _curTau = BitConverter.ToInt32(buf, 8);
+        _curCount = BitConverter.ToInt32(buf, 12);
+        _curTotal = Mathf.Max(fi.count_total, _curCount);
+        int n = _curCount;
+        if (_ijk.Length < n * 3) { _ijk = new ushort[n * 3]; _dval = new float[n]; _sgn = new sbyte[n]; }
+        int off = 20;
+        Buffer.BlockCopy(buf, off, _ijk, 0, n * 6); off += n * 6;
+        Buffer.BlockCopy(buf, off, _dval, 0, n * 4); off += n * 4;
+        Buffer.BlockCopy(buf, off, _sgn, 0, n);
+
+        // 分布（帯）。横軸は s = (d / AxisMaxBits)^(1/3) を等分した升。書き出しで落とした分は右端の升に数える
+        Array.Clear(_hist, 0, Bins);
+        for (int c = 0; c < n; c++)
+        {
+            float s = Mathf.Pow(Mathf.Min(_dval[c], AxisMaxBits) / AxisMaxBits, 1f / 3f);
+            int b = Mathf.Min(Bins - 1, (int)(s * Bins));
+            _hist[b]++;
+        }
+        _hist[Bins - 1] += _curTotal - _curCount;
+        UpdateHistTexture();
+        BuildMesh();
+        CountShown();
+    }
+
+    private void UpdateHistTexture()
+    {
+        if (_histTex == null) return;
+        int mx = 1;
+        for (int b = 0; b < Bins; b++) if (_hist[b] > mx) mx = _hist[b];
+        float lmx = Mathf.Log(1f + mx);
+        var px = new Color32[Bins];
+        for (int b = 0; b < Bins; b++)
+        {
+            float v = _hist[b] > 0 ? 0.20f + 0.80f * Mathf.Log(1f + _hist[b]) / lmx : 0f;
+            byte g = (byte)(255f * v);
+            px[b] = new Color32(g, g, g, 255);
+        }
+        _histTex.SetPixels32(px);
+        _histTex.Apply(false);
+    }
+
+    private void BuildMesh()
+    {
+        int n = _curCount;
+        int m = 0;
+        for (int c = 0; c < n; c++) if (_dval[c] <= AxisMaxBits) m++;
+        if (_verts.Length < m * 4)
+        {
+            _verts = new Vector3[m * 4]; _uv0 = new Vector2[m * 4]; _uv1 = new Vector2[m * 4];
+            _tris = new int[m * 6];
+            for (int q = 0; q < m; q++)
+            {
+                int v = q * 4, t = q * 6;
+                _tris[t] = v; _tris[t + 1] = v + 1; _tris[t + 2] = v + 2; _tris[t + 3] = v; _tris[t + 4] = v + 2; _tris[t + 5] = v + 3;
+                _uv0[v] = new Vector2(-1, -1); _uv0[v + 1] = new Vector2(-1, 1); _uv0[v + 2] = new Vector2(1, 1); _uv0[v + 3] = new Vector2(1, -1);
+            }
+        }
+        float inv = 1f / _curN;
+        int w = 0;
+        for (int c = 0; c < n; c++)
+        {
+            float d = _dval[c];
+            if (d > AxisMaxBits) continue;
+            var p = new Vector3((_ijk[c * 3] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 1] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 2] + 0.5f) * inv - 0.5f);
+            var u = new Vector2(d, _sgn[c]);
+            _verts[w] = p; _verts[w + 1] = p; _verts[w + 2] = p; _verts[w + 3] = p;
+            _uv1[w] = u; _uv1[w + 1] = u; _uv1[w + 2] = u; _uv1[w + 3] = u;
+            w += 4;
+        }
+        _mesh.Clear();
+        _mesh.SetVertices(_verts, 0, m * 4);
+        _mesh.SetUVs(0, _uv0, 0, m * 4);
+        _mesh.SetUVs(1, _uv1, 0, m * 4);
+        _mesh.SetIndices(_tris, 0, m * 6, MeshTopology.Triangles, 0, false);
+        _mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1.6f);
+    }
+
+    private void CountShown()
+    {
+        float cut = CutoffBits;
+        int k = 0;
+        for (int c = 0; c < _curCount; c++) if (_dval[c] <= cut) k++;
+        _shownCount = k;
+    }
+
+    // ---------------------------------------------------------------- 3D
+
+    private void BuildScene3D()
+    {
+        _sceneRoot = new GameObject("TriState3DScene");
+
+        var go = new GameObject("Cells");
+        go.transform.SetParent(_sceneRoot.transform, false);
+        var mf = go.AddComponent<MeshFilter>();
+        var mr = go.AddComponent<MeshRenderer>();
+        Shader sh = Resources.Load<Shader>("TriPointSphereURP");
+        if (sh == null) sh = Shader.Find("Custom/TriPointSphereURP");
+        _pointMat = new Material(sh);
+        mr.sharedMaterial = _pointMat;
+        mr.shadowCastingMode = ShadowCastingMode.Off;
+        mr.receiveShadows = false;
+        _mesh = new Mesh { name = "TriCells", indexFormat = IndexFormat.UInt32 };
+        _mesh.MarkDynamic();
+        mf.sharedMesh = _mesh;
+
+        // 枠（立方体の 12 本の辺）
+        var boxGo = new GameObject("Box");
+        boxGo.transform.SetParent(_sceneRoot.transform, false);
+        var bmf = boxGo.AddComponent<MeshFilter>();
+        var bmr = boxGo.AddComponent<MeshRenderer>();
+        Material lineMat = Resources.Load<Material>("Materials/VertexColorUnlit");
+        if (lineMat == null) lineMat = new Material(Shader.Find("Custom/VertexColorUnlit"));
+        bmr.sharedMaterial = lineMat;
+        var v = new List<Vector3>();
+        var cols = new List<Color>();
+        var idx = new List<int>();
+        for (int c = 0; c < 8; c++)
+        {
+            v.Add(new Vector3((c & 1) - 0.5f, ((c >> 1) & 1) - 0.5f, ((c >> 2) & 1) - 0.5f));
+            cols.Add(new Color(0.55f, 0.58f, 0.66f, 0.9f));
+        }
+        for (int c = 0; c < 8; c++)
+            for (int b = 0; b < 3; b++)
+                if ((c & (1 << b)) == 0) { idx.Add(c); idx.Add(c | (1 << b)); }
+        var box = new Mesh { name = "TriBox" };
+        box.SetVertices(v);
+        box.SetColors(cols);
+        box.SetIndices(idx, MeshTopology.Lines, 0);
+        box.RecalculateBounds();
+        bmf.sharedMesh = box;
+
+        AddAxisLabel(new Vector3(0.58f, -0.5f, -0.5f), "i");
+        AddAxisLabel(new Vector3(-0.5f, 0.58f, -0.5f), "j");
+        AddAxisLabel(new Vector3(-0.5f, -0.5f, 0.58f), "k");
+    }
+
+    private void AddAxisLabel(Vector3 pos, string text)
+    {
+        var go = new GameObject("Axis_" + text);
+        go.transform.SetParent(_sceneRoot.transform, false);
+        go.transform.localPosition = pos;
+        var tmp = go.AddComponent<TextMeshPro>();
+        if (_font != null) tmp.font = _font;
+        tmp.text = text;
+        tmp.fontSize = 0.9f;
+        tmp.color = TextCol;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.rectTransform.sizeDelta = new Vector2(0.4f, 0.2f);
+        _billboards.Add(go.transform);
+    }
+
+    // ---------------------------------------------------------------- UI
+
+    private void BuildUI(RectTransform panelRoot)
+    {
+        var containerGo = new GameObject("TriStateUI", typeof(RectTransform));
+        _uiContainer = containerGo.GetComponent<RectTransform>();
+        _uiContainer.SetParent(panelRoot, false);
+        Stretch(_uiContainer, 0f, 0f, 0f, 0f);
+
+        var hint = CreateTMP(_uiContainer, "Hint", "赤 = プラス、緑 = マイナス    ドラッグ: 回転 / ホイール: 拡大縮小", 13,
+            TextAlignmentOptions.Left, SubCol);
+        var hintRt = hint.rectTransform;
+        hintRt.anchorMin = new Vector2(0f, 1f); hintRt.anchorMax = new Vector2(1f, 1f); hintRt.pivot = new Vector2(0.5f, 1f);
+        hintRt.offsetMin = new Vector2(14f, -30f); hintRt.offsetMax = new Vector2(-14f, -6f);
+
+        var dockGo = new GameObject("BottomDock", typeof(RectTransform), typeof(Image));
+        var dock = dockGo.GetComponent<RectTransform>();
+        dock.SetParent(_uiContainer, false);
+        dock.anchorMin = new Vector2(0f, 0f); dock.anchorMax = new Vector2(1f, 0f); dock.pivot = new Vector2(0.5f, 0f);
+        dock.sizeDelta = new Vector2(0f, DockHeight);
+        dock.anchoredPosition = Vector2.zero;
+        dockGo.GetComponent<Image>().color = DockBg;
+
+        const float L = 190f, R = 236f;   // スライダーと帯の左端・右端の余白
+
+        // 1 段目: N の選択、Auto、τ のスライダー
+        for (int i = 0; i < Sizes.Length; i++)
+        {
+            int captured = i;
+            TextMeshProUGUI dummy;
+            var img = CreateButton(dock, "N = " + Sizes[i], 12f + i * 90f, 84f, 8f, 34f, out dummy,
+                () => { if (_sel != captured) { _sel = captured; _frameIdx = 0; _autoTimer = 0f; RefreshButtons(); RequestFrame(); } });
+            _sizeBtnImages.Add(img);
+        }
+        _autoBtnImage = CreateButton(dock, "Auto", 290f, 100f, 8f, 34f, out _autoBtnLabel,
+            () => { _auto = !_auto; _autoTimer = 0f; RefreshButtons(); });
+        var tauCap = CreateTMP(dock, "TauCap", "τ", 17, TextAlignmentOptions.Center, TextCol);
+        PlaceLeft(tauCap.rectTransform, 396f, 22f, 8f, 34f);
+        _tauSlider = CreateSlider(dock);
+        PlaceStretch((RectTransform)_tauSlider.transform, 426f, R, 11f, 28f);
+        _tauSlider.wholeNumbers = true;
+        _tauSlider.onValueChanged.AddListener(val =>
+        {
+            if (_suppress) return;
+            _auto = false;
+            RefreshButtons();
+            _frameIdx = Mathf.RoundToInt(val);
+            RequestFrame();
+        });
+        _tauLabel = CreateTMP(dock, "TauLabel", "読み込み中", 16, TextAlignmentOptions.Left, TextCol);
+        PlaceRight(_tauLabel.rectTransform, 10f, R - 20f, 8f, 34f);
+
+        // 2 段目: 分布の帯（横軸 d、左が最大、右へ行くほど小さい）
+        var histCap = CreateTMP(dock, "HistCap", "値の大きさの分布", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(histCap.rectTransform, 12f, L - 16f, 48f, 22f);
+        var histSub = CreateTMP(dock, "HistSub", "最大から何ビット下か", 12, TextAlignmentOptions.Left, SubCol);
+        PlaceLeft(histSub.rectTransform, 12f, L - 16f, 71f, 18f);
+        var histGo = new GameObject("Hist", typeof(RectTransform), typeof(RawImage));
+        var histRt = histGo.GetComponent<RectTransform>();
+        histRt.SetParent(dock, false);
+        PlaceStretch(histRt, L, R, 48f, 22f);
+        _histTex = new Texture2D(Bins, 1, TextureFormat.RGBA32, false, true);
+        _histTex.filterMode = FilterMode.Point;
+        _histTex.wrapMode = TextureWrapMode.Clamp;
+        histGo.GetComponent<RawImage>().texture = _histTex;
+        UpdateHistTexture();
+        var markGo = new GameObject("CutoffMarker", typeof(RectTransform), typeof(Image));
+        _cutoffMarker = markGo.GetComponent<RectTransform>();
+        _cutoffMarker.SetParent(histRt, false);
+        _cutoffMarker.sizeDelta = new Vector2(2f, 28f);
+        markGo.GetComponent<Image>().color = new Color(1f, 0.85f, 0.1f, 1f);
+        markGo.GetComponent<Image>().raycastTarget = false;
+        _countLabel = CreateTMP(dock, "CountLabel", "", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceRight(_countLabel.rectTransform, 10f, R - 20f, 46f, 26f);
+
+        // 目盛り
+        var tickGo = new GameObject("Ticks", typeof(RectTransform));
+        var tickRt = tickGo.GetComponent<RectTransform>();
+        tickRt.SetParent(dock, false);
+        PlaceStretch(tickRt, L, R, 71f, 18f);
+        float[] ticks = { 0f, 8f, 32f, 64f, 128f, 256f, 512f, 1024f, 2048f };
+        foreach (float t in ticks)
+        {
+            float s = Mathf.Pow(t / AxisMaxBits, 1f / 3f);
+            bool last = t >= AxisMaxBits;
+            var lab = CreateTMP(tickRt, "Tick" + t, t == 0f ? "最大" : "-" + t, 12,
+                last ? TextAlignmentOptions.Right : TextAlignmentOptions.Left, SubCol);
+            var rt = lab.rectTransform;
+            rt.anchorMin = new Vector2(s, 0f); rt.anchorMax = new Vector2(s, 1f);
+            rt.pivot = new Vector2(last ? 1f : 0f, 0.5f);
+            rt.sizeDelta = new Vector2(60f, 0f);
+            rt.anchoredPosition = Vector2.zero;
+        }
+
+        // 3 段目: カットオフ
+        var cutCap = CreateTMP(dock, "CutCap", "カットオフ", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(cutCap.rectTransform, 12f, L - 16f, 94f, 28f);
+        _cutoffSlider = CreateSlider(dock);
+        PlaceStretch((RectTransform)_cutoffSlider.transform, L, R, 94f, 28f);
+        _cutoffSlider.minValue = 0f; _cutoffSlider.maxValue = 1f; _cutoffSlider.value = _cutoffS;
+        _cutoffSlider.onValueChanged.AddListener(val => { _cutoffS = val; CountShown(); SyncUI(); });
+        _cutoffLabel = CreateTMP(dock, "CutLabel", "", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceRight(_cutoffLabel.rectTransform, 10f, R - 20f, 94f, 28f);
+
+        // 4 段目: 球の大きさ
+        var sizeCap = CreateTMP(dock, "SizeCap", "球の大きさ", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(sizeCap.rectTransform, 12f, L - 16f, 124f, 28f);
+        _sizeSlider = CreateSlider(dock);
+        PlaceStretch((RectTransform)_sizeSlider.transform, L, R, 124f, 28f);
+        _sizeSlider.minValue = 10f; _sizeSlider.maxValue = 400f; _sizeSlider.value = _sizePct;
+        _sizeSlider.onValueChanged.AddListener(val => { _sizePct = val; SyncUI(); });
+        _sizeLabel = CreateTMP(dock, "SizeLabel", "", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceRight(_sizeLabel.rectTransform, 10f, R - 20f, 124f, 28f);
+
+        _noteLabel = CreateTMP(dock, "Note", "", 12, TextAlignmentOptions.Left, SubCol);
+        PlaceStretch(_noteLabel.rectTransform, 12f, 12f, 156f, 20f);
+
+        RefreshButtons();
+        SyncUI();
+    }
+
+    private void RefreshButtons()
+    {
+        for (int i = 0; i < _sizeBtnImages.Count; i++) _sizeBtnImages[i].color = (i == _sel) ? BtnOn : BtnOff;
+        if (_autoBtnImage != null) _autoBtnImage.color = _auto ? BtnOn : BtnOff;
+        if (_autoBtnLabel != null) _autoBtnLabel.text = _auto ? "Auto ON" : "Auto OFF";
+        if (_noteLabel != null) _noteLabel.text = Notes[_sel];
+    }
+
+    private void SyncUI()
+    {
+        if (_uiContainer == null) return;
+        var ix = CurIndex;
+        int nFrames = ix != null && ix.frames != null ? ix.frames.Length : 1;
+        _suppress = true;
+        _tauSlider.minValue = 0;
+        _tauSlider.maxValue = Mathf.Max(1, nFrames - 1);
+        _tauSlider.value = _frameIdx;
+        _tauSlider.interactable = nFrames > 1;
+        _suppress = false;
+        if (ix != null && ix.frames != null && ix.frames.Length > 0)
+        {
+            int tau = ix.frames[Mathf.Clamp(_frameIdx, 0, nFrames - 1)].tau;
+            _tauLabel.text = "τ = " + tau + "   (" + (_frameIdx + 1) + " / " + nFrames + ")";
+        }
+        _countLabel.text = "マス " + _curTotal;
+        _cutoffLabel.text = "-" + CutoffBits.ToString("F1") + "   表示 " + _shownCount;
+        _sizeLabel.text = _sizePct.ToString("F0") + " %";
+        float s = Mathf.Max(_cutoffS, 0.02f);
+        _cutoffMarker.anchorMin = new Vector2(s, 0.5f);
+        _cutoffMarker.anchorMax = new Vector2(s, 0.5f);
+        _cutoffMarker.anchoredPosition = Vector2.zero;
+    }
+
+    private Image CreateButton(RectTransform parent, string text, float left, float width, float top, float height,
+        out TextMeshProUGUI label, UnityEngine.Events.UnityAction onClick)
+    {
+        var go = new GameObject("Btn_" + text, typeof(RectTransform), typeof(Image), typeof(Button));
+        var rt = go.GetComponent<RectTransform>();
+        rt.SetParent(parent, false);
+        PlaceLeft(rt, left, width, top, height);
+        var img = go.GetComponent<Image>();
+        img.color = BtnOff;
+        go.GetComponent<Button>().onClick.AddListener(onClick);
+        label = CreateTMP(rt, "Label", text, 15, TextAlignmentOptions.Center, Color.white);
+        Stretch(label.rectTransform, 0f, 0f, 0f, 0f);
+        label.raycastTarget = false;
+        return img;
+    }
+
+    private TextMeshProUGUI CreateTMP(Transform parent, string name, string text, float size, TextAlignmentOptions align, Color color)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent, false);
+        var tmp = go.GetComponent<TextMeshProUGUI>();
+        if (_font != null) tmp.font = _font;
+        tmp.text = text;
+        tmp.fontSize = size;
+        tmp.alignment = align;
+        tmp.color = color;
+        tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        tmp.overflowMode = TextOverflowModes.Overflow;
+        tmp.raycastTarget = false;
+        return tmp;
+    }
+
+    private static void Stretch(RectTransform rt, float left, float right, float bottom, float top)
+    {
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = new Vector2(left, bottom); rt.offsetMax = new Vector2(-right, -top);
+    }
+
+    // ドックの上端から top、高さ height。左右は余白で指定
+    private static void PlaceStretch(RectTransform rt, float left, float right, float top, float height)
+    {
+        rt.anchorMin = new Vector2(0f, 1f); rt.anchorMax = new Vector2(1f, 1f); rt.pivot = new Vector2(0.5f, 1f);
+        rt.offsetMin = new Vector2(left, -(top + height)); rt.offsetMax = new Vector2(-right, -top);
+    }
+
+    private static void PlaceLeft(RectTransform rt, float left, float width, float top, float height)
+    {
+        rt.anchorMin = new Vector2(0f, 1f); rt.anchorMax = new Vector2(0f, 1f); rt.pivot = new Vector2(0f, 1f);
+        rt.sizeDelta = new Vector2(width, height); rt.anchoredPosition = new Vector2(left, -top);
+    }
+
+    private static void PlaceRight(RectTransform rt, float right, float width, float top, float height)
+    {
+        rt.anchorMin = new Vector2(1f, 1f); rt.anchorMax = new Vector2(1f, 1f); rt.pivot = new Vector2(1f, 1f);
+        rt.sizeDelta = new Vector2(width, height); rt.anchoredPosition = new Vector2(-right, -top);
+    }
+
+    private static Slider CreateSlider(Transform parent)
+    {
+        var rootGo = new GameObject("Slider", typeof(RectTransform), typeof(Slider));
+        var rootRt = rootGo.GetComponent<RectTransform>();
+        rootRt.SetParent(parent, false);
+
+        var bgGo = new GameObject("Background", typeof(RectTransform), typeof(Image));
+        var bgRt = bgGo.GetComponent<RectTransform>();
+        bgRt.SetParent(rootRt, false);
+        bgRt.anchorMin = new Vector2(0f, 0.42f); bgRt.anchorMax = new Vector2(1f, 0.58f);
+        bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
+        bgGo.GetComponent<Image>().color = new Color(0.36f, 0.39f, 0.46f, 1f);
+
+        var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+        var haRt = handleArea.GetComponent<RectTransform>();
+        haRt.SetParent(rootRt, false);
+        haRt.anchorMin = Vector2.zero; haRt.anchorMax = Vector2.one;
+        haRt.offsetMin = Vector2.zero; haRt.offsetMax = Vector2.zero;
+
+        var handleGo = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+        var handleRt = handleGo.GetComponent<RectTransform>();
+        handleRt.SetParent(haRt, false);
+        handleRt.sizeDelta = new Vector2(18f, 0f);
+        handleGo.GetComponent<Image>().color = new Color(0.80f, 0.86f, 0.98f, 1f);
+
+        var slider = rootGo.GetComponent<Slider>();
+        slider.handleRect = handleRt;
+        slider.targetGraphic = handleGo.GetComponent<Image>();
+        slider.direction = Slider.Direction.LeftToRight;
+        return slider;
+    }
+}

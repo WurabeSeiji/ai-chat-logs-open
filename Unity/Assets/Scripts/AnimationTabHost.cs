@@ -35,6 +35,13 @@ public class AnimationTabHost : MonoBehaviour
     private void Start()
     {
         _font = Resources.Load<TMP_FontAsset>("Fonts/JapaneseSDF");
+        // JapaneseSDF に無い文字は、追加のフォント（TriFontBuilder が作る）で補う
+        var extraFont = Resources.Load<TMP_FontAsset>("Fonts/TriViewerSDF");
+        if (_font != null && extraFont != null)
+        {
+            if (_font.fallbackFontAssetTable == null) _font.fallbackFontAssetTable = new List<TMP_FontAsset>();
+            if (!_font.fallbackFontAssetTable.Contains(extraFont)) _font.fallbackFontAssetTable.Add(extraFont);
+        }
         _mainCamera = Camera.main;
         if (_mainCamera == null)
         {
@@ -46,6 +53,7 @@ public class AnimationTabHost : MonoBehaviour
 
         // Register animation modules here (add future animations to this list)
         RegisterModule(gameObject.AddComponent<InflationAnimationModule>());
+        RegisterModule(gameObject.AddComponent<TriStateAnimationModule>());
 
         if (_modules.Count > 0)
         {

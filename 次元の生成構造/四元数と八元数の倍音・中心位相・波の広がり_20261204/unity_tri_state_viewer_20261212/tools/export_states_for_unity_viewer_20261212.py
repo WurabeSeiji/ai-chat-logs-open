@@ -19,9 +19,12 @@
   n<N>/index.json           : N、歩の一覧、各歩の成分数、d の最大、入力ファイルの sha256
   n<N>/frame_<tau>.bin      : 'TRIV'(4) | int32 N | int32 tau | int32 count | float32 dmax
                               | uint16 ijk[count*3] | float32 d[count] | int8 sign[count]   （little endian）
-使い方: python3 export_states_for_unity_viewer_20261212.py [--only 8 64 512] [--out DIR]
+使い方: python3 export_states_for_unity_viewer_20261212.py [--only 8 64 512] [--out DIR] [--max-d 2048]
+  Web 版（Unity/ の公開プロジェクト）用:
+    python3 export_states_for_unity_viewer_20261212.py --max-d 2048 --gzip --out <repo>/Unity/Assets/StreamingAssets/tri_states
 """
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -56,8 +59,9 @@ def sha256_file(p):
     return h.hexdigest()
 
 
-def convert(path, out_path):
-    """1 つの状態ファイルを読み、frame を書く。戻り値は (N, tau, count, dmax)。"""
+def convert(path, out_path, max_d=None, gz=False):
+    """1 つの状態ファイルを読み、frame を書く。戻り値は (N, tau, 書いた数, dmax, 全体の数)。
+    max_d を与えると、d がそれより大きいマスは書かない（Web 版用。全体の数は index.json に残す）。"""
     N = tau = None
     ijk = array("H")
     sign = array("b")
@@ -100,20 +104,31 @@ def convert(path, out_path):
     top = max(rel)
     d = array("f", (top - r for r in rel))
     dmax = max(d)
+    count_total = len(sign)
+    if max_d is not None:
+        keep = [c for c in range(count_total) if d[c] <= max_d]
+        ijk = array("H", (v for c in keep for v in (ijk[3 * c], ijk[3 * c + 1], ijk[3 * c + 2])))
+        d = array("f", (d[c] for c in keep))
+        sign = array("b", (sign[c] for c in keep))
     count = len(sign)
-    with open(out_path, "wb") as g:
+    opener = (lambda p: gzip.GzipFile(p, "wb", compresslevel=9, mtime=0)) if gz else (lambda p: open(p, "wb"))
+    with opener(out_path) as g:
         g.write(b"TRIV")
         g.write(struct.pack("<iiif", N, tau, count, dmax))
         if sys.byteorder != "little":
             ijk.byteswap(); d.byteswap()
-        ijk.tofile(g); d.tofile(g); sign.tofile(g)
-    return N, tau, count, float(dmax)
+        g.write(ijk.tobytes()); g.write(d.tobytes()); g.write(sign.tobytes())
+    return N, tau, count, float(dmax), count_total
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="+", type=int, default=[8, 64, 512])
     ap.add_argument("--out", default=os.path.normpath(os.path.join(HERE, "..", "Assets", "StreamingAssets", "tri_states")))
+    ap.add_argument("--max-d", type=float, default=None,
+                    help="d がこれより大きいマスは書かない（Web 版は 2048。ビューアの帯の右端と同じ値にする）")
+    ap.add_argument("--gzip", action="store_true",
+                    help="frame を gzip で固めて frame_<tau>.trz に書く（Web 版用。ビューアが先頭 2 バイトで見分けて展開する）")
     args = ap.parse_args()
     for N in args.only:
         src = SOURCES[N]
@@ -130,10 +145,10 @@ def main():
         t0 = time.time()
         for t in taus:
             sp = os.path.join(sd, f"state_tau_{t:06d}.tri2")
-            fn = f"frame_{t:06d}.bin"
-            n_, tau_, count, dmax = convert(sp, os.path.join(od, fn))
+            fn = f"frame_{t:06d}.trz" if args.gzip else f"frame_{t:06d}.bin"
+            n_, tau_, count, dmax, count_total = convert(sp, os.path.join(od, fn), args.max_d, args.gzip)
             assert n_ == N and tau_ == t, (n_, tau_, N, t)
-            frames.append(dict(tau=t, file=fn, count=count, dmax=dmax, source_sha256=sha256_file(sp)))
+            frames.append(dict(tau=t, file=fn, count=count, count_total=count_total, dmax=dmax, source_sha256=sha256_file(sp)))
             print(f"N={N} tau={t} count={count} dmax={dmax:.1f} bits  ({time.time() - t0:.0f}s)", flush=True)
         index = dict(N=N, desc=src["desc"], source_states=os.path.relpath(sd, HERE),
                      dmax=max(fr["dmax"] for fr in frames), frames=frames)
