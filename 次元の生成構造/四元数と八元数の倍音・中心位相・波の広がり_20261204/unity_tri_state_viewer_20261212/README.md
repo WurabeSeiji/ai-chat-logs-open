@@ -5,7 +5,7 @@
 | 選択 | 表示するもの | τ |
 |---|---|---|
 | N = 8 | O₈ ＋ 種 (0,1,0) = 1/10000 | 0 だけ（N = 8 には前段の走行がない） |
-| N = 64 | O₈⊗O₈ ＋ 種 (0,1,0) = 1/10000（512 ビット） | 0〜400 の 61 個 |
+| N = 64 | O₈⊗O₈ ＋ 種 (0,1,0) = 1/10000（512 ビット） | 0〜5,000 の 89 個（400 までは N = 512 と同じ 61 個、1,000 までは 50 歩おき、その先は 250 歩おき） |
 | N = 512 | O₈⊗O₈⊗(O₈ ＋ 種 1/640000)、全区画に均一（512 ビット） | 0〜400 の 61 個 |
 
 ## 画面
@@ -38,7 +38,7 @@ python3 tools/export_states_for_unity_viewer_20261212.py
 入力の状態ファイル：
 
 - N = 8：`unified_engine_v2/bigexp_v0_1/runs/n8_control_bigexp_v0_1/I1_prec512/states`
-- N = 64：`unified_engine_v2/bigexp_v0_1/runs/n64_bg_generation_states_aligned_with_n512_20261212/I1_prec512/states`
+- N = 64：`unified_engine_v2/bigexp_v0_1/runs/n64_bg_generation_states_to_tau5000_20261212/I1_prec512/states`
 - N = 512：`unified_engine_v2/bigexp_v0_2_sparse/runs/n512_uniform_thin_seed_tau400_20261210/run_p512/states`
 
 各歩の入力の sha256 は `tri_states/n<N>/index.json` に記録される。
