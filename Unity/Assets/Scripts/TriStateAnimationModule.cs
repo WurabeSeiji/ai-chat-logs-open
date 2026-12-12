@@ -53,6 +53,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private bool _auto = true;
     private float _autoTimer;
     private bool _loading;
+    private bool _loggedFirstFrame;   // 進行状況のログは、N を選び直すたびに最初の 1 歩だけ出す
     private int _reqSerial;
     private float _cutoffS = 0.25f;      // カットオフ = AxisMaxBits * s^3（s = 0.25 で 32 ビット）
     private float _sizePct = 100f;
@@ -93,6 +94,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         _camera = mainCamera;
         _font = font;
         _active = true;
+        Debug.Log("[TriState] Activate");
 
         if (_camera != null)
         {
@@ -113,6 +115,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (_uiContainer == null) BuildUI(panelRoot);
         _uiContainer.gameObject.SetActive(true);
 
+        Debug.Log("[TriState] scene and UI ready");
         _auto = true;
         _autoTimer = 0f;
         RefreshButtons();
@@ -190,6 +193,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             }
         }
         _indexLoaded = true;
+        Debug.Log("[TriState] index loaded: " + _indexes.Count);
         if (_active) RequestFrame();
     }
 
@@ -228,8 +232,13 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
                 yield break;
             }
             byte[] buf = rq.downloadHandler.data;
+            bool first = !_loggedFirstFrame;
+            if (first) Debug.Log("[TriState] frame downloaded: " + fi.file + " " + buf.Length + " bytes");
             if (buf.Length > 2 && buf[0] == 0x1f && buf[1] == 0x8b) buf = Gunzip(buf);
+            if (first) Debug.Log("[TriState] frame expanded: " + buf.Length + " bytes");
             ParseFrame(buf, fi);
+            if (first) Debug.Log("[TriState] frame shown: N=" + _curN + " tau=" + _curTau + " cells=" + _curCount);
+            _loggedFirstFrame = true;
         }
         _loading = false;
         SyncUI();
@@ -436,7 +445,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             int captured = i;
             TextMeshProUGUI dummy;
             var img = CreateButton(dock, "N = " + Sizes[i], 12f + i * 90f, 84f, 8f, 34f, out dummy,
-                () => { if (_sel != captured) { _sel = captured; _frameIdx = 0; _autoTimer = 0f; RefreshButtons(); RequestFrame(); } });
+                () => { if (_sel != captured) { _sel = captured; _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f; RefreshButtons(); RequestFrame(); } });
             _sizeBtnImages.Add(img);
         }
         _autoBtnImage = CreateButton(dock, "Auto", 290f, 100f, 8f, 34f, out _autoBtnLabel,

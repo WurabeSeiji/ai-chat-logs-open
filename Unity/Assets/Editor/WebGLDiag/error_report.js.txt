@@ -1,0 +1,57 @@
+// エラーが起きたとき、Unity の alert の代わりに、ページ上に全文を出す（2026-12-12、iPhone の Safari の RangeError の診断用）。
+//  - エラーの全文（切れない・スクロールできる・コピーできる）
+//  - wasm の関数番号を名前に直したもの（Build/WebGL.symbols.small.json を、エラーのときだけ読む）
+//  - 直前のログ（Unity の Debug.Log を含む、最後の 60 行）と、ブラウザの種類
+(function () {
+  var logs = [];
+  function keep(kind, args) {
+    try {
+      var s = Array.prototype.slice.call(args).map(function (a) { return String(a); }).join(" ").replace(/\s+$/, "");
+      if (s.length > 300) s = s.slice(0, 300) + "…";
+      logs.push(kind + " " + s);
+      if (logs.length > 60) logs.shift();
+    } catch (e) {}
+  }
+  ["log", "warn", "error"].forEach(function (k) {
+    var orig = console[k];
+    console[k] = function () { keep(k, arguments); return orig.apply(console, arguments); };
+  });
+  var shown = false;
+  function show(msg) {
+    if (shown) return;
+    shown = true;
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#111;color:#eee;" +
+      "font:12px/1.4 Menlo,monospace;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;white-space:pre-wrap;word-break:break-all;";
+    var btn = document.createElement("button");
+    btn.textContent = "全文をコピー";
+    btn.style.cssText = "font-size:16px;padding:8px 14px;margin:0 0 10px 0;display:block;";
+    var pre = document.createElement("div");
+    var head = "[エラー報告]\n" + navigator.userAgent + "\n画面 " + window.innerWidth + "x" + window.innerHeight +
+      " 比率 " + window.devicePixelRatio + "\n\n";
+    var tail = "\n\n[直前のログ]\n" + logs.join("\n");
+    pre.textContent = head + "[エラー]\n" + msg + "\n\n(関数名を読み込み中)" + tail;
+    btn.onclick = function () {
+      var t = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { btn.textContent = "コピーしました"; });
+      } else {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    };
+    box.appendChild(btn); box.appendChild(pre);
+    document.body.appendChild(box);
+    fetch("Build/WebGL.symbols.small.json").then(function (r) { return r.json(); }).then(function (sym) {
+      var seen = {}, lines = [];
+      String(msg).replace(/wasm-function\[(\d+)\]/g, function (m, n) {
+        lines.push(n + "  " + (sym[n] || "?"));
+        return m;
+      });
+      pre.textContent = head + "[エラー]\n" + msg + "\n\n[関数名（上が内側）]\n" + lines.join("\n") + tail;
+    }).catch(function (e) {
+      pre.textContent = head + "[エラー]\n" + msg + "\n\n(関数名を読めませんでした: " + e + ")" + tail;
+    });
+  }
+  window.alert = function (m) { show(String(m)); };
+})();

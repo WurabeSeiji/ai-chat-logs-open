@@ -34,6 +34,7 @@ public class AnimationTabHost : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("[TabHost] Start");
         _font = Resources.Load<TMP_FontAsset>("Fonts/JapaneseSDF");
         // JapaneseSDF に無い文字は、追加のフォント（TriFontBuilder が作る）で補う
         var extraFont = Resources.Load<TMP_FontAsset>("Fonts/TriViewerSDF");
@@ -58,6 +59,7 @@ public class AnimationTabHost : MonoBehaviour
         if (_modules.Count > 0)
         {
             SelectTab(0);
+            Debug.Log("[TabHost] first tab shown");
         }
     }
 
