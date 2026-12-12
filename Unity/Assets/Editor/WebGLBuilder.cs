@@ -28,21 +28,29 @@ public static class WebGLBuilder
             scenes = new[] { "Assets/Scenes/SampleScene.unity" };
         }
 
+        // 関数番号と名前の対応表（symbols.json）を付けて出す。ブラウザのエラー表示に関数名が出るようになる
+        // （iPhone の Safari で出た RangeError の場所を特定するため、2026-12-12）。TRI_WEBGL_SYMBOLS=0 で付けない
+        bool withSymbols = Environment.GetEnvironmentVariable("TRI_WEBGL_SYMBOLS") != "0";
+        string outputPath = OutputPath;
+        var prevSymbolMode = PlayerSettings.WebGL.debugSymbolMode;
+        PlayerSettings.WebGL.debugSymbolMode = withSymbols ? WebGLDebugSymbolMode.External : WebGLDebugSymbolMode.Off;
+
         var options = new BuildPlayerOptions
         {
             scenes = scenes,
-            locationPathName = OutputPath,
+            locationPathName = outputPath,
             target = BuildTarget.WebGL,
             options = BuildOptions.None
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
         BuildSummary summary = report.summary;
+        PlayerSettings.WebGL.debugSymbolMode = prevSymbolMode;
 
         if (summary.result == BuildResult.Succeeded)
         {
-            WriteApacheHtaccess(OutputPath);
-            Debug.Log($"[WebGLBuilder] Build succeeded: {summary.totalSize} bytes -> {OutputPath}");
+            WriteApacheHtaccess(outputPath);
+            Debug.Log($"[WebGLBuilder] Build succeeded: {summary.totalSize} bytes -> {outputPath}");
             if (Application.isBatchMode)
             {
                 EditorApplication.Exit(0);
