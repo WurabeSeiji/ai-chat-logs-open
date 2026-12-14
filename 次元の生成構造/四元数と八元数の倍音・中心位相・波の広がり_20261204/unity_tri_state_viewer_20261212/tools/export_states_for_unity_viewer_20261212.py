@@ -2,10 +2,20 @@
 # -*- coding: utf-8 -*-
 """状態ファイル（.tri2、BIGEXP_HEX）を、Unity の 3D 表示用の小さいバイナリに書き出す（2026-12-12）。
 
-対象は「走行系の初期値を作るための走行」の 3 つ（木原さんの整理、2026-12-12）:
-  N = 8   : O8 + 種 (0,1,0) = 1/10000 の τ = 0 だけ（前段の走行なし）
-  N = 64  : O8xO8 + 種 (0,1,0) = 1/10000、τ = 0..5000（保存した歩。400 までは N = 512 と同じ歩）
-  N = 512 : O8xO8x(O8 + 種 1/640000)（全区画に均一）、τ = 0..5000（保存した歩。2026-12-14 に 400 から延長）
+対象（2026-12-14 に 7 つに増やした。N と種の入れ方の組み合わせ）:
+  種なし = 表だけ。種 1 = 表 ＋ 種を (0,1,0) の 1 か所に 1/10000（N = 64 の 12/12 の走行の形）。
+  種 2 = 8×8×8 の区画ごとに種 (0,1,0) を 1/640000（N = 512 の走行の形。N = 8 では 1 個、N = 64 では 64 個）。
+    名前          書き出すフォルダ  入力の走行
+    n8_noseed     n8_noseed         N = 8 、種なし（12/14、エンジン v0_3）
+    n8_seed1      n8_seed1          N = 8 、種 1  （12/14、エンジン v0_3）
+    n8_seed2      n8_seed2          N = 8 、種 2  （12/14、エンジン v0_3）
+    n64_noseed    n64_noseed        N = 64、種なし（12/14、エンジン v0_3）
+    n64_seed1     n64               N = 64、種 1  （12/12、エンジン v0_1。フォルダ名は 12/12 のまま）
+    n64_seed2     n64_seed2         N = 64、種 2  （12/14、エンジン v0_3）
+    n512_seed2    n512              N = 512、種 2 （12/12〜14、エンジン v0_3。フォルダ名は 12/12 のまま）
+  どれも 512 ビット、τ = 0..5000 の保存した 89 歩。
+  12/12 の版にあった「N = 8 の τ = 0 だけ」（フォルダ n8、bigexp_v0_1/runs/n8_control_bigexp_v0_1）は、
+  n8_seed1 に置き換えた（同じ初期値で τ = 5000 まで走らせたもの）。
 
 読出しだけの変換（申告）:
   各状態ファイルの各マス (i,j,k) の値 x について、
@@ -16,10 +26,10 @@
   d が 1e30 ビットを超えるマスは 1e30 に止める（実数で表せなくなるため。表示の上限は 2,048 ビット）。
 
 出力（--out で指定。既定は ../Assets/StreamingAssets/tri_states）:
-  n<N>/index.json           : N、歩の一覧、各歩の成分数、d の最大、入力ファイルの sha256
-  n<N>/frame_<tau>.bin      : 'TRIV'(4) | int32 N | int32 tau | int32 count | float32 dmax
+  <フォルダ>/index.json     : N、名前、歩の一覧、各歩の成分数、d の最大、入力ファイルの sha256
+  <フォルダ>/frame_<tau>.bin     : 'TRIV'(4) | int32 N | int32 tau | int32 count | float32 dmax
                               | uint16 ijk[count*3] | float32 d[count] | int8 sign[count]   （little endian）
-使い方: python3 export_states_for_unity_viewer_20261212.py [--only 8 64 512] [--out DIR] [--max-d 2048]
+使い方: python3 export_states_for_unity_viewer_20261212.py [--only 名前 ...] [--out DIR] [--max-d 2048]
   Web 版（Unity/ の公開プロジェクト）用:
     python3 export_states_for_unity_viewer_20261212.py --max-d 2048 --gzip --out <repo>/Unity/Assets/StreamingAssets/tri_states
 """
@@ -37,20 +47,33 @@ from array import array
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, "..", "..", "unified_engine_v2"))
+V03 = os.path.join(ENG, "bigexp_v0_3_sparse_fullsave", "runs")
+SEEDED = os.path.join(V03, "n8_n64_same_form_series_tau5000_20261214")
+NOSEED = os.path.join(V03, "n8_n64_no_seed_tau5000_20261214")
 SOURCES = {
-    8: dict(states=os.path.join(ENG, "bigexp_v0_1", "runs", "n8_control_bigexp_v0_1", "I1_prec512", "states"),
-            desc="O8 + seed (0,1,0)=1/10000, tau=0 only (no generating run at N=8)", taus=[0], tau_max=0),
-    64: dict(states=os.path.join(ENG, "bigexp_v0_1", "runs", "n64_bg_generation_states_to_tau5000_20261212",
-                                 "I1_prec512", "states"),
-             desc="O8xO8 + seed (0,1,0)=1/10000, 512 bit", taus=None, tau_max=5000),
+    "n8_noseed": dict(N=8, folder="n8_noseed", states=os.path.join(NOSEED, "n8_no_seed", "states"),
+                      desc="O8 table only, no seed, 512 bit"),
+    "n8_seed1": dict(N=8, folder="n8_seed1", states=os.path.join(SEEDED, "n8_form_of_n64_eps_1over10000", "states"),
+                     desc="O8 + seed (0,1,0)=1/10000, 512 bit"),
+    "n8_seed2": dict(N=8, folder="n8_seed2", states=os.path.join(SEEDED, "n8_form_of_n512_eps_1over640000", "states"),
+                     desc="O8 + eps*E(0,1,0), eps=1/640000, 512 bit"),
+    "n64_noseed": dict(N=64, folder="n64_noseed", states=os.path.join(NOSEED, "n64_no_seed", "states"),
+                       desc="O8xO8 table only, no seed, 512 bit"),
+    "n64_seed1": dict(N=64, folder="n64",
+                      states=os.path.join(ENG, "bigexp_v0_1", "runs", "n64_bg_generation_states_to_tau5000_20261212",
+                                          "I1_prec512", "states"),
+                      desc="O8xO8 + seed (0,1,0)=1/10000, 512 bit"),
+    "n64_seed2": dict(N=64, folder="n64_seed2",
+                      states=os.path.join(SEEDED, "n64_form_of_n512_eps_1over640000", "states"),
+                      desc="O8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit"),
     # 2026-12-14：N = 512 を τ = 5000 までの走行（12/12〜12/14、エンジン v0_3）に差し替えた。
     # 状態は段 1（τ = 0..400）と段 2（τ = 400..5000）の 2 つのフォルダにある。τ = 400 は両方にあり、段 1 の方を使う。
-    512: dict(states=[os.path.join(ENG, "bigexp_v0_3_sparse_fullsave", "runs", "n512_uniform_thin_seed_tau5000_20261212",
-                                   "stage1_tau0_to_400", "states"),
-                      os.path.join(ENG, "bigexp_v0_3_sparse_fullsave", "runs", "n512_uniform_thin_seed_tau5000_20261212",
-                                   "stage2_tau400_to_5000", "states")],
-              desc="O8xO8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit", taus=None, tau_max=5000),
+    "n512_seed2": dict(N=512, folder="n512",
+                       states=[os.path.join(V03, "n512_uniform_thin_seed_tau5000_20261212", "stage1_tau0_to_400", "states"),
+                               os.path.join(V03, "n512_uniform_thin_seed_tau5000_20261212", "stage2_tau400_to_5000", "states")],
+                       desc="O8xO8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit"),
 }
+TAU_MAX = 5000
 MANT_DIGITS = 13
 D_CAP = 1e30          # d の上限（ビット）。これより下は全部この値にする
 
@@ -127,24 +150,25 @@ def convert(path, out_path, max_d=None, gz=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", nargs="+", type=int, default=[8, 64, 512])
+    ap.add_argument("--only", nargs="+", default=list(SOURCES), choices=list(SOURCES))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(HERE, "..", "Assets", "StreamingAssets", "tri_states")))
     ap.add_argument("--max-d", type=float, default=None,
                     help="d がこれより大きいマスは書かない（Web 版は 2048。ビューアの帯の右端と同じ値にする）")
     ap.add_argument("--gzip", action="store_true",
                     help="frame を gzip で固めて frame_<tau>.trz に書く（Web 版用。ビューアが先頭 2 バイトで見分けて展開する）")
     args = ap.parse_args()
-    for N in args.only:
-        src = SOURCES[N]
+    for name in args.only:
+        src = SOURCES[name]
+        N = src["N"]
         sds = src["states"] if isinstance(src["states"], list) else [src["states"]]
         where = {}          # tau -> 状態ファイルのあるフォルダ（先に書いたフォルダを優先）
         for sd in sds:
             for fn in os.listdir(sd):
                 m = re.fullmatch(r"state_tau_(\d+)\.tri2", fn)
-                if m and int(m.group(1)) <= src["tau_max"]:
+                if m and int(m.group(1)) <= TAU_MAX:
                     where.setdefault(int(m.group(1)), sd)
-        taus = sorted(where) if src["taus"] is None else [t for t in sorted(where) if t in src["taus"]]
-        od = os.path.join(args.out, f"n{N}")
+        taus = sorted(where)
+        od = os.path.join(args.out, src["folder"])
         os.makedirs(od, exist_ok=True)
         frames = []
         t0 = time.time()
@@ -154,8 +178,9 @@ def main():
             n_, tau_, count, dmax, count_total = convert(sp, os.path.join(od, fn), args.max_d, args.gzip)
             assert n_ == N and tau_ == t, (n_, tau_, N, t)
             frames.append(dict(tau=t, file=fn, count=count, count_total=count_total, dmax=dmax, source_sha256=sha256_file(sp)))
-            print(f"N={N} tau={t} count={count} dmax={dmax:.1f} bits  ({time.time() - t0:.0f}s)", flush=True)
-        index = dict(N=N, desc=src["desc"], source_states=" ; ".join(os.path.relpath(sd, HERE) for sd in sds),   # ビューアは文字列として読む
+            print(f"{name} N={N} tau={t} count={count} dmax={dmax:.1f} bits  ({time.time() - t0:.0f}s)", flush=True)
+        index = dict(N=N, name=name, desc=src["desc"],
+                     source_states=" ; ".join(os.path.relpath(sd, HERE) for sd in sds),   # ビューアは文字列として読む
                      dmax=max(fr["dmax"] for fr in frames), frames=frames)
         with open(os.path.join(od, "index.json"), "w", encoding="utf-8") as f:
             json.dump(index, f, indent=1, ensure_ascii=False)

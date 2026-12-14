@@ -1,6 +1,9 @@
 // 三角形ループ積の状態 T_ijk（N x N x N の実数の配列）を 3D で見るタブ（Web 版、2026-12-12）。
 // Mac 版（次元の生成構造/.../unity_tri_state_viewer_20261212）と同じ表示を、公開用のタブとして作り直したもの。
-//   - N = 8 / 64 / 512 を選ぶ（初期は 64）。τ のスライダーは、状態が保存されている歩にだけ止まる。
+//   - N = 8 / 64 / 512 と、種の入れ方（種なし / 種 1 / 種 2）を選ぶ（初期は N = 64 の種 1）。
+//     2026-12-14：種の入れ方の切替を足した。N = 512 は種 2 だけ。走行の無い組み合わせのボタンは押せない。
+//       種なし = 表だけ。種 1 = 種を (0,1,0) の 1 か所に 1/10000。種 2 = 8×8×8 の区画ごとに種 (0,1,0) を 1/640000。
+//     τ のスライダーは、状態が保存されている歩にだけ止まる。
 //   - Auto は初期が ON。一定の間隔で次の歩へ進む。スライダーを動かすと止まる。
 //   - 値のあるマス (i,j,k) に球を置く。赤がプラス、緑がマイナス。
 //   - 下の帯は、その歩の値の大きさの分布（横軸 d = その歩の最大から何ビット下か）。
@@ -31,13 +34,24 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const float AxisMaxBits = 2048f;   // 帯の右端
     private const int Bins = 256;
     private const float AutoInterval = 0.6f;
-    private const float DockHeight = 182f;
+    private const float DockHeight = 220f;
+    private const float RowShift = 38f;      // 2026-12-14：1 段目に N と種の選択を置き、それより下の段をこの分だけ下げた
     private static readonly int[] Sizes = { 8, 64, 512 };
-    private static readonly string[] Notes =
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2" };
+    // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
+    // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
+    private static readonly string[,] Folders =
     {
-        "N = 8：O8 の表 ＋ 種 (0,1,0) = 1/10000。前段の走行がないので τ = 0 だけ",
-        "N = 64：O8xO8 の表 ＋ 種 (0,1,0) = 1/10000、512 ビット",
-        "N = 512：O8xO8xO8 の表 ＋ 全区画に均一な種 1/640000、512 ビット",
+        { "n8_noseed", "n8_seed1", "n8_seed2" },
+        { "n64_noseed", "n64", "n64_seed2" },
+        { null, null, "n512" },
+    };
+    private static readonly string[] TableNames = { "O8 の表", "O8xO8 の表", "O8xO8xO8 の表" };
+    private static readonly string[] SeedNotes =
+    {
+        "種なし（表だけ）",
+        "種 1：種を (0,1,0) の 1 か所に 1/10000",
+        "種 2：8×8×8 の区画ごとに種 (0,1,0) を 1/640000",
     };
 
     private static readonly Color DockBg = new Color(0.05f, 0.06f, 0.09f, 0.94f);
@@ -45,10 +59,12 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private static readonly Color SubCol = new Color(0.66f, 0.70f, 0.78f, 1f);
     private static readonly Color BtnOn = new Color(0.23f, 0.51f, 0.96f, 1f);
     private static readonly Color BtnOff = new Color(0.22f, 0.25f, 0.32f, 1f);
+    private static readonly Color BtnNone = new Color(0.12f, 0.13f, 0.17f, 1f);   // 走行の無い組み合わせ（押せない）
 
-    private readonly Dictionary<int, IndexInfo> _indexes = new Dictionary<int, IndexInfo>();
+    private readonly Dictionary<string, IndexInfo> _indexes = new Dictionary<string, IndexInfo>();   // フォルダ名 -> 索引
     private bool _indexRequested, _indexLoaded;
     private int _sel = 1;                // Sizes の添字（初期は N = 64）
+    private int _seed = 1;               // SeedNames の添字（初期は種 1）
     private int _frameIdx;
     private bool _auto = true;
     private float _autoTimer;
@@ -76,6 +92,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
     private RectTransform _uiContainer;
     private readonly List<Image> _sizeBtnImages = new List<Image>();
+    private readonly List<Image> _seedBtnImages = new List<Image>();
+    private readonly List<Button> _seedBtns = new List<Button>();
+    private readonly List<TextMeshProUGUI> _seedBtnLabels = new List<TextMeshProUGUI>();
     private Image _autoBtnImage;
     private TextMeshProUGUI _autoBtnLabel, _tauLabel, _countLabel, _cutoffLabel, _sizeLabel, _noteLabel;
     private Slider _tauSlider, _cutoffSlider, _sizeSlider;
@@ -87,7 +106,8 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private bool _active;
 
     private float CutoffBits { get { float s = Mathf.Max(_cutoffS, 0.02f); return AxisMaxBits * s * s * s; } }
-    private IndexInfo CurIndex { get { IndexInfo x; return _indexes.TryGetValue(Sizes[_sel], out x) ? x : null; } }
+    private string CurFolder { get { return Folders[_sel, _seed]; } }
+    private IndexInfo CurIndex { get { IndexInfo x; string f = CurFolder; return f != null && _indexes.TryGetValue(f, out x) ? x : null; } }
 
     public void Activate(RectTransform panelRoot, Camera mainCamera, TMP_FontAsset font)
     {
@@ -180,18 +200,19 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
     private IEnumerator LoadIndexes()
     {
-        foreach (int n in Sizes)
+        foreach (string folder in Folders)
         {
-            using (var rq = UnityWebRequest.Get(Url("tri_states/n" + n + "/index.json")))
+            if (folder == null) continue;
+            using (var rq = UnityWebRequest.Get(Url("tri_states/" + folder + "/index.json")))
             {
                 yield return rq.SendWebRequest();
                 if (rq.result == UnityWebRequest.Result.Success)
                 {
-                    _indexes[n] = JsonUtility.FromJson<IndexInfo>(rq.downloadHandler.text);
+                    _indexes[folder] = JsonUtility.FromJson<IndexInfo>(rq.downloadHandler.text);
                 }
                 else
                 {
-                    Debug.LogWarning("[TriState] index.json を読めません: n" + n + " " + rq.error);
+                    Debug.LogWarning("[TriState] index.json を読めません: " + folder + " " + rq.error);
                 }
             }
         }
@@ -217,13 +238,13 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         _reqSerial++;
         _loading = true;
         SyncUI();
-        StartCoroutine(LoadFrame(ix, _frameIdx, _reqSerial));
+        StartCoroutine(LoadFrame(ix, CurFolder, _frameIdx, _reqSerial));
     }
 
-    private IEnumerator LoadFrame(IndexInfo ix, int idx, int serial)
+    private IEnumerator LoadFrame(IndexInfo ix, string folder, int idx, int serial)
     {
         var fi = ix.frames[idx];
-        using (var rq = UnityWebRequest.Get(Url("tri_states/n" + ix.N + "/" + fi.file)))
+        using (var rq = UnityWebRequest.Get(Url("tri_states/" + folder + "/" + fi.file)))
         {
             yield return rq.SendWebRequest();
             if (serial != _reqSerial) yield break;
@@ -485,21 +506,34 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
         const float L = 190f, R = 236f;   // スライダーと帯の左端・右端の余白
 
-        // 1 段目: N の選択、Auto、τ のスライダー
+        // 1 段目: N の選択と、種の入れ方の選択（2026-12-14 に種の選択を足した）
         for (int i = 0; i < Sizes.Length; i++)
         {
             int captured = i;
             TextMeshProUGUI dummy;
-            var img = CreateButton(dock, "N = " + Sizes[i], 12f + i * 90f, 84f, 8f, 34f, out dummy,
-                () => { if (_sel != captured) { _sel = captured; _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f; RefreshButtons(); RequestFrame(); } });
+            var img = CreateButton(dock, "N = " + Sizes[i], 12f + i * 90f, 84f, 8f, 30f, out dummy,
+                () => { if (_sel != captured) Select(captured, _seed); });
             _sizeBtnImages.Add(img);
         }
-        _autoBtnImage = CreateButton(dock, "Auto", 290f, 100f, 8f, 34f, out _autoBtnLabel,
+        for (int i = 0; i < SeedNames.Length; i++)
+        {
+            int captured = i;
+            TextMeshProUGUI lab;
+            var img = CreateButton(dock, SeedNames[i], 300f + i * 90f, 84f, 8f, 30f, out lab,
+                () => { if (_seed != captured && Folders[_sel, captured] != null) Select(_sel, captured); });
+            _seedBtnImages.Add(img);
+            _seedBtns.Add(img.GetComponent<Button>());
+            _seedBtnLabels.Add(lab);
+        }
+
+        // 2 段目: Auto、τ のスライダー
+        const float Y = RowShift;
+        _autoBtnImage = CreateButton(dock, "Auto", 12f, 100f, Y + 8f, 34f, out _autoBtnLabel,
             () => { _auto = !_auto; _autoTimer = 0f; RefreshButtons(); });
         var tauCap = CreateTMP(dock, "TauCap", "τ", 17, TextAlignmentOptions.Center, TextCol);
-        PlaceLeft(tauCap.rectTransform, 396f, 22f, 8f, 34f);
+        PlaceLeft(tauCap.rectTransform, L - 30f, 22f, Y + 8f, 34f);
         _tauSlider = CreateSlider(dock);
-        PlaceStretch((RectTransform)_tauSlider.transform, 426f, R, 11f, 28f);
+        PlaceStretch((RectTransform)_tauSlider.transform, L, R, Y + 11f, 28f);
         _tauSlider.wholeNumbers = true;
         _tauSlider.onValueChanged.AddListener(val =>
         {
@@ -510,17 +544,17 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             RequestFrame();
         });
         _tauLabel = CreateTMP(dock, "TauLabel", "読み込み中", 16, TextAlignmentOptions.Left, TextCol);
-        PlaceRight(_tauLabel.rectTransform, 10f, R - 20f, 8f, 34f);
+        PlaceRight(_tauLabel.rectTransform, 10f, R - 20f, Y + 8f, 34f);
 
-        // 2 段目: 分布の帯（横軸 d、左が最大、右へ行くほど小さい）
+        // 3 段目: 分布の帯（横軸 d、左が最大、右へ行くほど小さい）
         var histCap = CreateTMP(dock, "HistCap", "値の大きさの分布", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceLeft(histCap.rectTransform, 12f, L - 16f, 48f, 22f);
+        PlaceLeft(histCap.rectTransform, 12f, L - 16f, Y + 48f, 22f);
         var histSub = CreateTMP(dock, "HistSub", "最大から何ビット下か", 12, TextAlignmentOptions.Left, SubCol);
-        PlaceLeft(histSub.rectTransform, 12f, L - 16f, 71f, 18f);
+        PlaceLeft(histSub.rectTransform, 12f, L - 16f, Y + 71f, 18f);
         var histGo = new GameObject("Hist", typeof(RectTransform), typeof(RawImage));
         var histRt = histGo.GetComponent<RectTransform>();
         histRt.SetParent(dock, false);
-        PlaceStretch(histRt, L, R, 48f, 22f);
+        PlaceStretch(histRt, L, R, Y + 48f, 22f);
         _histTex = new Texture2D(Bins, 1, TextureFormat.RGBA32, false, true);
         _histTex.filterMode = FilterMode.Point;
         _histTex.wrapMode = TextureWrapMode.Clamp;
@@ -533,13 +567,13 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         markGo.GetComponent<Image>().color = new Color(1f, 0.85f, 0.1f, 1f);
         markGo.GetComponent<Image>().raycastTarget = false;
         _countLabel = CreateTMP(dock, "CountLabel", "", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceRight(_countLabel.rectTransform, 10f, R - 20f, 46f, 26f);
+        PlaceRight(_countLabel.rectTransform, 10f, R - 20f, Y + 46f, 26f);
 
         // 目盛り
         var tickGo = new GameObject("Ticks", typeof(RectTransform));
         var tickRt = tickGo.GetComponent<RectTransform>();
         tickRt.SetParent(dock, false);
-        PlaceStretch(tickRt, L, R, 71f, 18f);
+        PlaceStretch(tickRt, L, R, Y + 71f, 18f);
         float[] ticks = { 0f, 8f, 32f, 64f, 128f, 256f, 512f, 1024f, 2048f };
         foreach (float t in ticks)
         {
@@ -554,39 +588,61 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             rt.anchoredPosition = Vector2.zero;
         }
 
-        // 3 段目: カットオフ
+        // 4 段目: カットオフ
         var cutCap = CreateTMP(dock, "CutCap", "カットオフ", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceLeft(cutCap.rectTransform, 12f, L - 16f, 94f, 28f);
+        PlaceLeft(cutCap.rectTransform, 12f, L - 16f, Y + 94f, 28f);
         _cutoffSlider = CreateSlider(dock);
-        PlaceStretch((RectTransform)_cutoffSlider.transform, L, R, 94f, 28f);
+        PlaceStretch((RectTransform)_cutoffSlider.transform, L, R, Y + 94f, 28f);
         _cutoffSlider.minValue = 0f; _cutoffSlider.maxValue = 1f; _cutoffSlider.value = _cutoffS;
         _cutoffSlider.onValueChanged.AddListener(val => { _cutoffS = val; CountShown(); SyncUI(); });
         _cutoffLabel = CreateTMP(dock, "CutLabel", "", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceRight(_cutoffLabel.rectTransform, 10f, R - 20f, 94f, 28f);
+        PlaceRight(_cutoffLabel.rectTransform, 10f, R - 20f, Y + 94f, 28f);
 
-        // 4 段目: 球の大きさ
+        // 5 段目: 球の大きさ
         var sizeCap = CreateTMP(dock, "SizeCap", "球の大きさ", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceLeft(sizeCap.rectTransform, 12f, L - 16f, 124f, 28f);
+        PlaceLeft(sizeCap.rectTransform, 12f, L - 16f, Y + 124f, 28f);
         _sizeSlider = CreateSlider(dock);
-        PlaceStretch((RectTransform)_sizeSlider.transform, L, R, 124f, 28f);
+        PlaceStretch((RectTransform)_sizeSlider.transform, L, R, Y + 124f, 28f);
         _sizeSlider.minValue = 10f; _sizeSlider.maxValue = 400f; _sizeSlider.value = _sizePct;
         _sizeSlider.onValueChanged.AddListener(val => { _sizePct = val; SyncUI(); });
         _sizeLabel = CreateTMP(dock, "SizeLabel", "", 15, TextAlignmentOptions.Left, TextCol);
-        PlaceRight(_sizeLabel.rectTransform, 10f, R - 20f, 124f, 28f);
+        PlaceRight(_sizeLabel.rectTransform, 10f, R - 20f, Y + 124f, 28f);
 
         _noteLabel = CreateTMP(dock, "Note", "", 12, TextAlignmentOptions.Left, SubCol);
-        PlaceStretch(_noteLabel.rectTransform, 12f, 12f, 156f, 20f);
+        PlaceStretch(_noteLabel.rectTransform, 12f, 12f, Y + 156f, 20f);
 
         RefreshButtons();
         SyncUI();
     }
 
+    // N と種の入れ方を選び直す。選んだ N にその種の走行が無いときは、ある中でいちばん近いものへ移す
+    // （N = 512 は種 2 だけ）。τ は最初の歩に戻す。
+    private void Select(int sel, int seed)
+    {
+        if (Folders[sel, seed] == null)
+        {
+            for (int k = SeedNames.Length - 1; k >= 0; k--) if (Folders[sel, k] != null) { seed = k; break; }
+        }
+        _sel = sel; _seed = seed;
+        _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f;
+        RefreshButtons();
+        RequestFrame();
+    }
+
     private void RefreshButtons()
     {
         for (int i = 0; i < _sizeBtnImages.Count; i++) _sizeBtnImages[i].color = (i == _sel) ? BtnOn : BtnOff;
+        for (int i = 0; i < _seedBtnImages.Count; i++)
+        {
+            bool has = Folders[_sel, i] != null;
+            _seedBtnImages[i].color = !has ? BtnNone : (i == _seed ? BtnOn : BtnOff);
+            _seedBtns[i].interactable = has;
+            _seedBtnLabels[i].color = has ? Color.white : SubCol;
+        }
         if (_autoBtnImage != null) _autoBtnImage.color = _auto ? BtnOn : BtnOff;
         if (_autoBtnLabel != null) _autoBtnLabel.text = _auto ? "Auto ON" : "Auto OFF";
-        if (_noteLabel != null) _noteLabel.text = Notes[_sel];
+        if (_noteLabel != null)
+            _noteLabel.text = "N = " + Sizes[_sel] + "：" + TableNames[_sel] + "、" + SeedNotes[_seed] + "、512 ビット";
     }
 
     private void SyncUI()
