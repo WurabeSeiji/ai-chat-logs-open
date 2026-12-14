@@ -76,6 +76,7 @@ public class InflationAnimationModule : MonoBehaviour, IAnimationModule
             if (orbit == null) orbit = _camera.gameObject.AddComponent<OrbitCameraController>();
             orbit.minDistance = 4f;
             orbit.maxDistance = 40f;
+            orbit.proportionalZoom = false;
             orbit.SetView(38f, 14f, 18.0f, new Vector3(0f, -1.15f, 0f));
         }
 

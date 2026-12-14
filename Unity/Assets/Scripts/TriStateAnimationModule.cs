@@ -105,8 +105,11 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             if (urpData != null) urpData.renderPostProcessing = false;
             var orbit = _camera.GetComponent<OrbitCameraController>();
             if (orbit == null) orbit = _camera.gameObject.AddComponent<OrbitCameraController>();
-            orbit.minDistance = 0.15f;
+            // 2026-12-14：拡大の下限を 0.15 から 0.002 に下げた（N = 512 のマスの間隔は 1/512 ≒ 0.002）。
+            // 残ったマスが 1 区画の 8 個だけの歩で、8 個を見分けられるところまで寄るため。
+            orbit.minDistance = 0.002f;
             orbit.maxDistance = 14f;
+            orbit.proportionalZoom = true;
             orbit.SetView(35f, 22f, 3.6f, new Vector3(0f, -0.28f, 0f));
         }
 
@@ -304,6 +307,41 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         _histTex.Apply(false);
     }
 
+    // 表示中のマス（d がカットオフ以下）の重心を視点の中心にし、その広がりが画面に収まる距離まで寄る。
+    // 位置は配列の添字そのもの。添字を場所や距離と読む意図はない（見るための操作）。
+    private void FocusOnShownCells()
+    {
+        if (_camera == null || _curCount <= 0) return;
+        var orbit = _camera.GetComponent<OrbitCameraController>();
+        if (orbit == null) return;
+        float cutoff = CutoffBits;
+        float inv = 1f / _curN;
+        double sx = 0, sy = 0, sz = 0; int m = 0;
+        var lo = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
+        var hi = new Vector3(float.MinValue, float.MinValue, float.MinValue);
+        for (int c = 0; c < _curCount; c++)
+        {
+            if (_dval[c] > cutoff) continue;
+            var p = new Vector3((_ijk[c * 3] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 1] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 2] + 0.5f) * inv - 0.5f);
+            sx += p.x; sy += p.y; sz += p.z; m++;
+            lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
+        }
+        if (m == 0) return;
+        var center = new Vector3((float)(sx / m), (float)(sy / m), (float)(sz / m));
+        float extent = Mathf.Max((hi - lo).magnitude, inv);
+        orbit.targetOffset = center;
+        orbit.distance = Mathf.Clamp(extent * 4f, orbit.minDistance, orbit.maxDistance);
+    }
+
+    private void ResetView()
+    {
+        if (_camera == null) return;
+        var orbit = _camera.GetComponent<OrbitCameraController>();
+        if (orbit == null) return;
+        orbit.targetOffset = new Vector3(0f, -0.28f, 0f);
+        orbit.distance = 3.6f;
+    }
+
     private void BuildMesh()
     {
         int n = _curCount;
@@ -428,6 +466,14 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         var hintRt = hint.rectTransform;
         hintRt.anchorMin = new Vector2(0f, 1f); hintRt.anchorMax = new Vector2(1f, 1f); hintRt.pivot = new Vector2(0.5f, 1f);
         hintRt.offsetMin = new Vector2(14f, -30f); hintRt.offsetMax = new Vector2(-14f, -6f);
+
+        // 2026-12-14：視点の中心を、表示中のマスの重心へ移すボタンと、全体へ戻すボタン。
+        // 回転と拡大縮小の中心が箱の中央のままだと、端の区画に残ったマスへ寄れないため。
+        {
+            TextMeshProUGUI d1, d2;
+            CreateButton(_uiContainer, "表示中のマスに寄る", 14f, 170f, 34f, 30f, out d1, FocusOnShownCells);
+            CreateButton(_uiContainer, "全体", 190f, 70f, 34f, 30f, out d2, ResetView);
+        }
 
         var dockGo = new GameObject("BottomDock", typeof(RectTransform), typeof(Image));
         var dock = dockGo.GetComponent<RectTransform>();

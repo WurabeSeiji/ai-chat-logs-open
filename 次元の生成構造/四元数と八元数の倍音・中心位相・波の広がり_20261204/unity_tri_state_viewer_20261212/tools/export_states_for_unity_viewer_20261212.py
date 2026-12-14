@@ -5,7 +5,7 @@
 対象は「走行系の初期値を作るための走行」の 3 つ（木原さんの整理、2026-12-12）:
   N = 8   : O8 + 種 (0,1,0) = 1/10000 の τ = 0 だけ（前段の走行なし）
   N = 64  : O8xO8 + 種 (0,1,0) = 1/10000、τ = 0..5000（保存した歩。400 までは N = 512 と同じ歩）
-  N = 512 : O8xO8x(O8 + 種 1/640000)（全区画に均一）、τ = 0..400（保存した歩）
+  N = 512 : O8xO8x(O8 + 種 1/640000)（全区画に均一）、τ = 0..5000（保存した歩。2026-12-14 に 400 から延長）
 
 読出しだけの変換（申告）:
   各状態ファイルの各マス (i,j,k) の値 x について、
@@ -43,9 +43,13 @@ SOURCES = {
     64: dict(states=os.path.join(ENG, "bigexp_v0_1", "runs", "n64_bg_generation_states_to_tau5000_20261212",
                                  "I1_prec512", "states"),
              desc="O8xO8 + seed (0,1,0)=1/10000, 512 bit", taus=None, tau_max=5000),
-    512: dict(states=os.path.join(ENG, "bigexp_v0_2_sparse", "runs", "n512_uniform_thin_seed_tau400_20261210",
-                                  "run_p512", "states"),
-              desc="O8xO8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit", taus=None, tau_max=400),
+    # 2026-12-14：N = 512 を τ = 5000 までの走行（12/12〜12/14、エンジン v0_3）に差し替えた。
+    # 状態は段 1（τ = 0..400）と段 2（τ = 400..5000）の 2 つのフォルダにある。τ = 400 は両方にあり、段 1 の方を使う。
+    512: dict(states=[os.path.join(ENG, "bigexp_v0_3_sparse_fullsave", "runs", "n512_uniform_thin_seed_tau5000_20261212",
+                                   "stage1_tau0_to_400", "states"),
+                      os.path.join(ENG, "bigexp_v0_3_sparse_fullsave", "runs", "n512_uniform_thin_seed_tau5000_20261212",
+                                   "stage2_tau400_to_5000", "states")],
+              desc="O8xO8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit", taus=None, tau_max=5000),
 }
 MANT_DIGITS = 13
 D_CAP = 1e30          # d の上限（ビット）。これより下は全部この値にする
@@ -132,25 +136,26 @@ def main():
     args = ap.parse_args()
     for N in args.only:
         src = SOURCES[N]
-        sd = src["states"]
-        taus = []
-        for fn in os.listdir(sd):
-            m = re.fullmatch(r"state_tau_(\d+)\.tri2", fn)
-            if m and int(m.group(1)) <= src["tau_max"]:
-                taus.append(int(m.group(1)))
-        taus = sorted(taus) if src["taus"] is None else [t for t in sorted(taus) if t in src["taus"]]
+        sds = src["states"] if isinstance(src["states"], list) else [src["states"]]
+        where = {}          # tau -> 状態ファイルのあるフォルダ（先に書いたフォルダを優先）
+        for sd in sds:
+            for fn in os.listdir(sd):
+                m = re.fullmatch(r"state_tau_(\d+)\.tri2", fn)
+                if m and int(m.group(1)) <= src["tau_max"]:
+                    where.setdefault(int(m.group(1)), sd)
+        taus = sorted(where) if src["taus"] is None else [t for t in sorted(where) if t in src["taus"]]
         od = os.path.join(args.out, f"n{N}")
         os.makedirs(od, exist_ok=True)
         frames = []
         t0 = time.time()
         for t in taus:
-            sp = os.path.join(sd, f"state_tau_{t:06d}.tri2")
+            sp = os.path.join(where[t], f"state_tau_{t:06d}.tri2")
             fn = f"frame_{t:06d}.trz" if args.gzip else f"frame_{t:06d}.bin"
             n_, tau_, count, dmax, count_total = convert(sp, os.path.join(od, fn), args.max_d, args.gzip)
             assert n_ == N and tau_ == t, (n_, tau_, N, t)
             frames.append(dict(tau=t, file=fn, count=count, count_total=count_total, dmax=dmax, source_sha256=sha256_file(sp)))
             print(f"N={N} tau={t} count={count} dmax={dmax:.1f} bits  ({time.time() - t0:.0f}s)", flush=True)
-        index = dict(N=N, desc=src["desc"], source_states=os.path.relpath(sd, HERE),
+        index = dict(N=N, desc=src["desc"], source_states=" ; ".join(os.path.relpath(sd, HERE) for sd in sds),   # ビューアは文字列として読む
                      dmax=max(fr["dmax"] for fr in frames), frames=frames)
         with open(os.path.join(od, "index.json"), "w", encoding="utf-8") as f:
             json.dump(index, f, indent=1, ensure_ascii=False)

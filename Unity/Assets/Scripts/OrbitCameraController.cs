@@ -23,6 +23,13 @@ public class OrbitCameraController : MonoBehaviour
     public float scrollZoomSpeed = 0.01f;
     public float pinchZoomSpeed = 0.02f;
 
+    [Header("Proportional zoom (2026-12-14)")]
+    // true のとき、拡大縮小を距離に比例させる（近づくほど 1 回の動きが小さくなる）。
+    // 近くまで寄れるように、カメラの手前の切り捨て面も距離に合わせて動かす。
+    public bool proportionalZoom = false;
+    public float proportionalScrollRate = 0.0015f;
+    public float proportionalPinchRate = 0.004f;
+
     private float _yaw = 45f;
     private float _pitch = 25f;
     private bool _mouseLockedToUI;
@@ -93,7 +100,9 @@ public class OrbitCameraController : MonoBehaviour
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > 0.01f)
             {
-                distance = Mathf.Clamp(distance - scroll * scrollZoomSpeed, minDistance, maxDistance);
+                distance = proportionalZoom
+                    ? Mathf.Clamp(distance * Mathf.Exp(-scroll * proportionalScrollRate), minDistance, maxDistance)
+                    : Mathf.Clamp(distance - scroll * scrollZoomSpeed, minDistance, maxDistance);
             }
         }
     }
@@ -131,7 +140,9 @@ public class OrbitCameraController : MonoBehaviour
             float currDist = Vector2.Distance(t0.screenPosition, t1.screenPosition);
             float diff = currDist - prevDist;
 
-            distance = Mathf.Clamp(distance - diff * pinchZoomSpeed, minDistance, maxDistance);
+            distance = proportionalZoom
+                ? Mathf.Clamp(distance * Mathf.Exp(-diff * proportionalPinchRate), minDistance, maxDistance)
+                : Mathf.Clamp(distance - diff * pinchZoomSpeed, minDistance, maxDistance);
         }
     }
 
@@ -141,5 +152,10 @@ public class OrbitCameraController : MonoBehaviour
         Quaternion rot = Quaternion.Euler(_pitch, _yaw, 0f);
         transform.position = focus + rot * new Vector3(0f, 0f, -distance);
         transform.LookAt(focus);
+        if (proportionalZoom)
+        {
+            var cam = GetComponent<Camera>();
+            if (cam != null) cam.nearClipPlane = Mathf.Clamp(distance * 0.1f, 0.0002f, 0.02f);
+        }
     }
 }
