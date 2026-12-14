@@ -1,0 +1,18 @@
+# check_step_increment_c_plateaus_against_closed_forms_20261214.py
+a = 12 - 2 log2 6 = 6.8300749985576876371    2^a = 4096/36 = 113.777777777778
+N=64: log2(|xi+|/|xi-|) = 0.0011831748169560171712 (readout of 2026-12-13 at tau = [400, 1000, 3000, 4500, 4750, 5000], spread over those steps = 0.0)   g = -2.0000009703384643855
+N=512: log2(|xi+|/|xi-|) = 0.00032599113115467231517 (readout of 2026-12-13 at tau = [400, 500, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000], spread over those steps = 0.0)   g = -2.0000000736609010742
+
+N / tau range / measured c: median, min, max over the range / candidate / candidate value / measured median - candidate
+N=64  tau=1..20    median -13.660149997145  min -13.660150408854  max -13.660149997116   -2a                = -13.66014999711538   diff = -3.01e-11
+N=64  tau=362..5000  median -8.830075968896  min -8.830075968896  max -8.830075968896   -a + g(delta64)    = -8.830075968896152   diff = 1.51e-13
+N=512 tau=1..20    median -20.490224995701  min -20.490225407403  max -20.490224995673   -3a                = -20.49022499567306   diff = -2.84e-11
+N=512 tau=362..1710  median -15.660150070776  min -15.660150070776  max -15.660150070775   -2a + g(delta512)  = -15.66015007077628   diff = 2.76e-13
+N=512 tau=1781..5000  median -2.000000073661  min -2.000000073661  max -2.000000073661   g(delta512)        = -2.000000073660901   diff = -9.89e-14
+
+Jumps (difference of plateau medians) against multiples of a:
+N=64   tau 1..20 -> 362..5000                measured 4.830074028249   a + g(delta64)                 = 4.830074028219223   diff = 3.03e-11   factor 2^measured = 28.44442531
+N=512  tau 1..20 -> 362..1710                measured 4.830074924925   a + g(delta512)                = 4.830074924896787   diff = 2.87e-11   factor 2^measured = 28.44444299
+N=512  tau 362..1710 -> 1781..5000           measured 13.660149997115   2a                             = 13.66014999711538   diff = -3.76e-13   factor 2^measured = 12945.38272
+N=512 - N=64 at tau 1..20                    measured -6.830074998556   -a                             = -6.830074998557688   diff = 1.69e-12   factor 2^measured = 0.0087890625
+N=512 - N=64 at tau 362..1710 / 362..5000    measured -6.830074101880   -a + g(delta512) - g(delta64)  = -6.830074101880124   diff = 1.25e-13   factor 2^measured = 0.008789067963
