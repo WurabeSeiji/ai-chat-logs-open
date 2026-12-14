@@ -198,12 +198,30 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         return u;
     }
 
+    // 2026-12-14：ブラウザが古いデータを使い続けないようにする（木原さんの指摘）。
+    //   索引（index.json、小さい）は URL に現在の時刻を付けて、毎回サーバから取り直す。
+    //   歩のデータは URL に「入力の状態ファイルの sha256 の先頭 12 桁と成分数」を付ける。
+    //   データを作り直して中身が変われば URL が変わるので取り直し、変わらなければブラウザの保存分を使う。
+    private static string Fresh(string url)
+    {
+        if (url.StartsWith("file://")) return url;     // エディタなど、ファイルから直接読むときは付けない
+        return url + "?t=" + DateTime.UtcNow.Ticks;
+    }
+
+    private static string FrameUrl(string folder, FrameInfo fi)
+    {
+        string sha = string.IsNullOrEmpty(fi.source_sha256) ? "0" : fi.source_sha256.Substring(0, Mathf.Min(12, fi.source_sha256.Length));
+        string url = Url("tri_states/" + folder + "/" + fi.file);
+        if (url.StartsWith("file://")) return url;
+        return url + "?v=" + sha + "_" + fi.count;
+    }
+
     private IEnumerator LoadIndexes()
     {
         foreach (string folder in Folders)
         {
             if (folder == null) continue;
-            using (var rq = UnityWebRequest.Get(Url("tri_states/" + folder + "/index.json")))
+            using (var rq = UnityWebRequest.Get(Fresh(Url("tri_states/" + folder + "/index.json"))))
             {
                 yield return rq.SendWebRequest();
                 if (rq.result == UnityWebRequest.Result.Success)
@@ -244,7 +262,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private IEnumerator LoadFrame(IndexInfo ix, string folder, int idx, int serial)
     {
         var fi = ix.frames[idx];
-        using (var rq = UnityWebRequest.Get(Url("tri_states/" + folder + "/" + fi.file)))
+        using (var rq = UnityWebRequest.Get(FrameUrl(folder, fi)))
         {
             yield return rq.SendWebRequest();
             if (serial != _reqSerial) yield break;

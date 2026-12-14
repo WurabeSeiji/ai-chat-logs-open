@@ -51,6 +51,7 @@ public static class WebGLBuilder
         {
             WriteApacheHtaccess(outputPath);
             if (withSymbols) InstallErrorReport(outputPath);
+            AddBuildIdToUrls(outputPath);
             Debug.Log($"[WebGLBuilder] Build succeeded: {summary.totalSize} bytes -> {outputPath}");
             if (Application.isBatchMode)
             {
@@ -107,6 +108,32 @@ public static class WebGLBuilder
         Debug.Log($"[WebGLBuilder] Installed error report -> {indexPath}");
     }
 
+    // 2026-12-14：ブラウザが古いファイルを使い続けないようにする（木原さんの指摘）。
+    // 新しい版を公開したあと、ブラウザに残った古い wasm と新しい framework.js が組み合わさって
+    // 起動時に「function signature mismatch」になることがあった。
+    // index.html が読む Build/ のファイルの URL に、ビルドした時刻（ビルド番号）を ?v= で付ける。
+    // ビルドし直すと URL が変わるので、必ずサーバから取り直す。同じ版のあいだはブラウザの保存分が使える。
+    // index.html 自身は .htaccess の Cache-Control: no-cache で毎回サーバに確かめさせる（WriteApacheHtaccess）。
+    // 状態のデータ（StreamingAssets）は表示スクリプトの側で扱う（TriStateAnimationModule.cs の Url と FrameUrl）。
+    private static void AddBuildIdToUrls(string outputDir)
+    {
+        string id = DateTime.Now.ToString("yyyyMMddHHmmss");
+        string indexPath = Path.Combine(outputDir, "index.html");
+        string html = File.ReadAllText(indexPath);
+        int n = 0;
+        foreach (string ext in new[] { ".loader.js", ".data.unityweb", ".framework.js.unityweb", ".wasm.unityweb",
+                                       ".symbols.json.unityweb", ".symbols.small.json" })
+        {
+            string from = ext + "\"";
+            string to = ext + "?v=" + id + "\"";
+            int c = html.Split(new[] { from }, StringSplitOptions.None).Length - 1;
+            if (c > 0) { html = html.Replace(from, to); n += c; }
+        }
+        File.WriteAllText(indexPath, html);
+        File.WriteAllText(Path.Combine(outputDir, "build_id.txt"), id + "\n");
+        Debug.Log($"[WebGLBuilder] Build id {id}: added to {n} urls in {indexPath}");
+    }
+
     private static void WriteApacheHtaccess(string outputDir)
     {
         string htaccessPath = Path.Combine(outputDir, ".htaccess");
@@ -119,6 +146,12 @@ public static class WebGLBuilder
 
 <IfModule mod_dir.c>
   DirectorySlash On
+</IfModule>
+
+# 2026-12-14: always ask the server whether a file has changed before using a stored copy
+# (unchanged files are answered with 304 and are not sent again).
+<IfModule mod_headers.c>
+  Header set Cache-Control ""no-cache""
 </IfModule>
 ";
         File.WriteAllText(htaccessPath, content);
