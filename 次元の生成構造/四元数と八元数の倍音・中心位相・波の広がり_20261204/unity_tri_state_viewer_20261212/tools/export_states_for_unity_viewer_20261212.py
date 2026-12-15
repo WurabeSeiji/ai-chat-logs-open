@@ -14,6 +14,12 @@
     n64_seed2     n64_seed2         N = 64、種 2  （12/14、エンジン v0_3）
     n512_seed2    n512              N = 512、種 2 （12/12〜14、エンジン v0_3。フォルダ名は 12/12 のまま）
   どれも 512 ビット、τ = 0..5000 の保存した 89 歩。
+  2026-12-16 に、全てのマスに毎歩種を足す走行（12/15、エンジン v0_4、512 ビット、表から）の 8 つを足した。
+    n8_every_plus_a / _b / _c    N = 8 、毎歩 ＋ε、ε = 1/10000 / 1/640000 / 1/40960000。s = 0..40000 の保存した 159 歩
+    n8_every_alt_a / _b / _c     N = 8 、＋ε と −ε を 1 歩ごとに入れ替え、ε は同じ 3 通り。同じ 159 歩
+    n64_every_plus_a             N = 64、毎歩 ＋ε、ε = 1/10000。s = 0..400 の保存した 12 歩
+    n64_every_alt_a              N = 64、交互、ε = 1/10000。同じ 12 歩
+  これらの状態ファイルは、その歩の種を足す前の状態である（エンジン v0_4 の保存の仕様）。
   12/12 の版にあった「N = 8 の τ = 0 だけ」（フォルダ n8、bigexp_v0_1/runs/n8_control_bigexp_v0_1）は、
   n8_seed1 に置き換えた（同じ初期値で τ = 5000 まで走らせたもの）。
 
@@ -73,7 +79,21 @@ SOURCES = {
                                os.path.join(V03, "n512_uniform_thin_seed_tau5000_20261212", "stage2_tau400_to_5000", "states")],
                        desc="O8xO8x(O8 + eps*E(0,1,0)), eps=1/640000 in every piece, 512 bit"),
 }
-TAU_MAX = 5000
+V04 = os.path.join(ENG, "bigexp_v0_4_sparse_seed_every_step", "runs")
+EV8 = os.path.join(V04, "check_n8_v0_4_vs_v0_3_stepwise_runs_20261215")
+EV64 = os.path.join(V04, "n64_seed_on_every_cell_at_every_step_plus_and_alternating_20261215")
+for _tag, _eps in (("a", "1over10000"), ("b", "1over640000"), ("c", "1over40960000")):
+    for _short, _sign in (("plus", "plus"), ("alt", "alternating")):
+        SOURCES[f"n8_every_{_short}_{_tag}"] = dict(
+            N=8, folder=f"n8_every_{_short}_{_tag}", tau_max=40000,
+            states=os.path.join(EV8, f"{_sign}__tau0_table__eps_{_eps}", "states"),
+            desc=f"O8 table, seed {_sign} eps={_eps.replace('over', '/')} added to every cell at every step, 512 bit (state before the seed of that step)")
+for _short, _sign in (("plus", "plus"), ("alt", "alternating")):
+    SOURCES[f"n64_every_{_short}_a"] = dict(
+        N=64, folder=f"n64_every_{_short}_a", tau_max=400,
+        states=os.path.join(EV64, f"n64_tau0_table__all_cells_every_step__{_sign}__eps_1over10000", "states"),
+        desc=f"O8xO8 table, seed {_sign} eps=1/10000 added to every cell at every step, 512 bit (state before the seed of that step)")
+TAU_MAX = 5000        # tau_max を持たない入力の上限
 MANT_DIGITS = 13
 D_CAP = 1e30          # d の上限（ビット）。これより下は全部この値にする
 
@@ -165,7 +185,7 @@ def main():
         for sd in sds:
             for fn in os.listdir(sd):
                 m = re.fullmatch(r"state_tau_(\d+)\.tri2", fn)
-                if m and int(m.group(1)) <= TAU_MAX:
+                if m and int(m.group(1)) <= src.get("tau_max", TAU_MAX):
                     where.setdefault(int(m.group(1)), sd)
         taus = sorted(where)
         od = os.path.join(args.out, src["folder"])

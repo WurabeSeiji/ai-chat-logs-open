@@ -1,0 +1,157 @@
+0a1,36
+> // tri_bigexp_sparse_seed_every_step_engine.cpp
+> // Unlimited-Exponent Arbitrary-Precision Tri Engine, sparse storage (bigexp_v0_4_sparse_seed_every_step)
+> //
+> // CHANGE in v0_4 (2026-12-15), the only difference from
+> // bigexp_v0_3_sparse_fullsave/tri_bigexp_sparse_fullsave_engine.cpp:
+> //   New options (real mode, pure Tri only):
+> //     --seed-all-every-step <val>     Before every Tri step, add sigma * val * 2^E to every one of the N^3 cells
+> //                                     (val is a decimal or rational in the stored unit, value = stored * 2^E).
+> //     --seed-all-sign <plus|minus|alternating>   sigma = +1 / -1 / (+1 when s is even, -1 when s is odd),
+> //                                     s = tau - origin (default: plus).
+> //     --seed-all-origin <tau>         The step where s = 0 (default: the tau the run starts from). Give it when
+> //                                     a run with "alternating" is resumed from a saved state.
+> //   What one step is, with the options on:  x(tau) --add seed--> x'(tau) --Tri, rescale by 2^k_tri--> x(tau+1).
+> //   The seed is added at tau = tau_start, ..., tau_start + steps - 1 (not after the last Tri).
+> //   The addition is the same sequence of calls the engine uses for --seed:
+> //     mpf_set_from_dec_or_rat(text) -> BigExpFloat::set_from_mpf -> bef_add_inplace(cell, seed, guard_bits),
+> //   applied to the cells in flat order (i*N + j)*N + k; a cell that is absent (zero) becomes the seed itself;
+> //   a cell that becomes exactly zero is dropped. For "minus" the text is "-" + val, parsed by the same function.
+> //   So a run of this engine is meant to reproduce, value for value, a chain of one-step runs of v0_3 in which
+> //   each run loads the saved state and is given --seed i,j,k,val for all N^3 cells
+> //   (bigexp_v0_3_sparse_fullsave/run_n8_seed_on_every_cell_at_every_step_20261215.py and
+> //    run_n8_seed_on_every_cell_at_every_step_minus_and_alternating_20261215.py). This is checked by
+> //   check_n8_v0_4_vs_v0_3_stepwise_runs_20261215.py, not assumed.
+> //   Outputs with the options on:
+> //     trajectory.tsv   unchanged meaning: one row per tau, measured on x(tau) (after Tri, before the seed).
+> //     states/*.tri2    unchanged meaning: x(tau) (before the seed), so a saved state can be given to
+> //                      --init-file together with the same options to continue the run.
+> //     seed_every_step.tsv (new): one row per tau at which a seed was added: the sign, and nz and norm_log2
+> //                      measured on x'(tau) (after the seed).
+> //   With the options off, no new code runs and the outputs are those of v0_3 (run_meta.json names v0_4 and
+> //   has the new fields).
+> //   The Tri computation, the order of every sum and every rounding are untouched.
+> //   Memory: with the options on, every cell is nonzero, so the state holds N^3 values (N = 64: 262144).
+> //
+> // Header of v0_3 follows.
+> //
+429a466,470
+>     // NEW in v0_4
+>     std::string seed_all_val;              // empty = off
+>     std::string seed_all_sign = "plus";    // plus | minus | alternating
+>     bool seed_all_origin_set = false;
+>     long long seed_all_origin = 0;
+475c516,519
+<         << "  --out-dir <path>                    Output directory (required)\n";
+---
+>         << "  --out-dir <path>                    Output directory (required)\n"
+>         << "  --seed-all-every-step <val>         [v0_4] Before every Tri step add sigma*val (stored unit) to every cell\n"
+>         << "  --seed-all-sign <plus|minus|alternating>  [v0_4] sigma (default: plus; alternating = + when s even)\n"
+>         << "  --seed-all-origin <tau>             [v0_4] tau where s = 0 (default: the starting tau)\n";
+500a545,547
+>         else if (arg == "--seed-all-every-step") cfg.seed_all_val = need(arg);
+>         else if (arg == "--seed-all-sign") cfg.seed_all_sign = need(arg);
+>         else if (arg == "--seed-all-origin") { cfg.seed_all_origin = std::stoll(need(arg)); cfg.seed_all_origin_set = true; }
+503a551,554
+>     if (cfg.seed_all_sign != "plus" && cfg.seed_all_sign != "minus" && cfg.seed_all_sign != "alternating")
+>         throw std::runtime_error("--seed-all-sign must be plus, minus or alternating");
+>     if (!cfg.seed_all_val.empty() && cfg.seed_all_val[0] == '-')
+>         throw std::runtime_error("--seed-all-every-step takes a positive value; use --seed-all-sign minus");
+1242a1294,1336
+> // NEW in v0_4: add the same seed to every one of the N^3 cells of M, in flat order.
+> //   Each cell: bef_add_inplace(cell, seed) - the call --seed uses. An absent cell starts as zero
+> //   (bef_add_inplace then copies the seed). Cells that end exactly zero are dropped, as
+> //   SparseBuilder::finalize() does. Rows stay sorted by jk.
+> // =============================================================================
+> static void add_seed_to_every_cell_sparse(SparseTensor<BigExpFloat>& M, const BigExpFloat& seed,
+>                                           unsigned long guard_bits) {
+>     const size_t N = static_cast<size_t>(M.N);
+>     const size_t N2 = N * N;
+>     mpf_t tmp_m;
+>     mpz_t tmp_diff;
+>     mpf_init(tmp_m);
+>     mpz_init(tmp_diff);
+>     for (size_t i = 0; i < N; ++i) {
+>         auto& r = M.rows[i];
+>         std::unique_ptr<BigExpFloat[]> full(new BigExpFloat[N2]);
+>         size_t c = 0;
+>         size_t nz = 0;
+>         for (size_t jk = 0; jk < N2; ++jk) {
+>             if (c < r.n && r.jk[c] == static_cast<uint32_t>(jk)) {
+>                 vswap(full[jk], r.val[c]);
+>                 ++c;
+>             }
+>             bef_add_inplace(full[jk], seed, guard_bits, tmp_m, tmp_diff);
+>             if (!full[jk].is_zero) ++nz;
+>         }
+>         if (c != r.n) throw std::runtime_error("add_seed_to_every_cell_sparse: row is not sorted");
+>         r.jk.clear();
+>         r.jk.reserve(nz);
+>         r.val.reset(nz ? new BigExpFloat[nz] : nullptr);
+>         r.n = 0;
+>         for (size_t jk = 0; jk < N2; ++jk) {
+>             if (full[jk].is_zero) continue;
+>             r.jk.push_back(static_cast<uint32_t>(jk));
+>             vswap(r.val[r.n], full[jk]);
+>             ++r.n;
+>         }
+>     }
+>     mpf_clear(tmp_m);
+>     mpz_clear(tmp_diff);
+> }
+> 
+> // =============================================================================
+1353c1447
+<         mf << "{\n  \"engine\": \"tri_bigexp_sparse_fullsave_engine_v0_3_complex\",\n"
+---
+>         mf << "{\n  \"engine\": \"tri_bigexp_sparse_seed_every_step_engine_v0_4_complex\",\n"
+1382a1477,1478
+>             if (!cfg.seed_all_val.empty())
+>                 throw std::runtime_error("--seed-all-every-step is implemented for the real mode only");
+1476a1573,1600
+>         // NEW in v0_4: the seed added to every cell before every Tri step
+>         const bool seed_all = !cfg.seed_all_val.empty();
+>         const long long seed_all_origin = cfg.seed_all_origin_set ? cfg.seed_all_origin : tau_start;
+>         BigExpFloat seed_all_plus, seed_all_minus;
+>         std::ofstream seedf;
+>         if (seed_all) {
+>             if (!is_pure_tri) throw std::runtime_error("--seed-all-every-step is implemented for pure Tri only (kappa = 1, no --antisym)");
+>             mpf_t sm;
+>             mpf_init(sm);
+>             mpf_set_from_dec_or_rat(sm, cfg.seed_all_val);
+>             seed_all_plus.set_from_mpf(sm);
+>             mpf_set_from_dec_or_rat(sm, "-" + cfg.seed_all_val);
+>             seed_all_minus.set_from_mpf(sm);
+>             mpf_clear(sm);
+>             if (seed_all_plus.is_zero) throw std::runtime_error("--seed-all-every-step value is zero");
+>             seedf.open(out_dir / "seed_every_step.tsv");
+>             if (!seedf) throw std::runtime_error("Cannot open seed_every_step.tsv");
+>             seedf << "tau\tseed_sign\tnz_after_seed\tmax_e_bitlen_after_seed\tmin_e_sign_after_seed\t"
+>                      "min_e_bitlen_after_seed\tmin_e_log10_abs_after_seed\tnorm_log2_after_seed\n";
+>             seedf << std::setprecision(17);
+>         }
+>         auto seed_all_sign_at = [&](long long tau) -> int {
+>             if (cfg.seed_all_sign == "plus") return 1;
+>             if (cfg.seed_all_sign == "minus") return -1;
+>             long long s = tau - seed_all_origin;
+>             return (((s % 2) + 2) % 2 == 0) ? 1 : -1;
+>         };
+> 
+1494a1619,1628
+>             if (seed_all) {  // NEW in v0_4: x(tau-1) -> x'(tau-1)
+>                 const long long tau_prev = tau - 1;
+>                 const int sg = seed_all_sign_at(tau_prev);
+>                 add_seed_to_every_cell_sparse(M, (sg > 0) ? seed_all_plus : seed_all_minus, guard_bits);
+>                 BigExpStats sa = measure_sparse(M, guard_bits);
+>                 seedf << tau_prev << "\t" << sg << "\t" << sa.nz << "\t" << sa.max_e_bitlen << "\t"
+>                       << sa.min_e_sign << "\t" << sa.min_e_bitlen << "\t" << sa.min_e_log10_abs << "\t"
+>                       << sa.norm_log2 << "\n";
+>                 seedf.flush();
+>             }
+1571c1705,1708
+<             mf << "  \"engine\": \"tri_bigexp_sparse_fullsave_engine_v0_3\",\n";
+---
+>             mf << "  \"engine\": \"tri_bigexp_sparse_seed_every_step_engine_v0_4\",\n";
+>             mf << "  \"seed_all_every_step\": \"" << json_escape(cfg.seed_all_val) << "\",\n";
+>             mf << "  \"seed_all_sign\": \"" << json_escape(seed_all ? cfg.seed_all_sign : "") << "\",\n";
+>             mf << "  \"seed_all_origin\": " << (seed_all ? seed_all_origin : 0) << ",\n";

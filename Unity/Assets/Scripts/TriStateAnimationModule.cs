@@ -3,6 +3,9 @@
 //   - N = 8 / 64 / 512 と、種の入れ方（種なし / 種 1 / 種 2）を選ぶ（初期は N = 64 の種 1）。
 //     2026-12-14：種の入れ方の切替を足した。N = 512 は種 2 だけ。走行の無い組み合わせのボタンは押せない。
 //       種なし = 表だけ。種 1 = 種を (0,1,0) の 1 か所に 1/10000。種 2 = 8×8×8 の区画ごとに種 (0,1,0) を 1/640000。
+//     2026-12-16：全てのマスに毎歩種を足す走行（12/15、エンジン v0_4）を足した。2 段目のボタンで選ぶ。
+//       ＋ε = 毎歩 ε を足す。交互 = ＋ε と −ε を 1 歩ごとに入れ替える。A / B / C は ε = 1/10000 / 1/640000 / 1/40960000。
+//       N = 8 は 6 通り（40,000 歩まで）、N = 64 は A の 2 通り（400 歩まで）。表示するのは、その歩の種を足す前の状態。
 //     τ のスライダーは、状態が保存されている歩にだけ止まる。
 //   - Auto は初期が ON。一定の間隔で次の歩へ進む。スライダーを動かすと止まる。
 //   - 値のあるマス (i,j,k) に球を置く。赤がプラス、緑がマイナス。
@@ -34,17 +37,18 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const float AxisMaxBits = 2048f;   // 帯の右端
     private const int Bins = 256;
     private const float AutoInterval = 0.6f;
-    private const float DockHeight = 220f;
-    private const float RowShift = 38f;      // 2026-12-14：1 段目に N と種の選択を置き、それより下の段をこの分だけ下げた
+    private const float DockHeight = 258f;
+    private const float RowShift = 76f;      // 2026-12-14：1 段目に N と種の選択を置いた。2026-12-16：2 段目に毎歩の種の選択を置いた。それより下の段をこの分だけ下げる
     private static readonly int[] Sizes = { 8, 64, 512 };
-    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2" };
+    private const int FirstRowSeeds = 3;     // SeedNames の先頭 3 つは 1 段目、残り（毎歩の種）は 2 段目に置く
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C" };
     // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
     // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
     private static readonly string[,] Folders =
     {
-        { "n8_noseed", "n8_seed1", "n8_seed2" },
-        { "n64_noseed", "n64", "n64_seed2" },
-        { null, null, "n512" },
+        { "n8_noseed", "n8_seed1", "n8_seed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c" },
+        { "n64_noseed", "n64", "n64_seed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null },
+        { null, null, "n512", null, null, null, null, null, null },
     };
     private static readonly string[] TableNames = { "O8 の表", "O8xO8 の表", "O8xO8xO8 の表" };
     private static readonly string[] SeedNotes =
@@ -52,6 +56,12 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         "種なし（表だけ）",
         "種 1：種を (0,1,0) の 1 か所に 1/10000",
         "種 2：8×8×8 の区画ごとに種 (0,1,0) を 1/640000",
+        "毎歩の種 ＋ε A：全てのマスに毎歩 1/10000 を足す（表示は、その歩の種を足す前の状態）",
+        "毎歩の種 ＋ε B：全てのマスに毎歩 1/640000 を足す（表示は、その歩の種を足す前の状態）",
+        "毎歩の種 ＋ε C：全てのマスに毎歩 1/40960000 を足す（表示は、その歩の種を足す前の状態）",
+        "毎歩の種 交互 A：全てのマスに ＋1/10000 と −1/10000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
+        "毎歩の種 交互 B：全てのマスに ＋1/640000 と −1/640000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
+        "毎歩の種 交互 C：全てのマスに ＋1/40960000 と −1/40960000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
     };
 
     private static readonly Color DockBg = new Color(0.05f, 0.06f, 0.09f, 0.94f);
@@ -537,14 +547,18 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         {
             int captured = i;
             TextMeshProUGUI lab;
-            var img = CreateButton(dock, SeedNames[i], 300f + i * 90f, 84f, 8f, 30f, out lab,
+            bool row1 = i < FirstRowSeeds;
+            var img = CreateButton(dock, SeedNames[i], row1 ? 300f + i * 90f : 112f + (i - FirstRowSeeds) * 90f, 84f, row1 ? 8f : 46f, 30f, out lab,
                 () => { if (_seed != captured && Folders[_sel, captured] != null) Select(_sel, captured); });
             _seedBtnImages.Add(img);
             _seedBtns.Add(img.GetComponent<Button>());
             _seedBtnLabels.Add(lab);
         }
 
-        // 2 段目: Auto、τ のスライダー
+        var everyCap = CreateTMP(dock, "EveryCap", "毎歩の種", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(everyCap.rectTransform, 12f, 96f, 46f, 30f);
+
+        // 3 段目: Auto、τ のスライダー
         const float Y = RowShift;
         _autoBtnImage = CreateButton(dock, "Auto", 12f, 100f, Y + 8f, 34f, out _autoBtnLabel,
             () => { _auto = !_auto; _autoTimer = 0f; RefreshButtons(); });
@@ -639,7 +653,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     {
         if (Folders[sel, seed] == null)
         {
-            for (int k = SeedNames.Length - 1; k >= 0; k--) if (Folders[sel, k] != null) { seed = k; break; }
+            for (int k = FirstRowSeeds - 1; k >= 0; k--) if (Folders[sel, k] != null) { seed = k; break; }
         }
         _sel = sel; _seed = seed;
         _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f;
