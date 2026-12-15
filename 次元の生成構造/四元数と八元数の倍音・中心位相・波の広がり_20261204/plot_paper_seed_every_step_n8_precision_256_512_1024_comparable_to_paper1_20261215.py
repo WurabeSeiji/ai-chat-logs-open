@@ -3,10 +3,10 @@
 """Precision comparison (256, 512, 1024 bit) of the N = 8 runs, for the paper draft of 2026-12-15.
 
 Counterparts of two figures of paper 1 (2026-12-07):
-  fig9_1_precision_pair_fractions   paper 1, Fig. 2-2: share of the index pairs and digits of the differences,
+  fig9_2_precision_pair_fractions   paper 1, Fig. 2-2: share of the index pairs and digits of the differences,
                                     one column per precision, for the run with seed 1 put once (the run of paper 1
                                     on N = 8) and for the run with +eps = 1/10000 on every cell at every step
-  fig9_3_precision_c                paper 1, Fig. 2-3: c against the step, the three precisions overlaid,
+  fig9_1_precision_c                paper 1, Fig. 2-3: c against the step, the three precisions overlaid,
                                     for no seed, seed 1 put once, and the six runs with the seed at every step
   table9_precision_summary.tsv/.txt for every run and precision: first step where c leaves its first value,
                                     c at the last step (whole step, and one Tri step), range of c over the last
@@ -139,11 +139,11 @@ def fig_pairs():
                 a.set_xscale("symlog", linthresh=10)
                 a.set_xlim(0, 60000)
         rows += [(name, prec, s, nl) + tuple(f) + tuple("" if x is None else x for x in d) for s, nl, f, d in ser]
-    fig.suptitle("Fig. 9-1: share of the index pairs and digits of the differences between pairs at 256, 512 and 1024 bit, N = 8 "
+    fig.suptitle("Fig. 9-2: share of the index pairs and digits of the differences between pairs at 256, 512 and 1024 bit, N = 8 "
                  "(counterpart of paper 1, Fig. 2-2).  Left three: seed 1 put once.  Right three: +eps = 1/10000 on every cell at every step",
                  fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
-    base.finish(fig, "fig9_1_precision_pair_fractions",
+    base.finish(fig, "fig9_2_precision_pair_fractions",
                 ["run", "precision_bits", "step", "cells_within_8bits", "f_01", "f_23", "f_45", "f_67",
                  "log10_d_23_45", "log10_d_23_67", "log10_d_45_67"], rows)
     return rows
@@ -178,10 +178,10 @@ def fig_c_and_table():
             tail = c[-5000:]
             table.append((name, prec, s[-1], settle, f"{c[-1]:.12f}", "" if ct is None else f"{ct[-1]:.12f}",
                           f"{min(tail):.9f}", f"{max(tail):.9f}", large, f"{dmax:.3e}", dfirst))
-    fig.suptitle("Fig. 9-3: c of the N = 8 runs at 256, 512 and 1024 bit (counterpart of paper 1, Fig. 2-3)",
+    fig.suptitle("Fig. 9-1: c of the N = 8 runs at 256, 512 and 1024 bit (counterpart of paper 1, Fig. 2-3)",
                  fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    base.finish(fig, "fig9_3_precision_c", ["run", "precision_bits", "step", "c_whole_step"], rows)
+    base.finish(fig, "fig9_1_precision_c", ["run", "precision_bits", "step", "c_whole_step"], rows)
     head = ["run", "precision_bits", "last_step", "seed1_once_first_step_from_which_c_stays_within_1e-3_of_last_value", "c_whole_step_last", "c_one_tri_step_last",
             "c_min_last_5000_steps", "c_max_last_5000_steps", "cells_within_8bits_last_state",
             "max_abs_c_minus_c512", "first_step_abs_c_minus_c512_above_1e-9"]

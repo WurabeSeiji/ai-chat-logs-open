@@ -5,13 +5,13 @@
 All labels are in English.  The figures reproduce, for the runs of this paper, the figures of the
 previous paper (paper 1, 2026-12-07) that do not need an added state:
 
-  fig0_claims_panel         claims panel (N = 8; the N = 64 panel is added when that run ends)
-  fig2_1_cell_maps          where the large cells are (paper 1, Fig. 2-1: where the background is)
+  fig1_claims_panel         claims panel (N = 8; the N = 64 results are in Fig. 7-1 to 7-5)
+  fig4_4_cell_maps          where the large cells are (paper 1, Fig. 2-1: where the background is)
   fig3_1_no_seed_vs_seed    no-seed controls against the seed at every step; c of one whole step
   fig4_1_large_cells        number of large cells (paper 1, Fig. 9-2 upper left: dominant components)
-  fig4_2_pair_fractions     share f_k of each index pair and digits of the differences between pairs
+  fig4_3_pair_fractions     share f_k of each index pair and digits of the differences between pairs
                             (paper 1, Fig. 2-2, both rows; the first column is the data of paper 1 itself)
-  fig9_2_nonzero_cells_and_seconds_per_step   (paper 1, Fig. 9-2 upper right and bottom)
+  figC_1_nonzero_cells_and_seconds_per_step   (paper 1, Fig. 9-2 upper right and bottom)
 
 Inputs are saved run records only (trajectory.tsv, step_times.tsv, states/*.tri2, bg_generation.json of paper 1).
 Every plotted number is written to a .tsv with the same name.  No random numbers, no normalization.
@@ -229,7 +229,7 @@ def fig4_2(series):
     fig.suptitle("Fig. 4-3: share f_k of the index pairs of i and digits of the differences between pairs "
                  "(same quantities and layout as paper 1, Fig. 2-2)", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    finish(fig, "fig4_2_pair_fractions", ["run", "step", "f_01", "f_23", "f_45", "f_67", "log10_d_23_45", "log10_d_23_67", "log10_d_45_67"], rows)
+    finish(fig, "fig4_3_pair_fractions", ["run", "step", "f_01", "f_23", "f_45", "f_67", "log10_d_23_45", "log10_d_23_67", "log10_d_45_67"], rows)
 
 
 def fig2_1():
@@ -271,10 +271,10 @@ def fig2_1():
                         if (i, k) in best and best[(i, k)][0] >= -TOP_BITS:
                             ax.text(k, i, f"j={best[(i, k)][1]}", ha="center", va="center", fontsize=6.5, color="white" if best[(i, k)][0] < -3 else "black")
         rows += [(title, i, j, k, x) for i, j, k, x in cells if x >= -TOP_BITS]
-    fig.suptitle("Fig. 2-1: where the large cells are, on the plane of the indices (i, k); j of the largest cell is written in "
+    fig.suptitle("Fig. 4-4: where the large cells are, on the plane of the indices (i, k); j of the largest cell is written in "
                  "(N = 8, 512 bit; counterpart of paper 1, Fig. 2-1)", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.94), h_pad=3.0)
-    finish(fig, "fig2_1_cell_maps", ["case", "i", "j", "k", "log2_relative_to_largest"], rows)
+    finish(fig, "fig4_4_cell_maps", ["case", "i", "j", "k", "log2_relative_to_largest"], rows)
 
 
 def fig9_2():
@@ -314,10 +314,10 @@ def fig9_2():
     axes[1].set_yscale("log")
     axes[1].set_title("total seconds of the steps (sum of step_times.tsv)")
     axes[1].set_ylabel("seconds in all")
-    fig.suptitle("Fig. 9-2: nonzero cells and run time (N = 8, 512 bit, engine v0_3 / v0_4; counterpart of paper 1, Fig. 9-2)",
+    fig.suptitle("Fig. C-1: nonzero cells and run time (N = 8, 512 bit, engine v0_3 / v0_4; counterpart of paper 1, Fig. 9-2)",
                  fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
-    finish(fig, "fig9_2_nonzero_cells_and_seconds_per_step", ["run", "steps", "seconds_in_all", "nz_min", "nz_max", "nz_last"], rows)
+    finish(fig, "figC_1_nonzero_cells_and_seconds_per_step", ["run", "steps", "seconds_in_all", "nz_min", "nz_max", "nz_last"], rows)
 
 
 def fig0(series):
@@ -381,9 +381,9 @@ def fig0(series):
     ax.set_xlabel("s (log scale)")
     ax.legend(loc="center left")
     rows += [("round_1over10000", a, b) for a, b in r]
-    fig.suptitle("Fig. 1: claims panel (N = 8, 512 bit).  The N = 64 panel is added when that run ends", fontsize=12.5, fontweight="bold")
+    fig.suptitle("Fig. 1: claims panel (N = 8, 512 bit)", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    finish(fig, "fig0_claims_panel", ["run", "s", "c"], rows)
+    finish(fig, "fig1_claims_panel", ["run", "s", "c"], rows)
 
 
 def main():

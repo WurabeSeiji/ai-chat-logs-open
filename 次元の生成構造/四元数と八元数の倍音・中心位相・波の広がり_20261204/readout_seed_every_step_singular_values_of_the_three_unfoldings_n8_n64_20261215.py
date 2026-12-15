@@ -36,6 +36,17 @@ Third readout (file ..._n64_first_vector_in_the_4_dimensional_space.tsv / .txt),
   of v outside these 4 vectors, and the share of the 2nd singular value of the 2 x 2 array of the coefficients
   (0 = v is a product of an outer vector and an inner vector).
 
+Fourth readout (file ..._n8_first_vectors.tsv / .txt), N = 8 only (added 2026-12-16):
+  The 8 components of the first singular vector of each unfolding, divided by its component of largest size.
+  Written to see which indices carry the state when it is not in W (x) W (x) W.
+
+Fifth readout (file ..._n8_runs_from_the_8_cell_states_3x3x3_space.tsv / .txt), N = 8 only (added 2026-12-16):
+  For the runs that start from the 8-cell states.  The 8-cell state of seed 1 has its large cells at
+  i in {6,7}, j in {0,1}, k in {6,7}; that of seed 2 at i in {2,3}, j in {0,1}, k in {2,3}.
+  For each index take the 3-dimensional space spanned by the two indices of that pair and the equal-weight sum of
+  the other six indices.  The readout gives the share of the sum of squares outside the product of the three
+  spaces (3 x 3 x 3 = 27 dimensions), and the largest difference among the six other components of the first vectors.
+
 Output: results/readout_seed_every_step_singular_values_of_the_three_unfoldings_n8_n64_20261215.tsv / .txt
 Usage:  python3 readout_seed_every_step_singular_values_of_the_three_unfoldings_n8_n64_20261215.py
 """
@@ -43,6 +54,8 @@ import pathlib
 import sys
 
 import mpmath
+import math
+
 import numpy as np
 
 sys.set_int_max_str_digits(0)
@@ -69,6 +82,16 @@ for prec in (256, 1024):
     for sign in ("plus", "alternating"):
         for e in EPS:
             RUNS.append((f"N=8 {sign} every step eps={e}", 8, prec, PRUN / f"p{prec}__{sign}__eps_{e}", [40000]))
+# 2026-12-16: the runs with -eps (engine v0_3, one step at a time) and the runs that start from the 8-cell states,
+# so that the statement "every run with the seed at every step enters the 2 x 2 x 2 space" is read on all of them.
+V03M = V03 / "n8_seed_on_every_cell_at_every_step_minus_and_alternating_20261215"
+for e in EPS:
+    RUNS.append((f"N=8 minus every step eps={e}", 8, 512, V03M / f"tau0_table__all512_every_step__minus__eps_{e}", [5000, 40000]))
+for bg in ("tau5000_bg_seed1", "tau5000_bg_seed2"):
+    for e in EPS:
+        RUNS.append((f"N=8 from {bg} plus every step eps={e}", 8, 512, CHK / f"plus__{bg}__eps_{e}", [0, 5000, 40000]))
+        RUNS.append((f"N=8 from {bg} alternating every step eps={e}", 8, 512, CHK / f"alternating__{bg}__eps_{e}", [5000, 40000]))
+        RUNS.append((f"N=8 from {bg} minus every step eps={e}", 8, 512, V03M / f"{bg}__all512_every_step__minus__eps_{e}", [5000, 40000]))
 RUNS.append(("N=64 no seed", 64, 512, V03 / "n8_n64_no_seed_tau5000_20261214" / "n64_no_seed", [0, 400]))
 RUNS.append(("N=64 seed 2 put once", 64, 512, V03 / "n8_n64_same_form_series_tau5000_20261214" / "n64_form_of_n512_eps_1over640000", [0, 100, 300, 400]))
 if N64.exists():
@@ -138,12 +161,45 @@ def third_readout(t):
     return out
 
 
+def fourth_readout(t):
+    out = []
+    for perm in ((0, 1, 2), (1, 0, 2), (2, 0, 1)):
+        u, _, _ = np.linalg.svd(np.transpose(t, perm).reshape(8, 64), full_matrices=False)
+        v = u[:, 0]
+        v = v / v[np.argmax(np.abs(v))]
+        out.append(" ".join(f"{x:+.6f}" for x in v))
+    return out
+
+
+def fifth_readout(t, pair_ik, pair_j):
+    def space(pair):
+        rest = [x for x in range(8) if x not in pair]
+        b = np.zeros((3, 8))
+        b[0, pair[0]] = 1.0
+        b[1, pair[1]] = 1.0
+        b[2, rest] = 1.0 / math.sqrt(6.0)
+        return b, rest
+    bi, rest_i = space(pair_ik)
+    bj, rest_j = space(pair_j)
+    core = np.einsum("ai,bj,ck,ijk->abc", bi, bj, bi, t)
+    total = float(np.sum(t * t))
+    outside = 1.0 - float(np.sum(core * core)) / total
+    spreads = []
+    for perm, rest in (((0, 1, 2), rest_i), ((1, 0, 2), rest_j), ((2, 0, 1), rest_i)):
+        u, _, _ = np.linalg.svd(np.transpose(t, perm).reshape(8, 64), full_matrices=False)
+        v = u[:, 0] / np.max(np.abs(u[:, 0]))
+        spreads.append(float(np.max(v[rest]) - np.min(v[rest])))
+    return [f"{outside:.3e}"] + [f"{x:.2e}" for x in spreads]
+
+
 def main():
     head = ["run", "N", "precision_bits", "step", "unfolding", "share_s1", "share_s2", "share_s3",
             "count_above_1e-6_of_s1", "count_above_1e-12_of_s1"]
     rows = []
     rows2 = []
     rows3 = []
+    rows4 = []
+    rows5 = []
     for label, n, prec, d, steps in RUNS:
         first = sorted((d / "states").glob("state_tau_*.tri2"))
         tau0 = int(first[0].stem.split("_")[-1])
@@ -153,6 +209,11 @@ def main():
                 continue
             t = dense(p, n, prec)
             rows2.append([label, n, prec, st] + second_readout(t, n))
+            if n == 8:
+                rows4.append([label, n, prec, st] + fourth_readout(t))
+            if n == 8 and "from tau5000_bg_seed" in label:
+                pair_ik = (6, 7) if "seed1" in label else (2, 3)
+                rows5.append([label, n, prec, st, "{%d,%d}" % pair_ik, "{0,1}"] + fifth_readout(t, pair_ik, (0, 1)))
             if n == 64:
                 rows3.append([label, n, prec, st] + third_readout(t))
             for name, a, b, c, n6, n12 in unfold_sv(t, n):
@@ -166,6 +227,19 @@ def main():
         with open(str(OUT) + "_real_unit_and_sum_of_imaginary_units" + ext, "w", encoding="utf-8") as f:
             f.write(sep.join(head2) + "\n")
             for r in rows2:
+                f.write(sep.join(str(x) for x in r) + "\n")
+    for ext, sep in ((".tsv", "\t"), (".txt", "  |  ")):
+        with open(str(OUT) + "_n8_first_vectors" + ext, "w", encoding="utf-8") as f:
+            f.write(sep.join(["run", "N", "precision_bits", "step", "vector_i_components_0_to_7",
+                              "vector_j_components_0_to_7", "vector_k_components_0_to_7"]) + "\n")
+            for r in rows4:
+                f.write(sep.join(str(x) for x in r) + "\n")
+    for ext, sep in ((".tsv", "\t"), (".txt", "  |  ")):
+        with open(str(OUT) + "_n8_runs_from_the_8_cell_states_3x3x3_space" + ext, "w", encoding="utf-8") as f:
+            f.write(sep.join(["run", "N", "precision_bits", "step", "pair_of_i_and_k", "pair_of_j",
+                              "share_outside_the_3x3x3_space", "spread_of_the_other_six_components_vector_i",
+                              "spread_vector_j", "spread_vector_k"]) + "\n")
+            for r in rows5:
                 f.write(sep.join(str(x) for x in r) + "\n")
     head3 = ["run", "N", "precision_bits", "step"]
     for x in "ijk":
@@ -211,7 +285,7 @@ def plot(rows, rows2):
     axes[1].set_ylabel("share of the sum of squares outside W x W x W")
     axes[1].set_title("share outside the space spanned by the real unit and\nthe equal sum of the seven imaginary units (float64 floor 1e-16)", fontsize=9.5)
     axes[1].legend(loc="center right", fontsize=7)
-    fig.suptitle("Fig. 4-4: the states with the seed at every step lie in a 2 x 2 x 2 space (real unit, equal sum of the imaginary units); 512 bit",
+    fig.suptitle("Fig. 4-5: the states with the seed at every step lie in a 2 x 2 x 2 space (real unit, equal sum of the imaginary units); 512 bit",
                  fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(str(OUT) + ".png")
