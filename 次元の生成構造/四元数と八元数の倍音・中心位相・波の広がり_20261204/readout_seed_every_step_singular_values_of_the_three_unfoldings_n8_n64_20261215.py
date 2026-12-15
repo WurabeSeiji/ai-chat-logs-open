@@ -265,7 +265,7 @@ def plot(rows, rows2):
     pal = ["#4C78A8", "#E45756", "#F58518", "#54A24B", "#B279A2", "#72B7B2", "#9D755D", "#333333"]
     plt.rcParams.update({"font.family": "Hiragino Sans", "axes.unicode_minus": False, "font.size": 10,
                          "savefig.dpi": 200, "axes.grid": True, "grid.alpha": 0.25, "grid.linestyle": "--"})
-    fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.6))
+    fig, axes = plt.subplots(1, 2, figsize=(15.0, 9.6))
     labels = []
     for r in rows2:
         if r[2] == 512 and r[0] not in labels:
@@ -284,10 +284,12 @@ def plot(rows, rows2):
     axes[0].set_title("unfolding by the index i: share of the second singular value\n(a product of three vectors has 0; float64 floor about 1e-30)", fontsize=9.5)
     axes[1].set_ylabel("share of the sum of squares outside W x W x W")
     axes[1].set_title("share outside the space spanned by the real unit and\nthe equal sum of the seven imaginary units (float64 floor 1e-16)", fontsize=9.5)
-    axes[1].legend(loc="center right", fontsize=7)
+    # the legend is put below the two panels so that it does not cover the curves (changed 2026-12-16)
+    handles, names = axes[1].get_legend_handles_labels()
+    fig.legend(handles, names, loc="lower center", ncol=3, fontsize=7, frameon=False)
     fig.suptitle("Fig. 4-5: the states with the seed at every step lie in a 2 x 2 x 2 space (real unit, equal sum of the imaginary units); 512 bit",
                  fontsize=12, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.36, 1, 0.95))
     fig.savefig(str(OUT) + ".png")
 
 

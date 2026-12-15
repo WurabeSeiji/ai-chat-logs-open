@@ -109,7 +109,11 @@ def state_series(d, prec, max_step=None):
 
 def fig_pairs():
     cols = [("seed1_once", p, 1000) for p in PRECS] + [("plus__eps_1over10000", p, None) for p in PRECS]
-    fig, axes = plt.subplots(2, 6, figsize=(31.0, 9.2))
+    plt.rcParams.update({"axes.labelsize": 13, "xtick.labelsize": 12, "ytick.labelsize": 12})   # letters readable on a page
+    grid = plt.subplots(4, 3, figsize=(16.0, 17.5))
+    fig = grid[0]
+    # rows 0-1: seed 1 put once (3 precisions); rows 2-3: +eps at every step (3 precisions)
+    axes = [[grid[1][2 * (c // 3) + r, c % 3] for c in range(6)] for r in range(2)]
     names = ["pair {0,1}", "pair {2,3}", "pair {4,5}", "pair {6,7}"]
     dnames = ["pair {2,3} - pair {4,5}", "pair {2,3} - pair {6,7}", "pair {4,5} - pair {6,7}"]
     fcol = ["0.45", PALETTE[0], PALETTE[1], PALETTE[2]]
@@ -117,32 +121,33 @@ def fig_pairs():
     for c, (name, prec, mx) in enumerate(cols):
         ser = state_series(run_dir(name, prec), prec, mx)
         xs = [s for s, *_ in ser]
-        ax = axes[0, c]
+        ax = axes[0][c]
         for n in range(3):
             pts = [(s, d[n]) for s, _, _, d in ser if d[n] is not None]
             ax.plot([a for a, _ in pts], [b for _, b in pts], lw=1.3, color=PALETTE[n], marker="o", ms=2.5, label=dnames[n])
         ax.axhline(-prec * math.log10(2.0), color="0.45", lw=1.0, linestyle="--", label=f"log10(2^-{prec})")
         ax.set_ylim(-330, 10)
-        ax.set_title(f"{RUNS[name][0]}\n{prec} bit: digits of the differences", fontsize=9.5)
+        ax.set_title(f"{RUNS[name][0]}\n{prec} bit: digits of the differences", fontsize=12)
         ax.set_ylabel("log10 |f_p - f_q|")
-        ax.legend(loc="center right", fontsize=7.5)
-        ax = axes[1, c]
+        # keep the legend off the lines: the every-step runs stay at the digit of the precision
+        ax.legend(loc=("center right" if mx is not None or prec == 1024 else "lower left"), fontsize=10)
+        ax = axes[1][c]
         for k in range(4):
             ax.plot(xs, [f[k] for _, _, f, _ in ser], lw=1.4, color=fcol[k], marker="o", ms=2.5, label=names[k])
         ax.set_ylim(-0.03, 1.05)
         ax.set_ylabel("share of each pair, f_k")
         ax.set_xlabel("step (saved steps)")
-        ax.set_title(f"{prec} bit: share f_k", fontsize=9.5)
-        ax.legend(loc="center right", fontsize=7.5)
+        ax.set_title(f"{prec} bit: share f_k", fontsize=12)
+        ax.legend(loc="center right", fontsize=10)
         if mx is None:
-            for a in (axes[0, c], ax):
+            for a in (axes[0][c], ax):
                 a.set_xscale("symlog", linthresh=10)
                 a.set_xlim(0, 60000)
         rows += [(name, prec, s, nl) + tuple(f) + tuple("" if x is None else x for x in d) for s, nl, f, d in ser]
-    fig.suptitle("Fig. 9-2: share of the index pairs and digits of the differences between pairs at 256, 512 and 1024 bit, N = 8 "
-                 "(counterpart of paper 1, Fig. 2-2).  Left three: seed 1 put once.  Right three: +eps = 1/10000 on every cell at every step",
-                 fontsize=12.5, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.suptitle("Fig. 9-2: share of the index pairs and digits of the differences between pairs at 256, 512 and 1024 bit, N = 8\n"
+                 "(counterpart of paper 1, Fig. 2-2).  Upper two rows: seed 1 put once.  Lower two rows: +eps = 1/10000 on every cell at every step",
+                 fontsize=14, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     base.finish(fig, "fig9_2_precision_pair_fractions",
                 ["run", "precision_bits", "step", "cells_within_8bits", "f_01", "f_23", "f_45", "f_67",
                  "log10_d_23_45", "log10_d_23_67", "log10_d_45_67"], rows)

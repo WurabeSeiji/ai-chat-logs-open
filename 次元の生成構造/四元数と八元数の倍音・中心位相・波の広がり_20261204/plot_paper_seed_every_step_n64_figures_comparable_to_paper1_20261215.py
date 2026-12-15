@@ -260,7 +260,8 @@ def fig_pairs(data):
 def fig_maps(data):
     labels = [l for l in data if not l.startswith("no seed")]
     steps = [0, 30, 60, 200, MAX_STEP]
-    fig, axes = plt.subplots(len(labels), len(steps), figsize=(4.6 * len(steps), 4.6 * len(labels)), squeeze=False)
+    plt.rcParams.update({"axes.labelsize": 11, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5})   # letters readable on a page
+    fig, axes = plt.subplots(len(labels), len(steps), figsize=(3.3 * len(steps), 3.5 * len(labels)), squeeze=False)
     rows = []
     for r, label in enumerate(labels):
         by = dict(data[label][1])
@@ -268,7 +269,7 @@ def fig_maps(data):
             ax = axes[r, c]
             ax.grid(False)
             if st not in by:
-                ax.set_title(f"{label}\nstep {st}: not saved", fontsize=8.5)
+                ax.set_title(f"{label}\nstep {st}: not saved", fontsize=9.5)
                 ax.axis("off")
                 continue
             blk = by[st]["blk"]
@@ -280,24 +281,27 @@ def fig_maps(data):
             img = [[math.log2(best[(a, cc)][0]) if (a, cc) in best and best[(a, cc)][0] > 0 else -40.0 for cc in range(8)] for a in range(8)]
             im = ax.imshow(img, origin="lower", cmap="viridis", vmin=-24, vmax=-4)
             for (a, cc), (v, b) in best.items():
-                ax.text(cc, a, f"B={b}", ha="center", va="center", fontsize=6.5, color="white" if math.log2(v) < -10 else "black")
+                ax.text(cc, a, f"{b}", ha="center", va="center", fontsize=10, color="white" if math.log2(v) < -10 else "black")
                 rows.append((label, st, a, b, cc, v))
             ax.set_xticks(range(8)); ax.set_yticks(range(8))
-            ax.set_xlabel("outer index C")
+            if r == len(labels) - 1:
+                ax.set_xlabel("outer index C")
             if c == 0:
                 ax.set_ylabel("outer index A")
-            ax.set_title(f"{label}\nstep {st}: log2 of the largest block share over B", fontsize=8.5)
+            ax.set_title(f"{label}\nstep {st}", fontsize=9.5)
             fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    fig.suptitle("Fig. 7-4: share of the sum of squares on the outer positions (A, C); B of the largest block is written in "
-                 "(N = 64, 512 bit; counterpart of paper 1, Fig. 2-1)", fontsize=12.5, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.suptitle("Fig. 7-4: outer positions (A, C), N = 64, 512 bit.  Colour: log2 of the largest block share over B.  "
+                 "Number in a cell: B of that block\n(counterpart of paper 1, Fig. 2-1)", fontsize=12.5, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     finish(fig, "fig7_4_n64_outer_maps", ["run", "step", "A", "B_of_largest", "C", "share_of_largest_block"], rows)
 
 
 def fig_bg(data):
     table = {k for k, v in dict(data["no seed (2026-12-14)"][1])[0]["blk"].items() if v > 0}   # the 64 edges of the octonion table
     assert len(table) == 64, len(table)
-    fig, axes = plt.subplots(1, 4, figsize=(22.0, 5.2))
+    plt.rcParams.update({"axes.labelsize": 13, "xtick.labelsize": 12, "ytick.labelsize": 12})   # letters readable on a page
+    fig, axes = plt.subplots(2, 2, figsize=(13.0, 9.6))
+    axes = axes.ravel()
     rows = []
     for label, (d, ser) in data.items():
         col, ls = colour(label, 0)
@@ -319,17 +323,17 @@ def fig_bg(data):
         axes[1].plot(xs, nhigh, **kw)
         axes[2].plot(xs, [max(v, 1e-40) for v in outside], **kw)
         axes[3].plot(xs, ch, **kw)
-    axes[0].set_title("edge (0,1,1) / edge (0,2,2), energy in the channel b in {0,1}\n(bg_011_over_022 of paper 1, Fig. 7-2)", fontsize=9.5)
-    axes[1].set_title("number of high edges among the 64 edges of the table\n(bg_64edge_n_high of paper 1; low = 64 - high)", fontsize=9.5)
-    axes[2].set_title("share of the sum of squares outside the 64 edges of the table\n(the other 448 outer positions)", fontsize=9.5)
+    axes[0].set_title("edge (0,1,1) / edge (0,2,2), energy in the channel b in {0,1}\n(bg_011_over_022 of paper 1, Fig. 7-2)", fontsize=12)
+    axes[1].set_title("number of high edges among the 64 edges of the table\n(bg_64edge_n_high of paper 1; low = 64 - high)", fontsize=12)
+    axes[2].set_title("share of the sum of squares outside the 64 edges of the table\n(the other 448 outer positions)", fontsize=12)
     axes[2].set_yscale("log")
-    axes[3].set_title("share of the sum of squares in the channel b in {0,1}\n(the background channel of paper 1)", fontsize=9.5)
+    axes[3].set_title("share of the sum of squares in the channel b in {0,1}\n(the background channel of paper 1)", fontsize=12)
     for ax in axes:
         ax.set_xlabel("step (saved steps)")
-    axes[0].legend(loc="best", fontsize=8)
-    fig.suptitle("Fig. 7-5: background values of paper 1 read on the N = 64 runs of this paper (512 bit; no state is added)",
-                 fontsize=12.5, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    axes[0].legend(loc="best", fontsize=11)
+    fig.suptitle("Fig. 7-5: background values of paper 1 read on the N = 64 runs of this paper\n(512 bit; no state is added)",
+                 fontsize=14, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     finish(fig, "fig7_5_n64_background_values",
            ["run", "step", "bg_011_over_022", "n_high", "n_low", "edge_amp_min", "edge_amp_max", "share_outside_64_edges", "share_channel_b01"], rows)
 
