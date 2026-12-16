@@ -1,0 +1,164 @@
+Part 1. General states (fixed integer formulas A and B, no random numbers): the count for n = 2 .. 8
+n | cells | upper bound n^2-1+n(n-1)/2 | rank at A | rank at B | exact? | not depending on the reading | and on the magnitude
+2 | 8 | 4 | 4 | 4 | yes | 4 | 3
+3 | 27 | 11 | 11 | 11 | yes | 16 | 15
+4 | 64 | 21 | 21 | 21 | yes | 43 | 42
+5 | 125 | 34 | 34 | 34 | yes | 91 | 90
+6 | 216 | 50 | 50 | 50 | yes | 166 | 165
+7 | 343 | 69 | 69 | 69 | yes | 274 | 273
+8 | 512 | 91 | 91 | 91 | yes | 421 | 420
+
+Part 2. The simplest candidate: I1 = sum_p tr(M_p M_p), I2 = sum_p tr(M_p)^2 at the general states, n = 8
+  state A: I1 = 996, I2 = 818, I1/I2 = 498/409;  after Tri: I1 = 70833114, I2 = 48267162, I1/I2 = 3935173/2681509;  kept: no
+  state B: I1 = 1060, I2 = 1728, I1/I2 = 265/432;  after Tri: I1 = 194960601, I2 = 10693671, I1/I2 = 64986867/3564557;  kept: no
+
+Part 3. States, one by one
+
+general state A, 8x8x8
+  n = 8, cells 512, nonzero cells 472, nonzero cells of Tri 512
+  directions moved by the changes of reading (rank, exact): 91   (upper bound 91; generators 92; changes that do not move the state: 1)
+  with the common magnitude: 92
+  freedoms that do not depend on the reading and on the magnitude: 512 - 92 = 420
+  rank of the Jacobian of Tri (mod two primes, lower bound): 512 of 512  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: no
+  Tri^p(T) = mu T for p = 1 or 2: no  (the count of kept freedoms is not defined at this state)
+
+general state B, 8x8x8
+  n = 8, cells 512, nonzero cells 473, nonzero cells of Tri 512
+  directions moved by the changes of reading (rank, exact): 91   (upper bound 91; generators 92; changes that do not move the state: 1)
+  with the common magnitude: 92
+  freedoms that do not depend on the reading and on the magnitude: 512 - 92 = 420
+  rank of the Jacobian of Tri (mod two primes, lower bound): 512 of 512  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: no
+  Tri^p(T) = mu T for p = 1 or 2: no  (the count of kept freedoms is not defined at this state)
+
+2x2x2 itself: stable period-2 array (1, 1, 1, -1, -1, -1, 1, -1)
+  n = 2, cells 8, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 4   (upper bound 4; generators 5; changes that do not move the state: 1)
+  with the common magnitude: 5
+  freedoms that do not depend on the reading and on the magnitude: 8 - 5 = 3
+  rank of the Jacobian of Tri (mod two primes, lower bound): 8 of 8  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 4, a = [1, -1], b = [1, 1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 256
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 3 of the 3   (rank [Jtot - mu I | orbit | T] = 5)
+  |multipliers| of all directions, floating point (value: number): 1: 7, 9: 1
+    of these: the common magnitude 1 (multiplier 9); orbit 4 (multiplier 1); other directions with |multiplier| > 1: 0; = 1: 3; < 1: 0
+
+2x2x2 itself: unstable period-2 array (1, 1, 1, 1, -1, 1, -1, 1)
+  n = 2, cells 8, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 3   (upper bound 4; generators 5; changes that do not move the state: 2)
+  with the common magnitude: 4
+  freedoms that do not depend on the reading and on the magnitude: 8 - 4 = 4
+  rank of the Jacobian of Tri (mod two primes, lower bound): 8 of 8  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 4, a = [1, -1], b = [-1, -1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 256
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 3 of the 4   (rank [Jtot - mu I | orbit | T] = 5)
+  |multipliers| of all directions, floating point (value: number): 1: 6, 9: 2
+    of these: the common magnitude 1 (multiplier 9); orbit 3 (multiplier 1); other directions with |multiplier| > 1: 1; = 1: 3; < 1: 0
+
+2x2x2 itself: fixed array, product of three vectors (1, 1, 1, 1, 1, 1, 1, 1)
+  n = 2, cells 8, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 3   (upper bound 4; generators 5; changes that do not move the state: 2)
+  with the common magnitude: 4
+  freedoms that do not depend on the reading and on the magnitude: 8 - 4 = 4
+  rank of the Jacobian of Tri (mod two primes, lower bound): 4 of 8
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 8, a = [1, 1], b = [1, 1]  (Tri(T) = lambda T itself)
+  Tri^1(T) = mu T: yes, mu = 8
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 0 of the 4   (rank [Jtot - mu I | orbit | T] = 8)
+  |multipliers| of all directions, floating point (value: number): 0: 4, 1: 3, 3: 1
+    of these: the common magnitude 1 (multiplier 3); orbit 3 (multiplier 1); other directions with |multiplier| > 1: 0; = 1: 0; < 1: 4
+
+2x2x2 itself: fixed array with spectrum (3, 3, 1 x 6) (1, 1, 1, 1, 1, -1, 1, -1)
+  n = 2, cells 8, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 3   (upper bound 4; generators 5; changes that do not move the state: 2)
+  with the common magnitude: 4
+  freedoms that do not depend on the reading and on the magnitude: 8 - 4 = 4
+  rank of the Jacobian of Tri (mod two primes, lower bound): 8 of 8  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 4, a = [1, 1], b = [1, 1]  (Tri(T) = lambda T itself)
+  Tri^1(T) = mu T: yes, mu = 4
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 1 of the 4   (rank [Jtot - mu I | orbit | T] = 7)
+  |multipliers| of all directions, floating point (value: number): 1: 6, 3: 2
+    of these: the common magnitude 1 (multiplier 3); orbit 3 (multiplier 1); other directions with |multiplier| > 1: 1; = 1: 3; < 1: 0
+
+8x8x8: stable period-2 array (1, 1, 1, -1, -1, -1, 1, -1) on i,k in (6,7), j in (0,1), other cells 0
+  n = 8, cells 512, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 40   (upper bound 91; generators 92; changes that do not move the state: 52)
+  with the common magnitude: 41
+  freedoms that do not depend on the reading and on the magnitude: 512 - 41 = 471
+  rank of the Jacobian of Tri (mod two primes, lower bound): 44 of 512
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 4, a = [1, 1, 1, 1, 1, 1, 1, -1], b = [1, 1, 1, 1, 1, 1, 1, 1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 256
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 3 of the 471   (rank [Jtot - mu I | orbit | T] = 509)
+  |multipliers| of all directions, floating point (value: number): 0: 468, 1: 43, 9: 1
+    of these: the common magnitude 1 (multiplier 9); orbit 40 (multiplier 1); other directions with |multiplier| > 1: 0; = 1: 3; < 1: 468
+
+8x8x8: unstable period-2 array (1, 1, 1, 1, -1, 1, -1, 1) on i,k in (6,7), j in (0,1), other cells 0
+  n = 8, cells 512, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 33   (upper bound 91; generators 92; changes that do not move the state: 59)
+  with the common magnitude: 34
+  freedoms that do not depend on the reading and on the magnitude: 512 - 34 = 478
+  rank of the Jacobian of Tri (mod two primes, lower bound): 56 of 512
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 4, a = [1, 1, 1, 1, 1, 1, 1, -1], b = [-1, -1, 1, 1, 1, 1, 1, 1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 256
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 21 of the 478   (rank [Jtot - mu I | orbit | T] = 491)
+  |multipliers| of all directions, floating point (value: number): 0: 456, 1: 54, 9: 2
+    of these: the common magnitude 1 (multiplier 9); orbit 33 (multiplier 1); other directions with |multiplier| > 1: 1; = 1: 21; < 1: 456
+
+8x8x8: fixed array, product of three vectors (1, 1, 1, 1, 1, 1, 1, 1) on i,k in (6,7), j in (0,1), other cells 0
+  n = 8, cells 512, nonzero cells 8, nonzero cells of Tri 8
+  directions moved by the changes of reading (rank, exact): 21   (upper bound 91; generators 92; changes that do not move the state: 71)
+  with the common magnitude: 22
+  freedoms that do not depend on the reading and on the magnitude: 512 - 22 = 490
+  rank of the Jacobian of Tri (mod two primes, lower bound): 22 of 512
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 8, a = [1, 1, 1, 1, 1, 1, 1, 1], b = [1, 1, 1, 1, 1, 1, 1, 1]  (Tri(T) = lambda T itself)
+  Tri^1(T) = mu T: yes, mu = 8
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 0 of the 490   (rank [Jtot - mu I | orbit | T] = 512)
+  |multipliers| of all directions, floating point (value: number): 0: 490, 1: 21, 3: 1
+    of these: the common magnitude 1 (multiplier 3); orbit 21 (multiplier 1); other directions with |multiplier| > 1: 0; = 1: 0; < 1: 490
+
+8x8x8: all cells 1
+  n = 8, cells 512, nonzero cells 512, nonzero cells of Tri 512
+  directions moved by the changes of reading (rank, exact): 21   (upper bound 91; generators 92; changes that do not move the state: 71)
+  with the common magnitude: 22
+  freedoms that do not depend on the reading and on the magnitude: 512 - 22 = 490
+  rank of the Jacobian of Tri (mod two primes, lower bound): 22 of 512
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 512, a = [1, 1, 1, 1, 1, 1, 1, 1], b = [1, 1, 1, 1, 1, 1, 1, 1]  (Tri(T) = lambda T itself)
+  Tri^1(T) = mu T: yes, mu = 512
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 0 of the 490   (rank [Jtot - mu I | orbit | T] = 512)
+  |multipliers| of all directions, floating point (value: number): 0: 490, 1: 21, 3: 1
+    of these: the common magnitude 1 (multiplier 3); orbit 21 (multiplier 1); other directions with |multiplier| > 1: 0; = 1: 0; < 1: 490
+
+8x8x8: multiplication table of the octonions, T[a][b][c] with e_a e_b = sum_c T[a][b][c] e_c
+  n = 8, cells 512, nonzero cells 64, nonzero cells of Tri 64
+  directions moved by the changes of reading (rank, exact): 70   (upper bound 91; generators 92; changes that do not move the state: 22)
+  with the common magnitude: 71
+  freedoms that do not depend on the reading and on the magnitude: 512 - 71 = 441
+  rank of the Jacobian of Tri (mod two primes, lower bound): 512 of 512  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 6, a = [1, 1, 1, 1, 1, 1, 1, 1], b = [-1, 1, 1, 1, 1, 1, 1, 1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 1296
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 140 of the 441   (rank [Jtot - mu I | orbit | T] = 372)
+  |multipliers| of all directions, floating point (value: number): 0.111111: 273, 1: 210, 2.77778: 28, 9: 1
+    of these: the common magnitude 1 (multiplier 9); orbit 70 (multiplier 1); other directions with |multiplier| > 1: 28; = 1: 140; < 1: 273
+
+8x8x8: the same table with index 2 and index 3 exchanged (M_b = left multiplication by e_b ... as T[a][c][b])
+  n = 8, cells 512, nonzero cells 64, nonzero cells of Tri 64
+  directions moved by the changes of reading (rank, exact): 77   (upper bound 91; generators 92; changes that do not move the state: 15)
+  with the common magnitude: 78
+  freedoms that do not depend on the reading and on the magnitude: 512 - 78 = 434
+  rank of the Jacobian of Tri (mod two primes, lower bound): 512 of 512  -> Tri is locally invertible here (exact)
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: no
+  Tri^p(T) = mu T for p = 1 or 2: no  (the count of kept freedoms is not defined at this state)
+
+8x8x8: multiplication table of the quaternions on indices 0..3, other cells 0
+  n = 8, cells 512, nonzero cells 16, nonzero cells of Tri 16
+  directions moved by the changes of reading (rank, exact): 63   (upper bound 91; generators 92; changes that do not move the state: 29)
+  with the common magnitude: 64
+  freedoms that do not depend on the reading and on the magnitude: 512 - 64 = 448
+  rank of the Jacobian of Tri (mod two primes, lower bound): 256 of 512
+  Tri(T) = lambda * (a_i b_j a_k) T with signs: yes, lambda = 2, a = [1, 1, 1, 1, 1, 1, 1, 1], b = [-1, 1, 1, 1, 1, 1, 1, 1]  -> a sign change of the basis: fixed when read without a basis
+  Tri^2(T) = mu T: yes, mu = 16
+  freedoms kept to first order (differentials with multiplier exactly 1, exact): 177 of the 448   (rank [Jtot - mu I | orbit | T] = 335)
+  |multipliers| of all directions, floating point (value: number): 0: 256, 1: 240, 9: 16
+    of these: the common magnitude 1 (multiplier 9); orbit 63 (multiplier 1); other directions with |multiplier| > 1: 15; = 1: 177; < 1: 256
+
+exact checks passed (Jacobian against Tri, Jacobian against the cubic identity, generators commute with Tri, multipliers of the orbit and of the magnitude): 59
