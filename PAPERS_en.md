@@ -4,7 +4,7 @@ Noriaki Kihara / WF System Co., Ltd. / ORCID [0009-0004-6753-4020](https://orcid
 All papers are published on Zenodo under CC BY 4.0. Columns: title (English / Japanese), Version DOI, Concept DOI, date, version, PDFs, folder in this repository, release notes.
 Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PAPERS_ja.md](PAPERS_ja.md) / Scholar landing pages: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**Papers: 202**
+**Papers: 203**
 
 ## Central Projection Framework (Gnomonic Spacetime Geometry) / グノモン正写像による4次元時空の幾何学的定式化
 
@@ -725,6 +725,10 @@ Auto-generated from the Zenodo API by `tools/gen_paper_index.py`. 日本語: [PA
    三次元正方配列の三角形ループ積（$N = 64$）の安定背景に外から状態を 1 つ追加する観察実験  
    DOI [10.5281/zenodo.24932091](https://doi.org/10.5281/zenodo.24932091) · Concept [10.5281/zenodo.24932090](https://doi.org/10.5281/zenodo.24932090) · 2026-12-07 · v1.0 · [PDF en](https://zenodo.org/records/24932091/files/paper1_triangle_loop_n64_adding_one_state_to_stable_background_20261207_en.pdf) [PDF ja](https://zenodo.org/records/24932091/files/%E8%AB%96%E6%96%871_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8DN64%E3%81%AE%E5%AE%89%E5%AE%9A%E8%83%8C%E6%99%AF%E3%81%AB%E5%A4%96%E3%81%8B%E3%82%89%E7%8A%B6%E6%85%8B%E3%82%921%E3%81%A4%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%B3%E5%AF%9F_20261207.pdf)  
    folder: [次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E5%9B%9B%E5%85%83%E6%95%B0%E3%81%A8%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E5%80%8D%E9%9F%B3%E3%83%BB%E4%B8%AD%E5%BF%83%E4%BD%8D%E7%9B%B8%E3%83%BB%E6%B3%A2%E3%81%AE%E5%BA%83%E3%81%8C%E3%82%8A_20261204) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_paper1_single_state_addition_v1.md)
+87. **Numerical Experiment of Adding a Seed to Every State at Every Step in the Triangle-Loop Product of a 3D Cubic Array: In the 8×8×8 System the Degeneration to 8 Cells Stops and the Remaining State Enters a 2×2×2 Space**  
+   三次元正方配列の三角形ループ積で、全ての状態に毎歩シードを入れ続ける数値実験  
+   DOI [10.5281/zenodo.25260554](https://doi.org/10.5281/zenodo.25260554) · Concept [10.5281/zenodo.25260553](https://doi.org/10.5281/zenodo.25260553) · 2026-12-16 · v1.0 · [PDF en](https://zenodo.org/records/25260554/files/paper_triangle_loop_seed_on_every_state_at_every_step_degeneration_to_8_cells_stops_state_enters_2x2x2_space_20261216_en.pdf) [PDF ja](https://zenodo.org/records/25260554/files/%E8%AB%96%E6%96%87_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E5%85%A8%E3%81%A6%E3%81%AE%E7%8A%B6%E6%85%8B%E3%81%AB%E6%AF%8E%E6%AD%A9%E7%A8%AE%E3%82%92%E5%85%A5%E3%82%8C%E7%B6%9A%E3%81%91%E3%82%8B%E6%95%B0%E5%80%A4%E5%AE%9F%E9%A8%93_8%E3%83%9E%E3%82%B9%E3%81%B8%E3%81%AE%E7%B8%AE%E9%80%80%E3%81%AF%E6%AD%A2%E3%81%BE%E3%82%8A%E6%AE%8B%E3%82%8B%E7%8A%B6%E6%85%8B%E3%81%AF2x2x2%E3%81%AE%E7%A9%BA%E9%96%93%E3%81%AB%E5%85%A5%E3%82%8B_20261216.pdf)  
+   folder: [次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E5%9B%9B%E5%85%83%E6%95%B0%E3%81%A8%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E5%80%8D%E9%9F%B3%E3%83%BB%E4%B8%AD%E5%BF%83%E4%BD%8D%E7%9B%B8%E3%83%BB%E6%B3%A2%E3%81%AE%E5%BA%83%E3%81%8C%E3%82%8A_20261204) · [release notes](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_seed_on_every_state_at_every_step_v1.md)
 
 ## Time Axis, Q Axis, and Fermion Generation / 時間軸Q軸とフェルミオンの生成構造
 

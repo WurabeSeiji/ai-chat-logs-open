@@ -4,8 +4,8 @@
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
 **Date**: December 16, 2026 (v1.0)
-**Version DOI**: (to be obtained at publication)
-**Concept DOI**: (to be obtained at publication)
+**Version DOI**: 10.5281/zenodo.25260554
+**Concept DOI**: 10.5281/zenodo.25260553
 **License**: CC BY 4.0
 **Positioning**: This is a report paper on numerical experiments on the system of the triangle-loop product $\mathrm{Tri}(T)$. It follows the summary of corrections [Err], the paper that observed the addition of a single state [P1], and the paper that collected exact results at specific initial values [Hex]. The run system is the same system as in [Err] and [P1], with no normalization, an unlimited exponent, and multiprecision; this time, saving of all digits (v0_3) and the function of adding a seed to every state at every step (v0_4) were added.
 **Repository (programs of the engine, runs, and readouts; run records; figures)**: `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/` (the engines are `unified_engine_v2/bigexp_v0_3_sparse_fullsave/` and `unified_engine_v2/bigexp_v0_4_sparse_seed_every_step/`)

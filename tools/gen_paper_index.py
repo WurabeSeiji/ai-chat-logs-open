@@ -68,7 +68,7 @@ def head(f, n=40):
 
 
 def build_local_index():
-    out = subprocess.run("grep -rIl --include='*.md' 'zenodo\\.' . | grep -v '^./.git/' | grep -v '/build_'",
+    out = subprocess.run("grep -rIl --include='*.md' 'zenodo\\.' . | grep -v '^./.git/' | grep -v '/build_' | grep -v '^./研究の道筋_追跡_'",
                          shell=True, capture_output=True, text=True).stdout.split("\n")
     idx = {}
     for f in filter(None, out):

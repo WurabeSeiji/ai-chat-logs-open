@@ -59,10 +59,22 @@ def token_length(tok):
     t = re.sub(r"[$*`{}\\^_]", "", t)
     if any(ord(ch) > 0x2E7F for ch in t):
         return 12                      # Japanese text can be broken between any two characters
-    return sum(2 if ord(ch) > 0x2E7F else 1 for ch in t)
+    n = sum(2 if ord(ch) > 0x2E7F else 1 for ch in t)
+    return int(n * 1.2) + 1 if tok.startswith("$") else n   # digits and signs in formulas are wider than text
 
 
 LINE_CHARS = 96    # characters of the table font that fit across the page, after the column gaps
+
+
+def shown_length(tok):
+    """Width of a piece as printed (Japanese characters count 2); used for the text that can be broken."""
+    t = re.sub(r"[$*`{}\\^_]", "", re.sub(r"\\[a-zA-Z]+", "x", tok))
+    return sum(2 if ord(ch) > 0x2E7F else 1 for ch in t)
+
+
+def longest_piece(rows, c):
+    cells = [r[c] for r in rows if c < len(r)]
+    return max([token_length(t) for cell in cells for t in re.findall(r"`[^`]*`\S*|\$[^$]*\$\S*|\S+", cell)] + [3])
 
 
 def english_column_widths(rows, ncol):
@@ -74,7 +86,7 @@ def english_column_widths(rows, ncol):
         cells = [r[c] for r in rows if c < len(r)]
         toks = [t for cell in cells for t in re.findall(r"`[^`]*`\S*|\$[^$]*\$\S*|\S+", cell)]
         m = max([token_length(t) for t in toks] + [3]) + 3
-        full = max(sum(token_length(t) + 1 for t in re.findall(r"`[^`]*`\S*|\$[^$]*\$\S*|\S+", cell)) for cell in cells) + 2
+        full = max(sum(shown_length(t) + 1 for t in re.findall(r"`[^`]*`\S*|\$[^$]*\$\S*|\S+", cell)) for cell in cells) + 2
         least.append(m)
         wish.append(max(m, int(min(full, 4 * full ** 0.5))))   # longer text gets a wider column, by its square root
     if sum(wish) <= LINE_CHARS or sum(least) >= LINE_CHARS:
@@ -130,6 +142,11 @@ def preprocess(text):
             width = [max(4, max(visible_length(r[c]) for r in rows if c < len(r))) for c in range(ncol)]
             if LANG == "en":
                 width = english_column_widths(rows, ncol)
+            else:
+                # a number or formula that cannot be broken ran into the next column (Table 9-1, Table 5-1)
+                width = [max(w, longest_piece(rows, c) + 3) for c, w in enumerate(width)]
+                if sum(width) > LINE_CHARS:      # the table is wider than the page: share the line as in English
+                    width = english_column_widths(rows, ncol)
             block = lines[i:j]
             block[1] = "|" + "|".join("-" * w for w in width) + "|"
             block = [re.sub(r"`([^`]+)`", tex_code, l) if k != 1 else l for k, l in enumerate(block)]
@@ -148,7 +165,11 @@ def build(lang):
     md = HERE / SOURCES[lang]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        (tmp / "header.tex").write_text(HEADER, encoding="utf-8")
+        header = HEADER
+        if lang == "en":
+            # the curly quotes and the apostrophe were set in the Japanese font, with a full-width gap after them
+            header += "\\ltjdefcharrange{9}{\"2018-\"201F}\n\\ltjsetparameter{jacharrange={-9}}\n"
+        (tmp / "header.tex").write_text(header, encoding="utf-8")
         (tmp / "paper.md").write_text(preprocess(md.read_text(encoding="utf-8")), encoding="utf-8")
         opts = ["--resource-path", str(HERE), "-V", "documentclass=ltjsarticle", "-V", "classoption=a4paper",
                 "-V", "geometry:margin=18mm", "-V", "mainfont=DejaVu Serif", "-V", "sansfont=DejaVu Sans",
