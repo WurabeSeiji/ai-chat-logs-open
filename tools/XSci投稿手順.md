@@ -97,7 +97,7 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 3. 「Declaration of AI use」は版ごとに書き直す（必須）。「AI was used」を選ぶと欄が出る。v1 の文に、その版で AI を使った分を足す。
 4. 「Upload Version」を押すと、その場で v2 が公開される。規約への同意や費用の表示は出ない。DOI は同じ。v1 と v1 の査読報告は「On version 1」のタブに残る。
 5. 題と要旨は自動では変わらない。「Abstract」の右の鉛筆から直す。エディタは `$...$` を打つとその場で数式に変わる。段落は Return で分ける。全選択（cmd+a）して消してから、段落ごとに打つ。保存は下の「Save」。
-6. 査読は版ごと。「Review Reports」の「Add to v2」→「AI review of v2」で注文の画面（`/submit?manuscriptId=…`）に移る。AI 査読 3 種を公開にすると 0 ドルだが、注文のときに Submission Agreement への同意を求められるので、木原さんの了解を得てから進める。
+6. 査読は版ごと。「Review Reports」の「Add to v2」→「AI review of v2」で注文の画面（`/submit?manuscriptId=…`）に移る。「Select all AI reviews」で 3 種を公開にすると 0 ドル。「Add review services」を押すと確認のダイアログが出る。Submission Agreement などは最初の投稿のときの同意が有効で、チェックは「自分は著者」の 1 つだけ。「Continue to payment」→「Pay $0 with Balance」で注文が入り、原稿のページに戻る（カードの入力は出ない）。注文は木原さんの了解を得てから行う。
 
 ## 最初の投稿の記録
 
