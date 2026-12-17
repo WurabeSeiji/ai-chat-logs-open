@@ -1,0 +1,48 @@
+470a471
+>     bool seed_all_only_zero_at_start = false;  // NEW in v0_5
+546a548
+>         else if (arg == "--seed-all-only-cells-zero-at-start") cfg.seed_all_only_zero_at_start = true;  // NEW in v0_5
+1298a1301,1302
+> //   NEW in v0_5: when only_cells is given (one byte per cell, flat index i*N*N + jk), the seed is added
+> //   only to the cells whose byte is 1; the other cells are moved through untouched.
+1300c1304,1305
+<                                           unsigned long guard_bits) {
+---
+>                                           unsigned long guard_bits,
+>                                           const std::vector<unsigned char>* only_cells = nullptr) {
+1317c1322,1323
+<             bef_add_inplace(full[jk], seed, guard_bits, tmp_m, tmp_diff);
+---
+>             if (!only_cells || (*only_cells)[i * N2 + jk])
+>                 bef_add_inplace(full[jk], seed, guard_bits, tmp_m, tmp_diff);
+1447c1453
+<         mf << "{\n  \"engine\": \"tri_bigexp_sparse_seed_every_step_engine_v0_4_complex\",\n"
+---
+>         mf << "{\n  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5_complex\",\n"
+1600a1607,1620
+>         // NEW in v0_5: the cells that receive the seed = the cells that are zero in the starting state
+>         std::vector<unsigned char> seed_cells;
+>         size_t seed_cells_count = 0;
+>         if (cfg.seed_all_only_zero_at_start) {
+>             if (!seed_all) throw std::runtime_error("--seed-all-only-cells-zero-at-start needs --seed-all-every-step");
+>             const size_t Nn = static_cast<size_t>(M.N);
+>             seed_cells.assign(Nn * Nn * Nn, 1);
+>             for (size_t i = 0; i < Nn; ++i) {
+>                 const auto& r = M.rows[i];
+>                 for (size_t c = 0; c < r.n; ++c) seed_cells[i * Nn * Nn + r.jk[c]] = 0;
+>             }
+>             for (unsigned char b : seed_cells) seed_cells_count += b;
+>         }
+> 
+1622c1642,1643
+<                 add_seed_to_every_cell_sparse(M, (sg > 0) ? seed_all_plus : seed_all_minus, guard_bits);
+---
+>                 add_seed_to_every_cell_sparse(M, (sg > 0) ? seed_all_plus : seed_all_minus, guard_bits,
+>                                               cfg.seed_all_only_zero_at_start ? &seed_cells : nullptr);
+1705c1726
+<             mf << "  \"engine\": \"tri_bigexp_sparse_seed_every_step_engine_v0_4\",\n";
+---
+>             mf << "  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5\",\n";
+1708a1730,1731
+>             mf << "  \"seed_all_only_cells_zero_at_start\": " << (cfg.seed_all_only_zero_at_start ? "true" : "false") << ",\n";
+>             mf << "  \"seed_all_cells_that_receive_the_seed\": " << seed_cells_count << ",\n";

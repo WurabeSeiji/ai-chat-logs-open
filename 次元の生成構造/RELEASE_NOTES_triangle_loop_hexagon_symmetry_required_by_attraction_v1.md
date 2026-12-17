@@ -28,7 +28,7 @@ XSci で受けた AI 査読 3 本（Reviewer3 の 13 件、AI Review by XSci、x
 - ページ数：英語 85、日本語 94。Overfull 0、欠字 0。
 - Zenodo：`zenodo_publish_hexagon_v1_2_20261217.py`（newversion → zip → upload → verify → publish）。公開の前に、論文の 8 ファイルが手元と MD5 で一致し、A0 パネルの 8 ファイルが残っていることを確かめた。公開後のレコードは 16 ファイル、版 v1.2、Concept DOI は同じ。
 - XSci：同じページ（DOI `10.66977/xsci.2612.001g`）に v2 を上げた（2026-12-17。英語 PDF 85 ページ、Zenodo の v1.2 と同じファイル）。Changes Summary に Zenodo の Version DOI と変更の要約、AI 利用の申告に v1 の文と「v1 への AI 査読 3 本を読み、Claude Code で確かめて直した」ことを書いた。要旨は変えていない。補足資料は付けていない（v1 の zip 2 つは v1 に残る）。v2 への査読は注文していない。
-- Hexagon：`hexagon_submit_v2_20261217.py prepare` で、公開済みの `hexagon:2612.00191v1` から訂正の下書きを作り（`POST /submissions/{draftId}/revise`）、Zenodo の v1.2 と同じ投稿用 zip を上げ、プレビューまで進めた。プレビュー PDF（`hexagon_preview_v2_20261217.pdf`、85 ページ）は手元の英語 PDF と本文テキストが一致した。静的な確認は警告 0。著者コメントに v2 で直した点と Version DOI（v1.2）を書いた。確定（commit）は木原さんの確認の後に行う。
+- Hexagon：`hexagon_submit_v2_20261217.py prepare` で、公開済みの `hexagon:2612.00191v1` から訂正の下書きを作り（`POST /submissions/{draftId}/revise`）、Zenodo の v1.2 と同じ投稿用 zip を上げ、プレビューまで進めた。プレビュー PDF（`hexagon_preview_v2_20261217.pdf`、85 ページ）は手元の英語 PDF と本文テキストが一致した。静的な確認は警告 0。著者コメントに v2 で直した点と Version DOI（v1.2）を書いた。木原さんの確認の後、2026-12-17 23:02 JST に確定した（`hexagon_submit_v2_20261217.py commit`。受付の版は `2612.00191v2`、状態は processing で審査待ち）。
 - 再現コードの zip に入っている `hexagon_scratch/` の 2 ファイルには、v1.0 のときから作業時の絶対パスが残っている。v1.0 と同じ内容のまま入れた。
 
 ## Hexagon で公開（2026-12-02）
