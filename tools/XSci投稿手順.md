@@ -1,0 +1,82 @@
+# XSci への投稿手順
+
+XSci（https://xsci.com 、プレプリントの公開と公開査読の場）に論文を出すときの手順と注意をまとめる。最初の投稿（2026-12-17、DOI `10.66977/xsci.2612.001g`、『引き込みが要求する対称性』の英語版）で分かったことに基づく。
+
+## 位置づけ
+
+- 正本は Zenodo。XSci は、AI 査読を受けることと読者を広げることのために、Zenodo に公開済みの論文を重ねて出す場所として使う。
+- Zenodo で DOI を取る前の論文を、先に XSci に出さない。版の系列の起点が Zenodo でなくなる。
+- XSci は独自の DOI（接頭辞 `10.66977`）を付ける。同じ論文に DOI が複数付くので、XSci のページに Zenodo の Concept DOI を入れて正本を示す。
+
+## 投稿の API は無い
+
+- 開発者向けの文書も API の仕様も公開されていない（`/developers`、`/docs`、`/api/docs`、`/openapi.json` は 404。2026-12-17 に確認）。
+- `robots.txt` に `/api/` があるが、画面が内部で使う通信で、利用者向けではない。これをまねて自動投稿しない。
+- 投稿はブラウザ操作で行う（Claude in Chrome）。
+
+## 条件（2026-12-17 時点）
+
+| 項目 | 内容 |
+|---|---|
+| 費用 | 投稿は無料。AI 査読は報告を公開するなら 3 種とも無料、非公開にすると有料（15・19・5 ドル）。人間の査読は有料（公開で 249 ドル） |
+| 原稿 | PDF だけ、50 MB まで |
+| 補足資料 | LaTeX ソース（.tex か .zip、1 ファイルだけ）と、データ・コード・図（.zip ほか）。合計 200 MB まで。論文と一緒に公開され、公開後は削除できない |
+| 審査 | 公開前の審査は無い。押すとすぐ DOI つきで公開される |
+| ライセンス | 選べない。XSci は再利用ライセンスを付けない（著作権は著者に残る）。CC BY 4.0 での再利用は Zenodo の版による |
+| 第三者への提供 | 公開した版と査読報告を、XSci が第三者（AI を開発する組織を含む）に提供できる。木原さんは了解済み（2026-12-17） |
+| 取り消し | できない。取り下げを頼んでも、取り下げの表示が付くだけで題・著者・DOI の記録は残る |
+| AI の利用 | 可。全ての利用を申告する。AI を著者に載せることは不可 |
+| 他所での公開 | 他のプレプリントサーバに出したものも可。雑誌・会議で出版済みのものは不可 |
+| 版 | 改訂版を同じ DOI の下に追加できる |
+
+規約は改訂される。投稿のたびに、同意を求められる文書の版と日付を画面で確かめる（今回は Submission Agreement v19、利用規約 2026/11/27、返金規定 v15）。
+
+## 役割の分担
+
+- **木原さん**：Chrome で XSci にログインする（「Continue with ORCID」）。パスワードや認可の操作は木原さんが行う。
+- **Claude Code**：ファイルの添付、各欄の入力、査読の選択。
+- **木原さんの了解が要る箇所**：同意のチェックと公開のボタン。入力した内容と同意の文面を見せてから押す。
+  1. 自分は著者で、全著者を代表して公開できる
+  2. Submission Agreement への同意
+  3. AI and Data Usage Disclosure と Copyright & Licensing Policy への同意
+  4. 注文の確定のときの、Terms of Service と Refund Policy への同意（0 ドルでもこの確認が出る）
+
+## 手順
+
+1. **ログインの確認**。`https://xsci.com/submit` を開き、上のメニューに「Dashboard」が出ていればログイン済み。「Log in」が出ていれば、木原さんにログインを頼む。
+   - ORCID の認可画面で「Invalid authorization code」のエラーが出たら、XSci のログイン画面からやり直し、「Authorize access」を 1 回だけ押して待つ。
+   - 初回はメールアドレスの登録と確認を求められる（登録済み）。
+2. **原稿の添付**。隠れているファイル入力（1 つ目）に英語版の PDF を入れる。ブラウザの拡張からの添付は 1 回 10 MB まで。超えるファイルは木原さんに画面へドラッグしてもらう。
+3. **補足資料の添付**。「Add supplementary materials」を開くと、ファイル入力が 2 つ増える（LaTeX ソース用、データ・コード・図用）。Zenodo に公開済みの zip と同じものを入れる。
+4. **種類と査読の選択**。「Publish as Preprint」のまま、「Select all AI reviews」にチェックを入れる。3 種とも「Public / Free」になり、合計が 0 ドルであることを確かめる。人間の査読は付けない。
+5. **「Publish as Preprint」を押す**。この時点では公開されず、入力の画面が出る。
+6. **入力**。
+   - Also available on：種類を「Other (DOI)」にして、Zenodo の Concept DOI を入れる。「Sync」は押さない（題や要旨を外から上書きする）。種類は arXiv・bioRxiv・medRxiv・SSRN・DOI だけで、Hexagon の番号を入れる欄は無い。
+   - Title：論文の題。
+   - Research Field(s)：3 つまで。検索して選ぶ（今回は Pure Mathematics と Mathematical Physics）。
+   - Target journals / conferences：空欄。
+   - Abstract：論文の要旨の全文。`$…$` の数式はそのまま描画される。長文は、欄にフォーカスを置いてから貼り付けのイベントで入れると速い。公開ページでは段落の切れ目が詰まって表示される。
+   - Keywords：`;` 区切り。
+   - GitHub / Official Website：公開リポジトリの URL。
+   - Authors：氏名を入れ、「This is me」を選ぶ。メール欄は空欄でよい。
+   - Declaration of AI use：「AI was used」を選び、論文の Provenance statement と同じ内容を書く（何を使い、どの部分に使ったか）。
+7. **入力した内容と同意 3 項目の文面を木原さんに見せ、了解を得る**。
+8. 同意 3 項目にチェックを入れ、「Publish as Preprint」を押す。注文の確認画面（Checkout）に移る。
+9. 「Pay $0 with Balance」を押すと、利用規約と返金規定への同意の確認が出る。**ここでもう一度木原さんの了解を得る**。チェックを入れて「Agree and Continue」を押すと公開される。
+10. **公開の確認**。論文のページ（`https://xsci.com/manuscript/<id>`）で、DOI、題、著者、「Also available on」の Zenodo の DOI、分野を確かめる。「Order placed. … started.」の表示で AI 査読 3 種が始まったことを確かめる。
+11. **記録**。その論文のリリースノートに、XSci の DOI、ページの URL、公開日、出したファイル、申告の内容、査読の条件を追記する。
+
+## 査読報告
+
+- 報告は数分〜数時間で届く。公開から 48 時間は論文のページに出ず、そのあと論文と一緒に公開される。
+- あとから非公開にするには、割引分（3 種で計 39 ドル）を払う必要がある。
+- 著者は、どの査読にも無料で公開の返答を書ける。
+- 「AI-reviewed」の表示は、査読のあとに改訂版を出したときにだけ付く。AI 査読は何も認証しない、と規約に明記されている。
+
+## 最初の投稿の記録
+
+- 論文：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
+- XSci の DOI：`10.66977/xsci.2612.001g`
+- ページ：https://xsci.com/manuscript/d7329e35-072e-4597-8147-be0a35801e42
+- 出したファイル：`hexagon_tri_specific_initial_data_en_20261202.pdf`、`hexagon_submission_en_20261202.zip`、`figures_and_programs_hexagon_20261202.zip`
+- 詳細：`次元の生成構造/RELEASE_NOTES_triangle_loop_hexagon_symmetry_required_by_attraction_v1.md` の「XSci で公開し、AI 査読を依頼」の節

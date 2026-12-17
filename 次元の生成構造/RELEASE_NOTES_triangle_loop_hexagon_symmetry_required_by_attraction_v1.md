@@ -11,6 +11,7 @@
 - **note 記事**：新しい記事は書かず、前回の速報 A〜F 総括の note 記事の冒頭に追記（要点・同じ言語の PDF への直接リンク・訂正 3 点）を加えた。日本語版：https://note.com/kiharanoriaki/n/nfb9099bf9f48 、英語版：https://note.com/kiharanoriaki/n/ncd88139353ee
 - **Hexagon 投稿用**：`hexagon_submission_en_20261202.zip`（英語版 tex と図 6 枚。pdflatex 単体でエラー 0・Overfull 0 を確認）
 - **Hexagon**：`hexagon:2612.00191v1`（https://hexagonmath.org/2612.00191 、PDF：https://hexagonmath.org/pdf/2612.00191v1）。2026-12-02 公開（英語版、CC BY 4.0）
+- **XSci**：DOI `10.66977/xsci.2612.001g`（https://xsci.com/manuscript/d7329e35-072e-4597-8147-be0a35801e42 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
 
 ## Hexagon で公開（2026-12-02）
@@ -22,6 +23,18 @@
 - PDF：83 ページ。手元のプレビュー PDF（`hexagon_preview_20261202.pdf`）と本文テキストが一致し、違いは表紙に `hexagon:2612.00191v1` が印字されたことだけ。
 - 申告：本文は主に AI が生成（著者の指示のもと）、著者の理解は一部（約 30%、本人の見積もり）。人間の著者は木原 範昭のみで、AI は著者に挙げていない。使用ツールは Claude（claude.ai と Claude Code、Claude Opus 5.5）、Antigravity（Gemini）、Python（NumPy、SciPy、mpmath、SymPy）。
 - 参考文献：ページの References 欄は 0 件（「No bibliography entries」）。PDF の参考文献（[13] など）は載っている。
+
+## XSci で公開し、AI 査読を依頼（2026-12-17）
+
+査読を受けることを兼ねて、英語版を XSci（https://xsci.com 、プレプリントの公開と公開査読の場）に公開した。XSci の DOI は `10.66977/xsci.2612.001g`。正本は Zenodo のままで、XSci のページの「Also available on」に Zenodo の Concept DOI（`10.5281/zenodo.24734461`）を入れた。
+
+- 原稿：`hexagon_tri_specific_initial_data_en_20261202.pdf`（83 ページ。Zenodo・Hexagon に出したものと同じ英語版で、表紙の Version DOI は v1.0 のまま）。
+- 補足資料（論文と一緒に公開。公開後は削除できない）：`hexagon_submission_en_20261202.zip`（LaTeX ソース）、`figures_and_programs_hexagon_20261202.zip`（図とプログラム）。どちらも公開済みのものと同じファイル。
+- 題・要旨（6 段落の全文）・キーワードは論文どおり。分野は Pure Mathematics と Mathematical Physics。Hexagon の番号を入れる欄は無かった（識別子の種類が arXiv・bioRxiv・medRxiv・SSRN・DOI だけ）。公開ページでは要旨の段落の切れ目が詰まって表示されている。数式は描画されている。
+- AI 利用の申告：「AI was used」。論文の Provenance statement と同じ内容を記入した（本文は主に AI が生成、著者の指示のもと。道具は Claude（claude.ai と Claude Code）、Antigravity（Gemini）、Python。著者の理解は約 30%、本人の見積もり。人間の著者は木原 範昭のみ）。
+- 査読：AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で依頼した。費用は 0 ドル。報告は公開から 48 時間は論文のページに出ず、そのあと論文と一緒に公開される。人間の査読は依頼していない。
+- ライセンス：XSci は再利用ライセンスを付けない（著作権は著者に残る）。CC BY 4.0 での再利用は Zenodo と Hexagon の版による。XSci の規約では、公開した版と査読報告を XSci が第三者（AI を開発する組織を含む）に提供できる。木原さんが規約の要点を確認したうえで公開した。
+- アカウントは木原さんが ORCID で作成した。入力と送信は Claude Code がブラウザで行い、同意と公開のボタンは木原さんの了解を得てから押した。
 
 ## v1.1（2026-12-02）：A0 パネル（日英）を追加
 

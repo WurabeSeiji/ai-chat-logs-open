@@ -5,7 +5,16 @@ Zenodo API（ORCID 0009-0004-6753-4020）から最新版レコードを取得し
   docs/index.html, docs/p/<id>.html … Google Scholar 向け（citation_* メタタグ付き、GitHub Pages）
 を生成する。リポジトリ内の md を DOI で照合し、日本語題・フォルダ・RELEASE_NOTES を紐付ける。
 
-使い方:  python3 tools/gen_paper_index.py        （ZENODO_TOKEN があれば 100 件/頁、無ければ 25 件/頁）
+使い方（2026-12-17 から、足した分だけを取りに行くのが既定）:
+  python3 tools/gen_paper_index.py --add-id 25323243   … 公開したレコードの ID を指定して、その 1 件だけを Zenodo から取り、
+                                                          前回の出力 docs/papers.json に足して目録を作り直す（問い合わせ 1 回）
+  python3 tools/gen_paper_index.py --add record.json   … 取得済みのレコード（/api/records/<id> の応答）のファイルから足す（問い合わせ 0 回）
+  python3 tools/gen_paper_index.py                     … 新しい順に 1 頁ずつ見て、docs/papers.json に無い ID だけを足す
+  python3 tools/gen_paper_index.py --offline           … Zenodo に問い合わせず、docs/papers.json から目録を作り直す
+  python3 tools/gen_paper_index.py --full              … 全件を取り直す（従来の動作。ZENODO_TOKEN があれば 100 件/頁、無ければ 25 件/頁）
+同じ Concept のレコードは新しい版で置き換える。削除はしない（消すときは --full）。
+通信は curl で行い、1 回 90 秒で打ち切って 4 回まで間をあけて送り直す
+（2026-12-17 に Zenodo の不調で、時間切れの無い全件取得が接続待ちのまま止まったため）。
 公開シーケンス末尾で実行 → git add PAPERS_*.md docs → commit/push
 """
 import json, os, re, sys, html, subprocess, collections, urllib.request, urllib.parse, unicodedata
@@ -40,20 +49,56 @@ EXCLUDE_TITLE = re.compile(r"^(Withdrawal Notice|Repository Snapshot)", re.I)
 CJK = re.compile(r"[぀-ヿ一-鿿]")
 
 
+def http_get(url, tries=4, max_time=90):
+    """curl で取得する。時間切れ・サーバ側のエラー・JSON でない応答は、間をあけて送り直す。"""
+    import time
+    cmd = ["curl", "-s", "--max-time", str(max_time), "-w", "\n%{http_code}"]
+    if TOKEN:
+        cmd += ["-H", f"Authorization: Bearer {TOKEN}"]
+    last = ""
+    for i in range(tries):
+        r = subprocess.run(cmd + [url], capture_output=True, text=True)
+        body, _, code = r.stdout.rpartition("\n")
+        if code == "200":
+            return body
+        last = f"http {code or 'no response'} (curl rc={r.returncode})"
+        print(f"  retry {i + 1}/{tries}: {last}  {url[:90]}", file=sys.stderr)
+        time.sleep(20 * (i + 1))
+    raise SystemExit(f"Zenodo did not answer: {last}  {url}")
+
+
+def fetch_page(page, size):
+    q = urllib.parse.quote(f'metadata.creators.person_or_org.identifiers.identifier:"{ORCID}"')
+    return json.loads(http_get(f"https://zenodo.org/api/records?q={q}&size={size}&page={page}&sort=newest"))["hits"]["hits"]
+
+
 def fetch_all():
     size = 100 if TOKEN else 25
     hits, page = [], 1
-    q = urllib.parse.quote(f'metadata.creators.person_or_org.identifiers.identifier:"{ORCID}"')
     while True:
-        url = f"https://zenodo.org/api/records?q={q}&size={size}&page={page}&sort=newest"
-        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}"} if TOKEN else {})
-        d = json.load(urllib.request.urlopen(req))
-        h = d["hits"]["hits"]
+        h = fetch_page(page, size)
         hits += h
         if len(h) < size:
             break
         page += 1
     return hits
+
+
+def fetch_new(known_ids):
+    """新しい順に 1 頁ずつ見て、前回の出力に無い ID のレコードだけを返す。新しいものが無い頁で止める。"""
+    size, page, new = 25, 1, []
+    while True:
+        h = fetch_page(page, size)
+        fresh = [x for x in h if str(x["id"]) not in known_ids]
+        new += fresh
+        if not fresh or len(h) < size:
+            break
+        page += 1
+    return new
+
+
+def fetch_record(rid):
+    return json.loads(http_get(f"https://zenodo.org/api/records/{rid}"))
 
 
 def head(f, n=40):
@@ -102,10 +147,8 @@ def h1_of(lines):
 
 
 def fetch_text(url):
-    try:
-        return urllib.request.urlopen(url, timeout=60).read().decode("utf-8", "ignore").split("\n")[:40]
-    except Exception:
-        return []
+    r = subprocess.run(["curl", "-s", "-L", "--max-time", "60", url], capture_output=True)
+    return r.stdout.decode("utf-8", "ignore").split("\n")[:40] if r.returncode == 0 else []
 
 
 def resolve(h, idx, nidx):
@@ -309,11 +352,37 @@ B.Eng. Osaka University (Mechanical Engineering, 1983). Forty years as a compute
 
 
 def main():
-    hits = fetch_all()
+    args = sys.argv[1:]
     idx = build_local_index()
     nidx = build_name_index()
-    recs = [resolve(h, idx, nidx) for h in hits if not EXCLUDE_TITLE.search(h["metadata"]["title"])]
-    print(f"records: {len(hits)}  included: {len(recs)}", file=sys.stderr)
+    if "--full" in args:
+        hits = fetch_all()
+        recs = [resolve(h, idx, nidx) for h in hits if not EXCLUDE_TITLE.search(h["metadata"]["title"])]
+        print(f"full: records: {len(hits)}  included: {len(recs)}", file=sys.stderr)
+    else:
+        recs = json.load(open("docs/papers.json", encoding="utf-8"))
+        known = {r["id"] for r in recs}
+        for r in reversed(recs):                         # 表に無い系列名は、全件取得のときと同じ順（新しい順）で登録する
+            if r["series"] not in SERIES_EN:
+                SERIES_EN[r["series"]] = r["series"]; SERIES_ORDER.insert(-1, r["series"])
+        hits = []
+        for i, a in enumerate(args):
+            if a == "--add-id":
+                hits.append(fetch_record(args[i + 1]))
+            elif a == "--add":
+                hits.append(json.load(open(args[i + 1], encoding="utf-8")))
+        if not hits and "--offline" not in args:
+            hits = fetch_new(known)
+        added = []
+        for h in hits:
+            if EXCLUDE_TITLE.search(h["metadata"]["title"]):
+                continue
+            r = resolve(h, idx, nidx)
+            # 同じ Concept の古い版と、同じ ID の前回分を外して、新しい順の先頭に足す
+            recs = [x for x in recs if x["id"] != r["id"] and not (r["concept"] and x["concept"] == r["concept"])]
+            added.append(r)
+        recs = sorted(added, key=lambda r: (r["date"], int(r["id"])), reverse=True) + recs
+        print(f"incremental: added or replaced {len(added)} ({', '.join(r['id'] for r in added) or 'none'})  total: {len(recs)}", file=sys.stderr)
     open("PAPERS_ja.md", "w", encoding="utf-8").write(md_index(recs, "ja"))
     open("PAPERS_en.md", "w", encoding="utf-8").write(md_index(recs, "en"))
     os.makedirs("docs/p", exist_ok=True)
