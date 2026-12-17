@@ -5,6 +5,7 @@
 - **Zenodo URL**：https://zenodo.org/records/25323243（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25323242`（https://doi.org/10.5281/zenodo.25323242）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25323243`（https://doi.org/10.5281/zenodo.25323243）
+- **XSci**：DOI `10.66977/xsci.2612.001h`（https://xsci.com/manuscript/ce51aa47-4095-4c26-b56b-55e7ae660d88 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
 - **Zenn 記事**：`articles/triangle-loop-initial-value-usable-as-base-point.md`
 - **副題**：2×2×2 の符号配列を全区画の同じ位置に敷き詰めた状態は、種なしで崩れない：8×8×8・64×64×64 で 40,000 歩、512×512×512 で 100 歩、小さな乱れに 1 次で増える方向が、区画の数によらず無い
 - **英語題**：An Initial Value Usable as a Base Point in the Triangle-Loop Product of a 3D Cubic Array — A State with a 2×2×2 Sign Array Laid at the Same Position in Every Block Does Not Collapse Without a Seed: 40,000 Steps for 8×8×8 and 64×64×64, 100 Steps for 512×512×512, and No Direction in Which a Small Perturbation Grows to First Order, Whatever the Number of Blocks
@@ -35,6 +36,15 @@
 - `programs_data_figures_paper_base_point_initial_value_20261217.zip`（320 ファイル、14.7 MB。エンジン v0_4 のソース、今回の走行のスクリプトと走行記録、厳密計算・読出し・作図・組版のプログラムとその出力、図、分析記録、日英の md。同じフォルダに展開する。走行の状態ファイルと $N = 512$ の初期値ファイル 29 MB は入れていない）
 
 公開ビューア（https://www.salesweb2.jp/unity/）の「種なし 2」の系列が、本稿の $N = 8$・$64$・$512$ の状態である。本稿の図 4 はその画面である。
+
+## XSci で公開し、AI 査読を依頼（2026-12-17）
+
+Zenodo での公開の後、英語版を XSci に公開した（手順は `tools/XSci投稿手順.md`）。XSci の DOI は `10.66977/xsci.2612.001h`。正本は Zenodo で、XSci のページの「Also available on」に Zenodo の Concept DOI（`10.5281/zenodo.25323242`）を入れた。
+
+- 原稿：英語版の PDF（25 ページ、Zenodo のものと同じファイル）。zip は付けていない（プログラムと出力は Zenodo と GitHub へのリンクで示す方針。2026-12-17、木原さんの決定）。
+- 題は Zenodo の題と同じ。要旨は論文の要旨の全文（主張の種類の札の太字記号だけ外した）。分野は Computational Mathematics と Mathematical Physics。キーワードは Zenodo と同じ 10 個。
+- AI 利用の申告：「AI was used」。プログラム・数値実験・厳密計算・図・日英の本文は、著者の指示のもとで Claude Code（Anthropic）が作ったこと、問題・公理・解釈（動機の節）・何を計算するかを著者が決め結果を確かめたこと、英語版は日本語版の AI 翻訳であること、草稿を Gemini（Google）と ChatGPT（OpenAI）が読んで講評したこと、計算に Python と C++/GMP のエンジンを使ったこと、公開ビューアは AI の補助で Unity で作ったこと、人間の著者は木原 範昭のみであることを書いた。
+- 査読：AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で依頼した。費用は 0 ドル。
 
 ## 公開前の確認
 

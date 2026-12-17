@@ -5,6 +5,7 @@
 - **Zenodo URL**：https://zenodo.org/records/25260554（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25260553`（https://doi.org/10.5281/zenodo.25260553）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25260554`（https://doi.org/10.5281/zenodo.25260554）
+- **XSci**：DOI `10.66977/xsci.2612.001i`（https://xsci.com/manuscript/5ba991f4-442a-4beb-9ed7-93f398c9a3b9 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
 - **Zenn 記事**：`articles/triangle-loop-seed-on-every-state-at-every-step.md`
 - **副題**：8×8×8 の系で 8 マスへの縮退は止まり、残る状態は 2×2×2 の空間に入る：種なし対照、3 つの精度、64×64×64 との比較
 - **英語題**：Numerical Experiment of Adding a Seed to Every State at Every Step in the Triangle-Loop Product of a 3D Cubic Array — In the 8×8×8 System the Degeneration to 8 Cells Stops and the Remaining State Enters a 2×2×2 Space: No-Seed Controls, 3 Precisions, and Comparison with 64×64×64
@@ -38,6 +39,15 @@
   - `programs_data_paper_seed_every_step_20261216_part1_engine_v0_3_and_runs.zip`（C++/GMP エンジン v0_3 のソース、走行スクリプト、走行記録。66 MB）
   - `programs_data_paper_seed_every_step_20261216_part2_engine_v0_4_and_runs.zip`（エンジン v0_4 のソース、走行スクリプト、走行記録。50 MB）
   - `programs_data_figures_paper_seed_every_step_20261216_part3_readouts_plots_results_and_paper_md.zip`（読出し・作図・組版のプログラム、その出力と図、日英の md。28 MB）
+
+## XSci で公開し、AI 査読を依頼（2026-12-17）
+
+Zenodo での公開の翌日、英語版を XSci に公開した（手順は `tools/XSci投稿手順.md`）。XSci の DOI は `10.66977/xsci.2612.001i`。正本は Zenodo で、XSci のページの「Also available on」に Zenodo の Concept DOI（`10.5281/zenodo.25260553`）を入れた。
+
+- 原稿：英語版の PDF（89 ページ、Zenodo のものと同じファイル）。zip は付けていない（プログラムと出力は Zenodo と GitHub へのリンクで示す方針。2026-12-17、木原さんの決定）。PDF は 11.3 MB で、ブラウザ拡張からの添付の上限（1 回約 10 MB）を超えたので、木原さんが投稿画面にドラッグして添付した。
+- 題は Zenodo の題と同じ。要旨は論文の要旨の全文。分野は Computational Mathematics と Mathematical Physics。キーワードは Zenodo と同じ 9 個。
+- AI 利用の申告：「AI was used」。プログラム・数値実験・保存した状態の読出し・図・日英の本文は、著者の指示のもとで Claude Code（Anthropic）が作ったこと、問題・種を入れる規則・何を計算するかを著者が決め結果を確かめたこと、英語版は日本語版の AI 翻訳で、日英を AI の読み手と機械の照合で行ごとに対照したこと、計算に Python と C++/GMP のエンジンを使ったこと、人間の著者は木原 範昭のみであることを書いた。
+- 査読：AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で依頼した。費用は 0 ドル。
 
 ## 公開前の確認
 
