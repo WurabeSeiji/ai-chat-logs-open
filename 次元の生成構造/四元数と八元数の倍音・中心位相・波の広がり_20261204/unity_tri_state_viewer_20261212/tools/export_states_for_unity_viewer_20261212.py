@@ -20,6 +20,12 @@
     n64_every_plus_a             N = 64、毎歩 ＋ε、ε = 1/10000。s = 0..400 の保存した 12 歩
     n64_every_alt_a              N = 64、交互、ε = 1/10000。同じ 12 歩
   これらの状態ファイルは、その歩の種を足す前の状態である（エンジン v0_4 の保存の仕様）。
+  2026-12-17 に、「種なし 2」の 3 つを足した（12/16〜17 の走行、エンジン v0_4、512 ビット、種なし）。
+  初期値は、2×2×2 の安定な周期 2 の符号配列 (+1 +1 +1 -1 -1 -1 +1 -1) を、全ての 8×8×8 区画の
+  i,k ∈ {6,7}、j ∈ {0,1} の 8 マスに置いたもの（積表ではない）。3 つとも同じ位置・同じ配列。
+    n8_noseed2     N = 8 、1 区画。  s = 0..40000 の保存した 160 歩
+    n64_noseed2    N = 64、512 区画。s = 0..40000 の保存した 160 歩
+    n512_noseed2   N = 512、262,144 区画。s = 0..100 の保存した 16 歩（走行は 3 つのフォルダに分かれている）
   12/12 の版にあった「N = 8 の τ = 0 だけ」（フォルダ n8、bigexp_v0_1/runs/n8_control_bigexp_v0_1）は、
   n8_seed1 に置き換えた（同じ初期値で τ = 5000 まで走らせたもの）。
 
@@ -93,6 +99,20 @@ for _short, _sign in (("plus", "plus"), ("alt", "alternating")):
         N=64, folder=f"n64_every_{_short}_a", tau_max=400,
         states=os.path.join(EV64, f"n64_tau0_table__all_cells_every_step__{_sign}__eps_1over10000", "states"),
         desc=f"O8xO8 table, seed {_sign} eps=1/10000 added to every cell at every step, 512 bit (state before the seed of that step)")
+P2_8 = os.path.join(V04, "n8_period_2_sign_arrays_placed_on_the_8_cells_of_the_degenerate_states_no_seed_to_40000_20261216")
+P2_64 = os.path.join(V04, "n64_period_2_sign_array_placed_on_the_8_cells_in_every_one_of_the_512_blocks_no_seed_to_40000_20261216")
+P2_512 = os.path.join(V04, "n512_period_2_sign_array_placed_on_the_8_cells_in_every_one_of_the_262144_blocks_no_seed_20261216")
+_P2 = "stable period-2 sign array (+1 +1 +1 -1 -1 -1 +1 -1) of the 2x2x2 system on the 8 cells i,k in {6,7}, j in {0,1}"
+SOURCES["n8_noseed2"] = dict(N=8, folder="n8_noseed2", tau_max=40000,
+                             states=os.path.join(P2_8, "ik_67__j_01__array_1", "states"),
+                             desc=_P2 + ", no seed, 512 bit")
+SOURCES["n64_noseed2"] = dict(N=64, folder="n64_noseed2", tau_max=40000,
+                              states=os.path.join(P2_64, "all_512_blocks__ik_67__j_01__array_1", "states"),
+                              desc=_P2 + " of every one of the 512 blocks, no seed, 512 bit")
+SOURCES["n512_noseed2"] = dict(N=512, folder="n512_noseed2", tau_max=100,
+                               states=[os.path.join(P2_512, d, "states")
+                                       for d in ("first_10_steps", "continue_10_to_100", "continue_80_to_100")],
+                               desc=_P2 + " of every one of the 262144 blocks, no seed, 512 bit")
 TAU_MAX = 5000        # tau_max を持たない入力の上限
 MANT_DIGITS = 13
 D_CAP = 1e30          # d の上限（ビット）。これより下は全部この値にする

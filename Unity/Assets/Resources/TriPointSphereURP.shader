@@ -1,6 +1,7 @@
 // 1 マスを 1 個の球（カメラを向く四角に円を描いたもの）として描く。URP 用。
-// uv  : 四角の角（-1..1）
-// uv2 : x = d（その歩の最大から何ビット下か）、y = 符号（+1 / -1）
+// uv  : xy = 四角の角（-1..1）、z = 符号（+1 / -1）
+// uv2 : d（その歩の最大から何ビット下か）
+// 2026-12-17：頂点を詰めた形式にしたので、符号を uv の z に移した（TriStateAnimationModule の BuildMesh と対）。
 // 半径 = _Radius * (1 - d / _Cutoff)。d > _Cutoff のマスは描かない。赤がプラス、緑がマイナス。
 Shader "Custom/TriPointSphereURP"
 {
@@ -25,8 +26,8 @@ Shader "Custom/TriPointSphereURP"
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float2 uv : TEXCOORD0;
-                float2 uv2 : TEXCOORD1;
+                float4 uv : TEXCOORD0;
+                float uv2 : TEXCOORD1;
             };
 
             struct Varyings
@@ -44,14 +45,14 @@ Shader "Custom/TriPointSphereURP"
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
-                float d = IN.uv2.x;
+                float d = IN.uv2;
                 float t = saturate(1.0 - d / max(_Cutoff, 1e-6));
                 float r = (d <= _Cutoff) ? _Radius * t : 0.0;
                 float3 vp = TransformWorldToView(TransformObjectToWorld(IN.positionOS.xyz));
-                vp.xy += IN.uv * r;
+                vp.xy += IN.uv.xy * r;
                 OUT.positionHCS = TransformWViewToHClip(vp);
-                OUT.uv = IN.uv;
-                OUT.col = (IN.uv2.y >= 0.0) ? float3(1.0, 0.05, 0.03) : float3(0.03, 1.0, 0.06);
+                OUT.uv = IN.uv.xy;
+                OUT.col = (IN.uv.z >= 0.0) ? float3(1.0, 0.05, 0.03) : float3(0.03, 1.0, 0.06);
                 return OUT;
             }
 

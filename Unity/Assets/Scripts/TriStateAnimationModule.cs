@@ -1,11 +1,14 @@
 // 三角形ループ積の状態 T_ijk（N x N x N の実数の配列）を 3D で見るタブ（Web 版、2026-12-12）。
 // Mac 版（次元の生成構造/.../unity_tri_state_viewer_20261212）と同じ表示を、公開用のタブとして作り直したもの。
 //   - N = 8 / 64 / 512 と、種の入れ方（種なし / 種 1 / 種 2）を選ぶ（初期は N = 64 の種 1）。
-//     2026-12-14：種の入れ方の切替を足した。N = 512 は種 2 だけ。走行の無い組み合わせのボタンは押せない。
+//     2026-12-14：種の入れ方の切替を足した。N = 512 は種 2 だけ（12/17 に種なし 2 を足した）。走行の無い組み合わせのボタンは押せない。
 //       種なし = 表だけ。種 1 = 種を (0,1,0) の 1 か所に 1/10000。種 2 = 8×8×8 の区画ごとに種 (0,1,0) を 1/640000。
 //     2026-12-16：全てのマスに毎歩種を足す走行（12/15、エンジン v0_4）を足した。2 段目のボタンで選ぶ。
 //       ＋ε = 毎歩 ε を足す。交互 = ＋ε と −ε を 1 歩ごとに入れ替える。A / B / C は ε = 1/10000 / 1/640000 / 1/40960000。
 //       N = 8 は 6 通り（40,000 歩まで）、N = 64 は A の 2 通り（400 歩まで）。表示するのは、その歩の種を足す前の状態。
+//     2026-12-17：「種なし 2」を足した（1 段目の 4 つ目のボタン）。積表ではなく、2×2×2 の安定な周期 2 の符号配列
+//       (+1 +1 +1 -1 -1 -1 +1 -1) を、全ての 8×8×8 区画の同じ 8 マス（i,k ∈ {6,7}、j ∈ {0,1}）に置いた状態から、種なしで走らせたもの。
+//       N = 8・64 は 40,000 歩まで、N = 512 は 100 歩まで。
 //     τ のスライダーは、状態が保存されている歩にだけ止まる。
 //   - Auto は初期が ON。一定の間隔で次の歩へ進む。スライダーを動かすと止まる。
 //   - 値のあるマス (i,j,k) に球を置く。赤がプラス、緑がマイナス。
@@ -19,7 +22,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using TMPro;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Rendering;
@@ -40,15 +45,16 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const float DockHeight = 258f;
     private const float RowShift = 76f;      // 2026-12-14：1 段目に N と種の選択を置いた。2026-12-16：2 段目に毎歩の種の選択を置いた。それより下の段をこの分だけ下げる
     private static readonly int[] Sizes = { 8, 64, 512 };
-    private const int FirstRowSeeds = 3;     // SeedNames の先頭 3 つは 1 段目、残り（毎歩の種）は 2 段目に置く
-    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C" };
+    private const int FirstRowSeeds = 4;     // SeedNames の先頭 4 つは 1 段目、残り（毎歩の種）は 2 段目に置く
+    private const int NoSeed2 = 3;           // 「種なし 2」の添字（2026-12-17）。初期値が積表ではないので、説明の行を別に作る
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C" };
     // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
     // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
     private static readonly string[,] Folders =
     {
-        { "n8_noseed", "n8_seed1", "n8_seed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c" },
-        { "n64_noseed", "n64", "n64_seed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null },
-        { null, null, "n512", null, null, null, null, null, null },
+        { "n8_noseed", "n8_seed1", "n8_seed2", "n8_noseed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c" },
+        { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null },
+        { null, null, "n512", "n512_noseed2", null, null, null, null, null, null },
     };
     private static readonly string[] TableNames = { "O8 の表", "O8xO8 の表", "O8xO8xO8 の表" };
     private static readonly string[] SeedNotes =
@@ -56,6 +62,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         "種なし（表だけ）",
         "種 1：種を (0,1,0) の 1 か所に 1/10000",
         "種 2：8×8×8 の区画ごとに種 (0,1,0) を 1/640000",
+        "種なし 2：2×2×2 の安定な周期 2 の符号配列を、全ての 8×8×8 区画の同じ 8 マスに置いた状態から、種なし",
         "毎歩の種 ＋ε A：全てのマスに毎歩 1/10000 を足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 ＋ε B：全てのマスに毎歩 1/640000 を足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 ＋ε C：全てのマスに毎歩 1/40960000 を足す（表示は、その歩の種を足す前の状態）",
@@ -92,12 +99,32 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private Texture2D _histTex;
 
     private GameObject _sceneRoot;
-    private Mesh _mesh;
     private Material _pointMat;
-    private Vector3[] _verts = new Vector3[0];
-    private Vector2[] _uv0 = new Vector2[0];
-    private Vector2[] _uv1 = new Vector2[0];
-    private int[] _tris = new int[0];
+    // 2026-12-17：メモリを減らす作り直し（iPhone で N = 512 の種なし 2、2,097,152 マスが落ちたため）。
+    //   以前は全マスぶんの頂点と添字を C# の配列に持ち（1 マス約 136 バイト）、メッシュの中にも同じ大きさの写しがあった。
+    //   今は 16,384 マスずつの小さいメッシュに分け、詰めた形式（1 頂点 16 バイト、添字は 16 ビット）で GPU に送り、
+    //   送ったら手元の写しを捨てる（UploadMeshData(true)）。手元に残るのは 1 かたまりぶんの作業用の領域だけ。
+    //   表示するマスと絵は変えていない。
+    private const int ChunkCells = 16384;                    // 1 かたまりのマスの数（頂点 65,536 個。16 ビットの添字で足りる）
+    [StructLayout(LayoutKind.Sequential)] private struct VtxH { public ushort x, y, z, w; public sbyte cx, cy, sg, pad; public float d; }       // 16 バイト
+    [StructLayout(LayoutKind.Sequential)] private struct VtxF { public float x, y, z; public float cx, cy, sg, pad; public float d; }           // 32 バイト（半精度が使えない環境用）
+    private static readonly VertexAttributeDescriptor[] LayoutH =
+    {
+        new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float16, 4),
+        new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.SNorm8, 4),
+        new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 1),
+    };
+    private static readonly VertexAttributeDescriptor[] LayoutF =
+    {
+        new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
+        new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 4),
+        new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 1),
+    };
+    private const MeshUpdateFlags NoChecks = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontNotifyMeshUsers;
+    private Transform _cellsRoot;
+    private readonly List<MeshFilter> _chunkFilters = new List<MeshFilter>();
+    private readonly List<Mesh> _chunkMeshes = new List<Mesh>();
+    private bool _halfOk, _loggedMeshFormat;
     private readonly List<Transform> _billboards = new List<Transform>();
 
     private RectTransform _uiContainer;
@@ -255,7 +282,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (ix == null || ix.frames == null || ix.frames.Length == 0)
         {
             _curCount = 0; _curTotal = 0; _shownCount = 0; _curN = Sizes[_sel];
-            if (_mesh != null) _mesh.Clear();
+            ClearMeshes();
             Array.Clear(_hist, 0, Bins);
             UpdateHistTexture();
             SyncUI();
@@ -391,40 +418,98 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         orbit.distance = 3.6f;
     }
 
+    private void ClearMeshes()
+    {
+        foreach (var m in _chunkMeshes) if (m != null) Destroy(m);
+        _chunkMeshes.Clear();
+        foreach (var f in _chunkFilters) { f.sharedMesh = null; f.gameObject.SetActive(false); }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var m in _chunkMeshes) if (m != null) Destroy(m);
+        _chunkMeshes.Clear();
+    }
+
+    // 位置は (添字 + 0.5) / N - 0.5 で、1/1024 の整数倍（N = 512 まで）。半精度（仮数 11 ビット）で誤差なく表せる。
     private void BuildMesh()
     {
+        ClearMeshes();
+        if (_cellsRoot == null) return;
         int n = _curCount;
-        int m = 0;
-        for (int c = 0; c < n; c++) if (_dval[c] <= AxisMaxBits) m++;
-        if (_verts.Length < m * 4)
-        {
-            _verts = new Vector3[m * 4]; _uv0 = new Vector2[m * 4]; _uv1 = new Vector2[m * 4];
-            _tris = new int[m * 6];
-            for (int q = 0; q < m; q++)
-            {
-                int v = q * 4, t = q * 6;
-                _tris[t] = v; _tris[t + 1] = v + 1; _tris[t + 2] = v + 2; _tris[t + 3] = v; _tris[t + 4] = v + 2; _tris[t + 5] = v + 3;
-                _uv0[v] = new Vector2(-1, -1); _uv0[v + 1] = new Vector2(-1, 1); _uv0[v + 2] = new Vector2(1, 1); _uv0[v + 3] = new Vector2(1, -1);
-            }
-        }
         float inv = 1f / _curN;
-        int w = 0;
+        bool half = _halfOk;
+        if (!_loggedMeshFormat) { Debug.Log("[TriState] mesh format: " + (half ? "half 16 bytes" : "float 32 bytes") + " per vertex, chunks of " + ChunkCells); _loggedMeshFormat = true; }
+        var idx = new NativeArray<ushort>(ChunkCells * 6, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+        for (int q = 0; q < ChunkCells; q++)
+        {
+            int v = q * 4, t = q * 6;
+            idx[t] = (ushort)v; idx[t + 1] = (ushort)(v + 1); idx[t + 2] = (ushort)(v + 2);
+            idx[t + 3] = (ushort)v; idx[t + 4] = (ushort)(v + 2); idx[t + 5] = (ushort)(v + 3);
+        }
+        var bufH = half ? new NativeArray<VtxH>(ChunkCells * 4, Allocator.Persistent, NativeArrayOptions.UninitializedMemory) : default(NativeArray<VtxH>);
+        var bufF = half ? default(NativeArray<VtxF>) : new NativeArray<VtxF>(ChunkCells * 4, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+        ushort one = Mathf.FloatToHalf(1f);
+        int w = 0, chunk = 0;
         for (int c = 0; c < n; c++)
         {
             float d = _dval[c];
-            if (d > AxisMaxBits) continue;
-            var p = new Vector3((_ijk[c * 3] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 1] + 0.5f) * inv - 0.5f, (_ijk[c * 3 + 2] + 0.5f) * inv - 0.5f);
-            var u = new Vector2(d, _sgn[c]);
-            _verts[w] = p; _verts[w + 1] = p; _verts[w + 2] = p; _verts[w + 3] = p;
-            _uv1[w] = u; _uv1[w + 1] = u; _uv1[w + 2] = u; _uv1[w + 3] = u;
-            w += 4;
+            if (d <= AxisMaxBits)
+            {
+                float px = (_ijk[c * 3] + 0.5f) * inv - 0.5f, py = (_ijk[c * 3 + 1] + 0.5f) * inv - 0.5f, pz = (_ijk[c * 3 + 2] + 0.5f) * inv - 0.5f;
+                sbyte sg = (sbyte)(_sgn[c] >= 0 ? 127 : -127);
+                if (half)
+                {
+                    VtxH q; q.x = Mathf.FloatToHalf(px); q.y = Mathf.FloatToHalf(py); q.z = Mathf.FloatToHalf(pz); q.w = one; q.sg = sg; q.pad = 0; q.d = d;
+                    q.cx = -127; q.cy = -127; bufH[w] = q;
+                    q.cx = -127; q.cy = 127; bufH[w + 1] = q;
+                    q.cx = 127; q.cy = 127; bufH[w + 2] = q;
+                    q.cx = 127; q.cy = -127; bufH[w + 3] = q;
+                }
+                else
+                {
+                    VtxF q; q.x = px; q.y = py; q.z = pz; q.sg = _sgn[c] >= 0 ? 1f : -1f; q.pad = 0f; q.d = d;
+                    q.cx = -1f; q.cy = -1f; bufF[w] = q;
+                    q.cx = -1f; q.cy = 1f; bufF[w + 1] = q;
+                    q.cx = 1f; q.cy = 1f; bufF[w + 2] = q;
+                    q.cx = 1f; q.cy = -1f; bufF[w + 3] = q;
+                }
+                w += 4;
+            }
+            if (w == ChunkCells * 4 || (c == n - 1 && w > 0))
+            {
+                var mesh = new Mesh { name = "TriCells_" + chunk };
+                var bounds = new Bounds(Vector3.zero, Vector3.one * 1.6f);
+                int ni = w / 4 * 6;
+                if (half) { mesh.SetVertexBufferParams(w, LayoutH); mesh.SetVertexBufferData(bufH, 0, 0, w, 0, NoChecks); }
+                else { mesh.SetVertexBufferParams(w, LayoutF); mesh.SetVertexBufferData(bufF, 0, 0, w, 0, NoChecks); }
+                mesh.SetIndexBufferParams(ni, IndexFormat.UInt16);
+                mesh.SetIndexBufferData(idx, 0, 0, ni, NoChecks);
+                mesh.subMeshCount = 1;
+                var sm = new SubMeshDescriptor(0, ni, MeshTopology.Triangles);
+                sm.firstVertex = 0; sm.vertexCount = w; sm.bounds = bounds;
+                mesh.SetSubMesh(0, sm, NoChecks);
+                mesh.bounds = bounds;
+                mesh.UploadMeshData(true);          // GPU に送り、手元の写しを捨てる
+                _chunkMeshes.Add(mesh);
+                if (chunk >= _chunkFilters.Count)
+                {
+                    var go = new GameObject("Cells_" + chunk);
+                    go.transform.SetParent(_cellsRoot, false);
+                    var mf = go.AddComponent<MeshFilter>();
+                    var mr = go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = _pointMat;
+                    mr.shadowCastingMode = ShadowCastingMode.Off;
+                    mr.receiveShadows = false;
+                    _chunkFilters.Add(mf);
+                }
+                _chunkFilters[chunk].sharedMesh = mesh;
+                _chunkFilters[chunk].gameObject.SetActive(true);
+                chunk++; w = 0;
+            }
         }
-        _mesh.Clear();
-        _mesh.SetVertices(_verts, 0, m * 4);
-        _mesh.SetUVs(0, _uv0, 0, m * 4);
-        _mesh.SetUVs(1, _uv1, 0, m * 4);
-        _mesh.SetIndices(_tris, 0, m * 6, MeshTopology.Triangles, 0, false);
-        _mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1.6f);
+        idx.Dispose();
+        if (half) bufH.Dispose(); else bufF.Dispose();
     }
 
     private void CountShown()
@@ -443,17 +528,12 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
         var go = new GameObject("Cells");
         go.transform.SetParent(_sceneRoot.transform, false);
-        var mf = go.AddComponent<MeshFilter>();
-        var mr = go.AddComponent<MeshRenderer>();
+        _cellsRoot = go.transform;
+        _halfOk = SystemInfo.SupportsVertexAttributeFormat(VertexAttributeFormat.Float16, 4)
+               && SystemInfo.SupportsVertexAttributeFormat(VertexAttributeFormat.SNorm8, 4);
         Shader sh = Resources.Load<Shader>("TriPointSphereURP");
         if (sh == null) sh = Shader.Find("Custom/TriPointSphereURP");
         _pointMat = new Material(sh);
-        mr.sharedMaterial = _pointMat;
-        mr.shadowCastingMode = ShadowCastingMode.Off;
-        mr.receiveShadows = false;
-        _mesh = new Mesh { name = "TriCells", indexFormat = IndexFormat.UInt32 };
-        _mesh.MarkDynamic();
-        mf.sharedMesh = _mesh;
 
         // 枠（立方体の 12 本の辺）
         var boxGo = new GameObject("Box");
@@ -648,12 +728,12 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     }
 
     // N と種の入れ方を選び直す。選んだ N にその種の走行が無いときは、ある中でいちばん近いものへ移す
-    // （N = 512 は種 2 だけ）。τ は最初の歩に戻す。
+    // （N = 512 は種 2 と種なし 2 だけ。無いときは種 2 を先に探す）。τ は最初の歩に戻す。
     private void Select(int sel, int seed)
     {
         if (Folders[sel, seed] == null)
         {
-            for (int k = FirstRowSeeds - 1; k >= 0; k--) if (Folders[sel, k] != null) { seed = k; break; }
+            foreach (int k in new[] { 2, 1, 0, NoSeed2 }) if (Folders[sel, k] != null) { seed = k; break; }
         }
         _sel = sel; _seed = seed;
         _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f;
@@ -674,7 +754,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (_autoBtnImage != null) _autoBtnImage.color = _auto ? BtnOn : BtnOff;
         if (_autoBtnLabel != null) _autoBtnLabel.text = _auto ? "Auto ON" : "Auto OFF";
         if (_noteLabel != null)
-            _noteLabel.text = "N = " + Sizes[_sel] + "：" + TableNames[_sel] + "、" + SeedNotes[_seed] + "、512 ビット";
+            _noteLabel.text = "N = " + Sizes[_sel] + "：" + (_seed == NoSeed2 ? "" : TableNames[_sel] + "、") + SeedNotes[_seed] + "、512 ビット";
     }
 
     private void SyncUI()
