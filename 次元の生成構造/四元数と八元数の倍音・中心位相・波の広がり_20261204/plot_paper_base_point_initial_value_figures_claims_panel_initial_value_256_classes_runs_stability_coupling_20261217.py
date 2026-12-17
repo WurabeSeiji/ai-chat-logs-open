@@ -9,9 +9,9 @@ All labels are in English (as in the figures of the paper of 2026-12-16).
   fig1_claims_panel_ja         the same sheet in Japanese (for the Japanese version of the paper)
   fig2_initial_value           the 2x2x2 array over 3 steps, where it is put in a block, the blocks
   fig3_256_sign_arrays         what Tri does to the 256 sign arrays of 2x2x2, and the 40 arrays on a periodic orbit
-  fig4_runs_without_seed       N = 8, 64, 512: number of nonzero cells and bit length of the common exponent at every step
-  fig5_first_order_stability   8x8x8: the 512 directions at six states (grow / kept / vanish / reading / magnitude)
-  fig6_coupling                couplings of one cell in one Tri step (N = 64 by shared indices; N = 8 .. 512)
+  fig5_runs_without_seed       N = 8, 64, 512: number of nonzero cells and bit length of the common exponent at every step
+  fig6_first_order_stability   8x8x8: the 512 directions at six states (grow / kept / vanish / reading / magnitude)
+  fig7_coupling                couplings of one cell in one Tri step (N = 64 by shared indices; N = 8 .. 512)
 
 Inputs: saved result files of the check programs (results/*.txt, parsed here) and saved run records (trajectory.tsv).
 No number is typed in by hand except the cells of the example array, which are read from the result file too.
@@ -305,7 +305,7 @@ def fig4():
     axes[1][0].text(0.97, 0.05, "magnitude m → 4n³m³ at every step:\nthe exponent triples, so its bit length\ngrows by log2 3 ≈ 1.585 per step",
                     transform=axes[1][0].transAxes, va="bottom", ha="right", fontsize=8.5)
     fig.suptitle("No seed, 512-bit mantissa: the number of nonzero cells does not change while the common magnitude keeps growing", x=0.125, y=0.985, ha="left", fontsize=11)
-    save(fig, "fig4_runs_without_seed", ["size", "run", "tau_first", "tau_last", "nz_min", "nz_max", "E_bitlen_last"], rows)
+    save(fig, "fig5_runs_without_seed", ["size", "run", "tau_first", "tau_last", "nz_min", "nz_max", "E_bitlen_last"], rows)
     return info
 
 
@@ -342,7 +342,7 @@ def fig5(counts):
     ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.16), ncol=5, frameon=False)
     ax.set_title("First-order multipliers of a perturbation over one period of Tri, divided by the multiplier of the state itself\n"
                  "(counts of grow / vanish from floating-point multipliers; the count of kept directions is exact)", loc="left", fontsize=10)
-    save(fig, "fig5_first_order_stability", ["state", "vanish", "kept_floating", "kept_exact", "grow", "moved_by_reading", "magnitude", "not_depending_on_reading_and_magnitude"], rows)
+    save(fig, "fig6_first_order_stability", ["state", "vanish", "kept_floating", "kept_exact", "grow", "moved_by_reading", "magnitude", "not_depending_on_reading_and_magnitude"], rows)
     return {lab: c for lab, c in sel}
 
 
@@ -380,7 +380,7 @@ def fig6(cpl, title64, c64):
     ax.set_xscale("log", base=2); ax.set_yscale("log", base=2); ax.set_xticks(ns); ax.set_xticklabels([str(n) for n in ns])
     ax.set_xlabel("blocks per index n  (N = 8n)"); ax.set_ylabel("|coupling| values that occur")
     ax.set_title("(c) only two magnitudes at every size", loc="left")
-    save(fig, "fig6_coupling", ["N", "n", "cells", "nonzero_couplings", "6n^2-n", "magnitudes", "number_with_the_larger_magnitude"],
+    save(fig, "fig7_coupling", ["N", "n", "cells", "nonzero_couplings", "6n^2-n", "magnitudes", "number_with_the_larger_magnitude"],
          rows + [["N=64 shared indices", r["shared"], r["cells"], r["nonzero"], "", r["values"], ""] for r in c64])
 
 
