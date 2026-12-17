@@ -11,10 +11,22 @@ published: true
 ## 論文（Zenodo・日英 PDF・再現コード一式）
 
 - **Concept DOI（常に最新版を指します）**: https://doi.org/10.5281/zenodo.24734461
-- **Version DOI（v1.0）**: https://doi.org/10.5281/zenodo.24734462
-- **日本語 PDF**: https://zenodo.org/records/24734462/preview/hexagon_tri_specific_initial_data_ja_20261202.pdf
-- **English PDF**: https://zenodo.org/records/24734462/preview/hexagon_tri_specific_initial_data_en_20261202.pdf
+- **Version DOI（v1.2、2026-12-17）**: https://doi.org/10.5281/zenodo.25329342 （v1.0 は https://doi.org/10.5281/zenodo.24734462 ）
+- **日本語 PDF**: https://zenodo.org/records/25329342/preview/hexagon_tri_specific_initial_data_ja_20261202.pdf
+- **English PDF**: https://zenodo.org/records/25329342/preview/hexagon_tri_specific_initial_data_en_20261202.pdf
+- **Hexagon**: https://hexagonmath.org/2612.00191
+- **XSci（公開査読つき）**: https://doi.org/10.66977/xsci.2612.001g
 - **関連リポジトリ**: https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127
+
+## v1.2 で直したこと（2026-12-17）
+
+v1.0 を XSci に公開して AI 査読を 3 本受け、指摘を本文と厳密計算で 1 件ずつ確かめました。定理・数値・主張は変わりません。
+
+- 書き誤りを 3 か所直しました。11.5 節で欠陥の類 000 を「$G_2$ 不変でない」に数えていた点（不変でないのは類 100 だけ）、2.2・2.3 節の次元（行列の 3 つ組の次元でなく作用素の次元は 11・21 と 9・18）、定理 3.1(3) と 2.4 節の「軌道」（定数倍を含めた言い方に）。
+- 命題 8.5 の「実根は 1 個」を、最初の 5 組だけでなく全ての組について因数分解と判別式で証明しました。
+- $\mathfrak{so}(8)$ の種の検算を、3 つの 35 次元成分それぞれについて厳密に行いました。
+- $\mathfrak{su}(2)$ 型と呼ぶ根拠、(2,1) の結晶が $G_2$ の 3 形式であることの根拠を一文ずつ補いました。
+- 直していない指摘とその理由は、論文の付録 B に書いてあります。検算のプログラムと出力は同じレコードに入っています。
 
 ## 主張
 

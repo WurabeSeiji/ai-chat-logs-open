@@ -71,3 +71,16 @@ hexagon:2612.00191 で使った値を例として挙げる（`hexagon_submit_202
 - リリースノートに識別子・URL・確かめた内容を追記する。
 - 公開後に API で変えられるのは、タグ、arXiv の番号（`PUT .../arxiv-id`）、形式化へのリンク（`PUT .../formalizations`）だけ。題・要旨・参考文献・PDF を直すには新しい版を出す（`POST /submissions/{draftId}/revise` → 上げ直し → commit。新しい版も審査に回る）。
 - Hexagon 側では DOI は付かない（Not assigned）。DOI は Zenodo 側のものを使う。
+
+## 6. 新しい版の出し方（2026-12-17、hexagon:2612.00191 の v2）
+
+スクリプトの例：`次元の生成構造/三次元正方配列の積と自己無撞着_20261127/hexagon_submit_v2_20261217.py`（prepare / status / commit）。
+
+1. `POST /submissions/{公開済みの版の draftId}/revise` で訂正の下書きができる（応答は新しい `draftId`）。公開済みの版はそのまま残り、識別子は同じで、公開されたときに次の版番号が付く。
+2. 訂正の下書きには前の版の ZIP とその中身が残っている。同じ名前で上げると 409（`A different file is already staged`、応答に `existingUploadId`）、別の名前で上げても 409（`Remove the individually staged source tree`）になる。`DELETE /submissions/{draftId}/uploads/{existingUploadId}` で下書きから外す（ZIP と展開された中身がまとめて外れる。仕様書には「ブラウザのセッションだけ」とあるが、API の鍵で通った）。
+3. あとは最初の投稿と同じ（アップロード → complete → expand → entry-point → `PATCH` でメタデータ → preview）。`complete` が 500 を返すことがあり、もう一度送ると通った。
+4. プレビューの状態は応答の `preview.status`（`queued` → `succeeded`）で見る。応答には `ready` という別の鍵があるので、文字列の探索で待つと早く抜けてしまう。
+5. 著者コメント（`comments`）に、その版で直した点と Zenodo の Version DOI を書く（版ごとの変更の説明を入れる専用の欄は無い）。
+6. 参考文献は `\bibitem` の形で入れる（`build_tex_hexagon_20261202.py` の `references_as_bibitems`）。
+7. commit は木原さんの確認の後。新しい版も審査に回る。
+

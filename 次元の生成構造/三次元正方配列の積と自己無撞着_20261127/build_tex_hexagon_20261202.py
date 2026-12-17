@@ -62,6 +62,42 @@ def prep(doc, stem):
     (WORK / f"{stem}.md").write_text(yaml + body, encoding="utf-8")
 
 
+
+def references_as_bibitems(tex):
+    """英語版の References の節の箇条書き（pandoc の itemize）を thebibliography と \\bibitem に直す。
+
+    Hexagon は tex の \\bibitem から公開ページの References 欄を作る（tools/Hexagon投稿手順.md 2 節）。
+    本文の引用の表記（[S]、[13] など）と参考文献の文面は変えない。節の中の itemize だけを対象にする。
+    """
+    head = "\\subsection{References}\\label{references}"
+    assert tex.count(head) == 1, "References heading not found exactly once"
+    a = tex.index(head)
+    m = re.search(r"\\(?:sub)*section\{", tex[a + len(head):])
+    b = a + len(head) + m.start() if m else tex.index("\\end{document}")
+    sec = tex[a:b]
+    count = [0]
+
+    def conv(mm):
+        items = re.split(r"\\item\s*\n", mm.group(1))[1:]
+        out, labels = [], []
+        for it in items:
+            lab = re.match(r"\s*\{\[\}([^{}]+)\{\]\}\s*", it)
+            assert lab, "reference without a label: " + it[:60]
+            key = "ref-" + re.sub(r"[^A-Za-z0-9]", "", lab.group(1))
+            labels.append(lab.group(1))
+            out.append("\\bibitem[%s]{%s}\n  %s" % (lab.group(1), key, it[lab.end():].rstrip()))
+            count[0] += 1
+        widest = max(labels, key=len)
+        # 節の見出しは md の「References」をそのまま使うので、thebibliography が自分で出す見出しは消す
+        return ("{\\renewcommand{\\section}[2]{}%\n\\begin{thebibliography}{" + widest + "}\n"
+                + "\n".join(out) + "\n\\end{thebibliography}}")
+
+    sec2 = re.sub(r"\\begin\{itemize\}\n\\tightlist\n(.*?)\\end\{itemize\}", conv, sec, flags=re.S)
+    assert "\\begin{itemize}" not in sec2 and count[0] > 0, "references were not converted"
+    print(f"references converted to \\bibitem: {count[0]}")
+    return tex[:a] + sec2 + tex[b:]
+
+
 COMMON = ["-s", "-f", "markdown", "--toc", "--toc-depth=2", "--top-level-division=section",
           "-V", "papersize=a4", "-V", "geometry:margin=20mm", "-V", "colorlinks=true",
           "-V", "header-includes=\\usepackage{xurl}"]
@@ -88,6 +124,8 @@ for doc in [d for d in DOCS if len(sys.argv) < 2 or d["lang"] in sys.argv[1:]]:
     def _brk(m):
         return m.group(0).replace("\\_", "\\_\\allowbreak{}").replace("/", "/\\allowbreak{}")
     tex = re.sub(r"\\texttt\{(?:\\[{}]|[^{}])*\}", _brk, tex)
+    if doc["lang"] == "en":
+        tex = references_as_bibitems(tex)
     (WORK / f"{stem}.tex").write_text(tex, encoding="utf-8")
     for _ in range(2):
         r = subprocess.run([engine, "-interaction=nonstopmode", "-halt-on-error", f"{stem}.tex"],

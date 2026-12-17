@@ -1,9 +1,10 @@
-# リリースノート：引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続（v1.0）
+# リリースノート：引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続（v1.0・v1.1・v1.2）
 
 - **公開日**：2026-12-02
 - **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
-- **Zenodo URL**：https://zenodo.org/records/24735447（v1.1、最新）／ https://zenodo.org/records/24734462（v1.0）
+- **Zenodo URL**：https://zenodo.org/records/25329342（v1.2、最新）／ https://zenodo.org/records/24735447（v1.1）／ https://zenodo.org/records/24734462（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24734461`（https://doi.org/10.5281/zenodo.24734461）
+- **Version DOI（v1.2）**：`10.5281/zenodo.25329342`（https://doi.org/10.5281/zenodo.25329342）
 - **Version DOI（v1.1）**：`10.5281/zenodo.24735447`（https://doi.org/10.5281/zenodo.24735447）
 - **Version DOI（v1.0）**：`10.5281/zenodo.24734462`（https://doi.org/10.5281/zenodo.24734462）
 - **英語題**：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
@@ -13,6 +14,22 @@
 - **Hexagon**：`hexagon:2612.00191v1`（https://hexagonmath.org/2612.00191 、PDF：https://hexagonmath.org/pdf/2612.00191v1）。2026-12-02 公開（英語版、CC BY 4.0）
 - **XSci**：DOI `10.66977/xsci.2612.001g`（https://xsci.com/manuscript/d7329e35-072e-4597-8147-be0a35801e42 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
+
+## v1.2（2026-12-17）：AI 査読の指摘を確かめて直した版
+
+XSci で受けた AI 査読 3 本（Reviewer3 の 13 件、AI Review by XSci、xPeerd）の指摘を、本文と厳密計算で 1 件ずつ確かめた。定理・数値・主張は変わらない。Zenodo の v1.1 は A0 パネルを足しただけの版で論文は v1.0 と同じだったので、論文の本文が変わるこの版を v1.2 とした。
+
+- 本文の書き誤り 3 件：11.5 節（欠陥の類 000 は $G_2$ 不変で、不変でないのは類 100 だけ）、2.2・2.3 節（13・23、11・20 は行列の 3 つ組の次元。作用素の次元は 11・21 と 9・18 で、核は 2 次元）、定理 3.1(3) と 2.4 節（作用は大きさを変えないので、軌道の定数倍と書く）。
+- 厳密計算で埋めた点 2 件：命題 8.5（実根が 1 個であることを全ての組について因数分解 $Q(r)=\frac N2(r+\frac kN)(r^2-(1+\frac kN)r+1)$ と判別式で証明）、7.2 節（$\mathfrak{so}(8)$ の種の射影は 3 つの 35 のどれでも 0 でなく、各成分で乗数 $5/3$）。
+- 一文の補足 2 件：10.2 節（$\mathfrak{su}(2)$ 型と呼ぶ根拠はグラム階数 3）、8.4 節（(2,1) の結晶の交叉積恒等式は剰余の完全反対称性から全ての組で従う）。
+- 直していない指摘（「対称性は課したもの」、命題 11.1 が実直交群だけ、$33/16$ と $U^*$ の谷が倍精度、テンソル固有対の文献への位置づけ、分量）とその理由は、付録 B「v1.2 での訂正」に書いた。$33/16$ の厳密な導出と $U^*$ の谷の多倍長での測り直しは行っていない。
+- 検算：`check_points_raised_by_the_ai_reviews_of_the_hexagon_paper_single_real_root_for_all_fibonacci_pairs_so8_seed_in_each_of_the_three_35_operator_dimension_20261217.py` と `results/` の同名の txt（全ての確認が True）。`figures_and_programs_hexagon_20261202.zip` に入れた。
+- 英語版の tex：参考文献を `\begin{thebibliography}` と `\bibitem`（23 件）の形にした（`build_tex_hexagon_20261202.py` に処理を足した）。Hexagon の References 欄が v1 で 0 件だったのを直すためで、文面と引用の表記は変えていない。
+- ページ数：英語 85、日本語 94。Overfull 0、欠字 0。
+- Zenodo：`zenodo_publish_hexagon_v1_2_20261217.py`（newversion → zip → upload → verify → publish）。公開の前に、論文の 8 ファイルが手元と MD5 で一致し、A0 パネルの 8 ファイルが残っていることを確かめた。公開後のレコードは 16 ファイル、版 v1.2、Concept DOI は同じ。
+- XSci：同じページ（DOI `10.66977/xsci.2612.001g`）に v2 を上げた（2026-12-17。英語 PDF 85 ページ、Zenodo の v1.2 と同じファイル）。Changes Summary に Zenodo の Version DOI と変更の要約、AI 利用の申告に v1 の文と「v1 への AI 査読 3 本を読み、Claude Code で確かめて直した」ことを書いた。要旨は変えていない。補足資料は付けていない（v1 の zip 2 つは v1 に残る）。v2 への査読は注文していない。
+- Hexagon：`hexagon_submit_v2_20261217.py prepare` で、公開済みの `hexagon:2612.00191v1` から訂正の下書きを作り（`POST /submissions/{draftId}/revise`）、Zenodo の v1.2 と同じ投稿用 zip を上げ、プレビューまで進めた。プレビュー PDF（`hexagon_preview_v2_20261217.pdf`、85 ページ）は手元の英語 PDF と本文テキストが一致した。静的な確認は警告 0。著者コメントに v2 で直した点と Version DOI（v1.2）を書いた。確定（commit）は木原さんの確認の後に行う。
+- 再現コードの zip に入っている `hexagon_scratch/` の 2 ファイルには、v1.0 のときから作業時の絶対パスが残っている。v1.0 と同じ内容のまま入れた。
 
 ## Hexagon で公開（2026-12-02）
 

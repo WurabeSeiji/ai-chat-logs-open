@@ -99,6 +99,8 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 5. 題と要旨は自動では変わらない。「Abstract」の右の鉛筆から直す。エディタは `$...$` を打つとその場で数式に変わる。段落は Return で分ける。全選択（cmd+a）して消してから、段落ごとに打つ。保存は下の「Save」。
 6. 査読は版ごと。「Review Reports」の「Add to v2」→「AI review of v2」で注文の画面（`/submit?manuscriptId=…`）に移る。「Select all AI reviews」で 3 種を公開にすると 0 ドル。「Add review services」を押すと確認のダイアログが出る。Submission Agreement などは最初の投稿のときの同意が有効で、チェックは「自分は著者」の 1 つだけ。「Continue to payment」→「Pay $0 with Balance」で注文が入り、原稿のページに戻る（カードの入力は出ない）。注文は木原さんの了解を得てから行う。
 
+補足（2026-12-17、『引き込みが要求する対称性』の v2）：ダイアログの下に「Reuse supplementary files from previous version」のチェックがある（初めは外れている）。外したまま上げると、v2 には補足資料が付かない（v1 の補足資料は v1 に残る）。zip を付けない方針なので外したままにする。Changes Summary の字数は欄の右下に出る。
+
 ## 最初の投稿の記録
 
 - 論文：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions
