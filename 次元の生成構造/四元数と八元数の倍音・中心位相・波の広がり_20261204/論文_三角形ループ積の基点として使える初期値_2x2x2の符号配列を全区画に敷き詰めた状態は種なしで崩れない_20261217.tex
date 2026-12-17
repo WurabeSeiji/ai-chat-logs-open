@@ -106,8 +106,9 @@
 
 \textbf{著者}：木原 範昭（株式会社WFシステム）\\
 \textbf{ORCID}：0009-0004-6753-4020\\
-\textbf{日付}：2026年12月17日（v1.0）\\
-\textbf{Version DOI}：10.5281/zenodo.25323243\\
+\textbf{日付}：2026年12月17日（v1.1。v1.0 は同日）\\
+\textbf{Version DOI}：10.5281/zenodo.25325975（v1.1。v1.0 は
+10.5281/zenodo.25323243）\\
 \textbf{Concept DOI}：10.5281/zenodo.25323242\\
 \textbf{ライセンス}：CC BY 4.0\\
 \textbf{位置づけ}：三角形ループ積 \(\mathrm{Tri}(T)\)
@@ -116,9 +117,17 @@
 は、「閉じた系で縮退しない初期値は、本稿では見つかっていない」（{[}S{]}
 11.2 節）と書き、背景の選び方を決めずに終わった（{[}S{]} 12 節 6
 項）。本稿は、基点として使える初期値が一つ見つかったことを報告する。\\
-\textbf{リポジトリ}：\texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}（エンジンは
+\textbf{リポジトリ}：\texttt{https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}WurabeSeiji/\allowbreak{}ai-chat-logs-open}
+の
+\texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}（エンジンは
 \texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}4\_\allowbreak{}sparse\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step/\allowbreak{}}、{[}S{]}
-と同じもの）
+と同じもの）。プログラム・出力・図は、Zenodo のレコード（Concept
+DOI）に付けた zip にも入っている。\\
+\textbf{v1.1 での変更}：v1.0 を XSci に公開して受けた AI 査読 3
+本の指摘を検算し、式と言い方を直した。\(N = 8n\) での 1
+歩の関係（\(4n^3\) 倍、符号の取り替えは \(n\)
+本）、増える・消える方向の数の厳密化（ジョルダン細胞が無いこと）、全てのマスから見た結合、記号の整理、関係の導出（反交換する対）。数値実験の結果と主張の骨子は変わらない。一覧は付録
+D。
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -265,21 +274,29 @@
 でないマスの数は変わらず（8、4,096、2,097,152
 個）、保存した状態は出発点と同じマス・互いに同じ大きさ・予想どおりの符号だった。
 
-【厳密計算で確かめた事実】この状態の \(\mathrm{Tri}\) の 1 歩は、基底の
-1 本の向きを逆にする読み方の取り替えと 4
-倍に、厳密に一致する。読み方によらない量は 1 歩ごとに同じである。8×8×8
+【厳密計算で確かめた事実】\(N = 8n\)（\(n\) は 1
+本の添字あたりの区画の数、区画は \(n^3\) 個）、大きさ 1
+のとき、この状態の \(\mathrm{Tri}\) の 1 歩は、各区画の基底 1 本ずつ、計
+\(n\) 本の向きを逆にする読み方の取り替えと \(4n^3\)
+倍に、厳密に一致する（\(N = 8\) では基底 1 本と 4 倍。\(N = 8 \dots 64\)
+は直接の計算、全ての \(n\) は直積の関係による）。札を混ぜると 2
+枚のスライスは互いに反交換する対になり、この関係は 2
+行の計算で導ける。読み方によらない量は 1 歩ごとに同じである。8×8×8
 では、読み方にも共通の大きさにもよらない自由度 471 個のうち、1
 次で乱れが増える方向は 0、倍率 0 で消える方向が 468、倍率 1 で残る方向が
-3 である。残る 3 つは、2 枚のスライスのトレース 2 つと
-\(I_1 = \sum_p \mathrm{tr}(M_p M_p)\) で、この状態ではどれも 0
-である。区画の数 \(n\) を増やしても（\(N = 8n\)）、増える方向は
+3 である。3 つの数は有理数の上の厳密な階数計算によるもので、倍率 1 にも
+0 にもジョルダン細胞は無い。残る 3 つは、0 でない 2×2
+の部分でとったスライスのトレース 2
+つと、\(I_1 = \sum_p \mathrm{tr}(M_p M_p)\) の微分で、3
+つの量はこの状態ではどれも 0 である。\(n\) を増やしても、増える方向は
 0、残る方向は 3 のままである。
 
 【厳密計算で確かめた事実】この状態では、1 歩の更新での結合の大きさは
-0・\(2n\)・\(4n\)（\(n = N/8\)）の 3
-段しかなく、遠近は読めない。配列には端が無い。
+0・\(2n\)・\(4n\) の 3 段しかなく、\(n\) を増やしても段は増えない。0
+でないマスは、どの区画のものも同じ内訳の結合を持つ。区画どうしは区別できず、区画をまたぐ遠近は読めない。配列には端が無い。
 
-この状態は安定で等方であり、そのために距離も発展の向きも読めない。本稿はこれを、次の段階で等方性を破るための基点として報告する。
+この状態は 1
+次の範囲で安定で、区画どうしが区別できない（本稿ではこれを等方と呼ぶ）。そのために距離も発展の向きも読めない。本稿はこれを、次の段階で等方性を破るための基点として報告する。
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -296,30 +313,41 @@
 \item
   \textbf{種なしで崩れない}：\(N = 8\)・\(64\) で 40,000 歩、\(N = 512\)
   で 100 歩、0
-  でないマスの位置・互いの大きさの比・符号の往復が変わらない。置く位置と配列による違いは無い。
+  でないマスの位置・互いの大きさの比・符号の往復が変わらない。置く位置 3
+  通りと配列 8 個の全てを走らせたのは \(N = 8\) である（24
+  本。違いは無い）。\(N = 64\) は配列 1 個を 3 通りの位置で、\(N = 512\)
+  は配列 1 個を 1
+  通りの位置で走らせた。走らせていない組み合わせで違いが無いことは、走行ではなく
+  3.2 節の関係から言える。
 \item
-  \textbf{固い理由}：\(\mathrm{Tri}(T)_{ijk} = 4 \cdot (a_i a_k)\, T_{ijk}\)（\(a\)
-  は 1 個だけ \(-1\) の符号の並び）。基底を置かずに読めば、この状態は 1
-  歩で自分に戻る。
+  \textbf{固い理由}：\(N = 8n\)、大きさ 1 のとき
+  \(\mathrm{Tri}(T)_{ijk} = 4n^3 \cdot (a_i a_k)\, T_{ijk}\)（\(a\)
+  は各区画に 1 個ずつ、計 \(n\) 個の \(-1\) を持つ符号の並び。\(N = 8\)
+  では 4 倍で \(-1\) は 1 個）。札を混ぜると 2
+  枚のスライスは反交換する対になり、この関係は 2 行で導ける（3.2
+  節）。基底を置かずに読めば、この状態は 1 歩で自分に戻る。
 \item
-  \textbf{乱れへの強さ}：小さな乱れが 1 次で増える方向は、区画の数 \(n\)
-  によらず無い（\(N = 8n\)）。1 次で残る方向は \(n\) によらず 3 つで、2
-  枚のスライスのトレースと \(I_1\) である。
+  \textbf{乱れへの強さ}：小さな乱れが 1 次で増える方向は、1
+  本の添字あたりの区画の数 \(n\)
+  によらず無い（\(N = 8n\)。厳密な階数計算。ジョルダン細胞は無い）。1
+  次で残る方向は \(n\) によらず 3 つで、0 でない 2×2
+  の部分でとったスライスのトレース 2 つと \(I_1\)
+  の微分である（\(n > 1\) では、全ての区画の組について足したもの）。
 \item
-  \textbf{この状態で読めないもの}：結合は 3
-  段、端は無く、どのマスから見ても同じである。距離・曲がり・発展の向きは読めない。共通の大きさは内側から読めない。
+  \textbf{この状態で読めないもの}：結合は 3 段、端は無く、0
+  でないマスはどの区画のものも同じ内訳の結合を持つ（0 のマスは結合の数で
+  3
+  種類に分かれる）。区画どうしは区別できない。距離・曲がり・発展の向きは読めない。共通の大きさは内側から読めない。
 \item
   \textbf{言っていないこと}：この初期値が唯一であること。2
-  次以上の乱れに対する安定。物理量との対応。
+  次以上の乱れに対する安定（有限の大きさの乱れを入れた走行は行っていない）。物理量との対応。
 \end{enumerate}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={図 1　主張の一覧。左の色は確かめ方（青：保存した走行記録、緑：整数の厳密計算、橙：厳密な数え上げと浮動小数点の倍率、紫：本稿で厳密に確かめ、一般の形は {[}Hex{]} が証明、灰：本稿では主張しない）。図の数は全て保存した結果ファイルから読んでいる。}]{results/paper_base_point_initial_value_figures_20261217/fig1_claims_panel_ja.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 1　主張の一覧。左の色は確かめ方（青：保存した走行記録、緑：整数の厳密計算とそこからの導出、灰：本稿では主張しない）。図の数は全て保存した結果ファイルから読んでいる。}]{results/paper_base_point_initial_value_figures_20261217/fig1_claims_panel_ja.png}}
 \caption{図
-1　主張の一覧。左の色は確かめ方（青：保存した走行記録、緑：整数の厳密計算、橙：厳密な数え上げと浮動小数点の倍率、紫：本稿で厳密に確かめ、一般の形は
-{[}Hex{]}
-が証明、灰：本稿では主張しない）。図の数は全て保存した結果ファイルから読んでいる。}
+1　主張の一覧。左の色は確かめ方（青：保存した走行記録、緑：整数の厳密計算とそこからの導出、灰：本稿では主張しない）。図の数は全て保存した結果ファイルから読んでいる。}
 \end{figure}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -395,10 +423,16 @@
 \(\{2,3\}\)・\(\{4,5\}\)・\(\{6,7\}\) のどれかで、{[}S{]}
 の走行で大きいマスが落ち着いた添字の対である（{[}S{]} 4.4 節、付録 A）。
 
-この状態は、「全マス 1 の \(n \times n \times n\) の配列」と「8×8×8
-の中身」の直積である。\(\mathrm{Tri}(A \otimes x) = \mathrm{Tri}(A) \otimes \mathrm{Tri}(x)\)
-が成り立つので（{[}S{]} 8.2 節）、1 歩後の大きさは、大きさ 1 から始めて
-\(4n^3\) になる。
+この状態は、「全マス 1 の \(n \times n \times n\) の配列
+\(A\)」と「8×8×8 の中身 \(x\)」の直積である。直積については
+\(\mathrm{Tri}(A \otimes x) = \mathrm{Tri}(A) \otimes \mathrm{Tri}(x)\)
+が成り立つ（{[}S{]} 8.2 節）。添字を（区画、内側）の対で書けば
+
+\[\mathrm{Tri}(A \otimes x)_{(Ii)(Jj)(Kk)} = \sum_{PQR}\sum_{pqr} A_{IPQ}\,x_{ipq}\; A_{QJR}\,x_{qjr}\; A_{RPK}\,x_{rpk} = \mathrm{Tri}(A)_{IJK}\; \mathrm{Tri}(x)_{ijk}\]
+
+となるからである【導出済み帰結】。\(A\) が全マス 1 なら
+\(\mathrm{Tri}(A) = n^3 A\) なので、1 歩後の大きさは、大きさ 1
+から始めて \(4n^3\) になり、符号の入れ替わり方は全ての区画で同じである。
 
 \begin{figure}
 \centering
@@ -518,9 +552,21 @@
 値は全ての歩で 2
 のべき乗であり、丸めは一度も起きていない。したがってこの走行は、「何も加えなければ、3
 つの大きさの系のどれでも、走らせた歩の範囲で変わらない」ことを確かめている。走らせた歩より先でも変わらないことは、走行ではなく、3.2
-節の厳密な関係（1 歩は符号の取り替えと 4
-倍）から言える【導出済み帰結】。小さな乱れを入れたときの強さは、この走行では試されていない。それは
-3.3 節の厳密計算で扱う。
+節の厳密な関係（1 歩は符号の取り替えと定数倍。\(N = 8n\)、大きさ \(m\)
+のとき \(4n^3 m^2\)
+倍）から言える【導出済み帰結】。つまりこの走行が試しているのは、関係そのものではなく、エンジンと保存・読出しの手順が、3
+つの大きさの系で、関係のとおりに動くことである。
+
+置く位置 3 通りは添字の並べ替えで、配列 8
+個は基底と札の符号・入れ替えで、互いに移り合う（3.2
+節）。どちらも読み方の取り替えなので、\(N = 8\) の 24
+本は、読み方を除けば同じ 1 つの状態の走行である。24
+本に違いが無いことは、共変性（3.1 節）からも言える。\(N = 64\)
+で走らせていない配列 7 個、\(N = 512\)
+で走らせていない位置と配列についても、同じ理由で違いは出ない【導出済み帰結】。
+
+小さな乱れを入れたときの強さは、この走行では試されていない。それは 3.3
+節の厳密計算で、1 次の範囲だけを扱う。
 
 プログラム：\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}4\_\allowbreak{}sparse\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step/\allowbreak{}run\_\allowbreak{}n8\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}…\_\allowbreak{}20261216.\allowbreak{}py}、\texttt{run\_\allowbreak{}n64\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}…\_\allowbreak{}20261216.\allowbreak{}py}、\texttt{run\_\allowbreak{}n512\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}…\_\allowbreak{}first\_\allowbreak{}10\_\allowbreak{}steps\_\allowbreak{}20261216.\allowbreak{}py}、\texttt{run\_\allowbreak{}n512\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}…\_\allowbreak{}continue\_\allowbreak{}10\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}20261216.\allowbreak{}py}、\texttt{run\_\allowbreak{}n512\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}…\_\allowbreak{}continue\_\allowbreak{}80\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}after\_\allowbreak{}restart\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}machine\_\allowbreak{}20261217.\allowbreak{}py}、読出しは
 \texttt{readout\_\allowbreak{}n8\_\allowbreak{}…}・\texttt{readout\_\allowbreak{}n64\_\allowbreak{}…}・\texttt{readout\_\allowbreak{}n512\_\allowbreak{}…\_\allowbreak{}20261216.\allowbreak{}py}（正式な名前は付録
@@ -566,8 +612,53 @@ A）。
 本の向きを逆にする取り替えで、{[}Hex{]} 命題 2.2(2) の
 \(X = \mathrm{diag}(a)\)、\(Y = I\) に当たる。八元数の積表について
 {[}Hex{]} の定理 3.1
-が示した形（\(\mathrm{Tri}(T) = (n-2)\,(g \cdot T)\)、\(g\) は札の 0
+が示した形（\(\mathrm{Tri}(T) = (d-2)\,(g \cdot T)\)、\(d = 8\)
+は配列の一辺、\(g\) は札の 0
 番の符号を替える取り替え）と同じ種類の関係で、取り替えが札の側でなく基底の側にある。
+
+\textbf{区画が \(n^3\) 個のとき}。\(N = 8n\) の状態では、大きさ 1 のとき
+
+\[\mathrm{Tri}(T)_{ijk} = 4n^3 \cdot a_i\, a_k\, T_{ijk}\]
+
+で、\(a\) は 8 個の並びを \(n\) 回くり返したものである。\(-1\)
+は各区画に 1 個ずつ、計 \(n\) 個あり、向きが逆になる基底は \(n\)
+本である。大きさ \(m\) の状態では倍率は \(4n^3 m^2\)
+になる（\(\mathrm{Tri}\) は 3 次の同次式）。全ての \(n\)
+で成り立つことは 1.3
+節の直積の関係による【導出済み帰結】。\(n = 1, 2, 3, 4, 8\)（\(N = 8 \dots 64\)）では、サンドイッチの形で直接計算して確かめた。8
+個の配列 × 3 通りの位置の 24 通りは、\(n = 1, 2\)
+で確かめた【厳密計算で確かめた事実】。
+
+\textbf{なぜこの関係が成り立つか（反交換する対）}。安定な周期 2 の配列 8
+個の全てで、\(S = M_0 + M_1\) と \(D = M_0 - M_1\) は、2
+乗が単位行列の定数倍で（\(S^2 = \pm 4I\)、\(D^2 = \mp 4I\)、符号は互いに逆）、互いに反交換する（\(SD = -DS\)）【厳密計算で確かめた事実】。1.2
+節の例では
+\(S = 2\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\)、\(D = 2\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\)
+である。札を 45° 混ぜる取り替え（3.1 節の 2
+番目。直交行列）で、スライスは
+\(M'_0 = S/\sqrt{2}\)、\(M'_1 = D/\sqrt{2}\) になる。
+
+一般に、スライスが \(M_p = c\,E_p\)
+で、\(E_p^2 = \varepsilon_p I\)（\(\varepsilon_p = \pm 1\)）、\(p \ne q\)
+で \(E_p E_q = -E_q E_p\) のとき、\(p \ne j\) では
+\(E_p E_j E_p = -\varepsilon_p E_j\)、\(p = j\) では
+\(E_j E_j E_j = \varepsilon_j E_j\) なので、サンドイッチの形から
+
+\[\mathrm{Tri}(M)_j = c^2 \Big( \varepsilon_j - \sum_{p \ne j} \varepsilon_p \Big) M_j\]
+
+となる【導出済み帰結】。各スライスは定数倍されるだけである。本稿の状態は
+\(c^2 = 2\)、\((\varepsilon_0, \varepsilon_1) = (1, -1)\)
+またはその逆で、係数は \(+4\) と \(-4\) になる。つまり \(\mathrm{Tri}\)
+は、混ぜた札の一方の符号を替えて 4 倍する。元の札で見れば、それが上の
+\(a_i a_k\) の形である。この計算は、スライスの 2
+乗と反交換の関係しか使わない点で、{[}Hex{]} 定理 3.1
+と同じ種類のものである（{[}Hex{]} の八元数の積表では、札の 1
+枚が単位行列で、残りの 7 枚が互いに反交換する）。
+
+8 個の配列は、基底の符号の取り替え・基底 2
+本の入れ替え・札の符号の取り替え・札 2 枚の入れ替えで、互いに移り合う 1
+つの軌道をなす【厳密計算で確かめた事実】。これらは全て読み方の取り替えなので、8
+個の配列は読み方を除けば 1 つの状態である。
 
 したがって、マスの値が 1 歩ごとに符号を替えて 2
 歩で戻るのは、状態が読み方の取り替えの方向に動いているからで、読み方によらない量は
@@ -601,33 +692,45 @@ A）。
 \end{longtable}
 }
 
-残る数 3
-は厳密な数、増える・消えるの数は浮動小数点で求めた倍率からの数である。残る
-3 は、2×2×2 の系そのものが持つ、読み方によらない自由度の数 3
+3 つの数は全て厳密である。ヤコビ行列 \(J_2\) は整数の 512×512
+行列で、\(\mathrm{Tri}^2 x = 256\,x\) なので、倍率は \(J_2\) の固有値を
+256 で割ったものである。有理数の上の階数を整数の消去で求めると、\(J_2\)
+の核は 468 次元、\(J_2 - 256 I\) の核は 43 次元（読み方の取り替えで動く
+40 と、残る 3）、\(J_2 - 2304 I\) の核は 1 次元（共通の大きさ。倍率
+9）で、どれも 2 乗しても核の次元が変わらない。\(468 + 43 + 1 = 512\)
+なので、固有値はこの 3 つだけで、倍率 1 にも 0
+にもジョルダン細胞は無い。したがって、1 次の乱れは、倍率 0 の 468
+方向では 1 周期で消え、倍率 1
+の方向では歩数に比例して増えることがなく、そのまま残る。v1.0
+は増える・消えるの数を浮動小数点の倍率から数えていた。数は同じである。
+
+残る 3 は、2×2×2 の系そのものが持つ、読み方によらない自由度の数 3
 と同じである。
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={図 6　8×8×8 の状態 6 つについて、小さな乱れの 512 方向の内訳。赤（増える方向）が無く、青（残る方向）を持つのは本稿の初期値だけである。右の「kept」は厳密な数、「grow」「vanish」は浮動小数点の倍率からの数。}]{results/paper_base_point_initial_value_figures_20261217/fig6_first_order_stability.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 6　8×8×8 の状態 6 つについて、小さな乱れの 512 方向の内訳。赤（増える方向）が無く、青（残る方向）を持つのは本稿の初期値だけである。本稿の初期値については 3 つの数とも厳密である（本文）。ほかの 5 つの状態は、右の「kept」が厳密な数、「grow」「vanish」が浮動小数点の倍率からの数。}]{results/paper_base_point_initial_value_figures_20261217/fig6_first_order_stability.png}}
 \caption{図 6　8×8×8 の状態 6 つについて、小さな乱れの 512
-方向の内訳。赤（増える方向）が無く、青（残る方向）を持つのは本稿の初期値だけである。右の「kept」は厳密な数、「grow」「vanish」は浮動小数点の倍率からの数。}
+方向の内訳。赤（増える方向）が無く、青（残る方向）を持つのは本稿の初期値だけである。本稿の初期値については
+3 つの数とも厳密である（本文）。ほかの 5
+つの状態は、右の「kept」が厳密な数、「grow」「vanish」が浮動小数点の倍率からの数。}
 \end{figure}
 
 \textbf{区画の数を増やしたとき}。\(N = 8n\) の初期値は「全マス 1 の
 \(n \times n \times n\) の配列 \(A\)」と 8×8×8 の中身 \(x\)
 の直積である。\(\mathrm{Tri}\) は 3 つの引数のそれぞれについて線形な
-\(\tau(X, Y, Z)_{ijk} = \sum_{pqr} X_{ipq} Y_{qjr} Z_{rpk}\)
-に同じものを 3 回入れた形なので、乱れ \(a \otimes \xi\)
-に対するヤコビ行列は
+\(\beta(X, Y, Z)_{ijk} = \sum_{pqr} X_{ipq} Y_{qjr} Z_{rpk}\)
+に同じものを 3 回入れた形なので、区画の側の乱れ \(b\) と内側の乱れ
+\(\xi\) の直積 \(b \otimes \xi\) に対するヤコビ行列は
 
-\[J(a \otimes \xi) = \tau(a, A, A) \otimes l_1(\xi) + \tau(A, a, A) \otimes l_2(\xi) + \tau(A, A, a) \otimes l_3(\xi)\]
+\[J(b \otimes \xi) = \beta(b, A, A) \otimes l_1(\xi) + \beta(A, b, A) \otimes l_2(\xi) + \beta(A, A, b) \otimes l_3(\xi)\]
 
-と分かれる（\(l_1(\xi) = \tau(\xi, x, x)\) など。3 つを足すと 8×8×8
+と分かれる（\(l_1(\xi) = \beta(\xi, x, x)\) など。3 つを足すと 8×8×8
 のヤコビ行列）。\(A\) が全マス 1
 なので、区画の添字のそれぞれを「一定」と「和が
 0」に分けると、次のようになる。
 
-【導出済み帰結】この分け方は、\(\tau\) が各引数に線形であることと \(A\)
+【導出済み帰結】この分け方は、\(\beta\) が各引数に線形であることと \(A\)
 が全マス 1 であることだけから出るので、全ての \(n\) で成り立つ。
 
 {\def\LTcaptype{none} % do not increment counter
@@ -658,19 +761,26 @@ A）。
 だけで決まり、状態の大きさも 1 歩で \(n^3\) に比例して増えるので、1
 周期ぶんの倍率は \(n\) によらない。したがって、\(N = 64\)・\(512\)
 を含む全ての \(n\) について、倍率は 8×8×8 の 3 つの行列
-\(l_1\)、\(l_2\)、\(l_3\) の計算で尽くされる。
+\(l_1\)、\(l_2\)、\(l_3\) の計算で尽くされる。ここで 1
+周期ぶんの倍率は、1 歩ぶんの \(l_i(x)\) の固有値ではなく、2 歩を合成した
+\(P_i = l_i(\mathrm{Tri}\,x)\; l_i(x)\) の固有値を 256
+で割ったものである。状態は周期 2 なので、倍率は 2 歩の合成で見る（1
+歩ぶんの \(l_1(x)\) と \(l_3(x)\) は 2 乗が 0 の行列で、固有値は全て 0
+である）。
 
 【厳密計算で確かめた事実】（導出とプログラムの検算）この分け方の式を、\(N = 16\)
-で 4,096 個の乱れの全てについて \(\tau\)
+で 4,096 個の乱れの全てについて \(\beta\)
 の直接計算と照合し、全て一致した。この照合は \(N = 16\)
 だけで行ったもので、全ての \(n\) で成り立つことの根拠は上の導出である。
 
 【厳密計算で確かめた事実】（8×8×8 の 3 つの行列の倍率）「1 本だけ和が
 0」の 3 種類では、512 方向のうち倍率 1 が 16、倍率 0 が 496 で、倍率 1
-の 16 は全て読み方の取り替えで動く方向である（階数と倍率 1 は厳密、16
-以外に倍率 1 の線形形式が無いことも厳密。倍率 0
-の数は浮動小数点から）。置く位置 3 通り × 配列 8 個の 24
-通りで、倍率の内訳は同じだった。
+の 16 は全て読み方の取り替えで動く方向である（全て厳密。\(P_i\) の核は
+496 次元、\(P_i - 256 I\) の核は 16 次元で、どちらも 2
+乗しても変わらず、足して 512 になる。ジョルダン細胞は無い）。置く位置 3
+通り × 配列 8 個の 24 通りで、倍率の内訳は同じだった（24
+通りの比較は浮動小数点の倍率による。24
+通りは読み方の取り替えで移り合うので、同じになることは共変性から言える）。
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -712,7 +822,9 @@ A）。
 は、全ての取り替えの階数を直接数えた値と一致した。区画をまたぐ乱れは、読み方の取り替えに当たるもの以外、全て
 1 次で消える。
 
-プログラム：\texttt{check\_\allowbreak{}first\_\allowbreak{}order\_\allowbreak{}multipliers\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}state\_\allowbreak{}all\_\allowbreak{}ones\_\allowbreak{}times\_\allowbreak{}8x8x8\_\allowbreak{}content\_\allowbreak{}for\_\allowbreak{}any\_\allowbreak{}number\_\allowbreak{}of\_\allowbreak{}blocks\_\allowbreak{}by\_\allowbreak{}sectors\_\allowbreak{}exact\_\allowbreak{}integers\_\allowbreak{}20261217.\allowbreak{}py}
+プログラム：\texttt{check\_\allowbreak{}first\_\allowbreak{}order\_\allowbreak{}multipliers\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}state\_\allowbreak{}all\_\allowbreak{}ones\_\allowbreak{}times\_\allowbreak{}8x8x8\_\allowbreak{}content\_\allowbreak{}for\_\allowbreak{}any\_\allowbreak{}number\_\allowbreak{}of\_\allowbreak{}blocks\_\allowbreak{}by\_\allowbreak{}sectors\_\allowbreak{}exact\_\allowbreak{}integers\_\allowbreak{}20261217.\allowbreak{}py}、厳密なスペクトルとジョルダン細胞は
+\texttt{check\_\allowbreak{}points\_\allowbreak{}raised\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}ai\_\allowbreak{}reviews\_\allowbreak{}…\_\allowbreak{}20261217.\allowbreak{}py}（正式な名前は付録
+A）
 
 \textbf{八元数の積表との比較}。八元数の積表 \(O_8\)
 については、{[}Hex{]} が次を示している。\(\mathrm{Tri}(O_8)\) は、札の 0
@@ -739,7 +851,7 @@ A）。
 この状態で読めないもの}\label{ux3053ux306eux72b6ux614bux3067ux8aadux3081ux306aux3044ux3082ux306e}
 
 \textbf{結合}：1
-歩の更新で、あるマスの新しい値が別のマスの値にどれだけ依るか（微分）を、結合と呼ぶ。
+歩の更新で、あるマスの新しい値が、マスの値（自分自身の値を含む）にどれだけ依るか（微分。ヤコビ行列の成分）を、結合と呼ぶ。
 
 【厳密計算で確かめた事実】添字を 1
 本も共有しないマスどうしの結合は、状態によらず 0
@@ -748,7 +860,8 @@ A）。
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
-\(N\) & \(n\) & 結合が 0 でないマスの数 & 結合の大きさ \\
+\(N\) & \(n\) & 結合が 0 でないマスの数（自分自身を含む） &
+結合の大きさ \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -762,7 +875,9 @@ A）。
 }
 
 5 点とも、大きさは \(2n\) と \(4n\)、数は \(6n^2 - n\)、そのうち \(4n\)
-のものは \(n\) 個である。\(4n\) が現れるのは添字を 2
+のものは \(n\) 個である。この数には自分自身への結合 1 個（大きさ
+\(2n\)）が入っていて、ほかのマスへの結合は \(6n^2 - n - 1\)
+個である。\(4n\) が現れるのは添字を 2
 本共有するマスだけである。マスの対を共有する添字の本数（0、1、2、3）で分けることは、ハミンググラフ
 \(H(3, N)\) の距離（3、2、1、0）で分けることと同じである（{[}X1{]} 9.2
 節、{[}X9{]} 3.1 節）。ただしハミンググラフでは 3
@@ -782,8 +897,68 @@ A）。
 プログラム：\texttt{check\_\allowbreak{}n64\_\allowbreak{}coupling\_\allowbreak{}of\_\allowbreak{}one\_\allowbreak{}cell\_\allowbreak{}to\_\allowbreak{}every\_\allowbreak{}other\_\allowbreak{}cell\_\allowbreak{}…\_\allowbreak{}20261216.\allowbreak{}py}、\texttt{check\_\allowbreak{}coupling\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}one\_\allowbreak{}cell\_\allowbreak{}in\_\allowbreak{}one\_\allowbreak{}tri\_\allowbreak{}step\_\allowbreak{}for\_\allowbreak{}n\_\allowbreak{}8\_\allowbreak{}64\_\allowbreak{}128\_\allowbreak{}256\_\allowbreak{}512\_\allowbreak{}…\_\allowbreak{}20261216.\allowbreak{}py}（正式な名前は付録
 A）
 
+\textbf{全ての \(n\) での式}。3.3 節と同じ理由で、\(N = 8n\)
+の状態のヤコビ行列の成分は、添字を（区画、内側）の対で書いて
+
+\[\frac{\partial\, \mathrm{Tri}(T)_{(Ii)(Jj)(Kk)}}{\partial\, T_{(Aa)(Bb)(Cc)}} = n \Big[ \delta_{IA}\,(l_1)_{ijk,\,abc} + \delta_{JB}\,(l_2)_{ijk,\,abc} + \delta_{KC}\,(l_3)_{ijk,\,abc} \Big]\]
+
+である【導出済み帰結】。区画の番号は、等しいかどうかだけで入る。したがって、結合の数と大きさは、全ての
+\(n\) について、8×8×8 の \(l_1\)、\(l_2\)、\(l_3\)
+の成分から数えられる。この式を、\(N = 8\) と \(N = 16\)
+で直接作ったヤコビ行列の全ての行と列について照合し、全て一致した【厳密計算で確かめた事実】。上の表の数は、この式から数えた値と一致する（\(n = 1, 2, 8, 64\)）。
+
+\textbf{全てのマスから見た結合}。上の表は 0
+でないマスから見たものである。1 区画の 512
+マスの全てについて数えると、次の 4
+種類に分かれる【厳密計算で確かめた事実：\(n = 1, 2, 8, 64\)
+で上の式から数えた。表の式はその 4
+点に合う形】。あるマスの新しい値がほかのマスに依る側（ヤコビ行列の行）で数えても、ほかのマスの新しい値がそのマスに依る側（列）で数えても、同じである。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2043}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1720}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2366}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1935}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1935}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+マス
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 区画あたりの数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+自分自身への結合
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ほかのマスへの結合の数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+大きさ
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 でないマス & 8 & \(+2n\)（\(i = k\) の 4 マス）、\(-2n\)（\(i \ne k\)
+の 4 マス） & \(6n^2 - n - 1\) & \(2n\) と \(4n\)（\(4n\) は \(n\)
+個） \\
+0 のマス（\(i, k \in P\) で \(j \notin \{0, 1\}\)） & 24 & \(\pm 2n\) &
+\(2n^2 - 1\) & \(2n\) \\
+0 のマス（ほかに結合を持つもの） & 48 & 0 & \(2n^2\) & \(2n\) \\
+0 のマス（結合を持たないもの） & 432 & 0 & 0 & -- \\
+\end{longtable}
+}
+
+0 でないマスは、ほかのマスへの結合の内訳が 8
+個とも同じで、どの区画のものも同じである。0 のマスは、結合の数で 0
+でないマスと区別でき、互いにも 3 種類に分かれる。v1.0
+は「どのマスから見ても同じ」と書いたが、計算したのは 0
+でないマスから見た結合だった。
+
 結合の段は 0・\(2n\)・\(4n\) の 3 つで、\(N\)
-を大きくしても段は増えない。どのマスから見ても同じ内訳なので、遠近も、自分がどこにいるかも、読めない。これは値の大きさが全て揃っていることの結果である。結合は状態の値
+を大きくしても段は増えない。0
+でないマスはどの区画のものも同じ内訳なので、区画どうしは区別できず、自分がどの区画にいるかは読めない。結合から読めるのは、添字を共有するかどうかまでである。添字を
+1 本も共有しないマスとの結合は 0 で、これは状態によらない
+\(\mathrm{Tri}\)
+の形である。区画の番号は等しいかどうかだけで入るので、区画をまたいで段階的に変わる遠近は無い。これは値の大きさが全て揃っていることの結果である。結合は状態の値
 2 つの積の和なので、値が \(\pm 1\)
 なら個数の勘定になり、大きさの情報が入らない。
 
@@ -793,14 +968,14 @@ A）
 1 歩ごとに 3
 倍になる。ただし共通の大きさは内側から読めないので、増えているか減っているかも内側からは区別できない。
 
-\textbf{まとめ}：この状態は一様で、発展がなく、結合に大小が無い。距離も、場所ごとの曲がりの違いも、発展の向きも読めない。これは欠点ではなく、基点であることの中身である。
+\textbf{まとめ}：この状態は区画について一様で、発展がなく、区画をまたぐ結合に大小が無い。距離も、場所ごとの曲がりの違いも、発展の向きも読めない。これは欠点ではなく、基点であることの中身である。
 
 \subsubsection{3.5
 読み方によらない自由度の数}\label{ux8aadux307fux65b9ux306bux3088ux3089ux306aux3044ux81eaux7531ux5ea6ux306eux6570}
 
-【厳密計算で確かめた事実】\(n \times n \times n\)
-の一般の状態で、読み方の取り替えで動く方向の数は \(n^2 - 1 + n(n-1)/2\)
-である（\(n = 2 \dots 8\) で確認）。8×8×8 では 91
+【厳密計算で確かめた事実】一辺 \(d\) の \(d \times d \times d\)
+の一般の状態で、読み方の取り替えで動く方向の数は \(d^2 - 1 + d(d-1)/2\)
+である（\(d = 2 \dots 8\) で確認）。8×8×8 では 91
 で、読み方によらない自由度は 421、共通の大きさを除いて 420
 である。一般の状態では \(\mathrm{Tri}\) のヤコビ行列の階数は 512
 で、\(\mathrm{Tri}\) は局所的に可逆である。
@@ -876,6 +1051,18 @@ A）
 の代わりにトレースそのものが現れる。8×8×8 の全体でのトレース（8
 個の添字の和）は、倍率 1 の線形形式ではなかった。
 
+\(N = 8n\)（\(n > 1\)）では、残る 3 つは、上の 3
+つの線形形式を全ての区画の組 \((I, J, K)\) について足したものである（3.3
+節の表の「3 本とも一定」に当たる）。\(N = 16\) で、この 3
+つが、読み方の取り替えの方向と状態そのものの方向で 0 になり、1
+周期ぶんの倍率がちょうど 1 であることを確かめた。\(I_1\)
+の微分を足したものは、16×16×16 の配列の \(I_1\)
+の微分そのものである。一方、16×16 のスライス 1
+枚の全体でのトレース（区画の番号が 1 番目と 3
+番目で等しい部分だけの和）は、倍率 1
+の線形形式ではなかった【厳密計算で確かめた事実】。\(n > 1\)
+で「スライスのトレース」と言うときは、区画の組の全てについての和を指す。
+
 したがって、この状態に小さな乱れを入れると、スライスのトレースと \(I_1\)
 を 0 からずらす成分だけが 1
 次で残り、ほかは読み方の取り替えに吸収されるか消える。{[}S{]} の 8
@@ -883,7 +1070,9 @@ A）
 つをずらした側にある【未確認の推論：1
 次で残ることと、有限の大きさでずらした状態がどう動くかは別の問いで、後者は計算していない】。
 
-プログラム：\texttt{check\_\allowbreak{}content\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}3\_\allowbreak{}freedoms\_\allowbreak{}kept\_\allowbreak{}to\_\allowbreak{}first\_\allowbreak{}order\_\allowbreak{}at\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}state\_\allowbreak{}which\_\allowbreak{}invariants\_\allowbreak{}they\_\allowbreak{}are\_\allowbreak{}exact\_\allowbreak{}20261217.\allowbreak{}py}
+プログラム：\texttt{check\_\allowbreak{}content\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}3\_\allowbreak{}freedoms\_\allowbreak{}kept\_\allowbreak{}to\_\allowbreak{}first\_\allowbreak{}order\_\allowbreak{}at\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}state\_\allowbreak{}which\_\allowbreak{}invariants\_\allowbreak{}they\_\allowbreak{}are\_\allowbreak{}exact\_\allowbreak{}20261217.\allowbreak{}py}、\(N = 16\)
+は
+\texttt{check\_\allowbreak{}points\_\allowbreak{}raised\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}ai\_\allowbreak{}reviews\_\allowbreak{}…\_\allowbreak{}20261217.\allowbreak{}py}
 
 自由度の数え上げ（この節の最初の段落）のプログラム：\texttt{check\_\allowbreak{}count\_\allowbreak{}of\_\allowbreak{}freedoms\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}n\_\allowbreak{}cubed\_\allowbreak{}array\_\allowbreak{}that\_\allowbreak{}do\_\allowbreak{}not\_\allowbreak{}depend\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}reading\_\allowbreak{}and\_\allowbreak{}of\_\allowbreak{}those\_\allowbreak{}kept\_\allowbreak{}by\_\allowbreak{}tri\_\allowbreak{}exact\_\allowbreak{}integers\_\allowbreak{}20261217.\allowbreak{}py}、分析記録：\texttt{分析記録\_\allowbreak{}読み方によらない自由度の数え上げとTriで保たれる自由度\_\allowbreak{}20261217.\allowbreak{}md}
 
@@ -898,19 +1087,31 @@ A）
 \begin{itemize}
 \tightlist
 \item
-  \textbf{唯一性}：この初期値が唯一の基点だとは言っていない。同じ性質の状態は、本稿の中だけで
-  24 通りある。値が \(\pm 1\) でない配列、2×2×2
-  より大きい中身は調べていない。
+  \textbf{唯一性}：この初期値が唯一の基点だとは言っていない。本稿の 24
+  通り（配列 8 個 × 位置 3
+  通り）は、読み方の取り替えで移り合うので、読み方を除けば 1
+  つの状態である。値が \(\pm 1\) でない配列、2×2×2
+  より大きい中身は調べていない。3.2 節の式は、2 乗が単位行列の \(\pm\)
+  の定数倍で互いに反交換するスライスの組なら、何枚でも成り立つ。そのような組を中身にした状態が、次の候補になる【未確認の推論：係数が
+  0
+  でなければ各スライスが定数倍されるだけであることは式から言える。乱れが育たないかどうかは計算していない】。
 \item
-  \textbf{乱れへの強さ}：確かめたのは 1 次までである。倍率 0
+  \textbf{乱れへの強さ}：確かめたのは 1 次までである。471 方向のうち 468
+  は倍率が 0 なので、その行き先は 2 次の項で決まる。倍率 0
   の方向と、倍率 1 で残る 3 方向が、2
-  次以上でどう動くかは見ていない。\(N = 16\)
+  次以上でどう動くかは見ていない。有限の大きさの乱れを入れて回す走行は行っていない。基点として使ううえで要る計算で、次の段階の最初に行う。\(N = 16\)
   より大きい系では、ヤコビ行列そのものは作らず、直積の構造から導いた分け方で数えた（分け方の式は
   \(N = 16\)
-  で全ての乱れについて照合した）。増える・消えるの数は浮動小数点の倍率からの数である。
+  で全ての乱れについて照合した）。比較に使った八元数の積表などの増える・消えるの数は、浮動小数点の倍率からの数である。
 \item
-  \textbf{走行}：丸めが起きない走行なので、走行は乱れへの強さを試していない。\(N = 512\)
-  は 100 歩までである。
+  \textbf{「増える方向が無い」の範囲}：共通の大きさの方向（倍率
+  9）と、読み方の取り替えで動く 40 方向を除いた 471
+  方向についての主張である。写像 \(\mathrm{Tri}\)
+  そのものには、共通の大きさという増える方向がある。
+\item
+  \textbf{走行}：丸めが起きない走行なので、走行は乱れへの強さを試していない。走行が確かめているのは、エンジンと手順が
+  3.2 節の関係のとおりに動くことである（2.5 節）。\(N = 512\) は 100
+  歩までである。
 \item
   \textbf{物理量との対応}：数え上げた数（3、420
   など）を、物理の保存量に当てはめていない。
@@ -989,7 +1190,8 @@ A）
 節） \\
 {[}S{]} & 8.2 節 & 直積 \(X \otimes Y\) について
 \(\mathrm{Tri}(X \otimes Y) = \mathrm{Tri}(X) \otimes \mathrm{Tri}(Y)\)（導出済み帰結として記載。導出の式は書かれていない）
-& 全マス 1 の区画の並びとの直積で、\(N = 64\)・\(512\) の初期値を作る \\
+& 全マス 1 の区画の並びとの直積で、\(N = 64\)・\(512\)
+の初期値を作る。導出の式を 1.3 節に書いた \\
 {[}S{]} & 9.1 節 & どの対が残るかは精度で変わる（256 ビット
 \(\{4,5\}\)、512 ビット \(\{6,7\}\)、1024 ビット \(\{2,3\}\)） &
 本稿の初期値は置く対を選んで置く。3 つの対で結果に違いは無い \\
@@ -1003,14 +1205,16 @@ A）
 {[}Hex{]} & 命題 2.2(2) とその後の注 & 共変性：1 番目に
 \(X \in GL(N)\)、3 番目に \(X^{-\mathsf T}\)、2 番目に
 \(Y \in O(N)\)。同じ \(X\) で作用し、\(GL(N)^3\) 全体ではない &
-使った全ての状態での微小な形の確認。読み方によらない自由度の数（\(n = 2 \dots 8\)） \\
+使った全ての状態での微小な形の確認。読み方によらない自由度の数（一辺
+\(d = 2 \dots 8\)） \\
 {[}Hex{]} & 命題 2.2(3) & 階数 1
 の結晶：\(\mathrm{Tri}(T) = (y \cdot y)(z \cdot x)^2\, T\) & 全マス 1
 の状態で、読み方によらない 490 方向の倍率が全て 0 であること \\
 {[}Hex{]} & 定理 3.1、命題 3.4 & \(\mathrm{Tri}(O_8)\) は札の 0
 番の符号を替えた \(O_8\) の 6 倍、2 歩で \(1296\,O_8\)。厳密な周期 2
 の軌道 & 安定な周期 2
-の符号配列でも、基底の側の符号の取り替えで同じ種類の関係が成り立つこと \\
+の符号配列でも、基底の側の符号の取り替えで同じ種類の関係が成り立つこと。反交換する対としての導出（3.2
+節） \\
 {[}Hex{]} & 4.3 節の表と本文 & \(O_8\) での 2 歩ぶんの乗数：\(25/9\) が
 28、\(1\) が 210、\(1/9\) が 273、\(0\) が
 1（数値計算）。安定化部分代数は 22 次元 &
@@ -1340,9 +1544,9 @@ A：全計算の一覧}\label{ux4ed8ux9332-aux5168ux8a08ux7b97ux306eux4e00ux89a7
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1596}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2660}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3404}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2340}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3085}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3085}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2234}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 日付
@@ -1405,6 +1609,13 @@ A：全計算の一覧}\label{ux4ed8ux9332-aux5168ux8a08ux7b97ux306eux4e00ux89a7
 12/17 & 残る 3 つの自由度の中身 &
 \texttt{check\_\allowbreak{}content\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}3\_\allowbreak{}freedoms\_\allowbreak{}kept\_\allowbreak{}to\_\allowbreak{}first\_\allowbreak{}order\_\allowbreak{}at\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}state\_\allowbreak{}which\_\allowbreak{}invariants\_\allowbreak{}they\_\allowbreak{}are\_\allowbreak{}exact\_\allowbreak{}20261217}
 & 採用（3.5） \\
+12/17 & v1.1 の検算：\(N = 8n\) での 1
+歩の関係（\(n = 1, 2, 3, 4, 8\)）、1
+周期のヤコビ行列の厳密なスペクトルとジョルダン細胞、全てのマスから見た結合（全ての
+\(n\) の式と \(N = 8\)・\(16\) での照合）、反交換する対と 8
+配列の軌道、\(N = 16\) での残る 3 つの線形形式 &
+\texttt{check\_\allowbreak{}points\_\allowbreak{}raised\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}ai\_\allowbreak{}reviews\_\allowbreak{}exact\_\allowbreak{}spectrum\_\allowbreak{}and\_\allowbreak{}jordan\_\allowbreak{}blocks\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}period\_\allowbreak{}jacobian\_\allowbreak{}one\_\allowbreak{}step\_\allowbreak{}relation\_\allowbreak{}for\_\allowbreak{}n\_\allowbreak{}blocks\_\allowbreak{}couplings\_\allowbreak{}of\_\allowbreak{}all\_\allowbreak{}cells\_\allowbreak{}anticommuting\_\allowbreak{}pair\_\allowbreak{}exact\_\allowbreak{}integers\_\allowbreak{}20261217}
+& 採用（1.3、3.2、3.3、3.4、3.5） \\
 12/17 & 図 1〜3・5〜7 の作図（結果ファイルと走行記録から） &
 \texttt{plot\_\allowbreak{}paper\_\allowbreak{}base\_\allowbreak{}point\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}figures\_\allowbreak{}claims\_\allowbreak{}panel\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}256\_\allowbreak{}classes\_\allowbreak{}runs\_\allowbreak{}stability\_\allowbreak{}coupling\_\allowbreak{}20261217}
 & 採用（図 1〜3、5〜7） \\
@@ -1479,7 +1690,20 @@ C：記号と用語}\label{ux4ed8ux9332-cux8a18ux53f7ux3068ux7528ux8a9e}
 \begin{itemize}
 \tightlist
 \item
-  \(n = N/8\)：1 本の添字あたりの区画の数。
+  \(n = N/8\)：1 本の添字あたりの区画の数。区画は全部で \(n^3\)
+  個ある。本文で「区画の数 \(n\)」と書くときもこの \(n\) である。
+\item
+  \(d\)：一般の配列の一辺（3.5 節の数え上げ、{[}Hex{]}
+  の式）。本稿の状態では \(d = N\)。
+\item
+  \(\tau\)：反復の回数（歩）。
+\item
+  \(\beta(X, Y, Z)\)：\(\mathrm{Tri}\) を 3
+  つの引数に分けた、各引数に線形な写像（3.3
+  節）。\(\mathrm{Tri}(T) = \beta(T, T, T)\)。
+\item
+  等方：区画どうしが区別できないこと。本稿の状態では、区画の並びが全マス
+  1 で、0 でないマスの結合の内訳がどの区画でも同じである。
 \item
   区画：各添字を 8 個ずつに分けたときの 8×8×8 のまとまり。場所ではない。
 \item
@@ -1488,7 +1712,98 @@ C：記号と用語}\label{ux4ed8ux9332-cux8a18ux53f7ux3068ux7528ux8a9e}
 \item
   安定な周期 2 の配列：1.2 節の 8 個。
 \item
-  結合：1 歩の更新での、あるマスの新しい値の、別のマスの値に関する微分。
+  結合：1
+  歩の更新での、あるマスの新しい値の、マスの値（自分自身を含む）に関する微分。ヤコビ行列の成分。
+\item
+  倍率：1 周期（\(\mathrm{Tri}\) 2 回）のヤコビ行列の固有値を、状態が 1
+  周期で受ける倍率（8×8×8、大きさ 1 では
+  256）で割ったもの。共通の大きさの方向の倍率は 9 になる。
+\end{itemize}
+
+\subsection{付録 D：v1.1
+での変更}\label{ux4ed8ux9332-dv1.1-ux3067ux306eux5909ux66f4}
+
+v1.0（2026-12-17、Zenodo 10.5281/zenodo.25323243）を XSci に公開し（DOI
+10.66977/xsci.2612.001h）、AI 査読 3 本（Reviewer3、AI Review by
+XSci、xPeerd）を受けた。指摘を検算し、次を直した。数値実験の結果、数え上げた数、主張の骨子は変わっていない。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+指摘
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+検算の結果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+直した箇所
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+「4 倍」「\(-1\) は 1 個」は \(N = 8\) だけの式で、\(N = 8n\) では
+\(4n^3\) 倍、\(-1\) は \(n\) 個（Reviewer3） &
+指摘のとおり。\(n = 1, 2, 3, 4, 8\) で直接確認 & 要旨、主張
+3、1.3、2.5、3.2、図 1 \\
+増える・消えるの数は浮動小数点からの数なのに、厳密計算の札の下にある。倍率
+1 にジョルダン細胞があれば 1 次でも増える（Reviewer3、XSci） &
+厳密な階数で数え直した。数は同じ（0・468・3）。ジョルダン細胞は無い &
+要旨、主張 4、3.3、4.1、図 1、図 6 の説明 \\
+3.3 節の 3 つの行列は 1 歩ぶんで、2 歩の周期の倍率とは別（Reviewer3） &
+計算は 2 歩の合成 \(P_i\)
+で行っていた。本文にその説明が無かった。\(P_i\) の倍率も厳密に数え直した
+& 3.3 \\
+「どのマスから見ても同じ」は 0 でないマスについてだけ（Reviewer3、XSci）
+& 指摘のとおり。全てのマスを数え、4 種類に分かれることを確かめた &
+要旨、主張 5、3.4、図 1 \\
+結合の数 \(6n^2 - n\) は 5 つの大きさからの推定（Reviewer3） & 全ての
+\(n\) での式を導き、\(N = 8\)・\(16\) で全成分を照合した & 3.4 \\
+結合の定義は「別のマス」なのに、数には自分自身が入っている（Reviewer3）
+& 指摘のとおり & 3.4、付録 C \\
+残る 3 つの「スライスのトレース」は、\(n > 1\) では \(N \times N\)
+のスライスのトレースではない（Reviewer3） & 指摘のとおり。\(N = 16\)
+で、全ての区画の組についての和が残ることを確かめた & 要旨、主張
+4、3.5 \\
+\(n\) が 3 通り、\(\tau\) が 2 通りの意味で使われている（Reviewer3） &
+指摘のとおり & 一般の配列の一辺を \(d\)、3 引数の写像を \(\beta\)
+に替えた。付録 C \\
+関係は全数調べで確かめただけで、証明が無い。反交換する対として 2
+行で証明できる（XSci） & 指摘のとおり。8
+個の配列の全てで確かめ、導出を書いた。8 個が 1
+つの軌道であることも確かめた & 3.2、主張 3、4.1 \\
+走行は丸めの起きない恒等式の再確認で、24 本は独立な試行ではない（XSci）
+& 指摘のとおり。走行が確かめているのはエンジンと手順である & 主張
+2、2.5、4.1 \\
+位置と配列による違いが無いことを走行で確かめたのは \(N = 8\)
+だけ（Reviewer3） & 指摘のとおり & 主張 2、2.5 \\
+直積の関係の導出が {[}S{]} に書かれていない（XSci） & 指摘のとおり & 1.3
+に導出を書いた \\
+「等方」が定義されていない（XSci） & 指摘のとおり & 要旨、付録 C \\
+プログラムの公開場所が書かれていない（XSci） & 指摘のとおり &
+冒頭の「リポジトリ」 \\
+結合は共有する添字の本数（ハミング距離）で分かれるので、遠近が読めないとは言えない（XSci）
+&
+読めるのは添字を共有するかどうかまでで、区画の番号は等しいかどうかだけで入る。言い方を「区画をまたぐ遠近が無い」に改めた
+& 要旨、主張 5、3.4 \\
+\end{longtable}
+}
+
+直していない指摘は次のとおりである。
+
+\begin{itemize}
+\tightlist
+\item
+  有限の大きさの乱れを入れた走行が無い（XSci）。指摘のとおりで、4.1
+  節に書いた。次の段階の最初に行う。
+\item
+  物理の解釈を弱めて数学・計算の報告として書き直すこと（3
+  本とも）。本稿は動機と解釈を明示する方針で書いており、計算で確かめたことと解釈は札で分けてある。構成は変えていない。
+\item
+  テンソルの固有対の文献（同次 3
+  次写像の固定点と、規格化した反復の安定性）を引くこと（XSci）。本文を読んで確かめたうえで、次の論文で引く。
 \end{itemize}
 
 \end{document}

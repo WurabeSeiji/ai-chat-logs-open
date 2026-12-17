@@ -88,6 +88,17 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 - 10 MB を超える PDF はブラウザ拡張から添付できない（3 本目は 11.3 MB）。木原さんに投稿画面へドラッグしてもらい、添付の表示を確かめてから残りを進める。
 - 識別子の種類を選んだ直後など、入力欄にフォーカスが無い状態で文字を送ると、空白キーで画面が送られるだけで入力されない。欄をクリックしてから打つ。
 
+## 新しい版の上げ方（2026-12-17、『基点として使える初期値』の v2）
+
+先に Zenodo で新しい版を公開してから行う。
+
+1. 原稿のページ（`https://xsci.com/manuscript/<id>`）の右の「Upload New Version」を押す。ダイアログが開く。
+2. PDF を入れる（10 MB 以下なら file_upload で入る）。「Changes Summary」は 500 字まで。Zenodo の Version DOI と変更の要約を書く。
+3. 「Declaration of AI use」は版ごとに書き直す（必須）。「AI was used」を選ぶと欄が出る。v1 の文に、その版で AI を使った分を足す。
+4. 「Upload Version」を押すと、その場で v2 が公開される。規約への同意や費用の表示は出ない。DOI は同じ。v1 と v1 の査読報告は「On version 1」のタブに残る。
+5. 題と要旨は自動では変わらない。「Abstract」の右の鉛筆から直す。エディタは `$...$` を打つとその場で数式に変わる。段落は Return で分ける。全選択（cmd+a）して消してから、段落ごとに打つ。保存は下の「Save」。
+6. 査読は版ごと。「Review Reports」の「Add to v2」→「AI review of v2」で注文の画面（`/submit?manuscriptId=…`）に移る。AI 査読 3 種を公開にすると 0 ドルだが、注文のときに Submission Agreement への同意を求められるので、木原さんの了解を得てから進める。
+
 ## 最初の投稿の記録
 
 - 論文：Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions

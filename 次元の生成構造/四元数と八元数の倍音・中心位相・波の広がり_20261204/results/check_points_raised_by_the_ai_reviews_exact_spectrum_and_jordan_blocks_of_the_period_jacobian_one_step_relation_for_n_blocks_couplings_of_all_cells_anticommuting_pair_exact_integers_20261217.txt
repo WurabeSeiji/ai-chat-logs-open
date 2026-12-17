@@ -1,0 +1,118 @@
+stable period-2 arrays (period 2, the two slices do not commute): 8
+
+(A) one step at the state with n blocks per index (N = 8n), exact integers
+  n | N | nonzero cells | Tri(T) = f (a_i a_k) T ? | f | 4 n^3 | entries -1 of a | Tri^2(T) = f^4 T ?
+  1 | 8 | 8 | True | 4 | 4 | 1 | True
+  2 | 16 | 64 | True | 32 | 32 | 2 | True
+  3 | 24 | 216 | True | 108 | 108 | 3 | True
+  4 | 32 | 512 | True | 256 | 256 | 4 | True
+  8 | 64 | 4096 | True | 2048 | 2048 | 8 | True
+  all 8 stable arrays x 3 placements at n = 1 and n = 2, with a = -1 on the second index of the pair in every block: 48 of 48 agree
+  at magnitude m the factor is 4 n^3 m^2 (Tri is homogeneous of degree 3).
+
+(B) exact spectrum of the Jacobian of one period (Tri^2) and Jordan blocks; exact ranks over the rationals
+  J2 = Jacobian of Tri^2 at the 8x8x8 state (512 x 512), multiplier = eigenvalue / 256
+    eigenvalue 0 (multiplier 0): dimension of the kernel of (M - 0 I)^k, k = 1.. : [468, 468]
+    eigenvalue 256 (multiplier 1): dimension of the kernel of (M - 256 I)^k, k = 1.. : [43, 43]
+    eigenvalue 2304 (multiplier 9, common magnitude): dimension of the kernel of (M - 2304 I)^k, k = 1.. : [1, 1]
+    generalized eigenspaces: 468 + 43 + 1 = 512 of 512  ->  no other eigenvalue: growing directions besides the common magnitude are exactly 0
+    Jordan block at multiplier 1: none (kernel of (J2-256)^2 equals kernel of J2-256)
+    Jordan blocks at multiplier 0: kernel grows [468, 468] (a block of size k vanishes after k periods)
+    changes of reading (exact rank): 40;  multiplier 1 besides them: 3;  multiplier 0: 468
+  the three sector matrices P_i = l_i(Tri x) l_i(x) (512 x 512)
+    sector 1, eigenvalue 0: dimension of the kernel of (M - 0 I)^k, k = 1.. : [496, 496]
+    sector 1, eigenvalue 256: dimension of the kernel of (M - 256 I)^k, k = 1.. : [16, 16]
+    sector 1: 496 + 16 = 512 of 512;  Jordan block at multiplier 1: none;  one-step matrix l_1(x): rank 16, l^2 = 0: True
+    sector 2, eigenvalue 0: dimension of the kernel of (M - 0 I)^k, k = 1.. : [496, 496]
+    sector 2, eigenvalue 256: dimension of the kernel of (M - 256 I)^k, k = 1.. : [16, 16]
+    sector 2: 496 + 16 = 512 of 512;  Jordan block at multiplier 1: none;  one-step matrix l_2(x): rank 16, l^2 = 0: False
+    sector 3, eigenvalue 0: dimension of the kernel of (M - 0 I)^k, k = 1.. : [496, 496]
+    sector 3, eigenvalue 256: dimension of the kernel of (M - 256 I)^k, k = 1.. : [16, 16]
+    sector 3: 496 + 16 = 512 of 512;  Jordan block at multiplier 1: none;  one-step matrix l_3(x): rank 16, l^2 = 0: True
+
+(C) couplings (Jacobian of one Tri step) seen from every cell; exact integers
+  rows: dependence of the new value of the cell on the others: formula from l1, l2, l3 against the Jacobian built directly at N = 8: 512 of 512 cells agree
+  rows: dependence of the new value of the cell on the others: formula from l1, l2, l3 against the Jacobian built directly at N = 16: 4096 of 4096 cells agree
+  rows: dependence of the new value of the cell on the others, n = 1: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 2; couplings to other cells: 4 (magnitudes {2: 3, 4: 1}; by number of shared indices 0/1/2: 0/3/1)
+    4 cells (nonzero in the state): self coupling -2; couplings to other cells: 4 (magnitudes {2: 3, 4: 1}; by number of shared indices 0/1/2: 0/3/1)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 2 (magnitudes {2: 2}; by number of shared indices 0/1/2: 0/1/1)
+    12 cells (zero in the state): self coupling 2; couplings to other cells: 1 (magnitudes {2: 1}; by number of shared indices 0/1/2: 0/1/0)
+    12 cells (zero in the state): self coupling -2; couplings to other cells: 1 (magnitudes {2: 1}; by number of shared indices 0/1/2: 0/1/0)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  rows: dependence of the new value of the cell on the others, n = 2: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 4; couplings to other cells: 21 (magnitudes {4: 19, 8: 2}; by number of shared indices 0/1/2: 0/17/4)
+    4 cells (nonzero in the state): self coupling -4; couplings to other cells: 21 (magnitudes {4: 19, 8: 2}; by number of shared indices 0/1/2: 0/17/4)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 8 (magnitudes {4: 8}; by number of shared indices 0/1/2: 0/6/2)
+    12 cells (zero in the state): self coupling 4; couplings to other cells: 7 (magnitudes {4: 7}; by number of shared indices 0/1/2: 0/5/2)
+    12 cells (zero in the state): self coupling -4; couplings to other cells: 7 (magnitudes {4: 7}; by number of shared indices 0/1/2: 0/5/2)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  rows: dependence of the new value of the cell on the others, n = 8: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 16; couplings to other cells: 375 (magnitudes {16: 367, 32: 8}; by number of shared indices 0/1/2: 0/353/22)
+    4 cells (nonzero in the state): self coupling -16; couplings to other cells: 375 (magnitudes {16: 367, 32: 8}; by number of shared indices 0/1/2: 0/353/22)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 128 (magnitudes {16: 128}; by number of shared indices 0/1/2: 0/120/8)
+    12 cells (zero in the state): self coupling 16; couplings to other cells: 127 (magnitudes {16: 127}; by number of shared indices 0/1/2: 0/113/14)
+    12 cells (zero in the state): self coupling -16; couplings to other cells: 127 (magnitudes {16: 127}; by number of shared indices 0/1/2: 0/113/14)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  rows: dependence of the new value of the cell on the others, n = 64: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 128; couplings to other cells: 24511 (magnitudes {128: 24447, 256: 64}; by number of shared indices 0/1/2: 0/24321/190)
+    4 cells (nonzero in the state): self coupling -128; couplings to other cells: 24511 (magnitudes {128: 24447, 256: 64}; by number of shared indices 0/1/2: 0/24321/190)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 8192 (magnitudes {128: 8192}; by number of shared indices 0/1/2: 0/8128/64)
+    12 cells (zero in the state): self coupling 128; couplings to other cells: 8191 (magnitudes {128: 8191}; by number of shared indices 0/1/2: 0/8065/126)
+    12 cells (zero in the state): self coupling -128; couplings to other cells: 8191 (magnitudes {128: 8191}; by number of shared indices 0/1/2: 0/8065/126)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  columns: dependence of the new values of the others on the cell: formula from l1, l2, l3 against the Jacobian built directly at N = 8: 512 of 512 cells agree
+  columns: dependence of the new values of the others on the cell: formula from l1, l2, l3 against the Jacobian built directly at N = 16: 4096 of 4096 cells agree
+  columns: dependence of the new values of the others on the cell, n = 1: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 2; couplings to other cells: 4 (magnitudes {2: 3, 4: 1}; by number of shared indices 0/1/2: 0/3/1)
+    4 cells (nonzero in the state): self coupling -2; couplings to other cells: 4 (magnitudes {2: 3, 4: 1}; by number of shared indices 0/1/2: 0/3/1)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 2 (magnitudes {2: 2}; by number of shared indices 0/1/2: 0/1/1)
+    12 cells (zero in the state): self coupling 2; couplings to other cells: 1 (magnitudes {2: 1}; by number of shared indices 0/1/2: 0/1/0)
+    12 cells (zero in the state): self coupling -2; couplings to other cells: 1 (magnitudes {2: 1}; by number of shared indices 0/1/2: 0/1/0)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  columns: dependence of the new values of the others on the cell, n = 2: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 4; couplings to other cells: 21 (magnitudes {4: 19, 8: 2}; by number of shared indices 0/1/2: 0/17/4)
+    4 cells (nonzero in the state): self coupling -4; couplings to other cells: 21 (magnitudes {4: 19, 8: 2}; by number of shared indices 0/1/2: 0/17/4)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 8 (magnitudes {4: 8}; by number of shared indices 0/1/2: 0/6/2)
+    12 cells (zero in the state): self coupling 4; couplings to other cells: 7 (magnitudes {4: 7}; by number of shared indices 0/1/2: 0/5/2)
+    12 cells (zero in the state): self coupling -4; couplings to other cells: 7 (magnitudes {4: 7}; by number of shared indices 0/1/2: 0/5/2)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  columns: dependence of the new values of the others on the cell, n = 8: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 16; couplings to other cells: 375 (magnitudes {16: 367, 32: 8}; by number of shared indices 0/1/2: 0/353/22)
+    4 cells (nonzero in the state): self coupling -16; couplings to other cells: 375 (magnitudes {16: 367, 32: 8}; by number of shared indices 0/1/2: 0/353/22)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 128 (magnitudes {16: 128}; by number of shared indices 0/1/2: 0/120/8)
+    12 cells (zero in the state): self coupling 16; couplings to other cells: 127 (magnitudes {16: 127}; by number of shared indices 0/1/2: 0/113/14)
+    12 cells (zero in the state): self coupling -16; couplings to other cells: 127 (magnitudes {16: 127}; by number of shared indices 0/1/2: 0/113/14)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  columns: dependence of the new values of the others on the cell, n = 64: classes of the 512 cells of one block (cells of all blocks are alike)
+    4 cells (nonzero in the state): self coupling 128; couplings to other cells: 24511 (magnitudes {128: 24447, 256: 64}; by number of shared indices 0/1/2: 0/24321/190)
+    4 cells (nonzero in the state): self coupling -128; couplings to other cells: 24511 (magnitudes {128: 24447, 256: 64}; by number of shared indices 0/1/2: 0/24321/190)
+    48 cells (zero in the state): self coupling 0; couplings to other cells: 8192 (magnitudes {128: 8192}; by number of shared indices 0/1/2: 0/8128/64)
+    12 cells (zero in the state): self coupling 128; couplings to other cells: 8191 (magnitudes {128: 8191}; by number of shared indices 0/1/2: 0/8065/126)
+    12 cells (zero in the state): self coupling -128; couplings to other cells: 8191 (magnitudes {128: 8191}; by number of shared indices 0/1/2: 0/8065/126)
+    432 cells (zero in the state): self coupling 0; couplings to other cells: 0 (magnitudes {}; by number of shared indices 0/1/2: 0/0/0)
+  for a nonzero cell: self coupling +2n or -2n (4 cells each), and 6 n^2 - n - 1 other cells (6 n^2 - n counting the cell itself), n of them at 4n: asserted for n = 1, 2, 8, 64
+
+(D) the identity behind the period 2: an anticommuting pair
+  (1, 1, 1, -1, -1, -1, 1, -1): (M0+M1)^2 = 4 I, (M0-M1)^2 = -4 I, anticommute: True;  S S S + D S D = 8 S,  S D S + D D D = -8 D  ->  Tri(M)_S = 4 S, Tri(M)_D = -4 D
+  (1, 1, -1, 1, -1, -1, -1, 1): (M0+M1)^2 = -4 I, (M0-M1)^2 = 4 I, anticommute: True;  S S S + D S D = -8 S,  S D S + D D D = 8 D  ->  Tri(M)_S = -4 S, Tri(M)_D = 4 D
+  (1, -1, 1, 1, 1, -1, -1, -1): (M0+M1)^2 = 4 I, (M0-M1)^2 = -4 I, anticommute: True;  S S S + D S D = 8 S,  S D S + D D D = -8 D  ->  Tri(M)_S = 4 S, Tri(M)_D = -4 D
+  (1, -1, -1, -1, 1, -1, 1, 1): (M0+M1)^2 = -4 I, (M0-M1)^2 = 4 I, anticommute: True;  S S S + D S D = -8 S,  S D S + D D D = 8 D  ->  Tri(M)_S = -4 S, Tri(M)_D = 4 D
+  (-1, 1, 1, 1, -1, 1, -1, -1): (M0+M1)^2 = -4 I, (M0-M1)^2 = 4 I, anticommute: True;  S S S + D S D = -8 S,  S D S + D D D = 8 D  ->  Tri(M)_S = -4 S, Tri(M)_D = 4 D
+  (-1, 1, -1, -1, -1, 1, 1, 1): (M0+M1)^2 = 4 I, (M0-M1)^2 = -4 I, anticommute: True;  S S S + D S D = 8 S,  S D S + D D D = -8 D  ->  Tri(M)_S = 4 S, Tri(M)_D = -4 D
+  (-1, -1, 1, -1, 1, 1, 1, -1): (M0+M1)^2 = -4 I, (M0-M1)^2 = 4 I, anticommute: True;  S S S + D S D = -8 S,  S D S + D D D = 8 D  ->  Tri(M)_S = -4 S, Tri(M)_D = 4 D
+  (-1, -1, -1, 1, 1, 1, -1, 1): (M0+M1)^2 = 4 I, (M0-M1)^2 = -4 I, anticommute: True;  S S S + D S D = 8 S,  S D S + D D D = -8 D  ->  Tri(M)_S = 4 S, Tri(M)_D = -4 D
+  orbit of (1, 1, 1, -1, -1, -1, 1, -1) under signs and exchange of the basis vectors and of the labels: 8 arrays; equal to the set of the 8 stable arrays: True
+
+(E) the 3 kept linear forms at N = 16 (n = 2); exact integers
+  form | 0 on the changes of reading | 0 on T | Phi J2 = (4 n^3)^4 Phi
+    sum over all 8 block triples of [tr M_0 over the pair (6,7)] | True | True | True
+    sum over all 8 block triples of [tr M_1 over the pair (6,7)] | True | True | True
+    sum over all 8 block triples of [dI1] | True | True | True
+    trace of the full 16x16 slice with label (block 0, inner 0) | True | True | False
+    trace of the full 16x16 slice with label (block 1, inner 0) | True | True | False
+    trace of the full 16x16 slice with label (block 0, inner 1) | True | True | False
+    trace of the full 16x16 slice with label (block 1, inner 1) | True | True | False
+    dI1 of the 16x16x16 array (2 T_kji) | True | True | True
+  kept forms among these: 4, exact rank 3
+

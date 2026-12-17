@@ -3,12 +3,13 @@
 
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
-**Date**: December 17, 2026 (v1.0)
-**Version DOI**: 10.5281/zenodo.25323243
+**Date**: December 17, 2026 (v1.1; v1.0 on the same day)
+**Version DOI**: 10.5281/zenodo.25325975 (v1.1; v1.0 is 10.5281/zenodo.25323243)
 **Concept DOI**: 10.5281/zenodo.25323242
 **License**: CC BY 4.0
 **Positioning**: This is a report paper on numerical experiments and exact computations on the system of the triangle-loop product $\mathrm{Tri}(T)$. It follows the paper on the experiment of adding a seed to every state at every step [S]. [S] wrote "an initial value that does not degenerate in a closed system has not been found in this paper" ([S] Section 11.2) and ended without deciding how to choose the background ([S] Section 12, item 6). This paper reports that one initial value usable as a base point has been found.
-**Repository**: `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/` (the engine is `unified_engine_v2/bigexp_v0_4_sparse_seed_every_step/`, the same as in [S])
+**Repository**: `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/` in `https://github.com/WurabeSeiji/ai-chat-logs-open` (the engine is `unified_engine_v2/bigexp_v0_4_sparse_seed_every_step/`, the same as in [S]). The programs, outputs and figures are also in the zip attached to the Zenodo record (Concept DOI).
+**Changes in v1.1**: v1.0 was posted on XSci and received 3 AI reviews; the points raised were checked by computation, and formulas and wording were corrected. The one-step relation for $N = 8n$ (factor $4n^3$, the exchange of signs acts on $n$ basis vectors), exact counts of the growing and vanishing directions (no Jordan block), the couplings seen from every cell, the symbols, and a derivation of the relation (an anticommuting pair). The results of the numerical experiments and the outline of the claims are unchanged. The list is in Appendix D.
 
 ---
 
@@ -65,24 +66,24 @@ The initial value is a 2×2×2 array with values $\pm 1$ placed at the same posi
 
 **[Fact confirmed by runs]** The runs were made without a seed, with a 512-bit mantissa. For $N = 8$, 24 runs (3 positions × 8 arrays), and for $N = 64$, 3 runs, each for 40,000 steps. For $N = 512$, 1 run for 100 steps. At every step of every run the number of nonzero cells did not change (8; 4,096; 2,097,152), and the saved states had the same cells as the start, magnitudes equal to one another, and the expected signs.
 
-**[Fact confirmed by exact computation]** One step of $\mathrm{Tri}$ at this state coincides exactly with a change of reading that reverses the direction of one basis vector, times 4. The quantities that do not depend on the reading are the same at every step. For 8×8×8, of the 471 freedoms that depend neither on the reading nor on the common magnitude, the directions in which a perturbation grows to first order number 0, those that vanish with multiplier 0 number 468, and those kept with multiplier 1 number 3. The 3 kept ones are the 2 traces of the 2 slices and $I_1 = \sum_p \mathrm{tr}(M_p M_p)$, all of which are 0 at this state. When the number of blocks $n$ is increased ($N = 8n$), the growing directions remain 0 and the kept directions remain 3.
+**[Fact confirmed by exact computation]** For $N = 8n$ ($n$ is the number of blocks per index; there are $n^3$ blocks) and magnitude 1, one step of $\mathrm{Tri}$ at this state coincides exactly with a change of reading that reverses the direction of one basis vector in every block, $n$ in all, times $4n^3$ (for $N = 8$: one basis vector and the factor 4; computed directly for $N = 8 \dots 64$, and for every $n$ by the relation of the direct product). When the labels are mixed, the 2 slices become a pair that anticommutes, and the relation is derived in two lines. The quantities that do not depend on the reading are the same at every step. For 8×8×8, of the 471 freedoms that depend neither on the reading nor on the common magnitude, the directions in which a perturbation grows to first order number 0, those that vanish with multiplier 0 number 468, and those kept with multiplier 1 number 3. The 3 numbers come from exact ranks over the rationals, and there is no Jordan block at multiplier 1 or at multiplier 0. The 3 kept ones are the 2 traces of the slices taken over the nonzero 2×2 part and the differential of $I_1 = \sum_p \mathrm{tr}(M_p M_p)$; the 3 quantities are all 0 at this state. When $n$ is increased, the growing directions remain 0 and the kept directions remain 3.
 
-**[Fact confirmed by exact computation]** At this state the magnitudes of the couplings in one update take only 3 levels, 0, $2n$ and $4n$ ($n = N/8$), and near and far cannot be read. The array has no edge.
+**[Fact confirmed by exact computation]** At this state the magnitudes of the couplings in one update take only 3 levels, 0, $2n$ and $4n$, and the number of levels does not increase with $n$. A nonzero cell has the same breakdown of couplings in whichever block it lies. The blocks cannot be told apart, and near and far across blocks cannot be read. The array has no edge.
 
-This state is stable and isotropic, and for that reason neither distance nor the direction of development can be read. This paper reports it as the base point for breaking isotropy at the next stage.
+This state is stable to first order, and its blocks cannot be told apart (this is what this paper calls isotropic). For that reason neither distance nor the direction of development can be read. This paper reports it as the base point for breaking isotropy at the next stage.
 
 ---
 
 ## Claims
 
 1. **Initial value**: the state in which a stable period-2 sign array (2×2×2; there are 8) is placed at the same position in all blocks (inner indices $i, k \in$ one of $\{2,3\}$, $\{4,5\}$, $\{6,7\}$, and $j \in \{0,1\}$) can be placed with exact values, without random numbers.
-2. **It does not collapse without a seed**: for 40,000 steps at $N = 8$ and $64$, and for 100 steps at $N = 512$, the positions of the nonzero cells, the ratios of their magnitudes, and the alternation of the signs do not change. There is no difference between the positions or between the arrays.
-3. **Why it is rigid**: $\mathrm{Tri}(T)_{ijk} = 4 \cdot (a_i a_k)\, T_{ijk}$ ($a$ is a sequence of signs with exactly one $-1$). Read without placing a basis, this state returns to itself at every step.
-4. **Resistance to perturbation**: there is no direction in which a small perturbation grows to first order, whatever the number of blocks $n$ ($N = 8n$). The directions kept to first order number 3 whatever $n$ is; they are the traces of the 2 slices and $I_1$.
-5. **What cannot be read at this state**: the couplings have 3 levels, there is no edge, and the view is the same from every cell. Distance, curvature, and the direction of development cannot be read. The common magnitude cannot be read from inside.
-6. **What is not claimed**: that this initial value is unique. Stability against perturbations of second order and higher. Correspondence with physical quantities.
+2. **It does not collapse without a seed**: for 40,000 steps at $N = 8$ and $64$, and for 100 steps at $N = 512$, the positions of the nonzero cells, the ratios of their magnitudes, and the alternation of the signs do not change. All of the 3 positions and the 8 arrays were run at $N = 8$ (24 runs; no difference). At $N = 64$ one array was run at the 3 positions, and at $N = 512$ one array at one position. That there is no difference for the combinations that were not run follows not from the runs but from the relation of Section 3.2.
+3. **Why it is rigid**: for $N = 8n$ and magnitude 1, $\mathrm{Tri}(T)_{ijk} = 4n^3 \cdot (a_i a_k)\, T_{ijk}$ ($a$ is a sequence of signs with one $-1$ in every block, $n$ in all; for $N = 8$ the factor is 4 and there is one $-1$). When the labels are mixed the 2 slices become an anticommuting pair, and the relation is derived in two lines (Section 3.2). Read without placing a basis, this state returns to itself at every step.
+4. **Resistance to perturbation**: there is no direction in which a small perturbation grows to first order, whatever the number $n$ of blocks per index ($N = 8n$; exact ranks; no Jordan block). The directions kept to first order number 3 whatever $n$ is; they are the 2 traces of the slices taken over the nonzero 2×2 part and the differential of $I_1$ (for $n > 1$, summed over all triples of blocks).
+5. **What cannot be read at this state**: the couplings have 3 levels, there is no edge, and a nonzero cell has the same breakdown of couplings in whichever block it lies (the cells that are 0 fall into 3 kinds by the number of their couplings). The blocks cannot be told apart. Distance, curvature, and the direction of development cannot be read. The common magnitude cannot be read from inside.
+6. **What is not claimed**: that this initial value is unique. Stability against perturbations of second order and higher (no run with a perturbation of finite size was made). Correspondence with physical quantities.
 
-![Figure 1. The claims on one sheet. The colour on the left shows how each was confirmed (blue: saved run records; green: exact integer computation; orange: exact counting and floating-point multipliers; purple: confirmed exactly in this paper, the general form proved in [Hex]; gray: not claimed in this paper). All numbers in the figure are read from the saved result files.](results/paper_base_point_initial_value_figures_20261217/fig1_claims_panel.png)
+![Figure 1. The claims on one sheet. The colour on the left shows how each was confirmed (blue: saved run records; green: exact integer computation and what is derived from it; gray: not claimed in this paper). All numbers in the figure are read from the saved result files.](results/paper_base_point_initial_value_figures_20261217/fig1_claims_panel.png)
 
 
 ---
@@ -127,7 +128,11 @@ In the $N \times N \times N$ array ($N = 8n$), each index is split as "block num
 
 The initial value places, in every block, a stable period-2 array on the 8 cells whose inner indices are $i, k \in P$, $j \in \{0, 1\}$, and sets the other cells to 0. $P$ is one of $\{2,3\}$, $\{4,5\}$, $\{6,7\}$, the pairs of indices at which the large cells settled in the runs of [S] ([S] Section 4.4, Appendix A).
 
-This state is the direct product of "the $n \times n \times n$ array with all cells 1" and "the 8×8×8 content." Since $\mathrm{Tri}(A \otimes x) = \mathrm{Tri}(A) \otimes \mathrm{Tri}(x)$ ([S] Section 8.2), the magnitude after one step, starting from magnitude 1, is $4n^3$.
+This state is the direct product of "the $n \times n \times n$ array $A$ with all cells 1" and "the 8×8×8 content $x$." For a direct product, $\mathrm{Tri}(A \otimes x) = \mathrm{Tri}(A) \otimes \mathrm{Tri}(x)$ holds ([S] Section 8.2). Writing each index as a pair (block, inner),
+
+$$\mathrm{Tri}(A \otimes x)_{(Ii)(Jj)(Kk)} = \sum_{PQR}\sum_{pqr} A_{IPQ}\,x_{ipq}\; A_{QJR}\,x_{qjr}\; A_{RPK}\,x_{rpk} = \mathrm{Tri}(A)_{IJK}\; \mathrm{Tri}(x)_{ijk}$$
+
+**[Derived consequence]**. When all cells of $A$ are 1, $\mathrm{Tri}(A) = n^3 A$, so the magnitude after one step, starting from magnitude 1, is $4n^3$, and the signs change in the same way in every block.
 
 ![Figure 2. The initial value. (a) The 2×2×2 sign array, and its signs and magnitudes when Tri is applied twice (black frames: cells whose sign differs from the start). (b) Where it is put inside one 8×8×8 block (blue: the example of this figure, {6,7}; gray: the other 2 choices). (c) It is put at the same position in every block. The block numbers are not places.](results/paper_base_point_initial_value_figures_20261217/fig2_initial_value.png)
 
@@ -177,7 +182,11 @@ The run is in 3 parts: the first 10 steps; steps 10→100 continued from that sa
 
 ### 2.5 What these runs confirm and what they do not
 
-The values are powers of 2 at every step, and rounding never occurs. So these runs confirm that "if nothing is added, the state does not change within the steps that were run, for any of the 3 sizes of the system." That it does not change beyond the steps that were run follows not from the runs but from the exact relation of Section 3.2 (one step is an exchange of signs and a factor of 4) **[Derived consequence]**. The resistance to a small perturbation is not tested by these runs. That is treated by the exact computation of Section 3.3.
+The values are powers of 2 at every step, and rounding never occurs. So these runs confirm that "if nothing is added, the state does not change within the steps that were run, for any of the 3 sizes of the system." That it does not change beyond the steps that were run follows not from the runs but from the exact relation of Section 3.2 (one step is an exchange of signs and a constant factor; $4n^3 m^2$ for $N = 8n$ and magnitude $m$) **[Derived consequence]**. What these runs test is therefore not the relation itself but that the engine and the procedure of saving and reading work as the relation says, for the 3 sizes of the system.
+
+The 3 positions are carried into one another by a permutation of the index values, and the 8 arrays by changes of sign and exchanges of the basis vectors and of the labels (Section 3.2). Both are changes of reading, so the 24 runs at $N = 8$ are runs of one and the same state apart from the reading. That the 24 runs do not differ also follows from the covariance (Section 3.1). For the same reason no difference arises for the 7 arrays that were not run at $N = 64$, or for the positions and arrays that were not run at $N = 512$ **[Derived consequence]**.
+
+The resistance to a small perturbation is not tested by these runs. That is treated by the exact computation of Section 3.3, to first order only.
 
 Programs: `unified_engine_v2/bigexp_v0_4_sparse_seed_every_step/run_n8_period_2_…_20261216.py`, `run_n64_period_2_…_20261216.py`, `run_n512_period_2_…_first_10_steps_20261216.py`, `run_n512_period_2_…_continue_10_to_100_20261216.py`, `run_n512_period_2_…_continue_80_to_100_after_restart_of_the_machine_20261217.py`; the readouts are `readout_n8_…`, `readout_n64_…`, `readout_n512_…_20261216.py` (the full names are in Appendix A).
 
@@ -202,7 +211,23 @@ A permutation of the values of an index is contained in these changes. Therefore
 
 $$\mathrm{Tri}(T)_{ijk} = 4 \cdot a_i\, a_k\, T_{ijk}, \qquad a = (1, -1)$$
 
-holds. It is the same for the state placed in 8×8×8, where exactly one of the 8 entries of $a$ is $-1$. Multiplying by $a$ is the change that reverses the direction of one basis vector of the matrices; it is $X = \mathrm{diag}(a)$, $Y = I$ in [Hex] Proposition 2.2(2). It is a relation of the same kind as the form that Theorem 3.1 of [Hex] showed for the octonion multiplication table ($\mathrm{Tri}(T) = (n-2)\,(g \cdot T)$, where $g$ is the change that reverses the sign of label 0), with the change on the side of the basis instead of the side of the labels.
+holds. It is the same for the state placed in 8×8×8, where exactly one of the 8 entries of $a$ is $-1$. Multiplying by $a$ is the change that reverses the direction of one basis vector of the matrices; it is $X = \mathrm{diag}(a)$, $Y = I$ in [Hex] Proposition 2.2(2). It is a relation of the same kind as the form that Theorem 3.1 of [Hex] showed for the octonion multiplication table ($\mathrm{Tri}(T) = (d-2)\,(g \cdot T)$, where $d = 8$ is the side of the array and $g$ is the change that reverses the sign of label 0), with the change on the side of the basis instead of the side of the labels.
+
+**With $n^3$ blocks**. At the state for $N = 8n$ and magnitude 1,
+
+$$\mathrm{Tri}(T)_{ijk} = 4n^3 \cdot a_i\, a_k\, T_{ijk}$$
+
+where $a$ is the sequence of 8 signs repeated $n$ times. There is one $-1$ in every block, $n$ in all, and $n$ basis vectors are reversed. At magnitude $m$ the factor is $4n^3 m^2$ ($\mathrm{Tri}$ is homogeneous of degree 3). That this holds for every $n$ follows from the relation of the direct product in Section 1.3 **[Derived consequence]**. For $n = 1, 2, 3, 4, 8$ ($N = 8 \dots 64$) it was confirmed by direct computation in the sandwich form. The 24 cases of 8 arrays × 3 positions were confirmed at $n = 1, 2$ **[Fact confirmed by exact computation]**.
+
+**Why this relation holds (an anticommuting pair)**. For all 8 stable period-2 arrays, $S = M_0 + M_1$ and $D = M_0 - M_1$ have squares that are multiples of the identity ($S^2 = \pm 4I$, $D^2 = \mp 4I$, with opposite signs) and anticommute ($SD = -DS$) **[Fact confirmed by exact computation]**. For the example of Section 1.2, $S = 2\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $D = 2\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$. By the change that mixes the labels by 45° (the second kind of Section 3.1; an orthogonal matrix), the slices become $M'_0 = S/\sqrt{2}$, $M'_1 = D/\sqrt{2}$.
+
+In general, when the slices are $M_p = c\,E_p$ with $E_p^2 = \varepsilon_p I$ ($\varepsilon_p = \pm 1$) and $E_p E_q = -E_q E_p$ for $p \ne q$, then $E_p E_j E_p = -\varepsilon_p E_j$ for $p \ne j$ and $E_j E_j E_j = \varepsilon_j E_j$ for $p = j$, so the sandwich form gives
+
+$$\mathrm{Tri}(M)_j = c^2 \Big( \varepsilon_j - \sum_{p \ne j} \varepsilon_p \Big) M_j$$
+
+**[Derived consequence]**. Each slice is only multiplied by a constant. The state of this paper has $c^2 = 2$ and $(\varepsilon_0, \varepsilon_1) = (1, -1)$ or the reverse, and the coefficients are $+4$ and $-4$. That is, $\mathrm{Tri}$ reverses the sign of one of the mixed labels and multiplies by 4. Seen with the original labels, this is the form $a_i a_k$ above. This computation uses only the squares of the slices and their anticommutation, and in that respect it is of the same kind as Theorem 3.1 of [Hex] (in the octonion multiplication table of [Hex], one label is the identity matrix and the other 7 anticommute with one another).
+
+The 8 arrays form one orbit under the changes of sign of the basis vectors, the exchange of the 2 basis vectors, the changes of sign of the labels, and the exchange of the 2 labels **[Fact confirmed by exact computation]**. All of these are changes of reading, so the 8 arrays are one state apart from the reading.
 
 Therefore the values of the cells change sign at every step and return after 2 steps because the state moves in the direction of a change of reading, and the quantities that do not depend on the reading are the same at every step. If this state is read in a fixed basis, as a pair of quaternions or as one octonion, it looks like a back-and-forth motion in which the phase swings by 90° and returns (the computations of 12/16 in Appendix A). That swing is how it looks when the basis is fixed.
 
@@ -222,17 +247,19 @@ The Jacobian matrix of the map of 2 applications of $\mathrm{Tri}$ was computed 
 |   of which the multiplier is greater than 1 (grow) | 0 |
 |   of which the multiplier is 0 (vanish to first order) | 468 |
 
-The number 3 of kept directions is exact; the numbers of growing and vanishing directions come from multipliers obtained in floating point. The 3 kept directions equal in number the 3 freedoms, not depending on the reading, that the 2×2×2 system itself has.
+All 3 numbers are exact. The Jacobian matrix $J_2$ is a 512×512 integer matrix, and since $\mathrm{Tri}^2 x = 256\,x$, a multiplier is an eigenvalue of $J_2$ divided by 256. With ranks over the rationals obtained by integer elimination, the kernel of $J_2$ has dimension 468, the kernel of $J_2 - 256 I$ has dimension 43 (the 40 directions moved by a change of reading and the 3 kept ones), and the kernel of $J_2 - 2304 I$ has dimension 1 (the common magnitude; multiplier 9); for each of them the dimension of the kernel does not change when the matrix is squared. Since $468 + 43 + 1 = 512$, these are the only eigenvalues, and there is no Jordan block at multiplier 1 or at multiplier 0. Therefore a first-order perturbation vanishes in one period in the 468 directions of multiplier 0, and in the directions of multiplier 1 it stays as it is, without growing in proportion to the number of steps. v1.0 counted the growing and vanishing directions from floating-point multipliers. The numbers are the same.
 
-![Figure 6. For 6 states of 8×8×8, the breakdown of the 512 directions of a small perturbation. Only the initial value of this paper has no red (growing directions) and has blue (kept directions). On the right, "kept" is an exact number; "grow" and "vanish" come from floating-point multipliers.](results/paper_base_point_initial_value_figures_20261217/fig6_first_order_stability.png)
+The 3 kept directions equal in number the 3 freedoms, not depending on the reading, that the 2×2×2 system itself has.
 
-**When the number of blocks is increased**. The initial value for $N = 8n$ is the direct product of "the $n \times n \times n$ array $A$ with all cells 1" and the 8×8×8 content $x$. $\mathrm{Tri}$ is the map $\tau(X, Y, Z)_{ijk} = \sum_{pqr} X_{ipq} Y_{qjr} Z_{rpk}$, linear in each of its 3 arguments, with the same thing put in 3 times, so the Jacobian matrix on a perturbation $a \otimes \xi$ splits as
+![Figure 6. For 6 states of 8×8×8, the breakdown of the 512 directions of a small perturbation. Only the initial value of this paper has no red (growing directions) and has blue (kept directions). For the initial value of this paper all 3 numbers are exact (see the text). For the other 5 states, "kept" on the right is an exact number, and "grow" and "vanish" come from floating-point multipliers.](results/paper_base_point_initial_value_figures_20261217/fig6_first_order_stability.png)
 
-$$J(a \otimes \xi) = \tau(a, A, A) \otimes l_1(\xi) + \tau(A, a, A) \otimes l_2(\xi) + \tau(A, A, a) \otimes l_3(\xi)$$
+**When the number of blocks is increased**. The initial value for $N = 8n$ is the direct product of "the $n \times n \times n$ array $A$ with all cells 1" and the 8×8×8 content $x$. $\mathrm{Tri}$ is the map $\beta(X, Y, Z)_{ijk} = \sum_{pqr} X_{ipq} Y_{qjr} Z_{rpk}$, linear in each of its 3 arguments, with the same thing put in 3 times, so the Jacobian matrix on the direct product $b \otimes \xi$ of a perturbation $b$ on the side of the blocks and an inner perturbation $\xi$ splits as
 
-($l_1(\xi) = \tau(\xi, x, x)$ and so on; the sum of the 3 is the Jacobian matrix of 8×8×8). Since all cells of $A$ are 1, splitting each of the block indices into "constant" and "sum 0" gives the following.
+$$J(b \otimes \xi) = \beta(b, A, A) \otimes l_1(\xi) + \beta(A, b, A) \otimes l_2(\xi) + \beta(A, A, b) \otimes l_3(\xi)$$
 
-**[Derived consequence]** This splitting follows only from the linearity of $\tau$ in each argument and from all cells of $A$ being 1, so it holds for every $n$.
+($l_1(\xi) = \beta(\xi, x, x)$ and so on; the sum of the 3 is the Jacobian matrix of 8×8×8). Since all cells of $A$ are 1, splitting each of the block indices into "constant" and "sum 0" gives the following.
+
+**[Derived consequence]** This splitting follows only from the linearity of $\beta$ in each argument and from all cells of $A$ being 1, so it holds for every $n$.
 
 | Perturbation on the side of the blocks | Number | Jacobian matrix |
 |---|---|---|
@@ -240,11 +267,11 @@ $$J(a \otimes \xi) = \tau(a, A, A) \otimes l_1(\xi) + \tau(A, a, A) \otimes l_2(
 | Exactly 1 index with sum 0 (3 kinds) | $n - 1$ each | $n^3 l_1$, $n^3 l_2$, $n^3 l_3$ |
 | 2 or more indices with sum 0 | $3(n-1)^2 + (n-1)^3$ | 0 |
 
-The Jacobian matrices in the table are determined, apart from the factor $n^3$, only by $l_1$, $l_2$, $l_3$ of 8×8×8, and the magnitude of the state also grows in proportion to $n^3$ in one step, so the multipliers over one period do not depend on $n$. Therefore, for every $n$, including $N = 64$ and $512$, the multipliers are exhausted by the computation of the 3 matrices $l_1$, $l_2$, $l_3$ of 8×8×8.
+The Jacobian matrices in the table are determined, apart from the factor $n^3$, only by $l_1$, $l_2$, $l_3$ of 8×8×8, and the magnitude of the state also grows in proportion to $n^3$ in one step, so the multipliers over one period do not depend on $n$. Therefore, for every $n$, including $N = 64$ and $512$, the multipliers are exhausted by the computation of the 3 matrices $l_1$, $l_2$, $l_3$ of 8×8×8. Here a multiplier over one period is not an eigenvalue of the one-step $l_i(x)$ but an eigenvalue of the composition of 2 steps, $P_i = l_i(\mathrm{Tri}\,x)\; l_i(x)$, divided by 256. The state has period 2, so the multipliers are taken over the composition of 2 steps (the one-step $l_1(x)$ and $l_3(x)$ are matrices whose square is 0, and all their eigenvalues are 0).
 
-**[Fact confirmed by exact computation]** (a check of the derivation and of the program) The formula of this splitting was compared, at $N = 16$ and for all 4,096 perturbations, with the direct computation of $\tau$, and all agreed. This comparison was made only at $N = 16$; the ground for the splitting holding for every $n$ is the derivation above.
+**[Fact confirmed by exact computation]** (a check of the derivation and of the program) The formula of this splitting was compared, at $N = 16$ and for all 4,096 perturbations, with the direct computation of $\beta$, and all agreed. This comparison was made only at $N = 16$; the ground for the splitting holding for every $n$ is the derivation above.
 
-**[Fact confirmed by exact computation]** (the multipliers of the 3 matrices of 8×8×8) For the 3 kinds with "exactly 1 index with sum 0," of the 512 directions 16 have multiplier 1 and 496 have multiplier 0, and the 16 with multiplier 1 are all directions moved by a change of reading (the rank and the multiplier 1 are exact; that there is no linear form with multiplier 1 other than these 16 is also exact; the number with multiplier 0 comes from floating point). For the 24 cases of 3 positions × 8 arrays, the breakdown of the multipliers was the same.
+**[Fact confirmed by exact computation]** (the multipliers of the 3 matrices of 8×8×8) For the 3 kinds with "exactly 1 index with sum 0," of the 512 directions 16 have multiplier 1 and 496 have multiplier 0, and the 16 with multiplier 1 are all directions moved by a change of reading (all exact: the kernel of $P_i$ has dimension 496 and the kernel of $P_i - 256 I$ has dimension 16, neither changes when the matrix is squared, and they add up to 512; there is no Jordan block). For the 24 cases of 3 positions × 8 arrays, the breakdown of the multipliers was the same (the comparison of the 24 cases is by floating-point multipliers; the 24 cases are carried into one another by changes of reading, so that they are the same follows from the covariance).
 
 | $N$ | Number of cells | Change of reading | Common magnitude | Kept | Grow | Vanish |
 |---|---|---|---|---|---|---|
@@ -255,7 +282,7 @@ The Jacobian matrices in the table are determined, apart from the factor $n^3$, 
 
 The directions moved by a change of reading number $40 + 48(n-1)$, and the 88 for $N = 16$ agreed with the value obtained by counting directly the rank of all the changes. Perturbations that straddle blocks all vanish to first order, except those that amount to a change of reading.
 
-Program: `check_first_order_multipliers_of_the_state_all_ones_times_8x8x8_content_for_any_number_of_blocks_by_sectors_exact_integers_20261217.py`
+Program: `check_first_order_multipliers_of_the_state_all_ones_times_8x8x8_content_for_any_number_of_blocks_by_sectors_exact_integers_20261217.py`; the exact spectrum and the Jordan blocks are in `check_points_raised_by_the_ai_reviews_…_20261217.py` (the full name is in Appendix A)
 
 **Comparison with the octonion multiplication table**. For the octonion multiplication table $O_8$, [Hex] shows the following. $\mathrm{Tri}(O_8)$ is 6 times the $O_8$ in which only the slice of label 0 has its sign reversed, and it returns to $1296\, O_8$ after 2 steps (Theorem 3.1, Proposition 3.4; exact). The multipliers of the linearization of the normalized map over 2 steps are $25/9$ for 28 directions, $1$ for 210, $1/9$ for 273, and $0$ for 1 (the table of Section 4.3; a numerical computation in 512 dimensions), and the 28 unstable directions have no weight on the nonzero cells of the table. The changes that do not move the table form a 22-dimensional space (Section 4.3).
 
@@ -265,11 +292,11 @@ The multiplication table cannot be used as a base point because a perturbation g
 
 ### 3.4 What cannot be read at this state
 
-**Coupling**: how much the new value of one cell depends on the value of another cell in one update (the derivative) is called the coupling.
+**Coupling**: how much the new value of one cell depends on the value of a cell (its own value included) in one update (the derivative; an entry of the Jacobian matrix) is called the coupling.
 
 **[Fact confirmed by exact computation]** The coupling between cells that share no index is 0 whatever the state. At the state of this paper, the couplings seen from one nonzero cell are as follows.
 
-| $N$ | $n$ | Number of cells with nonzero coupling | Magnitudes of the coupling |
+| $N$ | $n$ | Number of cells with nonzero coupling (the cell itself included) | Magnitudes of the coupling |
 |---|---|---|---|
 | 8 | 1 | 5 | 2 and 4 |
 | 64 | 8 | 376 | 16 and 32 |
@@ -277,21 +304,38 @@ The multiplication table cannot be used as a base point because a perturbation g
 | 256 | 32 | 6,112 | 64 and 128 |
 | 512 | 64 | 24,512 | 128 and 256 |
 
-At all 5 points the magnitudes are $2n$ and $4n$, the number is $6n^2 - n$, and of these the ones with $4n$ number $n$. The magnitude $4n$ appears only for cells that share 2 indices. Dividing the pairs of cells by the number of shared indices (0, 1, 2, 3) is the same as dividing them by the distance (3, 2, 1, 0) in the Hamming graph $H(3, N)$ ([X1] Section 9.2, [X9] Section 3.1). However, in the Hamming graph the 3 coordinates are on an equal footing, whereas $\mathrm{Tri}$ does not treat the 3 indices equally. The magnitude of the coupling is not determined by the distance alone, and the values above come from the computation of this paper. At $N = 64$, the breakdown was the same when the cell in question was moved to another block.
+At all 5 points the magnitudes are $2n$ and $4n$, the number is $6n^2 - n$, and of these the ones with $4n$ number $n$. This number includes the 1 coupling of the cell to itself (magnitude $2n$); the couplings to other cells number $6n^2 - n - 1$. The magnitude $4n$ appears only for cells that share 2 indices. Dividing the pairs of cells by the number of shared indices (0, 1, 2, 3) is the same as dividing them by the distance (3, 2, 1, 0) in the Hamming graph $H(3, N)$ ([X1] Section 9.2, [X9] Section 3.1). However, in the Hamming graph the 3 coordinates are on an equal footing, whereas $\mathrm{Tri}$ does not treat the 3 indices equally. The magnitude of the coupling is not determined by the distance alone, and the values above come from the computation of this paper. At $N = 64$, the breakdown was the same when the cell in question was moved to another block.
 
 ![Figure 7. Couplings. (a) At $N = 64$, the couplings seen from one nonzero cell, divided by the number of shared indices. (b) The number of cells with nonzero coupling (points: computed values; line: $6n^2 - n$). (c) The magnitudes of coupling that appear (points: computed values; lines: $2n$ and $4n$).](results/paper_base_point_initial_value_figures_20261217/fig7_coupling.png)
 
 Programs: `check_n64_coupling_of_one_cell_to_every_other_cell_…_20261216.py`, `check_coupling_values_of_one_cell_in_one_tri_step_for_n_8_64_128_256_512_…_20261216.py` (the full names are in Appendix A)
 
-The levels of the coupling are the 3 levels 0, $2n$, $4n$, and the number of levels does not increase when $N$ is made larger. Since the breakdown is the same from every cell, neither near and far nor where one is can be read. This is a result of all the magnitudes of the values being equal. The coupling is a sum of products of 2 values of the state, so when the values are $\pm 1$ it becomes a count of numbers, and no information on magnitude enters.
+**The formula for every $n$**. For the same reason as in Section 3.3, the entries of the Jacobian matrix at the state for $N = 8n$ are, with each index written as a pair (block, inner),
+
+$$\frac{\partial\, \mathrm{Tri}(T)_{(Ii)(Jj)(Kk)}}{\partial\, T_{(Aa)(Bb)(Cc)}} = n \Big[ \delta_{IA}\,(l_1)_{ijk,\,abc} + \delta_{JB}\,(l_2)_{ijk,\,abc} + \delta_{KC}\,(l_3)_{ijk,\,abc} \Big]$$
+
+**[Derived consequence]**. The block numbers enter only through whether they are equal. Therefore the numbers and magnitudes of the couplings are counted, for every $n$, from the entries of $l_1$, $l_2$, $l_3$ of 8×8×8. This formula was compared with the Jacobian matrix built directly at $N = 8$ and $N = 16$, for all rows and columns, and all agreed **[Fact confirmed by exact computation]**. The numbers in the table above agree with the values counted from this formula ($n = 1, 2, 8, 64$).
+
+**The couplings seen from every cell**. The table above is as seen from a nonzero cell. Counted for all 512 cells of one block, the cells fall into the following 4 kinds **[Fact confirmed by exact computation: counted from the formula above for $n = 1, 2, 8, 64$; the expressions in the table are the forms that fit these 4 points]**. The count is the same on the side where the new value of the cell depends on other cells (a row of the Jacobian matrix) and on the side where the new values of other cells depend on the cell (a column).
+
+| Cell | Number per block | Coupling to itself | Number of couplings to other cells | Magnitudes |
+|---|---|---|---|---|
+| Nonzero cell | 8 | $+2n$ (the 4 cells with $i = k$), $-2n$ (the 4 cells with $i \ne k$) | $6n^2 - n - 1$ | $2n$ and $4n$ ($n$ of them at $4n$) |
+| Cell that is 0 ($i, k \in P$ and $j \notin \{0, 1\}$) | 24 | $\pm 2n$ | $2n^2 - 1$ | $2n$ |
+| Cell that is 0 (the others that have couplings) | 48 | 0 | $2n^2$ | $2n$ |
+| Cell that is 0 (without couplings) | 432 | 0 | 0 | – |
+
+The nonzero cells have the same breakdown of couplings to other cells, all 8 of them, and in every block. The cells that are 0 can be told from the nonzero cells by the number of their couplings, and they fall into 3 kinds among themselves. v1.0 wrote "the view is the same from every cell," but what had been computed was the couplings seen from a nonzero cell.
+
+The levels of the coupling are the 3 levels 0, $2n$, $4n$, and the number of levels does not increase when $N$ is made larger. Since a nonzero cell has the same breakdown in every block, the blocks cannot be told apart, and which block one is in cannot be read. What can be read from the couplings goes only as far as whether an index is shared. The coupling to a cell that shares no index is 0, and this is the form of $\mathrm{Tri}$, whatever the state. The block numbers enter only through whether they are equal, so there is no near and far that changes by degrees across blocks. This is a result of all the magnitudes of the values being equal. The coupling is a sum of products of 2 values of the state, so when the values are $\pm 1$ it becomes a count of numbers, and no information on magnitude enters.
 
 **The common magnitude**: a state of magnitude $m$ becomes $4n^3 m^3$ in one step **[Derived consequence]**. It grows if $m > 1/\sqrt{4n^3}$, decreases if smaller, and does not change if exactly equal. In logarithm, the deviation from this threshold triples at every step. However, since the common magnitude cannot be read from inside, whether it is growing or decreasing cannot be distinguished from inside either.
 
-**Summary**: this state is uniform, has no development, and has no large or small among its couplings. Neither distance, nor a difference of curvature from place to place, nor the direction of development can be read. This is not a defect; it is what being a base point consists of.
+**Summary**: this state is uniform over the blocks, has no development, and has no large or small among its couplings across blocks. Neither distance, nor a difference of curvature from place to place, nor the direction of development can be read. This is not a defect; it is what being a base point consists of.
 
 ### 3.5 The number of freedoms that do not depend on the reading
 
-**[Fact confirmed by exact computation]** At a general state of $n \times n \times n$, the number of directions moved by a change of reading is $n^2 - 1 + n(n-1)/2$ (confirmed for $n = 2 \dots 8$). For 8×8×8 it is 91, the freedoms that do not depend on the reading number 421, and 420 apart from the common magnitude. At a general state the rank of the Jacobian matrix of $\mathrm{Tri}$ is 512, and $\mathrm{Tri}$ is locally invertible.
+**[Fact confirmed by exact computation]** At a general state of $d \times d \times d$ with side $d$, the number of directions moved by a change of reading is $d^2 - 1 + d(d-1)/2$ (confirmed for $d = 2 \dots 8$). For 8×8×8 it is 91, the freedoms that do not depend on the reading number 421, and 420 apart from the common magnitude. At a general state the rank of the Jacobian matrix of $\mathrm{Tri}$ is 512, and $\mathrm{Tri}$ is locally invertible.
 
 The quadratic quantities that do not depend on the reading are $I_1 = \sum_p \mathrm{tr}(M_p M_p)$ and $I_2 = \sum_p (\mathrm{tr} M_p)^2$. $I_1$ is a square with neither transposition nor conjugation; it is not a norm. The ratio $I_1 / I_2$ was not preserved by $\mathrm{Tri}$ at a general state.
 
@@ -309,9 +353,11 @@ Program: `check_stable_period_2_sign_arrays_versus_the_8_cell_state_of_the_seed_
 
 For all 3, the nonzero cells lie only among the 8 cells of the state. That is, the 3 kept ones are all of the freedoms, depending neither on the reading nor on the magnitude, that the 2×2×2 system itself has. For a pair of 2×2 matrices, the quantities that do not depend on the reading are built from the vector of traces $v = (\mathrm{tr} M_0, \mathrm{tr} M_1)$ and the symmetric matrix $S_{pq} = \mathrm{tr}(M_p M_q)$ ($I_2 = |v|^2$, $I_1 = \mathrm{tr}\, S$, and so on). The state of this paper has $v = 0$, $S = \begin{pmatrix} 0 & 4 \\ 4 & 0 \end{pmatrix}$, and lies at the point where the 3 quantities $\mathrm{tr} M_0$, $\mathrm{tr} M_1$, $I_1$ are all 0. The differential of $I_2$ is 0 at this point, so the traces themselves appear in place of $I_2$. The trace over the whole of 8×8×8 (the sum over the 8 indices) was not a linear form with multiplier 1.
 
+For $N = 8n$ ($n > 1$), the 3 kept ones are the 3 linear forms above summed over all triples of blocks $(I, J, K)$ (the row "all 3 constant" of the table in Section 3.3). At $N = 16$ it was confirmed that these 3 are 0 on the directions of the changes of reading and on the direction of the state itself, and that their multiplier over one period is exactly 1. The sum of the differentials of $I_1$ is the differential of $I_1$ of the 16×16×16 array itself. On the other hand, the trace of one whole 16×16 slice (the sum over only the part where the block numbers of the first and third indices are equal) was not a linear form with multiplier 1 **[Fact confirmed by exact computation]**. For $n > 1$, "the trace of a slice" means the sum over all triples of blocks.
+
 Therefore, when a small perturbation is put into this state, only the components that shift the traces of the slices and $I_1$ away from 0 are kept to first order; the rest is absorbed into a change of reading or vanishes. The 8-cell state of [S] is a state whose traces and $I_1$ are not 0, and it lies on the side to which these 3 are shifted from the state of this paper (**[Unverified inference]**: being kept to first order and how a state shifted by a finite amount moves are different questions, and the latter has not been computed).
 
-Program: `check_content_of_the_3_freedoms_kept_to_first_order_at_the_stable_period_2_state_which_invariants_they_are_exact_20261217.py`
+Program: `check_content_of_the_3_freedoms_kept_to_first_order_at_the_stable_period_2_state_which_invariants_they_are_exact_20261217.py`; $N = 16$ is in `check_points_raised_by_the_ai_reviews_…_20261217.py`
 
 Program for the count of freedoms (the first paragraph of this section): `check_count_of_freedoms_of_the_n_cubed_array_that_do_not_depend_on_the_reading_and_of_those_kept_by_tri_exact_integers_20261217.py`; analysis record: `分析記録_読み方によらない自由度の数え上げとTriで保たれる自由度_20261217.md`
 
@@ -321,9 +367,10 @@ Program for the count of freedoms (the first paragraph of this section): `check_
 
 ### 4.1 What this paper does not say
 
-- **Uniqueness**: it is not said that this initial value is the only base point. Within this paper alone there are 24 states with the same properties. Arrays whose values are not $\pm 1$, and contents larger than 2×2×2, have not been examined.
-- **Resistance to perturbation**: what was confirmed is up to first order. How the directions with multiplier 0, and the 3 directions kept with multiplier 1, move at second order and higher has not been looked at. For systems larger than $N = 16$, the Jacobian matrix itself was not built; the count was made with the splitting derived from the structure of the direct product (the formula of the splitting was compared for all perturbations at $N = 16$). The numbers of growing and vanishing directions come from floating-point multipliers.
-- **Runs**: since no rounding occurs in the runs, the runs do not test the resistance to perturbation. $N = 512$ goes up to 100 steps.
+- **Uniqueness**: it is not said that this initial value is the only base point. The 24 cases of this paper (8 arrays × 3 positions) are carried into one another by changes of reading, so apart from the reading they are one state. Arrays whose values are not $\pm 1$, and contents larger than 2×2×2, have not been examined. The formula of Section 3.2 holds for any number of slices whose squares are $\pm$ multiples of the identity and which anticommute with one another. States with such a set as their content are the next candidates **[Unverified inference: that each slice is only multiplied by a constant, when the coefficient is not 0, follows from the formula; whether a perturbation grows has not been computed]**.
+- **Resistance to perturbation**: what was confirmed is up to first order. Of the 471 directions, 468 have multiplier 0, so where they go is decided by the terms of second order. How the directions with multiplier 0, and the 3 directions kept with multiplier 1, move at second order and higher has not been looked at. No run with a perturbation of finite size was made. It is a computation needed for using the state as a base point, and it is the first thing to be done at the next stage. For systems larger than $N = 16$, the Jacobian matrix itself was not built; the count was made with the splitting derived from the structure of the direct product (the formula of the splitting was compared for all perturbations at $N = 16$). The numbers of growing and vanishing directions of the states used for comparison, such as the octonion multiplication table, come from floating-point multipliers.
+- **The scope of "no growing direction"**: it is a statement about the 471 directions that remain after removing the direction of the common magnitude (multiplier 9) and the 40 directions moved by a change of reading. The map $\mathrm{Tri}$ itself has a growing direction, the common magnitude.
+- **Runs**: since no rounding occurs in the runs, the runs do not test the resistance to perturbation. What the runs confirm is that the engine and the procedure work as the relation of Section 3.2 says (Section 2.5). $N = 512$ goes up to 100 steps.
 - **Correspondence with physical quantities**: the numbers counted (3, 420, and so on) have not been matched to conserved quantities of physics.
 
 ### 4.2 Conditions for refutation
@@ -350,14 +397,14 @@ All the cited literature was read in the body text, and the places cited were id
 | [S] | Section 1.1 eq. (1), Section 1.2 eq. (2) | Definitions of $\mathrm{Tri}$ and $c(\tau)$ ($L$ is the logarithm of the sum of squares) | – |
 | [S] | Section 3, Section 4.4, after eq. (3) of Section 4.6 | The large cells of the 8-cell state have inner indices $i, k$ in the pair $\{6,7\}$ (seed 1) or $\{2,3\}$ (seed 2), and $j$ in $\{0,1\}$. The candidate pairs are $\{2,3\}$, $\{4,5\}$, $\{6,7\}$ | An array of $\pm 1$ is placed on those 8 cells without going through a run |
 | [S] | Table 3-1, Table 8-1, Section 8.2 | The 8-cell state does not move for 40,000 steps without a seed, and $c$ is about $-2$ ($-2.000000003$, $-2.000000110$). $c = -2 - 2\log_2\cosh\delta$ | The initial value of this paper has $c$ exactly $-2$. The 8-cell state of [S] has the form in which the 2 slices commute, and it is a different state that cannot be carried into the initial value of this paper (whose slices do not commute) by a change of reading (Section 3.5) |
-| [S] | Section 8.2 | For a direct product $X \otimes Y$, $\mathrm{Tri}(X \otimes Y) = \mathrm{Tri}(X) \otimes \mathrm{Tri}(Y)$ (stated as a derived consequence; the formulas of the derivation are not written) | The initial values for $N = 64$ and $512$ are made as the direct product with the arrangement of blocks with all cells 1 |
+| [S] | Section 8.2 | For a direct product $X \otimes Y$, $\mathrm{Tri}(X \otimes Y) = \mathrm{Tri}(X) \otimes \mathrm{Tri}(Y)$ (stated as a derived consequence; the formulas of the derivation are not written) | The initial values for $N = 64$ and $512$ are made as the direct product with the arrangement of blocks with all cells 1. The formula of the derivation is written in Section 1.3 |
 | [S] | Section 9.1 | Which pair remains changes with the precision ($\{4,5\}$ at 256 bits, $\{6,7\}$ at 512 bits, $\{2,3\}$ at 1024 bits) | The initial value of this paper is placed by choosing the pair. There is no difference in the result among the 3 pairs |
 | [S] | Section 11.1, Section 11.2, Section 12 item 6 | "An initial value that does not degenerate in a closed system has not been found in this paper." The way of choosing the background is not decided | One initial value that does not collapse without a seed is reported |
 | [S] | Section 2.8, Appendix B | Build of the engine v0_4 (`make`, GMP 6.3.0, `-std=c++17 -O3`) | The engine has not been changed |
 | [Hex] | Proposition 2.2(1) | The sandwich identity $\mathrm{Tri}(T)_{\cdot j \cdot} = \sum_p M_p M_j M_p$ | – |
-| [Hex] | Proposition 2.2(2) and the remark after it | Covariance: $X \in GL(N)$ on the first index, $X^{-\mathsf T}$ on the third, $Y \in O(N)$ on the second. The action is by the same $X$ and is not the whole of $GL(N)^3$ | Confirmation of the infinitesimal form at all the states used. The number of freedoms that do not depend on the reading ($n = 2 \dots 8$) |
+| [Hex] | Proposition 2.2(2) and the remark after it | Covariance: $X \in GL(N)$ on the first index, $X^{-\mathsf T}$ on the third, $Y \in O(N)$ on the second. The action is by the same $X$ and is not the whole of $GL(N)^3$ | Confirmation of the infinitesimal form at all the states used. The number of freedoms that do not depend on the reading (side $d = 2 \dots 8$) |
 | [Hex] | Proposition 2.2(3) | Rank-1 crystal: $\mathrm{Tri}(T) = (y \cdot y)(z \cdot x)^2\, T$ | At the state with all cells 1, the multipliers of the 490 directions that do not depend on the reading are all 0 |
-| [Hex] | Theorem 3.1, Proposition 3.4 | $\mathrm{Tri}(O_8)$ is 6 times the $O_8$ with the sign of label 0 reversed; $1296\,O_8$ after 2 steps. An exact orbit of period 2 | For the stable period-2 sign arrays as well, a relation of the same kind holds with the change of sign on the side of the basis |
+| [Hex] | Theorem 3.1, Proposition 3.4 | $\mathrm{Tri}(O_8)$ is 6 times the $O_8$ with the sign of label 0 reversed; $1296\,O_8$ after 2 steps. An exact orbit of period 2 | For the stable period-2 sign arrays as well, a relation of the same kind holds with the change of sign on the side of the basis. The derivation as an anticommuting pair (Section 3.2) |
 | [Hex] | The table and text of Section 4.3 | The multipliers over 2 steps at $O_8$: $25/9$ for 28, $1$ for 210, $1/9$ for 273, $0$ for 1 (numerical computation). The stabilizer subalgebra is 22-dimensional | Agreement by an independent computation. The exact number, 140, of directions with multiplier exactly 1 |
 | [Hex] | Section 13 | The sandwich product $a b a$ has the same form as the quadratic representation of a Jordan algebra (stated as a suggestion; not investigated) | – (not examined in this paper either) |
 | [Err] | Abstract, Section 2 | The run system that abolished the per-step division by the norm and holds the values with an unlimited integer exponent and a multiprecision mantissa | – (this paper uses v0_4 of [S]; the lineage is in [S] Section 2.1) |
@@ -467,6 +514,7 @@ The column "Used" says whether the computation was used for the claims of this p
 | 12/17 | Commutation of the slices, squares, $I_1$, $I_2$ of the 40 arrays on a periodic orbit; comparison with the 8-cell state of [S] | `check_stable_period_2_sign_arrays_versus_the_8_cell_state_of_the_seed_runs_do_the_two_slices_commute_and_square_invariants_20261217` | Used (3.5) |
 | 12/17 | First-order multipliers independent of the number of blocks (splitting by the structure of the direct product; comparison at $N = 16$) | `check_first_order_multipliers_of_the_state_all_ones_times_8x8x8_content_for_any_number_of_blocks_by_sectors_exact_integers_20261217` | Used (3.3) |
 | 12/17 | Content of the 3 kept freedoms | `check_content_of_the_3_freedoms_kept_to_first_order_at_the_stable_period_2_state_which_invariants_they_are_exact_20261217` | Used (3.5) |
+| 12/17 | Checks for v1.1: the one-step relation for $N = 8n$ ($n = 1, 2, 3, 4, 8$), the exact spectrum and the Jordan blocks of the Jacobian matrix of one period, the couplings seen from every cell (the formula for every $n$ and the comparison at $N = 8$ and $16$), the anticommuting pair and the orbit of the 8 arrays, the 3 kept linear forms at $N = 16$ | `check_points_raised_by_the_ai_reviews_exact_spectrum_and_jordan_blocks_of_the_period_jacobian_one_step_relation_for_n_blocks_couplings_of_all_cells_anticommuting_pair_exact_integers_20261217` | Used (1.3, 3.2, 3.3, 3.4, 3.5) |
 | 12/17 | Drawing of Figures 1–3 and 5–7 (from the result files and run records) | `plot_paper_base_point_initial_value_figures_claims_panel_initial_value_256_classes_runs_stability_coupling_20261217` | Used (Figures 1–3, 5–7) |
 | 12/17 | Export of the data for the public viewer ("no seed 2" for $N = 8$, $64$, $512$), and drawing of Figure 4 (from 3 screens of the public site) | `unity_tri_state_viewer_20261212/tools/export_states_for_unity_viewer_20261212`, `plot_paper_base_point_initial_value_figure_4_unity_viewer_screenshots_of_the_state_no_seed_2_n8_n64_n512_20261217` | Used (Figure 4) |
 | 12/16 | Couplings at $N = 64$ (all cells) | `check_n64_coupling_of_one_cell_to_every_other_cell_in_one_tri_step_state_with_period_2_array_in_all_512_blocks_exact_integers_20261216` | Used (3.4) |
@@ -488,8 +536,41 @@ Note: in the output of the readout programs (`readout_n8_…`, `readout_n64_…`
 
 ## Appendix C: Symbols and terms
 
-- $n = N/8$: the number of blocks per index.
+- $n = N/8$: the number of blocks per index. There are $n^3$ blocks in all. Where the text says "the number of blocks $n$," it is this $n$.
+- $d$: the side of a general array (the count of Section 3.5, the formula of [Hex]). For the state of this paper $d = N$.
+- $\tau$: the number of iterations (a step).
+- $\beta(X, Y, Z)$: $\mathrm{Tri}$ split into 3 arguments, a map linear in each argument (Section 3.3). $\mathrm{Tri}(T) = \beta(T, T, T)$.
+- Isotropic: the blocks cannot be told apart. At the state of this paper the arrangement of the blocks is all cells 1, and the breakdown of the couplings of a nonzero cell is the same in every block.
 - Block: the 8×8×8 unit obtained when each index is divided into groups of 8. It is not a place.
 - Change of reading: a change of basis that commutes with $\mathrm{Tri}$ (Section 3.1).
 - Stable period-2 arrays: the 8 arrays of Section 1.2.
-- Coupling: in one update, the derivative of the new value of one cell with respect to the value of another cell.
+- Coupling: in one update, the derivative of the new value of one cell with respect to the value of a cell (itself included). An entry of the Jacobian matrix.
+- Multiplier: an eigenvalue of the Jacobian matrix of one period (2 applications of $\mathrm{Tri}$) divided by the factor that the state receives in one period (256 for 8×8×8 at magnitude 1). The multiplier of the direction of the common magnitude is 9.
+
+## Appendix D: Changes in v1.1
+
+v1.0 (2026-12-17, Zenodo 10.5281/zenodo.25323243) was posted on XSci (DOI 10.66977/xsci.2612.001h) and received 3 AI reviews (Reviewer3, AI Review by XSci, xPeerd). The points raised were checked by computation and the following was corrected. The results of the numerical experiments, the numbers counted, and the outline of the claims have not changed.
+
+| Point raised | Result of the check | Where corrected |
+|---|---|---|
+| "Times 4" and "exactly one $-1$" hold only for $N = 8$; for $N = 8n$ the factor is $4n^3$ and there are $n$ entries $-1$ (Reviewer3) | As pointed out. Confirmed directly for $n = 1, 2, 3, 4, 8$ | Abstract, Claim 3, 1.3, 2.5, 3.2, Figure 1 |
+| The numbers of growing and vanishing directions come from floating point but stand under the tag of exact computation; a Jordan block at multiplier 1 would grow even at first order (Reviewer3, XSci) | Counted again by exact ranks. The numbers are the same (0, 468, 3). There is no Jordan block | Abstract, Claim 4, 3.3, 4.1, Figure 1, caption of Figure 6 |
+| The 3 matrices of Section 3.3 are for one step and differ from the multipliers of the period of 2 steps (Reviewer3) | The computation had been made with the composition of 2 steps, $P_i$; the text did not say so. The multipliers of $P_i$ were also counted again exactly | 3.3 |
+| "The same from every cell" holds only for the nonzero cells (Reviewer3, XSci) | As pointed out. All cells were counted; they fall into 4 kinds | Abstract, Claim 5, 3.4, Figure 1 |
+| The number of couplings $6n^2 - n$ is inferred from 5 sizes (Reviewer3) | The formula for every $n$ was derived and compared with all entries at $N = 8$ and $16$ | 3.4 |
+| The definition of coupling says "another cell," but the count includes the cell itself (Reviewer3) | As pointed out | 3.4, Appendix C |
+| For $n > 1$, the "traces of the slices" among the 3 kept ones are not the traces of the $N \times N$ slices (Reviewer3) | As pointed out. At $N = 16$ it was confirmed that the sum over all triples of blocks is kept | Abstract, Claim 4, 3.5 |
+| $n$ is used with 3 meanings and $\tau$ with 2 (Reviewer3) | As pointed out | The side of a general array is now $d$, and the map of 3 arguments is $\beta$. Appendix C |
+| The relation is only confirmed by enumeration and not proved; as an anticommuting pair it is proved in two lines (XSci) | As pointed out. Confirmed for all 8 arrays, and the derivation was written. That the 8 arrays form one orbit was also confirmed | 3.2, Claim 3, 4.1 |
+| The runs re-check an identity in which no rounding occurs, and the 24 runs are not independent trials (XSci) | As pointed out. What the runs confirm is the engine and the procedure | Claim 2, 2.5, 4.1 |
+| That the positions and arrays make no difference was confirmed by runs only at $N = 8$ (Reviewer3) | As pointed out | Claim 2, 2.5 |
+| The derivation of the relation of the direct product is not written in [S] (XSci) | As pointed out | The derivation was written in 1.3 |
+| "Isotropic" is not defined (XSci) | As pointed out | Abstract, Appendix C |
+| No public location of the programs is given (XSci) | As pointed out | "Repository" at the head |
+| The couplings are divided by the number of shared indices (the Hamming distance), so it cannot be said that near and far cannot be read (XSci) | What can be read goes only as far as whether an index is shared, and the block numbers enter only through whether they are equal. The wording was changed to "no near and far across blocks" | Abstract, Claim 5, 3.4 |
+
+The points that were not corrected are the following.
+
+- There is no run with a perturbation of finite size (XSci). As pointed out; it is written in Section 4.1. It is the first thing to be done at the next stage.
+- To weaken the physical interpretation and rewrite the paper as a mathematical and computational report (all 3 reviews). This paper is written with the policy of stating the motivation and the interpretation, and what was confirmed by computation is separated from the interpretation by the tags. The structure was not changed.
+- To cite the literature on eigenpairs of tensors (fixed points of homogeneous cubic maps and the stability of the normalized iteration) (XSci). It will be cited in the next paper, after the texts have been read and checked.
