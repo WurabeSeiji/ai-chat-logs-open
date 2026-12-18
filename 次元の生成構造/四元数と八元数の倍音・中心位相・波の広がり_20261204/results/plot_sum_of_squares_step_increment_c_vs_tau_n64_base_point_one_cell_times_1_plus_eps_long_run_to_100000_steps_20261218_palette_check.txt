@@ -1,0 +1,27 @@
+Palette check of the three series colors (orange ε=1/16, blue ε=1/1024, green ε=1/640000), 2026-12-18
+Tool: validate_palette.js of the Claude Code bundled skill 'dataviz' (version folder 2.1.351), sha256 7d75c693375acbfe95fbad98dc15724fab46766187a0cc54bbe06589863cb6f9
+Command: node validate_palette.js "#f47230,#257de0,#1a9a6c" --mode light --surface "#ffffff"   and the same with --pairs all
+
+Palette (light, surface #ffffff, categorical): 3 slots
+  [PASS] Lightness band         all 3 inside L 0.43–0.78
+  [PASS] Chroma floor           all 3 >= 0.1
+  [PASS] CVD separation         worst adjacent #1a9a6c↔#257de0 ΔE 20.8 (protan) · tritan 4.1
+  [PASS] Normal-vision floor    worst adjacent #1a9a6c↔#257de0 ΔE 21.7 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#f47230",2.88]]
+
+  → NO CHECK FAILS, but act on each WARN  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
+---- --pairs all
+
+Palette (light, surface #ffffff, categorical): 3 slots
+  [PASS] Lightness band         all 3 inside L 0.43–0.78
+  [PASS] Chroma floor           all 3 >= 0.1
+  [WARN] CVD separation         worst all-pairs #1a9a6c↔#f47230 ΔE 6.7 (protan) · tritan 4.1
+  [PASS] Normal-vision floor    worst all-pairs #1a9a6c↔#257de0 ΔE 21.7 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#f47230",2.88]]
+
+  → NO CHECK FAILS, but act on each WARN  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
+Relief used in the figure for the two WARN lines: the green series is dashed (the others solid), the orange series carries markers in the lower panel, a legend is present and each plateau is labelled directly in text ink.

@@ -42,19 +42,23 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const float AxisMaxBits = 2048f;   // 帯の右端
     private const int Bins = 256;
     private const float AutoInterval = 0.6f;
-    private const float DockHeight = 258f;
-    private const float RowShift = 76f;      // 2026-12-14：1 段目に N と種の選択を置いた。2026-12-16：2 段目に毎歩の種の選択を置いた。それより下の段をこの分だけ下げる
+    private const float DockHeight = 334f;   // 2026-12-18：4 段目（基点＋ε）のぶんさらに 38 増やした。 2026-12-18：3 段目（基準からの変位）のぶん 38 増やした
+    private const float RowShift = 152f;     // 2026-12-18：3・4 段目のぶん 38 ずつ増やした。 2026-12-14：1 段目に N と種の選択を置いた。2026-12-16：2 段目に毎歩の種の選択を置いた。それより下の段をこの分だけ下げる
     private static readonly int[] Sizes = { 8, 64, 512 };
     private const int FirstRowSeeds = 4;     // SeedNames の先頭 4 つは 1 段目、残り（毎歩の種）は 2 段目に置く
+    private const int FirstDisp = 10;        // 2026-12-18：SeedNames の 10 番から先は「基準からの変位」（3 段目、N = 8 だけ）
+    private const int FirstBase = 13;        // 2026-12-18：SeedNames の 13 番から先は「基点＋ε」（4 段目、N = 64 だけ）
     private const int NoSeed2 = 3;           // 「種なし 2」の添字（2026-12-17）。初期値が積表ではないので、説明の行を別に作る
-    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C" };
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C", "N8(1)", "N8(2)", "N8(3)", "(1)", "(2)", "(3)" };
     // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
+    // n8_packed_displacement_1〜3（2026-12-18）は状態そのものではなく基準の走行からの変位で、別の読出しスクリプトが書く
+    //   （論文フォルダの readout_n8_packed_8x8x8_cell_000_times_1_plus_eps_displacement_..._20261218.py）。
     // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
     private static readonly string[,] Folders =
     {
-        { "n8_noseed", "n8_seed1", "n8_seed2", "n8_noseed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c" },
-        { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null },
-        { null, null, "n512", "n512_noseed2", null, null, null, null, null, null },
+        { "n8_noseed", "n8_seed1", "n8_seed2", "n8_noseed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c", "n8_packed_displacement_1", "n8_packed_displacement_2", "n8_packed_displacement_3", null, null, null },
+        { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null, null, null, null, "n64_base_eps_1", "n64_base_eps_2", "n64_base_eps_3" },
+        { null, null, "n512", "n512_noseed2", null, null, null, null, null, null, null, null, null, null, null, null },
     };
     private static readonly string[] TableNames = { "O8 の表", "O8xO8 の表", "O8xO8xO8 の表" };
     private static readonly string[] SeedNotes =
@@ -69,6 +73,12 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         "毎歩の種 交互 A：全てのマスに ＋1/10000 と −1/10000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 交互 B：全てのマスに ＋1/640000 と −1/640000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 交互 C：全てのマスに ＋1/40960000 と −1/40960000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
+        "N8(1)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/16)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
+        "N8(2)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/1024)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
+        "N8(3)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/640000)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
+        "基点＋ε (1)：種なし 2 の状態で 1 マスだけ ×(1＋1/16)。τ = 15414〜15423 で c が −2 から 0 に移る（τ = 15300〜15500 は毎歩）",
+        "基点＋ε (2)：種なし 2 の状態で 1 マスだけ ×(1＋1/1024)。c は −2 のまま",
+        "基点＋ε (3)：種なし 2 の状態で 1 マスだけ ×(1＋1/640000)。c は −2 のまま",
     };
 
     private static readonly Color DockBg = new Color(0.05f, 0.06f, 0.09f, 0.94f);
@@ -167,7 +177,10 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             orbit.minDistance = 0.002f;
             orbit.maxDistance = 14f;
             orbit.proportionalZoom = true;
-            orbit.SetView(35f, 22f, 3.6f, new Vector3(0f, -0.28f, 0f));
+            Vector3 off; float dist;
+            DefaultView(out off, out dist);
+            orbit.SetView(35f, 22f, dist, off);
+            _viewW = Screen.width; _viewH = Screen.height;
         }
 
         if (_sceneRoot == null) BuildScene3D();
@@ -202,6 +215,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private void Update()
     {
         if (!_active) return;
+        if (Screen.width != _viewW || Screen.height != _viewH) ResetView();   // 画面の形が変わったら置き直す
         if (_camera != null)
         {
             Quaternion camRot = _camera.transform.rotation;
@@ -414,8 +428,30 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (_camera == null) return;
         var orbit = _camera.GetComponent<OrbitCameraController>();
         if (orbit == null) return;
-        orbit.targetOffset = new Vector3(0f, -0.28f, 0f);
-        orbit.distance = 3.6f;
+        Vector3 off; float dist;
+        DefaultView(out off, out dist);
+        orbit.targetOffset = off;
+        orbit.distance = dist;
+        _viewW = Screen.width; _viewH = Screen.height;
+    }
+
+    // 2026-12-18：画面の縦横比で、立方体の置き場所を決める。
+    // 縦長（スマホの縦持ち）は今までどおり。横長は下のドックが画面の高さの半分近くを占めるので、
+    // ドックとタブの間の空いた帯の中央に立方体が来るように、視点の中心を下げ、帯に収まる距離にする。
+    private int _viewW, _viewH;
+    private void DefaultView(out Vector3 offset, out float dist)
+    {
+        offset = new Vector3(0f, -0.28f, 0f); dist = 3.6f;
+        if (_camera == null || Screen.height <= 0 || Screen.width <= Screen.height) return;
+        float scale = 1f;
+        if (_uiContainer != null) { var cv = _uiContainer.GetComponentInParent<Canvas>(); if (cv != null) scale = cv.scaleFactor; }
+        else scale = Mathf.Lerp(Screen.width / 1280f, Screen.height / 720f, 0.5f);
+        float dockFrac = Mathf.Clamp01(DockHeight * scale / Screen.height);
+        float topFrac = Mathf.Clamp01(96f * scale / Screen.height);     // タブと上の 2 行
+        float free = Mathf.Max(1f - dockFrac - topFrac, 0.15f);
+        float t = Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        dist = Mathf.Clamp(0.95f / (free * t), 2.4f, 14f);
+        offset = new Vector3(0f, -(dockFrac - topFrac) * dist * t, 0f);
     }
 
     private void ClearMeshes()
@@ -628,7 +664,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             int captured = i;
             TextMeshProUGUI lab;
             bool row1 = i < FirstRowSeeds;
-            var img = CreateButton(dock, SeedNames[i], row1 ? 300f + i * 90f : 112f + (i - FirstRowSeeds) * 90f, 84f, row1 ? 8f : 46f, 30f, out lab,
+            bool row3 = i >= FirstDisp && i < FirstBase;
+            bool row4 = i >= FirstBase;
+            var img = CreateButton(dock, SeedNames[i], row1 ? 300f + i * 90f : row4 ? 112f + (i - FirstBase) * 90f : row3 ? 112f + (i - FirstDisp) * 90f : 112f + (i - FirstRowSeeds) * 90f, 84f, row1 ? 8f : row4 ? 122f : row3 ? 84f : 46f, 30f, out lab,
                 () => { if (_seed != captured && Folders[_sel, captured] != null) Select(_sel, captured); });
             _seedBtnImages.Add(img);
             _seedBtns.Add(img.GetComponent<Button>());
@@ -637,6 +675,10 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
         var everyCap = CreateTMP(dock, "EveryCap", "毎歩の種", 15, TextAlignmentOptions.Left, TextCol);
         PlaceLeft(everyCap.rectTransform, 12f, 96f, 46f, 30f);
+        var dispCap = CreateTMP(dock, "DispCap", "基準とのずれ", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(dispCap.rectTransform, 12f, 96f, 84f, 30f);
+        var baseCap = CreateTMP(dock, "BaseCap", "基点＋ε", 15, TextAlignmentOptions.Left, TextCol);
+        PlaceLeft(baseCap.rectTransform, 12f, 96f, 122f, 30f);
 
         // 3 段目: Auto、τ のスライダー
         const float Y = RowShift;
@@ -735,6 +777,11 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         {
             foreach (int k in new[] { 2, 1, 0, NoSeed2 }) if (Folders[sel, k] != null) { seed = k; break; }
         }
+        if (seed >= FirstBase && _seed < FirstBase && _cutoffS < 0.315f)
+        {
+            _cutoffS = 0.315f;      // 2026-12-18：基点＋ε は 34 ビット下の段まで見せる（カットオフ 64 ビット）
+            if (_cutoffSlider != null) _cutoffSlider.SetValueWithoutNotify(_cutoffS);
+        }
         _sel = sel; _seed = seed;
         _loggedFirstFrame = false; _frameIdx = 0; _autoTimer = 0f;
         RefreshButtons();
@@ -754,7 +801,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (_autoBtnImage != null) _autoBtnImage.color = _auto ? BtnOn : BtnOff;
         if (_autoBtnLabel != null) _autoBtnLabel.text = _auto ? "Auto ON" : "Auto OFF";
         if (_noteLabel != null)
-            _noteLabel.text = "N = " + Sizes[_sel] + "：" + (_seed == NoSeed2 ? "" : TableNames[_sel] + "、") + SeedNotes[_seed] + "、512 ビット";
+            _noteLabel.text = "N = " + Sizes[_sel] + "：" + (_seed == NoSeed2 || _seed >= FirstDisp ? "" : TableNames[_sel] + "、") + SeedNotes[_seed] + "、512 ビット";
     }
 
     private void SyncUI()

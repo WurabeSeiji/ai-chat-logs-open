@@ -26,6 +26,11 @@
     n8_noseed2     N = 8 、1 区画。  s = 0..40000 の保存した 160 歩
     n64_noseed2    N = 64、512 区画。s = 0..40000 の保存した 160 歩
     n512_noseed2   N = 512、262,144 区画。s = 0..100 の保存した 16 歩（走行は 3 つのフォルダに分かれている）
+  2026-12-18 に、「基点＋ε」の 3 つを足した（12/18 の走行、エンジン v0_4、512 ビット、種なし）。
+  初期値は「種なし 2」の N = 64 の状態（基点）で、区画 (0,0,0) のマス (6,0,6) だけ (1+ε) 倍。
+    n64_base_eps_1 / _2 / _3    ε = 1/16 / 1/1024 / 1/640000。s = 0..100000 の保存した 184 歩
+  n64_base_eps_1 だけ、s = 15300..15500 の毎歩（201 歩）を、同じ初期値・同じ設定で 16,000 歩まで走り直した走行
+  （共通の保存歩 100 個はバイト一致）から足す。1 歩ごとの増分 c が −2 から 0 に移る s = 15414〜15423 を映すため。
   12/12 の版にあった「N = 8 の τ = 0 だけ」（フォルダ n8、bigexp_v0_1/runs/n8_control_bigexp_v0_1）は、
   n8_seed1 に置き換えた（同じ初期値で τ = 5000 まで走らせたもの）。
 
@@ -113,6 +118,15 @@ SOURCES["n512_noseed2"] = dict(N=512, folder="n512_noseed2", tau_max=100,
                                states=[os.path.join(P2_512, d, "states")
                                        for d in ("first_10_steps", "continue_10_to_100", "continue_80_to_100")],
                                desc=_P2 + " of every one of the 262144 blocks, no seed, 512 bit")
+BASE_EPS = os.path.join(V04, "n64_base_point_state_with_one_cell_times_1_plus_eps_in_one_block_long_run_to_100000_steps_20261218")
+BASE_EPS_RERUN = os.path.join(V04, "n64_base_point_state_with_one_cell_times_1_plus_1over16_rerun_to_16000_every_step_saved_from_15000_to_16000_20261218")
+for _n, _eps in ((1, "1over16"), (2, "1over1024"), (3, "1over640000")):
+    _st = [os.path.join(BASE_EPS, f"block_000_one_cell_606_times_1_plus_{_eps}", "states")]
+    if _n == 1:   # (フォルダ, 最小の歩, 最大の歩) の形は、そのフォルダからその範囲の歩だけを取る
+        _st.append((os.path.join(BASE_EPS_RERUN, f"block_000_one_cell_606_times_1_plus_{_eps}", "states"), 15300, 15500))
+    SOURCES[f"n64_base_eps_{_n}"] = dict(
+        N=64, folder=f"n64_base_eps_{_n}", tau_max=100000, states=_st,
+        desc=_P2 + f" of every one of the 512 blocks, the cell (6,0,6) of the block (0,0,0) times 1+{_eps.replace('over', '/')}, no seed, 512 bit")
 TAU_MAX = 5000        # tau_max を持たない入力の上限
 MANT_DIGITS = 13
 D_CAP = 1e30          # d の上限（ビット）。これより下は全部この値にする
@@ -202,10 +216,15 @@ def main():
         N = src["N"]
         sds = src["states"] if isinstance(src["states"], list) else [src["states"]]
         where = {}          # tau -> 状態ファイルのあるフォルダ（先に書いたフォルダを優先）
+        rng = {}
+        for c, sd in enumerate(sds):
+            if isinstance(sd, tuple):
+                sds[c], rng[sd[0]] = sd[0], (sd[1], sd[2])
         for sd in sds:
+            lo, hi = rng.get(sd, (0, src.get("tau_max", TAU_MAX)))
             for fn in os.listdir(sd):
                 m = re.fullmatch(r"state_tau_(\d+)\.tri2", fn)
-                if m and int(m.group(1)) <= src.get("tau_max", TAU_MAX):
+                if m and lo <= int(m.group(1)) <= min(hi, src.get("tau_max", TAU_MAX)):
                     where.setdefault(int(m.group(1)), sd)
         taus = sorted(where)
         od = os.path.join(args.out, src["folder"])
