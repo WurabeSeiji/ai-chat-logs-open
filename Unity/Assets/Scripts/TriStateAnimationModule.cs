@@ -46,18 +46,20 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const float RowShift = 152f;     // 2026-12-18：3・4 段目のぶん 38 ずつ増やした。 2026-12-14：1 段目に N と種の選択を置いた。2026-12-16：2 段目に毎歩の種の選択を置いた。それより下の段をこの分だけ下げる
     private static readonly int[] Sizes = { 8, 64, 512 };
     private const int FirstRowSeeds = 4;     // SeedNames の先頭 4 つは 1 段目、残り（毎歩の種）は 2 段目に置く
-    private const int FirstDisp = 10;        // 2026-12-18：SeedNames の 10 番から先は「基準からの変位」（3 段目、N = 8 だけ）
+    private const int FirstDisp = 10;        // 2026-12-18：SeedNames の 10 番から先は「基準からの変位」（3 段目。N = 8 と、2026-12-19 から N = 64。ボタンは (1)(2)(3) で兼用）
     private const int FirstBase = 13;        // 2026-12-18：SeedNames の 13 番から先は「基点＋ε」（4 段目、N = 64 だけ）
     private const int NoSeed2 = 3;           // 「種なし 2」の添字（2026-12-17）。初期値が積表ではないので、説明の行を別に作る
-    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C", "N8(1)", "N8(2)", "N8(3)", "(1)", "(2)", "(3)" };
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C", "(1)", "(2)", "(3)", "(1)", "(2)", "(3)" };
     // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
     // n8_packed_displacement_1〜3（2026-12-18）は状態そのものではなく基準の走行からの変位で、別の読出しスクリプトが書く
     //   （論文フォルダの readout_n8_packed_8x8x8_cell_000_times_1_plus_eps_displacement_..._20261218.py）。
+    // n64_packed_displacement_1〜3（2026-12-19）は 64×64×64 のギチギチの同じ読出し（readout_n64_packed_64x64x64_..._20261218.py）。
+    //   写すのは tools/copy_displacement_frames_of_packed_n8_and_n64_runs_into_unity_streaming_assets_20261219.py。
     // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
     private static readonly string[,] Folders =
     {
         { "n8_noseed", "n8_seed1", "n8_seed2", "n8_noseed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c", "n8_packed_displacement_1", "n8_packed_displacement_2", "n8_packed_displacement_3", null, null, null },
-        { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null, null, null, null, "n64_base_eps_1", "n64_base_eps_2", "n64_base_eps_3" },
+        { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null, "n64_packed_displacement_1", "n64_packed_displacement_2", "n64_packed_displacement_3", "n64_base_eps_1", "n64_base_eps_2", "n64_base_eps_3" },
         { null, null, "n512", "n512_noseed2", null, null, null, null, null, null, null, null, null, null, null, null },
     };
     private static readonly string[] TableNames = { "O8 の表", "O8xO8 の表", "O8xO8xO8 の表" };
@@ -73,9 +75,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         "毎歩の種 交互 A：全てのマスに ＋1/10000 と −1/10000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 交互 B：全てのマスに ＋1/640000 と −1/640000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
         "毎歩の種 交互 C：全てのマスに ＋1/40960000 と −1/40960000 を 1 歩ごとに入れ替えて足す（表示は、その歩の種を足す前の状態）",
-        "N8(1)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/16)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
-        "N8(2)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/1024)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
-        "N8(3)：8×8×8 の全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/640000)。表示は基準の走行からのずれ：球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい（マスの符号ではない）",
+        "基準とのずれ (1)：全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/16)。球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい",
+        "基準とのずれ (2)：全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/1024)。球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい",
+        "基準とのずれ (3)：全てのマスに安定な配列を置いた状態（基準）で、マス (0,0,0) だけ ×(1＋1/640000)。球が大きいほどずれが大きい。赤は基準より大きい、緑は小さい",
         "基点＋ε (1)：種なし 2 の状態で 1 マスだけ ×(1＋1/16)。τ = 15414〜15423 で c が −2 から 0 に移る（τ = 15300〜15500 は毎歩）",
         "基点＋ε (2)：種なし 2 の状態で 1 マスだけ ×(1＋1/1024)。c は −2 のまま",
         "基点＋ε (3)：種なし 2 の状態で 1 マスだけ ×(1＋1/640000)。c は −2 のまま",
@@ -777,9 +779,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         {
             foreach (int k in new[] { 2, 1, 0, NoSeed2 }) if (Folders[sel, k] != null) { seed = k; break; }
         }
-        if (seed >= FirstBase && _seed < FirstBase && _cutoffS < 0.315f)
+        if (seed >= FirstDisp && _seed < FirstDisp && _cutoffS < 0.315f)
         {
-            _cutoffS = 0.315f;      // 2026-12-18：基点＋ε は 34 ビット下の段まで見せる（カットオフ 64 ビット）
+            _cutoffS = 0.315f;      // 2026-12-18：基点＋ε は 34 ビット下の段まで見せる（カットオフ 64 ビット）。2026-12-19：基準とのずれも同じにした（ε が小さい走行は 32 ビットだとほとんど隠れる）
             if (_cutoffSlider != null) _cutoffSlider.SetValueWithoutNotify(_cutoffS);
         }
         _sel = sel; _seed = seed;
