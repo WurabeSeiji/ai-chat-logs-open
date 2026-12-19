@@ -13,7 +13,7 @@
   (b) 横軸 τ/T、縦軸 u(2,3,4)_even ÷ peak の値
   (c) 横軸 τ/T、縦軸 u(2,3,4)_next ÷ peak の値
 色は dataviz の既定の系列色 1〜4（この順で検証済みの組）。線の端に名前を書く。乱数は使わない。
-出力: results/<このファイル名>.png、.svg、.txt（拾った数と実行記録）
+出力: results/<このファイル名>.png、.svg、.txt（拾った数と実行記録）、同じ内容を縦に並べたスマホ用 _portrait_for_phone.png、.svg
 使い方: python3 このファイル
 """
 import csv
@@ -35,6 +35,53 @@ RUNS = [("different_eps_i_1over16__j_1over32__k_1over64", "i 1/16, j 1/32, k 1/6
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
+def draw(data, portrait, suffix):
+    FS = 12 if portrait else 10
+    plt.rcParams.update({"font.size": FS})
+    if portrait:
+        fig, axes = plt.subplots(3, 1, figsize=(7.4, 16.5), dpi=200)
+    else:
+        fig, axes = plt.subplots(1, 3, figsize=(18.5, 5.4), dpi=200, gridspec_kw={"width_ratios": (1.7, 1, 1)})
+    for ax in axes:
+        ax.grid(True, color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.axhline(0, color=INK2, linewidth=0.8)
+    ax = axes[0]
+    for name, label, col in RUNS:
+        tau, ue, un, tp, vp, T, ch = data[name]
+        ax.plot(tau, ue, color=col, linewidth=2, label=f"{label}:  peak τ = {tp},  back at zero τ = {T},  change τ = {ch}" if not portrait else f"{label}: peak {tp}, zero {T}, change {ch}")
+        ax.plot([tp], [vp], "o", color=col, markersize=7, markeredgecolor="white", markeredgewidth=1.5)
+    ax.set_xlim(0, 16000)
+    ax.set_ylim(-0.5e-5, 16.5e-5 if not portrait else 19.5e-5)
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, fontsize=FS - 1.5, loc="upper right", handlelength=1.6)
+    ax.set_xlabel("step τ (even steps, every 20 steps)")
+    ax.set_ylabel("displacement u of cell (2,3,4)")
+    ax.set_title("(a) One beat, then the displacement leaves the frame\n(each line ends where the state changes)", fontsize=FS + 0.5, loc="left", color=INK)
+    for ax, which, ttl, ylim in ((axes[1], 1, "(b) Even steps, scaled: τ / T and u / (peak value)", (-0.3, 4.0)),
+                                 (axes[2], 2, "(c) Next (odd) steps: τ / T and u / (even-step peak)", (-10.0, 14.0))):
+        for name, label, col in RUNS:
+            tau, ue, un, tp, vp, T, ch = data[name]
+            y = [v / vp for v in (ue, un)[which - 1]]
+            x = [t / T for t in tau]
+            ax.plot(x, y, color=col, linewidth=2, label=f"{label}:  change at {ch / T:.2f} T")
+            ax.axvline(ch / T, color=col, linewidth=1.2, linestyle=(0, (2, 2)))
+        ax.set_xlim(0, 2.15)
+        ax.set_ylim(*ylim)
+        ax.set_xlabel("τ / T")
+        ax.set_title(ttl + "\n(dotted: step at which the state changes)", fontsize=FS + 0.5, loc="left", color=INK)
+    axes[1].set_ylabel("u / peak value")
+    axes[1].legend(title="ε on the three neighbours", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, fontsize=FS - 1.5, title_fontsize=FS - 1.5, loc="upper left")
+    title = "Packed 8×8×8 (N = 8), three neighbours of cell (0,0,0) times (1 + ε):" + ("\n" if portrait else " ") + "long beat of the displacement on top of the 2-step swing"
+    note = ["u = [x_c / x_r](changed run) ÷ [x_c / x_r](reference run) − 1, ruler cell r = (7,7,7).", "Runs to 40000 steps, 512 bit.",
+            "Lines are drawn up to the step where max |u| first exceeds 0.1.", "T = step at which the even-step displacement is back at zero."]
+    fig.suptitle(title, fontsize=FS + 2, color=INK, x=0.012 if not portrait else 0.03, ha="left")
+    fig.text(0.012 if not portrait else 0.03, 0.012 if not portrait else 0.006, ("\n" if portrait else " ").join(note), fontsize=FS - 1.5, color=INK2, ha="left", va="bottom")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.94) if not portrait else (0, 0.05, 1, 0.955))
+    fig.savefig(str(OUT) + suffix + ".png")
+    fig.savefig(str(OUT) + suffix + ".svg")
+    plt.close(fig)
+
+
 def main():
     rows = list(csv.DictReader(open(IN, encoding="utf-8"), delimiter="\t"))
     data, rec = {}, []
@@ -52,43 +99,8 @@ def main():
         rec.append(f"{name}\tpeak tau {tau[kp]}\tpeak value {ue[kp]:.9e}\treturn tau T {tau[kr]}\tvalue at return {ue[kr]:.3e}\tchange tau {change}\tchange/T {change / tau[kr]:.4f}\tpeak tau/T {tau[kp] / tau[kr]:.4f}")
     plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                          "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none"})
-    fig, axes = plt.subplots(1, 3, figsize=(18.5, 5.4), dpi=200, gridspec_kw={"width_ratios": (1.7, 1, 1)})
-    for ax in axes:
-        ax.grid(True, color=GRID, linewidth=0.8)
-        ax.set_axisbelow(True)
-        ax.axhline(0, color=INK2, linewidth=0.8)
-    ax = axes[0]
-    for name, label, col in RUNS:
-        tau, ue, un, tp, vp, T, ch = data[name]
-        ax.plot(tau, ue, color=col, linewidth=2, label=f"{label}:  peak τ = {tp},  back at zero τ = {T},  change τ = {ch}")
-        ax.plot([tp], [vp], "o", color=col, markersize=7, markeredgecolor="white", markeredgewidth=1.5)
-    ax.set_xlim(0, 16000)
-    ax.set_ylim(-0.5e-5, 16.5e-5)
-    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, fontsize=8.5, loc="upper right", handlelength=1.6)
-    ax.set_xlabel("step τ (even steps, every 20 steps)")
-    ax.set_ylabel("displacement u of cell (2,3,4)")
-    ax.set_title("(a) One beat, then the displacement leaves the frame\n(each line ends where the state changes)", fontsize=10.5, loc="left", color=INK)
-    for ax, which, ttl, ylim in ((axes[1], 1, "(b) Even steps, scaled: τ / T and u / (peak value)", (-0.3, 4.0)),
-                                 (axes[2], 2, "(c) Next (odd) steps: τ / T and u / (even-step peak)", (-10.0, 14.0))):
-        for name, label, col in RUNS:
-            tau, ue, un, tp, vp, T, ch = data[name]
-            y = [v / vp for v in (ue, un)[which - 1]]
-            x = [t / T for t in tau]
-            ax.plot(x, y, color=col, linewidth=2, label=f"{label}:  change at {ch / T:.2f} T")
-            ax.axvline(ch / T, color=col, linewidth=1.2, linestyle=(0, (2, 2)))
-        ax.set_xlim(0, 2.15)
-        ax.set_ylim(*ylim)
-        ax.set_xlabel("τ / T")
-        ax.set_title(ttl + "\n(dotted: step at which the state changes)", fontsize=10.5, loc="left", color=INK)
-    axes[1].set_ylabel("u / peak value")
-    axes[1].legend(title="ε on the three neighbours", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, fontsize=8.5, title_fontsize=8.5, loc="upper left")
-    fig.suptitle("Packed 8×8×8 (N = 8), three neighbours of cell (0,0,0) times (1 + ε): long beat of the displacement on top of the 2-step swing",
-                 fontsize=12, color=INK, x=0.012, ha="left")
-    fig.text(0.012, 0.012, "u = [x_c / x_r](changed run) ÷ [x_c / x_r](reference run) − 1, ruler cell r = (7,7,7). Runs to 40000 steps, 512 bit. Lines are drawn up to the step where max |u| first exceeds 0.1. T = step at which the even-step displacement is back at zero.",
-             fontsize=8.5, color=INK2, ha="left", va="bottom")
-    fig.tight_layout(rect=(0, 0.04, 1, 0.94))
-    fig.savefig(str(OUT) + ".png")
-    fig.savefig(str(OUT) + ".svg")
+    draw(data, False, "")
+    draw(data, True, "_portrait_for_phone")
     sha = hashlib.sha256(IN.read_bytes()).hexdigest()
     pathlib.Path(str(OUT) + ".txt").write_text(
         "\n".join([f"run record {time.strftime('%Y-%m-%d %H:%M:%S')}  matplotlib {matplotlib.__version__}", f"input {IN.name}", f"input sha256 {sha}",
