@@ -7,6 +7,8 @@
   reference_no_change（基準）、different_eps_i_1over16__j_1over32__k_1over64（本番）、equal_eps_1over16_on_i_j_k（対照）
   run_n8_all_64_positions_filled_with_the_stable_2x2x2_array_and_three_neighbours_of_cell_000_times_1_plus_eps_equal_eps_1over32_and_1over64_long_run_to_40000_steps_20261219.py
   equal_eps_1over32_on_i_j_k、equal_eps_1over64_on_i_j_k（3 つとも同じ種で大きさだけ小さくした 2 本。あとから足した。基準は上の走行のもの）
+  run_n8_…_times_1_minus_eps_equal_1over16_and_different_1over16_1over32_1over64_long_run_to_40000_steps_20261219.py
+  equal_minus_eps_1over16_on_i_j_k、different_minus_eps_i_1over16__j_1over32__k_1over64（種の符号を反転した 2 本。あとから足した）
 変位 u と load は 12/18 の読出しと同じ（物差しのマス (7,7,7)、u_c = [x_c/x_r]（変更）÷[x_c/x_r]（基準）− 1）。
 分け方は同じ日の読出し（…static_part_common_swing_and_part_moving…_20261219.py）と同じ:
   添字 d の偶の位置・奇の位置、偶数歩 τ と τ+1 の 4 つの値 A, B, C, D から
@@ -27,8 +29,10 @@ _spec = importlib.util.spec_from_file_location("readout_1218", HERE / "readout_n
 Q = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(Q)
 RUN = Q.RUNS_DIR / "n8_all_64_positions_filled_reference_and_three_neighbours_of_cell_000_times_1_plus_eps_different_or_equal_along_i_j_k_long_run_to_40000_steps_20261219"
 RUN2 = Q.RUNS_DIR / "n8_all_64_positions_filled_and_three_neighbours_of_cell_000_times_1_plus_eps_equal_eps_1over32_and_1over64_long_run_to_40000_steps_20261219"
+RUN3 = Q.RUNS_DIR / "n8_all_64_positions_filled_and_three_neighbours_of_cell_000_times_1_minus_eps_equal_and_different_long_run_to_40000_steps_20261219"
 DIRS = {"different_eps_i_1over16__j_1over32__k_1over64": RUN, "equal_eps_1over16_on_i_j_k": RUN,
-        "equal_eps_1over32_on_i_j_k": RUN2, "equal_eps_1over64_on_i_j_k": RUN2}
+        "equal_eps_1over32_on_i_j_k": RUN2, "equal_eps_1over64_on_i_j_k": RUN2,
+        "equal_minus_eps_1over16_on_i_j_k": RUN3, "different_minus_eps_i_1over16__j_1over32__k_1over64": RUN3}
 NAMES = list(DIRS)
 OUT = HERE / "results" / pathlib.Path(__file__).stem
 STEP = 20
