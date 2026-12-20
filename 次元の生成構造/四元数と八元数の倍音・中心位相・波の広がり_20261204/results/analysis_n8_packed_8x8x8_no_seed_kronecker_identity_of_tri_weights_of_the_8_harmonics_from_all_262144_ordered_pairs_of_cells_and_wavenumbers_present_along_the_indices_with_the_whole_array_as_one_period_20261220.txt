@@ -1,0 +1,19 @@
+1. Kronecker identity on the packed state without seed
+   Tri of the all-ones 4x4x4: every cell = [64]
+   Tri(packed) == 64 * packed(Tri(A)) at all 512 cells: True
+   Tri(Tri(packed)) == 64**3 * 64 * packed(Tri(Tri(A))) at all 512 cells: True
+   values of Tri(packed): [-256, 256]   values of Tri(Tri(packed)) / packed: [4294967296]
+
+2. all ordered pairs of the 512 cells, each cell with itself included: 262144 pairs   (+ cells 256, - cells 256)
+   weights w_k, k = 0..7: {0: 65536, 1: 65536, 2: 65536, 3: 65536, 4: 65536, 5: 65536, 6: 65536, 7: 65536}   all equal: True
+   linear sum at x = 45 degrees * j (rational part, coefficient of sqrt(2)/2): j=0: (524288, 0)  j=1: (0, 0)  j=2: (0, 0)  j=3: (0, 0)  j=4: (0, 0)  j=5: (0, 0)  j=6: (0, 0)  j=7: (0, 0)
+   number of lattice points where the sum is not 0: 1
+
+3. wavenumbers present when each index is one period of length 8 (discrete Fourier transform along i, j, k; readout only)
+   no seed: nonzero components at 4 of 512 wavenumber triples
+      wavenumbers present along i: [0, 4]   along j: [0, 4]   along k: [0, 4]
+      wavenumber 1 (one wave over the whole array) present along some index: False
+      the triples and their values: (0, 0, 4): +256  (0, 4, 4): -256  (4, 0, 0): +256  (4, 4, 0): +256
+   cell (0,0,0) times 17/16 (initial state only): nonzero components at 512 of 512 wavenumber triples
+      wavenumbers present along i: [0, 1, 2, 3, 4, 5, 6, 7]   along j: [0, 1, 2, 3, 4, 5, 6, 7]   along k: [0, 1, 2, 3, 4, 5, 6, 7]
+      wavenumber 1 (one wave over the whole array) present along some index: True
