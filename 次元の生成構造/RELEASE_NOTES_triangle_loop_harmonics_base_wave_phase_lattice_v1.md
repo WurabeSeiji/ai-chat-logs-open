@@ -6,7 +6,7 @@
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25454507`（https://doi.org/10.5281/zenodo.25454507）
 - **Version DOI（v1.1）**：`10.5281/zenodo.25464092`（https://doi.org/10.5281/zenodo.25464092）、2026-12-21
 - **Version DOI（v1.0）**：`10.5281/zenodo.25454508`（https://doi.org/10.5281/zenodo.25454508）
-- **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼。v2（Zenodo の v1.1）は 2026-12-21 に公開
+- **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼。v2（Zenodo の v1.1）は 2026-12-21 に公開し、AI 査読 3 種を公開で依頼
 - **Hexagon**：出さない（仮説を含む報告論文のため）
 - **Zenn 記事**：`articles/triangle-loop-harmonics-base-wave-phase-lattice.md`
 - **note 記事（一般向け、日本語）**：原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_ja_v1.md`。12/16・12/17 の 2 本と今回の 1 本をまとめた記事
@@ -39,7 +39,7 @@ v1.0 を XSci に公開して受けた AI 査読 3 本（Reviewer3、AI Review b
 
 **公開後の確認**：Zenodo のレコード（7 ファイル）が MD5 で手元と一致すること、Concept DOI が v1.1 に転送されることを確かめた。
 
-**XSci の v2**：Zenodo の v1.1 を公開した後、英語版の PDF（48 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001j`）の v2 として上げた。「Changes Summary」に変更の要約と Zenodo の Version DOI を書き（472 字）、AI 利用の申告は v1 の文に「v1 への AI 査読 3 本を Claude Code が読んで本文・保存した結果・新しい整数の計算に照合したこと、確認プログラム・訂正・本文の改訂を著者の指示のもとで Claude Code が行ったこと、直した日本語の本文を著者が公開前に確認したこと」を足した。要旨は v1.1 の要旨（4 段落）に差し替えた。v1 とその査読報告は v1 のタブに残る。
+**XSci の v2**：Zenodo の v1.1 を公開した後、英語版の PDF（48 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001j`）の v2 として上げた。「Changes Summary」に変更の要約と Zenodo の Version DOI を書き（472 字）、AI 利用の申告は v1 の文に「v1 への AI 査読 3 本を Claude Code が読んで本文・保存した結果・新しい整数の計算に照合したこと、確認プログラム・訂正・本文の改訂を著者の指示のもとで Claude Code が行ったこと、直した日本語の本文を著者が公開前に確認したこと」を足した。要旨は v1.1 の要旨（4 段落）に差し替えた。v1 とその査読報告は v1 のタブに残る。v2 の AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で注文した（0 ドル。木原さんの了解を得て 2026-12-21 に注文）。
 
 ## 概要
 
