@@ -7,7 +7,7 @@
 - **Version DOI（v1.2）**：`10.5281/zenodo.25462875`（https://doi.org/10.5281/zenodo.25462875）
 - **Version DOI（v1.1）**：`10.5281/zenodo.25328245`（https://doi.org/10.5281/zenodo.25328245）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25260554`（https://doi.org/10.5281/zenodo.25260554）
-- **XSci**：DOI `10.66977/xsci.2612.001i`（https://xsci.com/manuscript/5ba991f4-442a-4beb-9ed7-93f398c9a3b9 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
+- **XSci**：DOI `10.66977/xsci.2612.001i`（https://xsci.com/manuscript/5ba991f4-442a-4beb-9ed7-93f398c9a3b9 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼。v2 は 2026-12-18、v3（Zenodo の v1.2）は 2026-12-21 に公開し、それぞれ AI 査読 3 種を公開で依頼
 - **Zenn 記事**：`articles/triangle-loop-seed-on-every-state-at-every-step.md`
 - **副題**：8×8×8 の系で 8 マスへの縮退は止まり、残る状態は 2×2×2 の空間に入る：種なし対照、3 つの精度、64×64×64 との比較
 - **英語題**：Numerical Experiment of Adding a Seed to Every State at Every Step in the Triangle-Loop Product of a 3D Cubic Array — In the 8×8×8 System the Degeneration to 8 Cells Stops and the Remaining State Enters a 2×2×2 Space: No-Seed Controls, 3 Precisions, and Comparison with 64×64×64
@@ -18,7 +18,7 @@
 
 ## v1.2（2026-12-21）
 
-**状態：v1.2 は 2026-12-21 に Zenodo で公開した。** DOI `10.5281/zenodo.25462875`（Concept `10.5281/zenodo.25260553`）。XSci の v3 は「XSci の v3」の項に書く。
+**状態：v1.2 は 2026-12-21 に Zenodo で公開した。** DOI `10.5281/zenodo.25462875`（Concept `10.5281/zenodo.25260553`）。XSci の v3 も同じ日に公開した（下の「XSci の v3」）。
 
 v1.1（XSci の v2）への AI 査読 3 本（Reviewer3、AI Review by XSci、xPeerd）を読み、指摘を本文・元データ（`results/` の `.tsv`）・読出しプログラム・原論文と照合して直した版。走行は足していない。数値実験の結果の数値は変わらない。指摘ごとの確かめた結果と直した箇所は、論文の付録 G に表で載せた。
 
@@ -42,6 +42,8 @@ v1.1（XSci の v2）への AI 査読 3 本（Reviewer3、AI Review by XSci、xP
 **確認**：日英の md は行ごとに対応させ、数式・コードスパン・表の列数・空行の位置を機械で照合した（食い違いは以前からある 4 行だけ）。日英の PDF のビルドはエラー 0。zip に状態ファイル・実行ファイル・ホームのパスが入っていないことを確かめた。公開後、レコードの 9 ファイルが MD5 で手元と一致すること、Concept DOI が v1.2 に転送されることを確かめた。
 
 **手順の記録**：直した日本語 md を木原さんに示し、了解（「公開を実行して再査読も依頼してください」）を得てから DOI を予約した。
+
+**XSci の v3**：Zenodo の v1.2 を公開した後、英語版の PDF（99 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001i`）の v3 として上げた。PDF は 11.4 MB でブラウザの拡張から添付できないので、木原さんが投稿画面へドラッグした。「Changes Summary」に変更の要約と Zenodo の Version DOI を書き（494 字）、AI 利用の申告は v2 の文に「v1.1 への AI 査読 3 本を Claude Code が読んで本文・保存した結果・読出しプログラムに照合したこと、GMP が持つ仮数部の測定・引用した原論文の読み・本文の改訂を著者の指示のもとで Claude Code が行ったこと」を足した。要旨は v1.2 の要旨（14 段落）に差し替えた。v3 の AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で注文した（0 ドル。木原さんの指示により 2026-12-21 に注文）。
 
 ## v1.1（2026-12-17）
 
