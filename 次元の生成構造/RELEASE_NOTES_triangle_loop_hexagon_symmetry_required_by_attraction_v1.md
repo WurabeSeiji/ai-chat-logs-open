@@ -1,9 +1,11 @@
-# リリースノート：引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続（v1.0・v1.1・v1.2・v1.3・v1.4）
+# リリースノート：引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続（v1.0・v1.1・v1.2・v1.3・v1.4・v1.5）
 
 - **公開日**：2026-12-02
 - **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
-- **Zenodo URL**：https://zenodo.org/records/25443787（v1.3、最新）／ https://zenodo.org/records/25329342（v1.2）／ https://zenodo.org/records/24735447（v1.1）／ https://zenodo.org/records/24734462（v1.0）
+- **Zenodo URL**：https://zenodo.org/records/25466554（v1.5、最新）／ https://zenodo.org/records/25455733（v1.4）／ https://zenodo.org/records/25443787（v1.3）／ https://zenodo.org/records/25329342（v1.2）／ https://zenodo.org/records/24735447（v1.1）／ https://zenodo.org/records/24734462（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.24734461`（https://doi.org/10.5281/zenodo.24734461）
+- **Version DOI（v1.5）**：`10.5281/zenodo.25466554`（https://doi.org/10.5281/zenodo.25466554）
+- **Version DOI（v1.4）**：`10.5281/zenodo.25455733`（https://doi.org/10.5281/zenodo.25455733）
 - **Version DOI（v1.3）**：`10.5281/zenodo.25443787`（https://doi.org/10.5281/zenodo.25443787）
 - **Version DOI（v1.2）**：`10.5281/zenodo.25329342`（https://doi.org/10.5281/zenodo.25329342）
 - **Version DOI（v1.1）**：`10.5281/zenodo.24735447`（https://doi.org/10.5281/zenodo.24735447）
@@ -15,6 +17,34 @@
 - **Hexagon**：`hexagon:2612.00191v1`（https://hexagonmath.org/2612.00191 、PDF：https://hexagonmath.org/pdf/2612.00191v1）。2026-12-02 公開（英語版、CC BY 4.0）
 - **XSci**：DOI `10.66977/xsci.2612.001g`（https://xsci.com/manuscript/d7329e35-072e-4597-8147-be0a35801e42 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼
 - **接続する先行論文**：速報 G `10.5281/zenodo.24714296`、速報 A〜F 総括 `10.5281/zenodo.24706118`、速報 A〜F、第 2 次総括論文
+
+## v1.5（2026-12-21）：命題 11.1 の乗数を有理数の厳密計算にし、Sasakura の 2005 年・2008 年の論文との関係を直した版
+
+Version DOI：`10.5281/zenodo.25466554`（Concept DOI は同じ `10.5281/zenodo.24734461`）。
+
+XSci の v4 への AI 査読（AI Review by XSci、Reviewer3）が届いた。Reviewer3 の報告に指摘は無かった。XSci の査読の指摘を本文と照らして確かめ、あわせて、Sasakura の論文をさかのぼって読んで見つけた引用の誤りと漏れを直した。値と主張は変わらない。
+
+直した内容。
+
+- **実験 11（新しい）**。命題 11.1 が使う 2 つの乗数 $33/16$（8 本）と $-21/8$ を、倍精度の数値から有理数の厳密計算に置き換えた。10 次元の $\mathfrak{su}(5)$ 不変部分空間の上の $D\mathrm{Tri}(U^*)/\lambda$ を有理数の行列として求め、特性多項式が $(x-3)(x+21/8)(x-33/16)^8$ であることを確かめた。v1.4 までの値はどちらも厳密だった。11.5 節に方法と行列を書き、命題 11.1 の証明、その後の「述べた数値の精度で成り立つ」（実直交な $G$ について厳密に成り立つ、に改めた）、11.6 節、第 12 節の表、付録 A・C を直した。
+- **概要の傾きの比較**。省いていた 2 つ（$\mathfrak{su}(3)$ の $3.286$ と $3.322$、純粋な写像の 54 次元の結晶の $2.464$ と $2.386$）を足し、「一致する」を「3.3% 以内で合う」に改めた。
+- **2.5 節 (c) の訂正と追加**（原論文を読んで書いた）。
+  - 三角形の縮約を 1 ステップとする繰り込みの手続きの提案は、[18] より前の Sasakura の 2008 年の論文 [22] の 5.1 節である。[18] はその反復についてガウス型の配位が引き込み先であることを証明した論文である。v1.4 の「[18] が導入し」「[18] が先である」を直した。
+  - Sasakura–Sato [21]（PTEP 2015）の繰り込みの手続きは、$P$ について 2 次の縮約による連続な流れで、[18] の三角形の縮約とは別の手続きである。
+  - 運動方程式としての三角形の縮約の固有方程式（[23] の式 (4.8)）と、その解がリー群の不変テンソルから作れることは、Sasakura の 2005 年の論文 [23] にある。v1.4 までは読んでおらず、引用していなかった。$g^{ab}=\delta^{ab}$ のとき、[23] の式 (4.6) の縮約は $\mathrm{Sym}^3$ と $\Lambda^3$ の上で $\mathrm{Tri}$ と一致する（新しい確認プログラム、整数で厳密）。本論文の結晶の方程式はこの式であり、リー群の不変テンソルがその解であることは [23] が先である。続く [24] とあわせて引用した。本論文の結果（結晶での乗数、鞍型の特異点、引き込みに要る対称性）は [23]・[24] には無い。
+- 文献は [21]〜[24] の 4 件を足した。
+- 採らなかった指摘（Georgi–Glashow の引用。本文を読めなかったので引用していない。対称性は制限として置いたものである、版の履歴と付録 D の長さ）と理由は、付録 B「v1.5 での訂正」に書いた。
+
+ファイルと公開の作業。
+
+- 日本語 md を先に直し、英語 md に同じ差分を反映した。`build_tex_hexagon_20261202.py` で tex と PDF を作り直した。英語 PDF は 96 ページ、日本語 PDF は 104 ページ。どちらも Overfull は 1、欠字は 0。英語 tex の `\bibitem` は 33 件。
+- 新しいプログラムと出力：`hexagon_exp11_54d_crystal_su5_invariant_subspace_tangent_operator_in_exact_rational_arithmetic_multipliers_33over16_times_8_and_minus_21over8_20261221.py`、`check_sasakura_2005_equation_of_motion_triangle_contraction_D_equals_tri_on_sym3_and_on_lambda3_and_su2_structure_constants_solve_it_exact_integers_20261221.py`、それぞれ `results/` に同名の txt。
+- 図とプログラムの zip（`figures_and_programs_hexagon_20261202.zip`）は 108 ファイル、投稿用 zip（`hexagon_submission_en_20261202.zip`）は 7 ファイルで作り直した。
+- Zenodo：`zenodo_publish_hexagon_v1_5_20261221.py`（newversion → zip → upload → verify → publish）。公開後のレコードは 16 ファイル、版 v1.5、公開日 2026-12-21。公開後にレコードを読み直し、論文の 8 ファイルと A0 パネルの 6 ファイルが手元と MD5 で一致すること（残る 2 つはパネルのプレビュー画像で、前の版から引き継いだもの）、Concept DOI の転送が v1.5 のレコードに届くことを確かめた。
+- `tools/gen_paper_index.py --add-id 25466554` で `PAPERS_ja.md`、`PAPERS_en.md`、`docs/` を作り直した。
+- XSci：同じページ（DOI `10.66977/xsci.2612.001g`）に v5 を上げた（英語 PDF 96 ページ、Zenodo の v1.5 と同じファイル）。Changes Summary に Version DOI と変更の要約（476 字）、AI 利用の申告に v4 の文と v5 の一文を書いた。補足資料は付けていない。要旨は v1.5 の要旨（6 段落）に入れ替え、公開ページで新しい文（有理数の厳密計算、3.3% 以内）が出ていることを確かめた。v5 への AI 査読は注文していない。
+- Hexagon：`hexagon_submit_v5_20261221.py prepare` で、公開済みの v4 から `revise` で訂正の下書きを開き、Zenodo の v1.5 と同じ投稿用 zip を上げた。静的な確認の警告は 0、プレビューは pdflatex で成功。プレビュー PDF（`hexagon_preview_v5_20261221.pdf`、96 ページ）は手元の英語 PDF と `pdftotext` で違い 0 行。著者コメントは 1,293 字。要旨の欄は 8,000 字の上限を超えたので、欄の中だけ、傾きの比較の括弧書きを短い書き方にし、第 5 段落の案内の文を短くして 7,988 字に収めた（PDF の要旨は全文）。確定（`commit`）は、木原さんがプレビュー PDF を確かめた後に行う。この時点では未確定。
+- スクリプトと記録：`zenodo_publish_hexagon_v1_5_20261221.py`、`zenodo_deposit_hexagon_v1_5_20261221.json`、`zenodo_metadata_hexagon_v1_5_20261221.json`、`zenodo_publish_response_hexagon_v1_5_20261221.json`、`hexagon_submit_v5_20261221.py`、`hexagon_submission_state_v5_20261221.json`、`hexagon_preview_v5_20261221.pdf`、`hexagon_preview_log_v5_20261221.txt`。
 
 ## v1.4（2026-12-21）：先行研究との関係を 2.5 節に書き、本文の誤り 2 件を直した版
 

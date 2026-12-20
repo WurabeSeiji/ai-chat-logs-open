@@ -1,0 +1,40 @@
+Experiment 11: tangent operator of the 54-dimensional crystal on the su(5)-invariant subspace, exact rational arithmetic
+python 3.11.0, numpy 2.4.4, sympy 1.14.0
+1. basis: 10 integer tensors; max |entry| = 20; nonzero entries: [396, 324, 324, 324, 648, 648, 648, 648, 648, 648]
+   side check (floating point): integer tensors times s_i s_j s_k, divided by 4 (B_f) or 12 (others), against the tensors of experiment 10: max difference 3.3e-16
+2. su(5) invariance of the 10 basis tensors under all 24 generators: max |X_a . T| = 0 (exact integers)
+   Gram matrix of the basis (weighted inner product): rank 10; diagonal ['1920', '1152', '1152', '1152', '576', '576', '576', '576', '576', '576']
+   nonzero off-diagonal entries of the Gram matrix: none
+3. U0 = -3 B_f(int) + 5 sum_c B_cc(int)  (x = -3/5, y = 1 of experiment 6)
+   side check (floating point): U0 normalised against build_54() of experiment 6: max difference 6.9e-18
+   Tri(U0) in the basis: ['-1920', '3200', '3200', '3200', '0', '0', '0', '0', '0', '0'] ; residual outside the span: 0
+   Tri(U0) = lambda0 U0 exactly: True ; lambda0 = 640
+4. DTri(U0) B_i lies in the span of the 10 basis tensors for every i: max residual 0 (exact integers)
+   J = DTri(U0)/lambda0 on the invariant subspace (columns = images of the basis tensors):
+       -27/16    -15/16    -15/16    -15/16         0         0         0         0         0         0
+       -25/16     33/16         0         0         0         0         0         0         0         0
+       -25/16         0     33/16         0         0         0         0         0         0         0
+       -25/16         0         0     33/16         0         0         0         0         0         0
+            0         0         0         0     33/16         0         0         0         0         0
+            0         0         0         0         0     33/16         0         0         0         0
+            0         0         0         0         0         0     33/16         0         0         0
+            0         0         0         0         0         0         0     33/16         0         0
+            0         0         0         0         0         0         0         0     33/16         0
+            0         0         0         0         0         0         0         0         0     33/16
+5. characteristic polynomial of J: (x - 3)*(8*x + 21)*(16*x - 33)**8/34359738368
+   equals (x - 3)(x + 21/8)(x - 33/16)^8: True
+   J u0 = 3 u0 (the crystal itself; Tri is cubic): True
+   rank of J - 33/16: 2  (eigenspace of 33/16 has dimension 8)
+   rank of J + 21/8: 9  (eigenspace of -21/8 has dimension 1)
+   (J - 3)(J + 21/8)(J - 33/16) = 0 (J is diagonalisable): True
+   the 8 directions (B_11 - B_22, B_22 - B_33, B0_cd, B1_cd): J v = (33/16) v exactly for all 8: True ; all 8 orthogonal to U0: True
+   in-plane direction v (in span(B_f, sum B_cc), orthogonal to U0): P_perp J v = (-21/8) v exactly: True
+   eigenvector of J for -21/8, in the basis: ['3', '1', '1', '1', '0', '0', '0', '0', '0', '0'] ; it lies in span(B_f, sum B_cc): True
+6. convention A, |1 - kappa + kappa mu| < 1 with mu = -21/8: 1 - kappa + kappa mu = 1 - 29*kappa/8 ; holds for: kappa < 16/29
+6. convention A, |1 - kappa + kappa mu| < 1 with mu = 33/16: 1 - kappa + kappa mu = 17*kappa/16 + 1 ; holds for: False
+
+summary: on the 10-dimensional su(5)-invariant subspace, the tangent multipliers of F at U* are exactly
+  33/16 with multiplicity 8 (the directions B_11 - B_22, B_22 - B_33, B0_cd, B1_cd) and -21/8 with multiplicity 1
+  (the in-plane direction).  The numbers that experiments 10 and 10b gave in double precision are exact.
+
+command: python3 hexagon_exp11_54d_crystal_su5_invariant_subspace_tangent_operator_in_exact_rational_arithmetic_multipliers_33over16_times_8_and_minus_21over8_20261221.py
