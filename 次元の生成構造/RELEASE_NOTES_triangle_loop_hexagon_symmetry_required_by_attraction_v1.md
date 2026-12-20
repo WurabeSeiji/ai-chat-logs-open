@@ -39,8 +39,13 @@ Hexagon に出した訂正版 `hexagon:2612.00191v2`（本文は v1.2）につ�
 - 投稿用 zip（`hexagon_submission_en_20261202.zip`、7 ファイル）は、別の場所に展開して pdflatex だけで 2 回組み、エラー 0・Overfull 0 を確かめた。
 - Zenodo：`zenodo_publish_hexagon_v1_3_20261220.py`（newversion → zip → upload → verify → publish）。公開の前に、論文の 8 ファイルが手元と MD5 で一致し、A0 パネルの 8 ファイルが残っていることを確かめた。レコードは 16 ファイル、版 v1.3、Concept DOI は同じ。レコードの説明文も、主結果の一文を同じ範囲に直し、v1.3 の変更点を冒頭に足した。
 - A0 パネル（日英）は v1.1 のままで、v1.0 の言い方（「極めて僅かな破れ」）が残っている。直していない。
-- XSci：同じページ（DOI `10.66977/xsci.2612.001g`）に v3 を上げた（2026-12-20。英語 PDF 86 ページ、Zenodo の v1.3 と同じファイル）。Changes Summary に Zenodo の Version DOI（v1.3）と変更の要約、AI 利用の申告に v1 の文と、v2・v3 で Claude Code を使った分を書いた。補足資料は付けていない。ページの要旨も v1.3 の要旨（6 段落）に入れ替え、公開ページで新しい文が表示され、古い言い方が残っていないことを確かめた。v3 への AI 査読は注文していない（ページの表示は「No review on v3 yet」）。
-- Hexagon への再投稿（同じ識別子での改訂版）は、この時点では行っていない。
+- XSci：同じページ（DOI `10.66977/xsci.2612.001g`）に v3 を上げた（2026-12-20。英語 PDF 86 ページ、Zenodo の v1.3 と同じファイル）。Changes Summary に Zenodo の Version DOI（v1.3）と変更の要約、AI 利用の申告に v1 の文と、v2・v3 で Claude Code を使った分を書いた。補足資料は付けていない。ページの要旨も v1.3 の要旨（6 段落）に入れ替え、公開ページで新しい文が表示され、古い言い方が残っていないことを確かめた。v3 への AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）は、木原さんの指示で 2026-12-20 に公開の条件で注文した（0 ドル。対象の版は「v3 · latest」、確認のチェックは「自分は著者」の 1 つだけで、Submission Agreement などは 12/17 の同意が有効と表示された）。注文後、ページに「Order placed. AI Review by XSci started. Reviewer3 started. xPeerd started.」と表示された。報告は公開から 48 時間は論文のページに出ない。
+- **Hexagon への再投稿（2026-12-20 17:33 JST 受付）**：同じ識別子 hexagon:2612.00191 の改訂版として v1.3 の英語版を出した。受付の版番号は 2612.00191v3、状態は審査中（under_review）。
+  - 手順：差し戻された v2 の下書きから `revise` で訂正の下書きを開き、前の版の ZIP を外して、Zenodo v1.3 と同じ `hexagon_submission_en_20261202.zip` を上げ直した。静的な確認の警告は 0、プレビューは pdflatex で成功。
+  - 照合：プレビュー PDF（86 ページ）と手元の英語 PDF を `pdftotext` で比べ、違いは 0 行。
+  - 著者コメントの欄に、モデレーターの依頼への対応（概要・1.1 節・第 11 節の導入・11.6 節・11.7 節を、命題 11.1 の不変部分空間の中での局所的な引き込みと、滞在時間についてのシードの谷に言い直した。定理・命題・数値は変わらない）と Version DOI 10.5281/zenodo.25443787 を書いた。
+  - 要旨の欄は 8000 字までで、論文の要旨（6 段落、8634 字）が入らない。補助的な結果を並べた第 5 段落だけを一文の案内に置き換えて入れた（7782 字。ほかの 5 段落は論文のまま、PDF の要旨は全文）。
+  - スクリプトと記録：`hexagon_submit_v3_20261220.py`、`hexagon_submission_state_v3_20261220.json`、`hexagon_preview_v3_20261220.pdf`、`hexagon_preview_log_v3_20261220.txt`。
 
 ## v1.2（2026-12-17）：AI 査読の指摘を確かめて直した版
 
