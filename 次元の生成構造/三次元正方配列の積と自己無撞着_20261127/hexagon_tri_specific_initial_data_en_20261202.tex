@@ -89,9 +89,10 @@
 Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the
 Golden Field and the Octonions}
 \author{Noriaki Kihara (WF System Co., Ltd.), ORCID 0009-0004-6753-4020}
-\date{December 20, 2026 (v1.3; v1.2 was December 17, 2026 and v1.0 was
-December 2, 2026; v1.1 on Zenodo added the A0 posters and left the paper
-as in v1.0; English master); Version DOI 10.5281/zenodo.25443787 (v1.3;
+\date{December 21, 2026 (v1.4; v1.3 was December 20, 2026, v1.2 was
+December 17, 2026 and v1.0 was December 2, 2026; v1.1 on Zenodo added
+the A0 posters and left the paper as in v1.0; English master); Version
+DOI 10.5281/zenodo.25455733 (v1.4; v1.3 was 10.5281/zenodo.25443787,
 v1.2 was 10.5281/zenodo.25329342 and v1.0 was 10.5281/zenodo.24734462);
 Concept DOI 10.5281/zenodo.24734461}
 
@@ -679,10 +680,11 @@ pseudo-random tensors; none of the reported results rests on them
 
 Section 2 gives the definitions, the matrix-sandwich identity, the
 symmetry groups, the twin operator \(S\) and the tetrahedral gradient
-identity. Section 3 proves the Clifford selection theorem and computes
-the Clifford-degree spectrum, and records the exact behaviour on the
-five Cayley--Dickson tables. Section 4 records the exhaustive comparison
-of the 216 triangle-loop variants and the linearisations of
+identity, and Section 2.5 states the relation to the earlier work
+{[}15{]}--{[}20{]}. Section 3 proves the Clifford selection theorem and
+computes the Clifford-degree spectrum, and records the exact behaviour
+on the five Cayley--Dickson tables. Section 4 records the exhaustive
+comparison of the 216 triangle-loop variants and the linearisations of
 \(\mathrm{Tri}\), \(S\) and the melonic map at \(O_8\). Section 5 treats
 single-entry defects of \(O_8\). Section 6 treats the \(G_2\)-invariant
 subspace, the centre manifold at \(O_8\) and the window on the great
@@ -852,20 +854,25 @@ i.e.~\(\dim\mathfrak{so}(N)^3\).
 tensor \(U\) from the \(GL(8)\times O(8)\) orbit of the octonion table
 \(O_8\) by a non-negative number \(r(U)\) that vanishes exactly on the
 non-zero scalar multiples of that orbit (the action of Proposition
-2.2(2) does not change \(\sum_j(\mathrm{Tr}M_j)^2\), so it cannot change
-the size of a tensor; \(r(U)\) divides by \(m_0\) in the procedure below
-and so does not depend on a scalar multiple of \(U\), and it vanishes
-both on \(O_8\) itself (norm 8) and on the normalised \(x_O=O_8/8\);
-v1.0 wrote ``on that orbit''): diagonalise the Gram matrix
-\(G_{ab}=\mathrm{Tr}(M_aM_b)\); the octonion orbit has one eigenvalue of
-sign opposite to the other seven; after rotating the slices to the
-eigenbasis, the slice \(M'_0\) belonging to the odd eigenvalue must be a
-multiple \(m_0I\) of the identity, and the other seven, divided by
-\(m_0\), must satisfy \(N_aN_b+N_bN_a=-2\delta_{ab}I\). \(r(U)\) is the
-larger of the relative deviation
-\(\lVert M'_0-m_0I\rVert/\lVert M'_0\rVert\) and the largest entry of
-the Clifford residuals; if the signature of \(G\) is not \((1,7)\) or
-\((7,1)\), \(r(U)\) is set to \(9.9\) (\texttt{orbit\_\allowbreak{}residual} in
+2.2(2) does not change \(\sum_j(\mathrm{Tr}M_j)^2\); on the orbit of
+\(O_8\) this value is \(64\), which is not zero, so a scalar multiple
+\(cU\) of an element of the orbit lies on the orbit again only for
+\(c=\pm1\); v1.2 and v1.3 wrote ``so it cannot change the size of a
+tensor'', which was wrong, because a similarity by \(GL(8)\) changes the
+Frobenius norm, and what is unchanged is this invariant; \(r(U)\)
+divides by \(m_0\) in the procedure below and so does not depend on a
+scalar multiple of \(U\), and it vanishes both on \(O_8\) itself (norm
+8) and on the normalised \(x_O=O_8/8\); v1.0 wrote ``on that orbit''):
+diagonalise the Gram matrix \(G_{ab}=\mathrm{Tr}(M_aM_b)\); the octonion
+orbit has one eigenvalue of sign opposite to the other seven; after
+rotating the slices to the eigenbasis, the slice \(M'_0\) belonging to
+the odd eigenvalue must be a multiple \(m_0I\) of the identity, and the
+other seven, divided by \(m_0\), must satisfy
+\(N_aN_b+N_bN_a=-2\delta_{ab}I\). \(r(U)\) is the larger of the relative
+deviation \(\lVert M'_0-m_0I\rVert/\lVert M'_0\rVert\) and the largest
+entry of the Clifford residuals; if the signature of \(G\) is not
+\((1,7)\) or \((7,1)\), \(r(U)\) is set to \(9.9\)
+(\texttt{orbit\_\allowbreak{}residual} in
 \texttt{hexagon\_\allowbreak{}exp2\_\allowbreak{}o8\_\allowbreak{}defect\_\allowbreak{}window\_\allowbreak{}v0.py}).
 
 \textbf{Damped map.} Following {[}D{]} (convention A), for
@@ -886,6 +893,278 @@ restricted to \(\Lambda^3\) we project each step back to \(\Lambda^3\);
 in exact arithmetic this changes nothing, and in floating point it
 removes rounding components outside \(\Lambda^3\), where the crystals
 are unstable (Section 7.5).
+
+\subsubsection{2.5 Relation to earlier work: tensor eigenpairs, the
+shifted power method, and the renormalization procedure of tensor
+models}\label{relation-to-earlier-work-tensor-eigenpairs-the-shifted-power-method-and-the-renormalization-procedure-of-tensor-models}
+
+The framework of this paper (crystals, and iterations on them) has its
+place in the published work described below. Up to v1.3 the paper was
+written without reading these original papers and did not cite them.
+After the request of the Hexagon moderator (2026-12-20) we read
+{[}15{]}--{[}18{]}, and after the AI reviews of v1.3 on XSci
+(2026-12-20) we read {[}19{]} and {[}20{]}; the relation is recorded
+here. The only computations added in this section are the three checks
+of
+\texttt{check\_\allowbreak{}relation\_\allowbreak{}to\_\allowbreak{}prior\_\allowbreak{}work\_\allowbreak{}tri\_\allowbreak{}equals\_\allowbreak{}sasakura\_\allowbreak{}cubic\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}sym3\_\allowbreak{}and\_\allowbreak{}damped\_\allowbreak{}map\_\allowbreak{}linearisation\_\allowbreak{}equals\_\allowbreak{}shifted\_\allowbreak{}power\_\allowbreak{}method\_\allowbreak{}at\_\allowbreak{}g2\_\allowbreak{}3form\_\allowbreak{}20261221.py}.
+No theorem, proposition or number of this paper changes.
+
+\textbf{(a) Crystals inside \(\Lambda^3\) and \(\mathrm{Sym}^3\) are
+Z-eigenpairs.} For a real supersymmetric tensor \(\mathcal A\) of order
+\(m\) and dimension \(n\) (entries invariant under every permutation of
+the indices), Qi {[}15{]} called a real solution \((\lambda,x)\) of
+\(\mathcal Ax^{m-1}=\lambda x\), \(x^{\mathsf T}x=1\) a Z-eigenvalue and
+a Z-eigenvector (Eq. (3) of {[}15{]}), and showed that Z-eigenvalues
+always exist when \(m\) is even (Theorem 5(b); they arise as the
+conditions for the maximum and the minimum of \(\mathcal Ax^m\) on the
+unit sphere) and that orthogonally similar tensors have the same
+eigenvalues (Theorem 7). Independently, Lim {[}16{]} defined the same
+pairs variationally, as the critical points of the multilinear form
+restricted to the unit sphere (\(l^2\)-eigenpairs; Section 4 of
+{[}16{]}). {[}16{]} also states that for non-symmetric tensors this
+variational definition does not apply as it stands, and that one obtains
+a separate equation for each mode (Sections 1 and 5 of {[}16{]}).
+
+Let \(V\) be \(\Lambda^3(\mathbb R^N)\) or
+\(\mathrm{Sym}^3(\mathbb R^N)\). Since \(I_{K_4}\) is a homogeneous
+polynomial of degree four on \(V\), there is exactly one symmetric
+tensor \(\mathcal A\) of order four on \(V\) with
+\(\mathcal AT^4=I_{K_4}(T)\). The identity
+\(\nabla I_{K_4}=4\,\mathrm{Tri}\) of Proposition 2.3(3) means
+\(\mathcal AT^3=\mathrm{Tri}(T)\). Hence a crystal \((\lambda,U)\)
+inside \(V\) (Definition 2.1) is precisely a Z-eigenpair of
+\(\mathcal A\) (\(m=4\), \(n=\dim V\)). The part of the covariance of
+Proposition 2.2(2) in which the same orthogonal matrix acts on all three
+legs leaves \(\mathcal A\) unchanged as an orthogonal transformation of
+\(V\). That the whole orbit of a crystal has the same eigenvalue is the
+case of Theorem 7 of {[}15{]} in which \(\mathcal A\) is orthogonally
+similar to itself.
+
+In the full space \(\mathbb R^{N^3}\), \(\mathrm{Tri}\) is not a
+gradient (numerical check in Section 2.3). The crystals outside \(V\)
+(the octonion table \(O_8\), the rank-one tables) are therefore not
+eigenpairs of a symmetric tensor, and the results of this paper about
+them (Sections 3 to 6) lie outside the range treated by the theory of
+{[}15{]}--{[}17{]}.
+
+\textbf{(b) \(F\) is S-HOPM, and the damped map \(G_\kappa\) has the
+same linearisation as SS-HOPM at a crystal.} Kolda and Mayo {[}17{]}
+studied, as iterations for computing the eigenpairs of the same
+definition as in (a) ({[}17{]} states explicitly that they are
+equivalent to Z-eigenpairs and \(l^2\)-eigenpairs), the symmetric
+higher-order power method (S-HOPM, Algorithm 1 of {[}17{]})
+\(x\mapsto\mathcal Ax^{m-1}/\lVert\mathcal Ax^{m-1}\rVert\) and its
+shifted version (SS-HOPM, Algorithm 2)
+\(x\mapsto(\mathcal Ax^{m-1}+\alpha x)/\lVert\mathcal Ax^{m-1}+\alpha x\rVert\)
+(for \(\alpha\ge0\)). Of what {[}17{]} showed, the following points
+concern this paper.
+
+\begin{itemize}
+\tightlist
+\item
+  Convergence of S-HOPM is not guaranteed (Section 3.2 of {[}17{]}; the
+  example of Kofidis and Regalia).
+\item
+  If
+  \(\alpha>\beta(\mathcal A)=(m-1)\max_{\lVert x\rVert=1}\rho(\mathcal Ax^{m-2})\),
+  the values \(\lambda_k=\mathcal Ax_k^m\) of SS-HOPM increase
+  monotonically and converge, and every accumulation point of \(x_k\) is
+  an eigenpair (Theorem 4.4).
+\item
+  An eigenpair \((\lambda,x)\) is classified as positive stable,
+  negative stable or unstable according to whether the matrix
+  \(C(\lambda,x)=U^{\mathsf T}\big((m-1)\mathcal Ax^{m-2}-\lambda I\big)U\)
+  on the space orthogonal to \(x\) is positive definite, negative
+  definite or indefinite (Eq. (3.6), Definition 3.4).
+\item
+  For \(\alpha>\beta(\mathcal A)\), \((\lambda,x)\) is negative stable
+  if and only if \(x\) is a linearly attracting fixed point of SS-HOPM
+  (Theorem 4.8). An eigenpair that is not negative stable does not
+  become a linearly attracting fixed point for any choice of \(\alpha\)
+  (the remark after the proof of Theorem 4.8). The concluding section
+  states that other methods are needed to find the unstable eigenpairs.
+\end{itemize}
+
+The correspondence with this paper is as follows. Inside \(V\), the map
+\(F\) of Definition 2.1 is S-HOPM for \(\mathcal A\) itself. At a
+crystal \(U^*\) with \(\lambda>0\) we have
+\((m-1)\mathcal A{U^*}^{m-2}=D\mathrm{Tri}_{U^*}\) (a symmetric operator
+on \(V\)), so a tangent multiplier \(\mu\) of \(F\) and an eigenvalue
+\(c\) of \(C\) are related by \(c=\lambda(\mu-1)\). Hence ``negative
+stable'' in {[}17{]} means ``every tangent multiplier satisfies
+\(\mu<1\)'', and ``unstable'' means ``there are both directions with
+\(\mu>1\) and directions with \(\mu<1\)''. The 54-dimensional crystal,
+which this paper calls a saddle-type singularity (Result 10.2; \(\mu\)
+ranges from \(2.179655047\) to \(-2.625\)), is an unstable eigenpair in
+the classification of {[}17{]}. Crystals with \(\lambda<0\) (the
+structure-constant tensors of Section 7) correspond to replacing
+\(\mathcal A\) by \(-\mathcal A\).
+
+The damped map
+\(G_\kappa(U)=\mathrm{Norm}\big((1-\kappa)U+\kappa F(U)\big)\) of
+Section 2.4 is not the same map as SS-HOPM (what is added is the
+normalised \(F(U)\), not \(\mathrm{Tri}(U)\)). At a crystal with
+\(\lambda>0\), however, the linearisations agree. The tangent
+eigenvalues of the Jacobian of SS-HOPM (Eq. (4.10) of {[}17{]}) are
+\((\lambda\mu+\alpha)/(\lambda+\alpha)\), and with
+\[\alpha=\lambda\,\frac{1-\kappa}{\kappa},\qquad\text{that is,}\qquad\kappa=\frac{\lambda}{\lambda+\alpha},\]
+this becomes the \(1-\kappa+\kappa\mu\) of Section 2.4. \(\kappa=1\) is
+\(\alpha=0\) (S-HOPM), and \(0<\kappa<1\) is \(\alpha>0\). We checked
+this agreement at the \(G_2\) 3-form inside \(\Lambda^3(\mathbb R^7)\)
+(\(\lambda=1/14\)) by comparing the eigenvalues of the two Jacobians
+directly (the program above; for
+\(\kappa=1,\,0.9,\,0.75,\,0.5,\,0.25,\,0.1\) the eigenvalues differ by
+at most \(2\times10^{-15}\)). The tangent multipliers there are
+\(\mu=1\) (7 of them; the directions of the \(SO(7)\) orbit, neutral)
+and \(\mu=-5/3\) (27 of them); the unshifted iteration (\(\kappa=1\))
+does not attract because of the multiplier \(-5/3\), and for
+\(\kappa<3/4\) (\(\alpha>\lambda/3\)) the map attracts linearly in the
+directions transversal to the orbit. This is an instance of the
+phenomenon of {[}17{]} that a shift is needed, and it agrees with the
+statement of Sections 1.2 and 10 that the \(\varphi\)-type tensor is
+stable in \(\Lambda^3\) for \(\kappa<3/4\).
+
+By this correspondence, the following two statements of this paper are
+appearances, at specific crystals, of facts that {[}17{]} had already
+shown for general symmetric tensors. This paper does not claim them as
+new results.
+
+\begin{itemize}
+\tightlist
+\item
+  Of the conditions for linear stability in Section 2.4, ``every tangent
+  multiplier satisfies \(\mu<1\)'' is ``negative stable'' in Theorem 4.8
+  of {[}17{]}. The other condition \(\kappa<2/(1-\mu_{\min})\)
+  corresponds to \(\alpha>-\lambda(1+\mu_{\min})/2\), and the sufficient
+  condition \(\alpha>\beta(\mathcal A)\) of {[}17{]} satisfies it.
+\item
+  The statement of Result 10.2, ``since \(\mu_{\max}>1\), the
+  54-dimensional crystal is linearly unstable for every
+  \(\kappa\in(0,1]\)'', has the same content as the remark after Theorem
+  4.8 of {[}17{]} (an eigenpair that is not negative stable does not
+  become an attracting fixed point for any \(\alpha\)).
+\end{itemize}
+
+What this paper adds to the general theory of {[}17{]} is the following,
+for specific crystals. {[}17{]} left methods for finding unstable
+eigenpairs as future work. This paper does not give a general algorithm
+for that. For the 54-dimensional crystal, which is an unstable
+eigenpair, we showed that when the iteration is restricted to the
+invariant subspace fixed by a symmetry group, all multipliers exceeding
+one fall outside that subspace and the crystal becomes negative stable
+inside it, and that this happens if and only if, together with
+\(\mathfrak{su}(5)\), a group acting irreducibly on the three copies is
+required (Proposition 11.1). The multiplier that remains inside that
+subspace is \(-21/8\), so the unshifted iteration does not attract, and
+the shift \(0<\kappa<16/29\) does. In addition, we report, for specific
+crystals, the time spent near an unstable eigenpair (the seed valleys,
+Section 11.2) and exact values of multipliers (Sections 7 and 8). The
+convergence theorem of {[}17{]} (Theorem 4.4) is not used for any result
+of this paper, and the dynamical results of this paper remain of the
+form stated in Section 1.4 (claims about specific initial data).
+
+\textbf{(c) On \(\mathrm{Sym}^3\), \(\mathrm{Tri}\) is the same map as
+the renormalization procedure of Sasakura.} For the tensor models whose
+dynamical variable is a real totally symmetric three-tensor \(C_{abc}\),
+Sasakura {[}18{]} introduced, as one step of a renormalization
+procedure, \[R(C)_{abc}=C_{ade}\,C_{bdf}\,C_{cef}\] (Eq. (7) of
+{[}18{]}), and showed that the Gaussian configurations are the
+attractors of the iteration of this procedure (Section 4 of {[}18{]};
+when the deviations are separated by their order \(K\) in the momenta,
+the eigenvalues for \(K\ge3\) are smaller than one, and the eigenvalue 3
+for \(K=0\) and the eigenvalue 1 for \(K=2\) are absorbed into a
+redefinition of the parameters of the Gaussian configuration).
+
+Comparing \(\mathrm{Tri}(T)_{ijk}=\sum T_{ipq}T_{qjr}T_{rpk}\) with
+\(R(T)_{ijk}=\sum T_{iqp}T_{jqr}T_{kpr}\) (writing \(q,p,r\) for
+\(d,e,f\)), each of the three factors has two indices exchanged once.
+Therefore
+\[R(T)=\mathrm{Tri}(T)\quad(T\in\mathrm{Sym}^3),\qquad R(T)=-\mathrm{Tri}(T)\quad(T\in\Lambda^3),\]
+and for tensors without symmetry the two do not agree. With the program
+above we checked these three statements exactly for integer tensors with
+\(N=3,4,5\). That is, as the moderator pointed out, on totally symmetric
+tensors the map of this paper is the same map as \(R\) of {[}18{]}, and
+the study of the map that iterates the triangle contraction is due to
+{[}18{]} first. On \(\Lambda^3\) we have \(R=-\mathrm{Tri}\) (the same
+as \(S\) of Proposition 2.3(2)); the crystals are common and only the
+sign of the eigenvalue is reversed. In Section 7, {[}18{]} states that
+extending the dynamical variable to tensors satisfying the generalized
+hermiticity condition amounts to considering two tensors, a totally
+symmetric one and an antisymmetric one.
+
+The differences are the following. {[}18{]} analyses the unnormalised
+iteration near the Gaussian configurations, whose indices are continuous
+momenta, and argues from the fact that these configurations are
+attractors that the effective theory in the infrared is a scalar-tensor
+theory of gravity. The dynamical results of this paper all concern
+specific tensors at finite \(N\) (the Lie-algebra-type crystals and the
+54-dimensional crystal inside \(\Lambda^3\), and the octonion table in
+the full space), and use the normalised map \(F\) and the damped map
+\(G_\kappa\). Iterations inside \(\mathrm{Sym}^3\) are not studied in
+this paper (\(\mathrm{Sym}^3\) appears only in Proposition 2.3(3)). The
+eigenvalue 3 for \(K=0\) in {[}18{]} is the same thing as the radial
+multiplier 3 that comes from the map being homogeneous of degree three
+(the ``3 (radial)'' of Proposition 6.2). Whereas {[}18{]} studied the
+attractors, what this paper studied are crystals that are not attractors
+(saddle-type singularities) and the symmetry needed for them to become
+attractors.
+
+\textbf{(d) The tetrahedral quartic invariant is the tetrahedral
+\(O(N)^3\) interaction of tensor models.} Klebanov and Tarnopolsky
+{[}19{]} took, in models of a real three-tensor whose three indices are
+distinguishable (a separate \(O(N)\) acts on each index; Eq. (1.4) of
+{[}19{]}), the quartic interaction
+\[I_{\mathrm{tet}}(T)=\sum T_{a_1b_1c_1}T_{a_1b_2c_2}T_{a_2b_1c_2}T_{a_2b_2c_1}\]
+(Eq. (1.3) of {[}19{]}), and discussed the dominance of melon diagrams
+at large \(N\). This invariant equals \(\langle T,S(T)\rangle\) also for
+tensors without symmetry, and its gradient is \(4\,S(T)\) (the program
+above; exact for integer tensors with \(N=3,4,5\)). That is, the
+symmetric sandwich \(S\) of Section 2.3 is one quarter of the gradient
+of the tetrahedral invariant of {[}19{]}, and the \(O(N)^3\) covariance
+of Proposition 2.3(1) is the symmetry of Eq. (1.4) of {[}19{]}. The
+\(I_{K_4}=\langle T,\mathrm{Tri}(T)\rangle\) of this paper equals
+\(I_{\mathrm{tet}}\) on \(\mathrm{Sym}^3\), has the opposite sign on
+\(\Lambda^3\), and is a different invariant for tensors without symmetry
+(two of its edges contract a first index with a third index, and its
+symmetry is the \(GL(N)\times O(N)\) of Proposition 2.2(2)).
+
+Up to v1.3 this paper cited only the author's own report {[}B{]} for
+this invariant and for the melonic map of Section 4.3. The distinction
+between tetrahedral and melonic contractions belongs to {[}19{]} and to
+the work on tensor models cited there. What {[}19{]} studies is the
+field theory at large \(N\), not the iteration of a map at specific
+finite tensors. {[}19{]} also notes that this interaction vanishes for a
+fully symmetric or fully antisymmetric fermionic tensor (Eq. (3.3) of
+{[}19{]}). The entries of the tensors of this paper are commuting real
+numbers, so \(I_{K_4}\) does not vanish on \(\Lambda^3\).
+
+\textbf{(e) A quartic functional on the variety of Lie algebras.} Lauret
+{[}20{]} took the moment map \(m\) for the action of \(GL(n)\) on the
+space of \(n\)-dimensional algebra structures (skew-symmetric bilinear
+maps \(\mu\)), and studied the critical points and the negative gradient
+flow of the functional \(F_n=\lVert m\rVert^2\) (a quartic in \(\mu\)).
+The gradient of \(F_n\) is tangent to the \(GL(n)\)-orbits, and the flow
+stays in the orbit of its starting point and tends to a critical point
+in the closure of that orbit (a degeneration). On the variety of Lie
+algebras, \(F_n\) attains its minimum at the semisimple Lie algebras
+(Theorem 4.3 of {[}20{]}).
+
+Sections 7 and 9 of this paper treat the same objects (the structure
+constants of Lie algebras) as critical points of a different quartic
+form, \(I_{K_4}\). The differences are the following. The brackets of
+{[}20{]} are skew-symmetric in their two arguments only and are
+considered over the complex numbers. This paper treats only real tensors
+made antisymmetric in all three indices by an invariant inner product
+(elements of \(\Lambda^3\)). The flow of {[}20{]} moves inside an orbit
+(an isomorphism class), whereas the iteration of \(\mathrm{Tri}\)
+changes the isomorphism class inside \(\Lambda^3\) (Section 9:
+iterations started near the \(\mathfrak{su}(3)\) crystal go to a tensor
+of \(\mathfrak{su}(2)\) type). That the semisimple Lie algebras are the
+minima in {[}20{]}, and that in this paper the structure-constant
+crystals other than \(\mathfrak{su}(2)\) are unstable in the directions
+of metric deformations (Section 7), do not contradict each other,
+because the functionals are different. A comparison of the two
+functionals by formulas is not made in this paper.
 
 \subsection{3. Clifford selection and the Cayley--Dickson
 tables}\label{clifford-selection-and-the-cayleydickson-tables}
@@ -915,8 +1194,11 @@ If in addition every \(M_a\) (\(a\ge1\)) is orthogonal, then
   2.2(2); hence \(F^2(T)=T/\lVert T\rVert\),
   \(F(T)=g\cdot(T/\lVert T\rVert)\) lies on the \(GL(n)\times O(n)\)
   orbit of the normalised tensor \(T/\lVert T\rVert\) (v1.0 wrote ``of
-  \(T\)''; the action does not change the size, so \(F(T)\), of norm 1,
-  is not on the orbit of \(T\), of norm \(n\)), and
+  \(T\)''; the action does not change \(\sum_j(\mathrm{Tr}M_j)^2\),
+  whose value is \(n^2\) on the orbit of \(T\) and \(1\) at \(F(T)\), so
+  \(F(T)\) is not on the orbit of \(T\); v1.2 and v1.3 wrote ``the
+  action does not change the size'', which was wrong, because a
+  similarity by \(GL(n)\) changes the Frobenius norm), and
   \(\cos(T,\mathrm{Tri}\,T)=(n-2)/n\).
 \end{enumerate}
 
@@ -1224,15 +1506,21 @@ The tangent space of the \(O(8)^3\) orbit of \(O_8\) has dimension
 \(56=84-28\). On it \(D(F^2)\) of \(S\) is the identity (relative
 residual \(1.6\times10^{-16}\)). Of the 28 unstable directions of
 \(\mathrm{Tri}\) (\(25/9\)), 21 lie inside this orbit tangent and 7 are
-orthogonal to it; of the 210 neutral directions, 33 lie inside and 19
-are orthogonal, and the remaining 158 have principal angles strictly
-between \(0\) and \(90^\circ\) with it; none of the 273 contracting
-directions lies in it. The unstable 28-dimensional eigenspace of
-\(\mathrm{Tri}\) has no weight on the 64 non-zero cells of \(O_8\); its
-weight is \(1/8\) on the cells with \(i=0\), \(1/4\) with \(j=0\),
-\(1/8\) with \(k=0\), and \(19/32\) on the cells with none of \(i,j,k\)
-equal to \(0\) (the first three sets overlap, so the four numbers add up
-to more than one).
+orthogonal to it; between the 210-dimensional neutral eigenspace and the
+56-dimensional tangent space there are 56 principal angles, of which 33
+are \(0\) (the intersection has dimension 33), 19 are \(90^\circ\) (19
+dimensions of the tangent space are orthogonal to the neutral
+eigenspace), and the remaining 4 lie strictly between \(0\) and
+\(90^\circ\) (up to v1.3 the text said ``the remaining 158''; this was
+wrong, since there are only 56 principal angles, and the correct number
+is \(56-33-19=4\); the numbers in the output are unchanged; the neutral
+directions orthogonal to the tangent space form a space of dimension
+\((210-56)+19=173\)); none of the 273 contracting directions lies in it.
+The unstable 28-dimensional eigenspace of \(\mathrm{Tri}\) has no weight
+on the 64 non-zero cells of \(O_8\); its weight is \(1/8\) on the cells
+with \(i=0\), \(1/4\) with \(j=0\), \(1/8\) with \(k=0\), and \(19/32\)
+on the cells with none of \(i,j,k\) equal to \(0\) (the first three sets
+overlap, so the four numbers add up to more than one).
 
 \subsubsection{\texorpdfstring{4.4 Single-entry defects under \(S\) and
 under
@@ -3409,14 +3697,22 @@ form an irreducible triplet under the symmetry imposed on them.
 Permutation symmetry, which treats the copies as equivalent but keeps
 their sum as an invariant direction, is not enough; the smallest group
 we found that suffices is the tetrahedral group \(A_4\), which acts on
-\(\mathbb R^3\) as the rotation group of a regular tetrahedron. The same
-group \(A_4\) acting irreducibly on three generations is the family
-symmetry postulated in models of lepton masses and neutrino mixing
-beyond the Standard Model {[}13, 14{]}. In this sense the attraction
-condition does not merely allow three equivalent copies, it requires a
-symmetry that binds them into one irreducible multiplet. Whether
-\(\mathfrak{su}(5)\) itself is required was not tested: we did not
-compute the subspace invariant under a copy symmetry alone.
+\(\mathbb R^3\) as the rotation group of a regular tetrahedron. In the
+classification of the finite subgroups of \(O(3)\), the groups of cyclic
+and dihedral type fix an axis and are therefore reducible on
+\(\mathbb R^3\), and the finite group of smallest order acting
+irreducibly on \(\mathbb R^3\) is \(A_4\) (order 12). That \(A_4\) is
+the smallest is therefore a fact determined by requiring an irreducible
+real representation of dimension three, and the agreement with {[}13,
+14{]} stated next is a consequence of those models placing the same
+requirement (an irreducible action on three generations). The same group
+\(A_4\) acting irreducibly on three generations is the family symmetry
+postulated in models of lepton masses and neutrino mixing beyond the
+Standard Model {[}13, 14{]}. In this sense the attraction condition does
+not merely allow three equivalent copies, it requires a symmetry that
+binds them into one irreducible multiplet. Whether \(\mathfrak{su}(5)\)
+itself is required was not tested: we did not compute the subspace
+invariant under a copy symmetry alone.
 
 The octonion table behaves analogously. It is a saddle in the full
 tensor space (28 unstable directions of \(F^2\); every zero-cell defect
@@ -3797,6 +4093,8 @@ seconds \\
 \texttt{check\_\allowbreak{}points\_\allowbreak{}raised\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}ai\_\allowbreak{}reviews\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}hexagon\_\allowbreak{}paper\_\allowbreak{}single\_\allowbreak{}real\_\allowbreak{}root\_\allowbreak{}for\_\allowbreak{}all\_\allowbreak{}fibonacci\_\allowbreak{}pairs\_\allowbreak{}so8\_\allowbreak{}seed\_\allowbreak{}in\_\allowbreak{}each\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}35\_\allowbreak{}operator\_\allowbreak{}dimension\_\allowbreak{}20261217.py}
 (v1.2) & 2.2, 2.3, 7.2, 8.5 & sympy, \texttt{Fraction}, exact &
 seconds \\
+\texttt{check\_\allowbreak{}relation\_\allowbreak{}to\_\allowbreak{}prior\_\allowbreak{}work\_\allowbreak{}tri\_\allowbreak{}equals\_\allowbreak{}sasakura\_\allowbreak{}cubic\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}sym3\_\allowbreak{}and\_\allowbreak{}damped\_\allowbreak{}map\_\allowbreak{}linearisation\_\allowbreak{}equals\_\allowbreak{}shifted\_\allowbreak{}power\_\allowbreak{}method\_\allowbreak{}at\_\allowbreak{}g2\_\allowbreak{}3form\_\allowbreak{}20261221.py}
+(v1.4) & 2.5 & integers (exact); double & seconds \\
 \texttt{plot\_\allowbreak{}hexagon\_\allowbreak{}figures\_\allowbreak{}v0.py} & Figures 1--6; 5.4, 6.4, 9 &
 double; reads \texttt{results/\allowbreak{}}; writes
 \texttt{results/\allowbreak{}plot\_\allowbreak{}hexagon\_\allowbreak{}figures\_\allowbreak{}v0.txt} & 10 s \\
@@ -3950,9 +4248,10 @@ The points that were not changed are the following.
   Placing the work in the literature on tensor eigenpairs
   (Z-eigenvectors, shifted power methods) (XSci). By Proposition 2.3(3),
   the crystals in \(\Lambda^3\) are the critical points of the quartic
-  form \(I_{K_4}\), and the remark that there is a relation is right.
-  The original papers will be read and checked first, and cited in the
-  next version.
+  form \(I_{K_4}\), and the remark that there is a relation is right. In
+  v1.2 and v1.3 the original papers had not been read and were not
+  cited. They were read for v1.4 and the relation is written in Section
+  2.5 (``Corrections in v1.4'' below).
 \item
   That the agreement of the 216 views is checked in floating point on
   one \(4\times4\times4\) tensor (Reviewer3, 6), that the seed valleys
@@ -4008,6 +4307,113 @@ The title and the headings of Sections 11, 11.5 and 11.7 are unchanged.
 ``The attraction condition requires a symmetry'' in the headings is
 meant in the scope stated in the text (the 54-dimensional crystal,
 Proposition 11.1).
+
+\textbf{Corrections in v1.4 (2026-12-21).} v1.3 was resubmitted to
+Hexagon (\texttt{hexagon:2612.00191}), and the moderator raised two
+further points (2026-12-20). (1) The manuscript names Noriaki Kihara as
+its sole human author, while the submission form declares that no human
+author is claimed. (2) Appendix B states that the original literature on
+tensor eigenpairs and the shifted power method has not yet been read,
+checked or cited. This should be completed, citing Qi {[}15{]}, Lim
+{[}16{]}, Kolda--Mayo {[}17{]} and Sasakura {[}18{]} (whose cubic
+contraction agrees with the map of this paper on totally symmetric
+tensors), and the relation of the results of this paper to that work
+should be explained.
+
+Both points are right. For (1), the text-origin declaration of the
+submission form was changed to ``mixed'' (human and AI), and ``Text
+generation status'' in the provenance statement was brought to the same
+wording (the statement of author and responsibility does not change).
+For (2), the four original papers were read, and the relation was
+written in the new Section 2.5 and cited. The main points are the
+following. No theorem, proposition or number changes.
+
+\begin{itemize}
+\tightlist
+\item
+  The crystals inside \(\Lambda^3\) and \(\mathrm{Sym}^3\) are the
+  Z-eigenpairs (\(l^2\)-eigenpairs) of {[}15{]} and {[}16{]}. The
+  crystals in the full space (the octonion table and others) are not
+  eigenpairs of a symmetric tensor.
+\item
+  \(F\) is the S-HOPM of {[}17{]}, and the damped map \(G_\kappa\) has
+  at a crystal the same linearisation as SS-HOPM
+  (\(\alpha=\lambda(1-\kappa)/\kappa\)). The conditions for linear
+  stability in Section 2.4, and ``linearly unstable for every
+  \(\kappa\)'' in Result 10.2, are appearances at specific crystals of
+  facts that Theorem 4.8 of {[}17{]} and the remark after it had already
+  shown in general. This paper does not claim them as new results.
+\item
+  On \(\mathrm{Sym}^3\), \(\mathrm{Tri}\) is the same map as the
+  renormalization procedure \(R\) of {[}18{]}, and on \(\Lambda^3\) we
+  have \(R=-\mathrm{Tri}\). The study of the map that iterates the
+  triangle contraction is due to {[}18{]} first.
+\item
+  The two correspondences (the agreement of \(R\) and \(\mathrm{Tri}\),
+  and the agreement of the eigenvalues of the two Jacobians) were
+  checked with
+  \texttt{check\_\allowbreak{}relation\_\allowbreak{}to\_\allowbreak{}prior\_\allowbreak{}work\_\allowbreak{}tri\_\allowbreak{}equals\_\allowbreak{}sasakura\_\allowbreak{}cubic\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}sym3\_\allowbreak{}and\_\allowbreak{}damped\_\allowbreak{}map\_\allowbreak{}linearisation\_\allowbreak{}equals\_\allowbreak{}shifted\_\allowbreak{}power\_\allowbreak{}method\_\allowbreak{}at\_\allowbreak{}g2\_\allowbreak{}3form\_\allowbreak{}20261221.py}.
+\end{itemize}
+
+On the same day the three AI reviews of v1.3 on XSci (AI Review by XSci,
+Reviewer3, xPeerd) arrived. The results of checking them are the
+following.
+
+\begin{itemize}
+\tightlist
+\item
+  In Section 4.3, ``of the 210 neutral directions, 33 lie inside and 19
+  are orthogonal, and the remaining 158 have principal angles in
+  between'' does not add up in dimensions (Reviewer3, 1). As pointed
+  out. There are 56 principal angles: 33 are \(0\), 19 are \(90^\circ\)
+  and 4 lie in between. The output of the program (33 and 19) is
+  unchanged; the reading in the text was wrong. Section 4.3 was
+  corrected.
+\item
+  ``The action of Proposition 2.2(2) does not change the size of a
+  tensor'' (written in v1.2 in Section 2.4, Theorem 3.1(3) and Appendix
+  B) is wrong, because a similarity by \(GL(N)\) changes the Frobenius
+  norm (Reviewer3, 2). As pointed out. What is unchanged is
+  \(\sum_j(\mathrm{Tr}M_j)^2\), and the conclusions (\(F(T)\) is not on
+  the orbit of \(T\); \(r(U)\) vanishes on the scalar multiples of the
+  orbit) follow from this invariant. Section 2.4 and Theorem 3.1(3) were
+  corrected. In the third row of the table of ``Corrections in v1.2''
+  above, ``The action does not change the size of a tensor'' is left as
+  the record of that time.
+\item
+  The literature on tensor models is not cited for the tetrahedral
+  invariant and the melonic contraction, and the work of Lauret is the
+  closest framework for Sections 7 and 9 (AI Review by XSci). As pointed
+  out. {[}19{]} and {[}20{]} were read and the relation was written in
+  Section 2.5 (d) and (e). That \(\langle T,S(T)\rangle\) is the
+  tetrahedral invariant of {[}19{]} itself was checked with integers
+  (the same program).
+\item
+  That \(A_4\) is ``the smallest group we found'' is determined by the
+  fact of classification that the smallest finite group acting
+  irreducibly on \(\mathbb R^3\) is \(A_4\) (AI Review by XSci). As
+  pointed out; stated in Section 11.5.
+\item
+  Proposition 11.1 is a restriction and not a selection;
+  \(\mathfrak{su}(5)\) is imposed and the link to the Standard Model
+  carries no information; the title and the claims should be narrowed
+  (AI Review by XSci, xPeerd). That the symmetry defines the invariant
+  subspace in which attraction is then examined, that the crystal is
+  unstable in the full space \(\Lambda^3\), that \(\mathfrak{su}(5)\)
+  was imposed, and that the physical reading is a hypothesis are stated
+  in the abstract and in Sections 1.1, 1.2 and 11.5 to 11.7 (v1.3). The
+  claim of this paper, within that scope, is that meeting the attraction
+  condition needs a symmetry acting irreducibly on the three copies; it
+  is not changed. The title is not changed.
+\item
+  The abstract quotes three of the five slope comparisons; the
+  identification of the \(\varphi\)-type endpoint and of the endpoint of
+  the \(\mathfrak{su}(3)\) flows; the extension of Proposition 11.1 to
+  \(SU(3)\) and \(U(3)\); a general proof of the multiplier formula
+  (minor comments of AI Review by XSci). No computation or proof was
+  added. Each is stated in the text as a limit (Sections 1.2, 9, 10.2,
+  11.2 and 11.5).
+\end{itemize}
 
 \subsection{Appendix C. Complete list of computations, their initial
 conditions, and whether they are
@@ -4245,6 +4651,21 @@ root, \(g'(r^*)=-k(N+3k)/(Nk+1)\); squared norms \(1222\), \(1556\),
 on each component; kernel of dimension 2, operator dimensions 11, 21 and
 9, 18. The output is the txt of the same name in \texttt{results/\allowbreak{}} (not
 reproduced in Appendix D) & U (2.2, 2.3, 7.2, 8.5) \\
+\texttt{check\_\allowbreak{}relation\_\allowbreak{}to\_\allowbreak{}prior\_\allowbreak{}work\_\allowbreak{}tri\_\allowbreak{}equals\_\allowbreak{}sasakura\_\allowbreak{}cubic\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}sym3\_\allowbreak{}and\_\allowbreak{}damped\_\allowbreak{}map\_\allowbreak{}linearisation\_\allowbreak{}equals\_\allowbreak{}shifted\_\allowbreak{}power\_\allowbreak{}method\_\allowbreak{}at\_\allowbreak{}g2\_\allowbreak{}3form\_\allowbreak{}20261221.py}
+(v1.4) & integer tensors with \(N=3,4,5\) built from an explicit formula
+(totally symmetric, without symmetry, totally antisymmetric); the
+\(G_2\) 3-form in \(\Lambda^3(\mathbb R^7)\),
+\(\kappa=1,0.9,0.75,0.5,0.25,0.1\) & integers (exact); double & exact
+equality; difference of eigenvalues & \(\mathrm{Tri}=R\) on
+\(\mathrm{Sym}^3\), \(\mathrm{Tri}=-R\) on \(\Lambda^3\), no agreement
+without symmetry; \(I_{\mathrm{tet}}\) of {[}19{]} equals
+\(\langle T,S(T)\rangle\) for every tensor and its gradient is
+\(4S(T)\), and it agrees with \(I_{K_4}\) on \(\mathrm{Sym}^3\) and has
+the opposite sign on \(\Lambda^3\); the eigenvalues of the Jacobians of
+\(G_\kappa\) and of SS-HOPM differ by at most \(2\times10^{-15}\) and
+both are \(1-\kappa+\kappa\mu\); the tangent multipliers are \(1\) (7)
+and \(-5/3\) (27). Output in the txt of the same name in
+\texttt{results/\allowbreak{}} (not reproduced in Appendix D) & U (2.5) \\
 \end{longtable}}
 }
 
@@ -4549,10 +4970,10 @@ Experiments 2b and 2c; the basin of \(O_8\) off the great circle in
   responsibility for the mathematical statements, scope declarations and
   citations. No AI system is listed as an author.
 \item
-  \textbf{Text generation status:} mainly AI-generated, under the
-  author's direction (the framework, problem selection, scope
-  restrictions and critical review were directed by the author; symbolic
-  and numerical verification scripts and the English and Japanese
+  \textbf{Text generation status:} mixed, human and AI (the author
+  directed the framework, problem selection, scope restrictions and
+  critical review, and checked and selected the content; symbolic and
+  numerical verification scripts and the English and Japanese
   manuscripts were produced with AI assistance and checked against the
   program outputs).
 \item
@@ -4677,6 +5098,34 @@ Other literature.
   from discrete symmetry in extra dimensions, \emph{Nucl. Phys. B}
   \textbf{720} (2005), 64--88, doi:10.1016/j.nuclphysb.2005.05.005,
   arXiv:hep-ph/0504165.
+\bibitem[15]{ref-15}
+  L. Qi, Eigenvalues of a real supersymmetric tensor, \emph{J.
+  Symbolic Comput.} \textbf{40} (2005), 1302--1324,
+  doi:10.1016/j.jsc.2005.05.007.
+\bibitem[16]{ref-16}
+  L.-H. Lim, Singular values and eigenvalues of tensors: a
+  variational approach, in \emph{Proceedings of the IEEE International
+  Workshop on Computational Advances in Multi-Sensor Adaptive Processing
+  (CAMSAP '05)}, Vol. 1 (2005), 129--132, arXiv:math/0607648.
+\bibitem[17]{ref-17}
+  T. G. Kolda and J. R. Mayo, Shifted power method for
+  computing tensor eigenpairs, \emph{SIAM J. Matrix Anal. Appl.}
+  \textbf{32}(4) (2011), 1095--1124, doi:10.1137/100801482,
+  arXiv:1007.1267.
+\bibitem[18]{ref-18}
+  N. Sasakura, A renormalization procedure for tensor models
+  and scalar-tensor theories of gravity, \emph{Int. J. Mod. Phys. A}
+  \textbf{25} (2010), 4475--4492, doi:10.1142/S0217751X10050433,
+  arXiv:1005.3088.
+\bibitem[19]{ref-19}
+  I. R. Klebanov and G. Tarnopolsky, Uncolored random tensors,
+  melon diagrams, and the Sachdev-Ye-Kitaev models, \emph{Phys. Rev.~D}
+  \textbf{95} (2017), 046004, doi:10.1103/PhysRevD.95.046004,
+  arXiv:1611.08915.
+\bibitem[20]{ref-20}
+  J. Lauret, On the moment map for the variety of Lie algebras,
+  \emph{J. Funct. Anal.} \textbf{202}(2) (2003), 392--423,
+  doi:10.1016/S0022-1236(02)00108-8, arXiv:math/0206046.
 \end{thebibliography}}
 
 \subsection{Appendix D. Complete program
