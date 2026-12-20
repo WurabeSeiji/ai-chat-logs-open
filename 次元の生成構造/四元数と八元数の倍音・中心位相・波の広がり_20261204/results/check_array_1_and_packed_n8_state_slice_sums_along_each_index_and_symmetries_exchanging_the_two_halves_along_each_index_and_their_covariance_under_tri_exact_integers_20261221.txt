@@ -1,0 +1,71 @@
+====================================================================================================
+(a) sums of the slices at a fixed index, and numbers of positive and negative cells in each slice
+====================================================================================================
+array 1 (2x2x2)
+  index i fixed: sums [2, -2]   (positive, negative) [(3, 1), (1, 3)]
+  index j fixed: sums [0, 0]   (positive, negative) [(2, 2), (2, 2)]
+  index k fixed: sums [2, -2]   (positive, negative) [(3, 1), (1, 3)]
+packed state N = 8
+  index i fixed: sums [32, -32, 32, -32, 32, -32, 32, -32]   (positive, negative) [(48, 16), (16, 48), (48, 16), (16, 48), (48, 16), (16, 48), (48, 16), (16, 48)]
+  index j fixed: sums [0, 0, 0, 0, 0, 0, 0, 0]   (positive, negative) [(32, 32), (32, 32), (32, 32), (32, 32), (32, 32), (32, 32), (32, 32), (32, 32)]
+  index k fixed: sums [32, -32, 32, -32, 32, -32, 32, -32]   (positive, negative) [(48, 16), (16, 48), (48, 16), (16, 48), (48, 16), (16, 48), (48, 16), (16, 48)]
+
+multiplier h of the phase of a pair under one Tri (Section 3.2 of the paper): the cells whose sign
+changes under Tri (F) are those with i != k; this does not depend on j.
+  Tri(sigma) = 4 * sigma with the sign changed on the cells F = ['001', '011', '100', '110']
+  F is exactly {i != k}: True
+  ordered pairs of cells that differ only in i: multipliers h = [3, 7]
+  ordered pairs of cells that differ only in j: multipliers h = [1, 5]
+  ordered pairs of cells that differ only in k: multipliers h = [3, 7]
+
+====================================================================================================
+(b) maps that exchange the two halves along each index
+====================================================================================================
+candidate maps:
+  A: flip the values of i and k together, and multiply the whole array by -1
+  B: flip the value of j, and exchange the first and third indices (T_ijk -> T_kji)
+  C_i, C_j, C_k: flip the value of one index alone, with or without the factor -1
+array 1 (2x2x2)
+  A leaves the state unchanged: True
+  B leaves the state unchanged: True
+  C_i leaves the state unchanged: False   with the factor -1: False
+  C_j leaves the state unchanged: False   with the factor -1: False
+  C_k leaves the state unchanged: False   with the factor -1: False
+packed state N = 8
+  A leaves the state unchanged: True
+  B leaves the state unchanged: True
+  C_i leaves the state unchanged: False   with the factor -1: False
+  C_j leaves the state unchanged: False   with the factor -1: False
+  C_k leaves the state unchanged: False   with the factor -1: False
+packed state N = 16
+  A leaves the state unchanged: True
+  B leaves the state unchanged: True
+  C_i leaves the state unchanged: False   with the factor -1: False
+  C_j leaves the state unchanged: False   with the factor -1: False
+  C_k leaves the state unchanged: False   with the factor -1: False
+
+A exchanges the half i = 0 with the half i = 1, and the half k = 0 with the half k = 1.
+B exchanges the half j = 0 with the half j = 1.
+(For the packed states the flip v -> N-1-v exchanges the values of equal parity classes 0 <-> 1 inside every block.)
+
+covariance under Tri, checked on arrays whose cells are distinct integers (not on the state alone):
+  n = 2: Tri(A X) = A Tri(X): True   Tri(B X) = B Tri(X): True   flip of j alone commutes: True   flip of i alone: False   flip of k alone: False
+  n = 3: Tri(A X) = A Tri(X): True   Tri(B X) = B Tri(X): True   flip of j alone commutes: True   flip of i alone: False   flip of k alone: False
+  n = 4: Tri(A X) = A Tri(X): True   Tri(B X) = B Tri(X): True   flip of j alone commutes: True   flip of i alone: False   flip of k alone: False
+
+A and B on the states after one and two applications of Tri (packed N = 8, amplitude 1):
+  step 1: |cell| = 256   A leaves it unchanged: True   B leaves it unchanged: True
+  step 2: |cell| = 4294967296   A leaves it unchanged: True   B leaves it unchanged: True
+
+exchange of the first and third indices alone (T_ijk -> T_kji), without the flip of j:
+  leaves array 1 unchanged: False   with the factor -1: False
+
+summary
+  (a) the slices at fixed j have sum 0; the slices at fixed i or k have sums +-2 (array 1), 3:1 and 1:3.
+      The second index is told apart from the first and third by the values of the state.
+  (b) for each of the three indices there is a map that exchanges the two halves, leaves the state
+      unchanged, and commutes with Tri: A for i and k (with one common factor -1), B for j.
+      all covariance checks passed: True
+
+command: python3 check_array_1_and_packed_n8_state_slice_sums_along_each_index_and_symmetries_exchanging_the_two_halves_along_each_index_and_their_covariance_under_tri_exact_integers_20261221.py
+python 3.11.0, numpy 2.4.4
