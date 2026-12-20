@@ -109,9 +109,10 @@ Precisions, and Comparison with 64×64×64
 
 \textbf{Author}: Noriaki Kihara (WF System Co., Ltd.)\\
 \textbf{ORCID}: 0009-0004-6753-4020\\
-\textbf{Date}: December 17, 2026 (v1.1; v1.0 was December 16, 2026)\\
-\textbf{Version DOI}: 10.5281/zenodo.25328245 (v1.1; v1.0 was
-10.5281/zenodo.25260554)\\
+\textbf{Date}: December 21, 2026 (v1.2; v1.1 was December 17, 2026, v1.0
+was December 16, 2026)\\
+\textbf{Version DOI}: 10.5281/zenodo.25462875 (v1.2; v1.1 was
+10.5281/zenodo.25328245, v1.0 was 10.5281/zenodo.25260554)\\
 \textbf{Concept DOI}: 10.5281/zenodo.25260553\\
 \textbf{License}: CC BY 4.0\\
 \textbf{Positioning}: This is a report paper on numerical experiments on
@@ -146,7 +147,28 @@ cells that are 0 in the table, and the check of −ε at every step with
 v0\_4) were carried out. The term missing from the formula of \(c\)
 (Section 2.5) and the comparison of the rates (Section 9.1) were
 corrected. The numerical values of the results of the experiments do not
-change. The list is in Appendix F.
+change. The list is in Appendix F.\\
+\textbf{Changes in v1.2}: The points raised by the 3 AI reviews of v1.1
+on XSci were checked one by one against the text, the source data, and
+the readout programs, and the wrong wordings and inconsistencies in the
+text were corrected. The range that can be said not to depend on
+precision was corrected from ``constant sign'' to ``+ε at every step''
+(−ε was not run at 256 and 1024 bits). The wording ``the lower limit of
+the digits that can be read from the runs'' was corrected, and the
+digits that GMP actually holds for the 256-bit and 1024-bit
+specifications (320 and 1088 bits) were measured and entered. ``The
+others are smaller by 12 bits or more'' in Section 4.5 was corrected to
+the value of the source data (56 cells are smaller by 10.9 bits). The
+seed size was stated in item 4 of the abstract, the fact that the other
+8 alternating runs have become products was stated in item 7 of the
+abstract and in Claim 12, and ``16 of the 18 runs'' was stated in ground
+(2) of the hypothesis. The difference between the criteria of the steps
+in Table 8-1 and Table 8-2, and the premise of the formula in Section
+4.6 (the inner product is 0), were added. For the literature on
+higher-order power methods, the relation was written in Section 10.4 and
+cited within the range that was read (Qi, Lim, Kolda--Mayo, Sasakura).
+No runs were added. The numerical values of the results of the
+experiments do not change. The list is in Appendix G.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -224,12 +246,13 @@ the remaining structure is determined by the form of the seed and the
 state of the starting point. A seed that adds the same value to all
 cells does not distinguish the 7 imaginary units. The system started
 from the octonion multiplication table ceased to distinguish the 7
-imaginary units under that seed. On the other hand, the system started
-from the state degenerated to the clump of 8 kept, for 40,000 steps, the
-distinction of the pair of indices that that state had selected. This is
-a hypothesis and needs verification. The verification is an experiment
-that adds, at every step, a seed of a form that distinguishes the
-imaginary units. It is not done in this paper.
+imaginary units under that seed. On the other hand, of the 18 runs
+started from the state degenerated to the clump of 8, 16 kept, for
+40,000 steps, the distinction of the pair of indices that that state had
+selected (in the remaining 2 runs the distinction almost disappeared).
+This is a hypothesis and needs verification. The verification is an
+experiment that adds, at every step, a seed of a form that distinguishes
+the imaginary units. It is not done in this paper.
 
 This paper publishes, as a report paper on numerical experiments, the
 conditions and results of the numerical experiments that were made,
@@ -334,9 +357,12 @@ step was introduced. In runs with \(N = 8\), a 512-bit mantissa, and
   (\(\varepsilon\) is in units of the saved value. Section 2.4).
 \item
   When the sign of the seed is switched at every step, in the 512-bit
-  run, \(c\) (the indicator of the change of magnitude per step) does
-  not settle to a constant value and keeps moving back and forth within
-  a certain range.
+  run with \(\varepsilon = 1/640000\), \(c\) (the indicator of the
+  change of magnitude per step) does not settle to a constant value and
+  keeps moving back and forth within the range \(-3.0\) to \(-1.8\). At
+  the same 512 bits, the run with \(1/10000\) keeps going down during
+  the 40,000 steps and has not reached a constant value, and the run
+  with \(1/40960000\) settles to a constant value.
 \item
   The rule of rounding all cells to the same grid step (a rule that only
   lowers the resolution) causes nothing during 40,000 steps. What causes
@@ -350,7 +376,7 @@ step was introduced. In runs with \(N = 8\), a 512-bit mantissa, and
 \item
   The same runs were also made with 256-bit and 1024-bit mantissas. The
   no-seed control is the same at the 3 precisions. Of the 6 runs with
-  the seed at every step, for the 2 runs of constant sign
+  the seed at every step, for the 2 runs of +ε at every step
   (\(\varepsilon = 1/10000\) and \(1/40960000\)) the number of remaining
   cells agrees at the 3 precisions, and so does the value at which \(c\)
   settles (only 256 bits of 1/40960000 differs, by 0.004). In the 3
@@ -382,7 +408,11 @@ step was introduced. In runs with \(N = 8\), a 512-bit mantissa, and
   multiplication table does not remain. Inside that space, the runs of
   constant sign become a product of three vectors (a single direction).
   Only the 512-bit alternating run with \(\varepsilon = 1/640000\) keeps
-  two components (shares 0.705 and 0.295) at 40,000 steps.
+  two components (shares 0.705 and 0.295) at 40,000 steps. Of the 9
+  alternating runs (3 precisions × 3 sizes), the other 8 have become a
+  product of three vectors at step 40,000 (the share of the second
+  singular value is \(1.3 \times 10^{-9}\) or less at the maximum over
+  the 3 unfoldings).
 \item
   All 18 runs started from the state degenerated to 8 cells stay for
   40,000 steps inside the 3×3×3 space spanned by the pair of indices (2
@@ -565,11 +595,12 @@ space and does not separate the pairs (Section 9.1).
 \textbf{Claim 11 (what depends on precision and what does not).} At 256,
 512, and 1024 bits, the following are the same: that the no-seed control
 does not move, that there is no degeneration to 8 cells with the seed at
-every step, and the structure at which constant-sign 1/10000 and
-1/40960000 settle. What differs for each precision is the pair that
-remains and the step of the fall when the seed is put once, the value of
-\(c\) of the alternating runs, and the number of cells of constant-sign
-1/640000.
+every step, and the structure at which 1/10000 and 1/40960000 with +ε at
+every step settle (−ε was not run at 256 and 1024 bits and is not
+included here). What differs for each precision is the pair that remains
+and the step of the fall when the seed is put once, the value of \(c\)
+of the alternating runs, and the number of cells of 1/640000 with +ε at
+every step.
 
 \textbf{Claim 12 (the content of the remaining structure).} The states
 of the seed at every step started from the octonion multiplication table
@@ -585,9 +616,11 @@ vectors of indices \(i\) and \(k\) are real unit : imaginary unit =
 \(1 : -1/7\). This is the only direction inside this space that is
 orthogonal to the seed direction (the vector whose components are all
 equal). Only the one run of alternating, 1/640000 at 512 bits keeps two
-components at 40,000 steps. The 8 cells to which the state falls when
-the seed is put once are a state in which two singular values remain,
-and it has more components than the destination of +ε at every step.
+components at 40,000 steps. Of the 9 alternating runs (3 precisions),
+the other 8 have become a product of three vectors at step 40,000. The 8
+cells to which the state falls when the seed is put once are a state in
+which two singular values remain, and it has more components than the
+destination of +ε at every step.
 
 \textbf{Claim 13 (the \(c\) of a state that has become a product is
 determined by the angle between two vectors).} When \(\mathrm{Tri}\) is
@@ -612,18 +645,23 @@ remaining structure is determined by the form of the seed and the state
 of the starting point. The grounds are 2 facts. (1) A seed that adds the
 same value to all cells treats indices 0--7 equally. The runs started
 from the octonion multiplication table ceased to distinguish the 7
-imaginary units under that seed (Claim 12). (2) The runs started from
-the 8-cell state kept for 40,000 steps the distinction of the pair of
-indices that that state had selected (Claim 3). (2) can be derived from
-the formulas. Each of the 3 free indices of \(\mathrm{Tri}\) is carried
+imaginary units under that seed (Claim 12). (2) Of the 18 runs started
+from the 8-cell state, 16 kept for 40,000 steps the distinction of the
+pair of indices that that state had selected (Claim 3; in the remaining
+2 runs the distinction almost disappeared). The part of (2) that can be
+derived from the formulas is that none of the 18 runs can leave the
+3×3×3 space. Each of the 3 free indices of \(\mathrm{Tri}\) is carried
 as it is on an index of one factor. Therefore the state cannot leave the
 product of subspaces that contains both the state of the starting point
 and the seed. The 8-cell state and the seed are inside the 3×3×3 space
-(Section 4.6). For the same reason, the 2×2×2 space also cannot be left
-once it is entered. The part of (1) that has not been derived from the
-formulas is the entering. The table is outside the 2×2×2 space, and that
-the runs were pulled into that space is a fact of the runs. This is a
-hypothesis and needs verification. The verification is a run that adds
+(Section 4.6). Since the 3×3×3 space contains the direction whose
+components are all equal, whether the distinction of the pair remains
+inside it is not decided by this formula. That it remained in 16 runs is
+a fact of the runs. For the same reason, the 2×2×2 space also cannot be
+left once it is entered. The part of (1) that has not been derived from
+the formulas is the entering. The table is outside the 2×2×2 space, and
+that the runs were pulled into that space is a fact of the runs. This is
+a hypothesis and needs verification. The verification is a run that adds
 at every step a seed of a form that distinguishes the imaginary units
 (such as a seed proportional to the octonion table itself) and sees
 whether a structure larger than 2×2×2 remains (Section 11.3, Section
@@ -633,12 +671,12 @@ whether a structure larger than 2×2×2 remains (Section 11.3, Section
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0638}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2128}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1809}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2340}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1170}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1915}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0652}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1848}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2283}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1196}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1848}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 No.
@@ -738,27 +776,28 @@ space is \(10^{-30}\) or less from step 50 & Section 4.4, Figure 4-3,
 Section 9.1 & In a run with the seed at every step, the difference
 between pairs grows from the order of the precision \\
 11 & That there is no degeneration does not depend on precision.
-Constant-sign \(\varepsilon = 1/10000\) gives, at all 3 precisions, 512
-cells, \(c \to 0\), and shares of the pairs 25/28 and 1/28;
-\(1/40960000\) gives, at all 3 precisions, 64 cells and
+\(\varepsilon = 1/10000\) with +ε at every step gives, at all 3
+precisions, 512 cells, \(c \to 0\), and shares of the pairs 25/28 and
+1/28; \(1/40960000\) gives, at all 3 precisions, 64 cells and
 \(c \approx -0.29\). The 3 alternating runs have 512 cells at all 3
 precisions. The difference at the end of the mantissa grows by
 1.57--1.63 bits per step (a factor of 3) in every run. What changes with
 precision is the path (the value of \(c\) of alternating, the number of
-cells of constant-sign \(1/640000\)) beyond the step at which that
-difference has fully grown (about 150 steps between 256 bits and 512
-bits, about 320 steps between 512 bits and 1024 bits) & Fact confirmed
-by runs & 24 runs at 256, 512, and 1024 bits (of which the 8 runs at 512
-bits already existed; 1 control agrees with the existing run in 40,001
-lines) & Section 9, Table 9-1, Figure 9-1, Figure 9-2 & A run that
-degenerates to 8 cells or fewer appears at another precision \\
+cells of \(1/640000\) with +ε at every step) beyond the step at which
+that difference has fully grown (about 150 steps between 256 bits and
+512 bits, about 320 steps between 512 bits and 1024 bits) & Fact
+confirmed by runs & 24 runs at 256, 512, and 1024 bits (of which the 8
+runs at 512 bits already existed; 1 control agrees with the existing run
+in 40,001 lines) & Section 9, Table 9-1, Figure 9-1, Figure 9-2 & A run
+that degenerates to 8 cells or fewer appears at another precision \\
 12 & The states of the seed at every step started from the octonion
 multiplication table enter the 2×2×2 space spanned, for each index, by
 the real unit and ``the equal sum of the 7 imaginary units''. The 512
 cells are large because those 8 numbers are being seen in the basis of
 512 cells, and the distinction between the imaginary units does not
 remain. The runs of constant sign become a product of three vectors
-inside it. Only alternating, 1/640000 at 512 bits keeps two components &
+inside it. Only alternating, 1/640000 at 512 bits keeps two components
+(of the 9 alternating runs, the other 8 are products at step 40,000) &
 Fact confirmed by runs & The singular values of the 3 unfoldings and the
 share of the sum of squares outside the space (double-precision
 readout). The 21 runs of \(N = 8\) from the table (9 runs at 512 bits,
@@ -1384,14 +1423,25 @@ One number is held in the form \(x = m \times 2^{e}\).
 \item
   \textbf{Mantissa \(m\)}: A multiprecision floating-point number of GMP
   {[}E3{]}. \(0.5 \le |m| < 1\). There are 3 specifications: 256 bits,
-  512 bits, and 1024 bits. When 512 bits is specified, the digits
-  actually held are 576 bits (measured {[}D1{]}). The digits actually
-  held for the 256-bit and 1024-bit specifications were not measured.
-  The lower limit of the digits that can be read from the runs (the
-  smallest order of the difference between pairs in their shares) is
-  \(10^{-77.6}\) at 256 bits, \(10^{-155.1}\) at 512 bits, and
-  \(10^{-308.7}\) at 1024 bits, and is proportional to the specified
-  number of bits (Section 9.1).
+  512 bits, and 1024 bits. The digits that GMP actually holds for the
+  specifications of 256, 512, and 1024 bits are 320, 576, and 1088 bits
+  (it holds one more 64-bit limb than the number of limbs that contains
+  the specified number of bits; the 576 for 512 bits is the same as the
+  measurement in {[}D1{]}; 256 and 1024 were measured in v1.2,
+  \texttt{check\_\allowbreak{}gmp\_\allowbreak{}mantissa\_\allowbreak{}bits\_\allowbreak{}held\_\allowbreak{}for\_\allowbreak{}precision\_\allowbreak{}256\_\allowbreak{}512\_\allowbreak{}1024\_\allowbreak{}limbs\_\allowbreak{}and\_\allowbreak{}smallest\_\allowbreak{}increment\_\allowbreak{}kept\_\allowbreak{}by\_\allowbreak{}addition\_\allowbreak{}20261221.\allowbreak{}cpp}).
+  The result of a multiplication keeps up to these digits (the largest
+  \(2k\) for which the term \(2^{-2k}\) of \((1 + 2^{-k})^2\) remains is
+  320, 576, and 1088). The largest \(k\) for which the addition
+  \(1 + 2^{-k}\) can be distinguished from 1 is 256, 512, and 1024, as
+  specified. In the run with +ε at every step, 1/10000, the largest
+  order that the difference between pairs in their shares reaches during
+  the 40,000 steps is \(10^{-77.6}\) at 256 bits, \(10^{-155.1}\) at 512
+  bits, and \(10^{-308.7}\) at 1024 bits, and is proportional to the
+  specified number of bits (Section 9.1). This is not a lower limit of
+  the digits that can be read. Smaller differences are also read
+  (\(10^{-155.9}\) at \(\tau = 2\) of the 512-bit run in which seed 1 is
+  put once; Section 4.4). v1.1 called this value ``the lower limit of
+  the digits that can be read from the runs''.
 \item
   \textbf{Exponent \(e\)}: An integer with no upper limit (a
   multiprecision integer of GMP). It is not approximated. Neither
@@ -2194,8 +2244,16 @@ character in each box is the \(j\) of the largest cell at that
   \(i = 0\), and \(j = 0\) is the largest at each place.
 \item
   \textbf{{[}Fact confirmed by runs{]}} At \(s = 40000\) of +ε at every
-  step, \(1/640000\), only the 64 cells of the row \(i = 0\) are large,
-  and the others are smaller by 12 bits or more.
+  step, \(1/640000\), only the 64 cells of the row \(i = 0\) are large.
+  Of the 448 cells with \(i > 0\), the 56 cells with \(k = 0\) are
+  smaller than the largest cell by 10.9 bits, and the 392 cells with
+  \(k > 0\) are smaller by 12.5 bits (from the ratio \(-0.000519\) of
+  the components of the vector of index \(i\) and the ratio \(-0.332\)
+  of the components of the vector of index \(k\);
+  \texttt{results/\allowbreak{}readout\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}singular\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}unfoldings\_\allowbreak{}n8\_\allowbreak{}n64\_\allowbreak{}20261215\_\allowbreak{}n8\_\allowbreak{}first\_\allowbreak{}vectors.\allowbreak{}tsv}).
+  Since the criterion of a large cell is within 8 bits of the largest
+  cell, the number 64 does not change. v1.1 wrote ``the others are
+  smaller by 12 bits or more''.
 \end{itemize}
 
 The figure corresponding to the upper right and the lower row of Figure
@@ -2811,10 +2869,14 @@ only \(\mathrm{Tri}(A)\) and \(\mathrm{Tri}(S) = N^3 e^3\, \mathbf{1}\).
 Therefore, even if the seed is added to this state, the output of
 \(\mathrm{Tri}\) is only a constant multiple of the original product
 plus a uniform component of order \(\varepsilon^3\). The seed does not
-move the direction of the product. The \(c\) of one \(\mathrm{Tri}\)
-goes down from the value of Eq. (5) by the amount by which the seed
-increases the sum of squares, and, apart from the \(\varepsilon^3\)
-term, it is
+move the direction of the product. The inner product of \(A\) and \(S\)
+is
+\(\sum_{ijk} A_{ijk} S_{ijk} = e\,(\sum_i p_i)(\sum_j q_j)(\sum_k r_k) = 0\)
+(the sums of the components of \(p\) and of \(r\) are 0), so the sum of
+squares of the state after the seed is added is
+\(|A + S|^2 = |A|^2 + |S|^2\). The \(c\) of one \(\mathrm{Tri}\) goes
+down from the value of Eq. (5) by the amount by which the seed increases
+the sum of squares, and, apart from the \(\varepsilon^3\) term, it is
 
 \[
 c = 4 \log_2 |\cos\theta| - 3 \log_2\!\left(1 + \frac{|S|^2}{|A|^2}\right)
@@ -2975,12 +3037,14 @@ From the 8-cell states, 18 runs (\(s = 0\), \(5000\), \(40000\)) & 3×3×3
   runs started from the table is at the end of the digits of the
   mantissa (the 576 bits actually held for the 512-bit setting
   correspond to \(10^{-347}\) for the square. The share is 40--50 digits
-  above that, and at 256 and 1024 bits too it is proportional to the
-  number of bits). The differences among the indices of the imaginary
-  units are not growing below the lower limit of double precision
-  either. In the 3 alternating runs it rises by 2--3 digits during the
-  40,000 steps (1.7 digits for 1/10000; from \(10^{-305.6}\) to
-  \(10^{-302.6}\) for 1/640000), but stays at the end of the digits.
+  above that. The 320 and 1088 bits actually held for the 256-bit and
+  1024-bit settings correspond to \(10^{-193}\) and \(10^{-655}\) for
+  the square, and the shares \(10^{-144}\) and \(10^{-606}\) are both
+  about 49 digits above them). The differences among the indices of the
+  imaginary units are not growing below the lower limit of double
+  precision either. In the 3 alternating runs it rises by 2--3 digits
+  during the 40,000 steps (1.7 digits for 1/10000; from \(10^{-305.6}\)
+  to \(10^{-302.6}\) for 1/640000), but stays at the end of the digits.
 \item
   \textbf{{[}Fact confirmed by runs{]}} The share outside 3×3×3 of the
   runs started from the 8-cell states is exactly 0. This is as the
@@ -3776,6 +3840,16 @@ v0\_2 runs of 12/8--12/10 the form collapsed at
 
 Source: {[}D2{]}
 
+``The interval in which \(c\) is constant'' in Table 8-1 is an interval
+in which steps whose difference of \(c\) from the neighbouring step is
+less than \(10^{-9}\) continue (the criterion of
+\texttt{readout\_\allowbreak{}seed\_\allowbreak{}form\_\allowbreak{}series\_\allowbreak{}c\_\allowbreak{}plateaus\_\allowbreak{}and\_\allowbreak{}surviving\_\allowbreak{}cells\_\allowbreak{}N8\_\allowbreak{}N64\_\allowbreak{}N512\_\allowbreak{}20261214.\allowbreak{}py}).
+``The step of leaving'' in Table 8-2 is the step at which \(c\) leaves
+\(-2a\) by \(10^{-6}\). Because the criteria differ, for no seed at
+\(N = 64\) and 512 bits, the end of the interval in Table 8-1 is
+\(\tau = 1732\) and the step of leaving in Table 8-2 is \(\tau = 1748\).
+They are the same collapse of the same run.
+
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 8-1: c of the series where the seed is put only once (N = 8, 64, 512, 512 bits, up to τ = 5,000)}]{results/plot_c_and_R_all_seed_form_cases_N8_N64_N512_20261214_c_vs_tau.png}}
@@ -4127,10 +4201,9 @@ precision}\label{conclusions-about-the-precision}
   The runs with the seed at every step were also done at 256 bits and at
   1024 bits (Section 9.1). The absence of degeneration is common to the
   3 precisions. The value of \(c\) and whether it moves back and forth
-  differ with the precision in the alternating runs and in the
-  constant-sign run with \(1/640000\). The difference between the runs
-  of different precision grows by a factor of 3 at every step in every
-  run.
+  differ with the precision in the alternating runs and in the run with
+  +ε at every step, \(1/640000\). The difference between the runs of
+  different precision grows by a factor of 3 at every step in every run.
 \end{enumerate}
 
 \subsubsection{9.1 Comparison of 256, 512, and 1024 bits (the
@@ -4421,9 +4494,9 @@ equal, and (e) that the difference between the runs of different
 precision grows by a factor of 3 at every step. What differs with the
 precision is the pair that remains and the step of the fall when the
 seed is put once, the value of \(c\) and the moving back and forth in
-the alternating runs, and the number of cells of the constant-sign run
-with 1/640000. The alternating runs, even after the difference at the
-end of the mantissa has grown fully, keep 512 cells and stay at a
+the alternating runs, and the number of cells of the run with +ε at
+every step, 1/640000. The alternating runs, even after the difference at
+the end of the mantissa has grown fully, keep 512 cells and stay at a
 different value of \(c\) for each precision.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -4524,6 +4597,80 @@ which a seed 10 times the largest cell was added to the 8-cell state
 as well (Section 6.2) \\
 \end{longtable}
 }
+
+\subsubsection{10.4 Relation to the literature on tensor eigenpairs and
+higher-order power methods
+(v1.2)}\label{relation-to-the-literature-on-tensor-eigenpairs-and-higher-order-power-methods-v1.2}
+
+The AI reviews of v1.0 and v1.1 asked for citations of the literature on
+higher-order power methods, which treat convergence to rank 1. v1.1
+wrote that they are not cited because the original papers had not been
+read (Appendix F). After that, the original papers of Qi {[}E10{]}, Lim
+{[}E11{]}, Kolda--Mayo {[}E12{]}, and Sasakura {[}E13{]} were read in
+order to write Section 2.5 of v1.4 of {[}Hex{]} (Zenodo
+10.5281/zenodo.25455733). The relation to this paper is written here
+within the range that was read.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Eigenpairs of symmetric tensors {[}E10{]}, {[}E11{]} and their
+  iteration {[}E12{]}.} For a real symmetric tensor \(\mathcal A\) of
+  order \(m\), a solution of \(\mathcal A x^{m-1} = \lambda x\),
+  \(x^{\mathsf T} x = 1\) is a Z-eigenpair ({[}E10{]}) or
+  \(l^2\)-eigenpair ({[}E11{]}). The symmetric higher-order power method
+  (S-HOPM) is
+  \(x \mapsto \mathcal A x^{m-1} / \lVert \mathcal A x^{m-1} \rVert\),
+  and the shifted version (SS-HOPM) adds \(\alpha x\) to
+  \(\mathcal A x^{m-1}\) before normalizing (Algorithms 1 and 2 of
+  {[}E12{]}). Inside the space \(\mathrm{Sym}^3\) of totally symmetric
+  arrays and the space \(\Lambda^3\) of totally antisymmetric arrays,
+  \(\mathrm{Tri}\) is 1/4 of the gradient of the quartic invariant
+  \(I_{K_4}\) and corresponds to \(\mathcal A T^3\) of a symmetric
+  tensor of order 4 on that space (Section 2.5 (a) of {[}Hex{]} v1.4).
+  There, the repetition of \(\mathrm{Tri}\) is S-HOPM except for the
+  normalization.
+\item
+  \textbf{The states of this paper are outside that range.} The octonion
+  multiplication table \(O_8\), the 8-cell states, and the product of
+  three vectors \(p_i q_j r_k\) are in neither \(\mathrm{Sym}^3\) nor
+  \(\Lambda^3\). On the whole space \(\mathbb R^{N^3}\),
+  \(\mathrm{Tri}\) is not a gradient (the numerical check in Section 2.3
+  of {[}Hex{]} v1.4). Therefore the runs of this paper are not
+  iterations for finding eigenpairs of a symmetric tensor, and the
+  convergence theorem (Theorem 4.4) and the classification of stability
+  (Theorem 4.8) of {[}E12{]} do not apply to the runs of this paper.
+  This paper does not use them.
+\item
+  \textbf{The difference in the form of the iteration.} The iteration of
+  {[}E12{]} moves a vector \(x\) under a fixed tensor \(\mathcal A\) and
+  normalizes at every step. The system of this paper multiplies the
+  array itself 3 times, does not normalize, and adds the same value to
+  all cells at every step. The seed added at every step is a constant
+  array that does not depend on the state, and is a different operation
+  from the shift of SS-HOPM (adding \(\alpha\) times the state \(x\)).
+\item
+  \textbf{A product state is a fixed point except for the
+  normalization.} For \(A_{ijk} = p_i q_j r_k\),
+  \(\mathrm{Tri}(A) = |q|^2 (p \cdot r)^2 A\) (Eq. (4)). {[}E12{]}
+  states that the convergence of S-HOPM is not guaranteed (Section 3.2
+  of {[}E12{]}). That the state goes toward a product in the runs of
+  this paper (Claim 12) is a fact of the runs, and is not derived from a
+  known convergence theorem.
+\item
+  \textbf{The map of Sasakura {[}E13{]}.} On totally symmetric rank-3
+  tensors, \(\mathrm{Tri}\) is the same as the cubic map of the
+  renormalization procedure of {[}E13{]} (confirmed by comparing the
+  components in Section 2.5 (c) of {[}Hex{]} v1.4). The states of this
+  paper are not totally symmetric, so the results of {[}E13{]} do not
+  apply directly to the runs of this paper.
+\end{itemize}
+
+Of the literature named by the reviews, the paper of De Lathauwer et
+al.~on the higher-order power method and the paper of Kofidis--Regalia
+are not cited, because the original papers have not been read (the
+example of the latter is known only through the description in Section
+3.2 of {[}E12{]}).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -4831,9 +4978,9 @@ paper}\label{cited-works-and-their-relation-to-this-paper}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1263}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1579}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3474}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5263}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4947}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Reference
@@ -4875,8 +5022,16 @@ selected'' (Table 8-2, Table 9-1). In the runs in which the seed is put
 once, the pair that remains and the step of the fall differ for each
 precision, and in the runs in which the alternating seed is put at every
 step, the value of \(c\) differs for each precision. The absence of
-degeneration, and the structure in which the state settles with a
-constant-sign seed, are the same at the 3 precisions \\
+degeneration, and the structure in which the state settles with +ε at
+every step, 1/10000 and 1/40960000, are the same at the 3 precisions \\
+{[}E10{]}, {[}E11{]}, {[}E12{]}, {[}E13{]} & Eigenpairs of symmetric
+tensors, the symmetric higher-order power method and its shifted
+version, and the cubic map on totally symmetric rank-3 tensors (read and
+added in v1.2) & The states of this paper are neither totally symmetric
+nor totally antisymmetric and are outside the range of these theories.
+The record of runs in which the state goes toward a product under an
+iteration without normalization that adds a constant seed at every step
+(Section 10.4) \\
 {[}E6{]} & The basics of floating-point rounding and cancellation &
 -- \\
 {[}E9{]} & The octonion multiplication table and the exceptional Jordan
@@ -5113,6 +5268,26 @@ repository)}\label{unpublished-records-in-the-same-repository}
   American Mathematical Society} \textbf{39}(2), 145--205 (2002). DOI:
   10.1090/S0273-0979-01-00934-X
 \item
+  \textbf{{[}E10{]}} L. Qi, ``Eigenvalues of a real supersymmetric
+  tensor,'' \emph{Journal of Symbolic Computation} \textbf{40},
+  1302--1324 (2005). DOI: 10.1016/j.jsc.2005.05.007
+\item
+  \textbf{{[}E11{]}} L.-H. Lim, ``Singular values and eigenvalues of
+  tensors: a variational approach,'' in \emph{Proceedings of the IEEE
+  International Workshop on Computational Advances in Multi-Sensor
+  Adaptive Processing (CAMSAP '05)}, Vol. 1, 129--132 (2005).
+  arXiv:math/0607648
+\item
+  \textbf{{[}E12{]}} T. G. Kolda and J. R. Mayo, ``Shifted power method
+  for computing tensor eigenpairs,'' \emph{SIAM Journal on Matrix
+  Analysis and Applications} \textbf{32}(4), 1095--1124 (2011). DOI:
+  10.1137/100801482, arXiv:1007.1267
+\item
+  \textbf{{[}E13{]}} N. Sasakura, ``A renormalization procedure for
+  tensor models and scalar-tensor theories of gravity,''
+  \emph{International Journal of Modern Physics A} \textbf{25},
+  4475--4492 (2010). DOI: 10.1142/S0217751X10050433, arXiv:1005.3088
+\item
   \textbf{{[}M1{]}} Robert R. MacGregor, ``On the planes of Cartan's
   cubics and the missing seven,'' Hexagon, hexagon:2611.01171v3
   (math.RA, first version 2026-11-27, v3 2026-11-29).
@@ -5128,7 +5303,7 @@ repository)}\label{unpublished-records-in-the-same-repository}
 multiprecision with correct rounding, and are a different scheme from
 the engine of this paper (truncation of GMP). They are listed as objects
 of comparison. The reference numbers {[}E1{]}--{[}E9{]} use the same
-numbers as {[}P1{]}.
+numbers as {[}P1{]}. {[}E10{]}--{[}E13{]} were added in v1.2.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -5376,6 +5551,12 @@ The working folder is
   and the build is
   \texttt{Unity/\allowbreak{}build\_\allowbreak{}webgl.\allowbreak{}sh}
   directly under the repository.
+\item
+  The digits that GMP actually holds (Section 2.2, v1.2):
+  \texttt{check\_\allowbreak{}gmp\_\allowbreak{}mantissa\_\allowbreak{}bits\_\allowbreak{}held\_\allowbreak{}for\_\allowbreak{}precision\_\allowbreak{}256\_\allowbreak{}512\_\allowbreak{}1024\_\allowbreak{}limbs\_\allowbreak{}and\_\allowbreak{}smallest\_\allowbreak{}increment\_\allowbreak{}kept\_\allowbreak{}by\_\allowbreak{}addition\_\allowbreak{}20261221.\allowbreak{}cpp}.
+  The build line is at the head of the file. The output is the
+  \texttt{.\allowbreak{}txt} of the same name in
+  \texttt{results/\allowbreak{}}.
 \end{enumerate}
 
 The state files in the middle of the runs
@@ -6002,6 +6183,120 @@ The points that were not changed are the following.
 \item
   Interval arithmetic, and runs with the precision increased further
   (xPeerd). Not done.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Appendix G: Changes in
+v1.2}\label{appendix-g-changes-in-v1.2}
+
+v1.1 (2026-12-17, Zenodo 10.5281/zenodo.25328245) was uploaded to XSci
+as v2 and received 3 AI reviews (Reviewer3, AI Review by XSci, xPeerd).
+The points raised were checked against the text, the source data (the
+\texttt{.\allowbreak{}tsv} files in \texttt{results/\allowbreak{}}), and
+the readout programs, and the following were corrected. No runs were
+added. The numerical values of the results of the experiments have not
+changed.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4362}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2979}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2660}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Point raised
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result of the check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Place corrected
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+``The others are smaller by 12 bits or more'' in Section 4.5 does not
+agree with the ratio of the components in Section 4.6 (Reviewer3, 1) &
+As pointed out. From the ratio \(-0.000519\) of the components, the 56
+cells with \(i > 0\) and \(k = 0\) are smaller by 10.9 bits. The number
+of large cells (within 8 bits) stays 64 & Section 4.5 \\
+``The lower limit of the digits that can be read from the runs'' does
+not agree with the description that reads a smaller difference
+(\(10^{-155.9}\)) (Reviewer3, 2) & As pointed out. This value is the
+largest order that the difference between pairs reaches during the
+40,000 steps in the run with +ε at every step, 1/10000 & Section 2.2 \\
+The motivation and ground (2) of the hypothesis still say ``kept the
+distinction of the pair'' and ``can be derived from the formulas'',
+which does not agree with Claim 3 (16 of the 18 runs) (Reviewer3, 3) &
+As pointed out. These were left uncorrected when item 8 of the abstract
+and Claim 3 were corrected in v1.1. What can be derived from the
+formulas is only that the 3×3×3 space cannot be left & The section
+``Motivation'', the hypothesis set up from the claims \\
+The text says ``the runs of constant sign are the same at the 3
+precisions'', but −ε was not run at 256 and 1024 bits (Reviewer3, 4) &
+As pointed out. The summary of Section 9 stated this restriction in
+v1.1, but item 6 of the abstract, Claim 11, the table of claims, and the
+table of cited literature still said ``constant sign'' & Item 6 of the
+abstract, Claim 11, row 11 of the table of claims, the summary of
+Section 9, the table of cited literature \\
+Item 4 of the abstract says ``keeps moving back and forth'' without
+stating the seed size (Reviewer3, 5) & As pointed out. The run that
+keeps moving back and forth is 1/640000 (Table 5-1) & Item 4 of the
+abstract \\
+\(\tau = 1732\) in Table 8-1 and \(\tau = 1748\) in Table 8-2 look
+inconsistent (Reviewer3, 6) & Both values are correct. The criteria
+differ (a difference of \(10^{-9}\) from the neighbouring step, and a
+difference of \(10^{-6}\) from \(-2a\)) & A note under Table 8-1 \\
+The way of writing that only 1 alternating run keeps two components
+(Reviewer3, 8) & Of the 9 alternating runs (3 precisions), the other 8
+have become products at step 40,000 (\(1.3 \times 10^{-9}\) or less at
+the maximum over the 3 unfoldings) & Item 7 of the abstract, Claim 12,
+row 12 of the table of claims \\
+The digits actually held for the 256-bit and 1024-bit specifications
+were not measured (Reviewer3, 9; XSci) & Measured: 320 bits and 1088
+bits. At all 3 precisions the share outside the space is about 49 digits
+above the square of the digits actually held & Section 2.2, Section 4.6,
+item 17 of Appendix B \\
+The formula of \(c\) after Eq. (6) uses
+\(\vert A + S\vert^2 = \vert A\vert^2 + \vert S\vert^2\) without stating
+it (Reviewer3, 10) & As pointed out. The inner product is 0 because the
+sums of the components of \(p\) and of \(r\) are 0 & Section 4.6 \\
+The literature on higher-order power methods and tensor eigenpairs is
+not cited (XSci, xPeerd) & For the 4 papers whose originals were read
+for {[}Hex{]} v1.4, the relation was written and they were cited. The 2
+papers that have not been read are not cited & Section 10.4, references
+{[}E10{]}--{[}E13{]}, the table of cited literature \\
+\end{longtable}
+}
+
+The points that were not corrected are as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  There is no control that adds the seed at every step only to the 64
+  cells of the table (Reviewer3, 7). New runs are needed. It is listed
+  among the next tasks in Section 12 and is not done in this paper.
+\item
+  The relation among the 3 rates (\(5/3\) in Section 6.2, the factor of
+  3 per step in Section 9.1, 0.29 bits per step in Section 8.3) is not
+  explained (XSci). It is as the text says, ``not derived'', and no new
+  computation of the linearization was added.
+\item
+  The point that the values of the long runs are paths that depend on
+  the precision (XSci). This is what Claim 11 and Section 9 say, and it
+  is not changed.
+\item
+  The symbols of the contracted indices \(p, q, r\) in Eq. (1) and of
+  the vectors \(p, q, r\) of the product overlap (XSci). In the part of
+  Eqs. (5) and (6) they are used only in the meaning of the vectors, and
+  the symbols are not changed.
+\item
+  Rewriting the paper as a short report of a negative result, and
+  removing the hypothesis (xPeerd). The hypothesis is kept as a claim
+  with the explicit statement that it needs verification. That
+  \(N = 64\) goes only to 400 steps, and the range of the comparison
+  between Eq. (5) and the runs, are written as limits in Section 11.
 \end{itemize}
 
 \end{document}

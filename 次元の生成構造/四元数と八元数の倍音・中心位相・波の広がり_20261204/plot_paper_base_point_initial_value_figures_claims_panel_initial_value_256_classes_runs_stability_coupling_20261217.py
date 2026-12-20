@@ -409,15 +409,15 @@ def fig1(head, classes, com, info, stab, cpl, lang="en"):
              f"全ての歩で 0 でないマスは {n8[2][0]:,} / {n64[2][0]:,} / {n512[2][0]:,} 個。保存した状態は、同じマス・互いに同じ大きさ・予想どおりの符号。"),
             ("3  固い理由", "exact",
              "N = 8n、大きさ 1 で Tri(T)_ijk = 4n³ · a_i a_k · T_ijk（a の −1 は各区画に 1 個、計 n 個。N = 8 では 4 倍で −1 は 1 個）。\n"
-             "札を混ぜると反交換する対になり、2 行で導ける。基底を置かずに読めば、この状態は 1 歩ごとに自分に戻る。"),
+             "札を混ぜると反交換する対になり、2 行で導ける。基底を置かずに読めば、この状態は 1 歩ごとに、共通の大きさを除いて自分に戻る。"),
             ("4  小さな乱れへの強さ（1 次、区画の数によらない）", "exact",
              f"8×8×8：読み方にも大きさにもよらない {st['free']} 方向のうち、増える {st['grow']}・残る {st['kept_exact']}・消える {st['vanish']}（厳密な階数計算。ジョルダン細胞なし）。N = 8n でも増える {mg[2]}・残る {mk[1]}。\n"
              f"残る {mk[1]} は 0 でない 2×2 部分のトレース 2 つと I1 の微分。比較：八元数の積表は増える {oc['grow']}・残る {oc['kept_exact']}・消える {oc['vanish']}（増える・消えるは浮動小数点）。"),
             ("5  この状態で読めないもの", "exact",
              f"1 マスの 1 歩での結合の大きさは 0・2n・4n だけ（N = {ns}）。0 でないマスはどの区画のものも同じ内訳。\n"
-             "端が無い。区画どうしの遠近も発展の向きも読めない。共通の大きさは内側から読めない。"),
+             "端が無い。区画をまたぐ遠近も発展の向きも読めない。共通の大きさは、外に基準を置かなければ内側から読めない。"),
             ("6  言っていないこと", "none",
-             "この初期値が唯一であること。2 次以上の乱れに対する安定（有限の乱れを入れた走行は未実施）。\n"
+             "この初期値が唯一であること。2 次以上の乱れに対する安定（公開後の走行で、1 マスの有限の変更によりこの状態を離れた例がある。4.1 節）。\n"
              "物理量との対応。"),
         ]
         title = "三角形ループ積の基点：\n2×2×2 の符号配列を全区画の同じ位置に置いた状態は、種なしで崩れない"
@@ -431,15 +431,15 @@ def fig1(head, classes, com, info, stab, cpl, lang="en"):
              f"Nonzero cells at every step: {n8[2][0]:,} / {n64[2][0]:,} / {n512[2][0]:,}.  Saved states: same cells, equal magnitudes, expected signs."),
             ("3  Why it is rigid", "exact",
              "N = 8n, magnitude 1: Tri(T)_ijk = 4n³ · a_i a_k · T_ijk; a has one −1 in every block, n in all (N = 8: factor 4, one −1).\n"
-             "With mixed labels the slices are an anticommuting pair: two lines of algebra.  Read without a basis, the state returns to itself."),
+             "With mixed labels the slices are an anticommuting pair: two lines of algebra.  Read without a basis, the state returns to itself up to the common magnitude."),
             ("4  Small perturbations (first order, any number of blocks)", "exact",
              f"8×8×8, {st['free']} directions free of reading and magnitude: grow {st['grow']}, kept {st['kept_exact']}, vanish {st['vanish']} (exact ranks, no Jordan block).  N = 8n: grow {mg[2]}, kept {mk[1]}.\n"
              f"Kept: 2 traces over the nonzero 2×2 part and dI1.  Octonion table: grow {oc['grow']}, kept {oc['kept_exact']}, vanish {oc['vanish']} (grow / vanish in floating point)."),
             ("5  What cannot be read at this state", "exact",
              f"Couplings of one cell in one step: only the magnitudes 0, 2n, 4n (N = {ns}); the same from every nonzero cell.\n"
-             "No edge, no near and far between blocks, no direction of development; the common magnitude is not readable from inside."),
+             "No edge, no near and far between blocks, no direction of development; without an outside unit, the common magnitude is not readable from inside."),
             ("6  Not claimed", "none",
-             "That this is the only such initial value; stability beyond first order (no run with a finite perturbation was made);\n"
+             "That this is the only such initial value; stability beyond first order (in a later run, a finite change of one cell left this state: Section 4.1);\n"
              "any correspondence with physical quantities."),
         ]
         title = "A base point for the triangle loop product:\na 2×2×2 sign array on the same cells of every block does not collapse without a seed"
