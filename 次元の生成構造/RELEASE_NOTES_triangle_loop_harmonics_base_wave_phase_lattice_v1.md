@@ -5,7 +5,7 @@
 - **Zenodo URL**：https://zenodo.org/records/25454508
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25454507`（https://doi.org/10.5281/zenodo.25454507）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25454508`（https://doi.org/10.5281/zenodo.25454508）
-- **XSci**：未投稿（2026-12-21 時点）
+- **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼
 - **Hexagon**：出さない（仮説を含む報告論文のため）
 - **Zenn 記事**：`articles/triangle-loop-harmonics-base-wave-phase-lattice.md`
 - **note 記事（一般向け、日本語）**：原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_ja_v1.md`。12/16・12/17 の 2 本と今回の 1 本をまとめた記事
@@ -43,6 +43,17 @@
 zip に入れていないもの：走行の状態ファイル、論文が使わない走行の記録、公開ビューア用のコマ送りデータ（`results/*_frames/`）。入れると 1,859 ファイル・約 94 MB になり、以前 144 MB の zip が送信できなかったので外した。これらはリポジトリにある。
 
 公開のスクリプトは `zenodo_publish_paper_harmonics_base_wave_and_phase_lattice_20261220.py`（`reserve`・`zip`・`publish`）、組版は `build_tex_and_pdf_of_paper_harmonics_base_wave_and_phase_lattice_20261220.py`。
+
+## XSci で公開し、AI 査読を依頼（2026-12-21）
+
+Zenodo での公開の後、木原さんの指示で英語版を XSci に公開した（手順は `tools/XSci投稿手順.md`）。XSci の DOI は `10.66977/xsci.2612.001j`。正本は Zenodo で、XSci のページの「Also available on」に Zenodo の Concept DOI（`10.5281/zenodo.25454507`）を入れた。
+
+- 出したファイル：英語版の PDF（43 ページ、5.3 MB、Zenodo のものと同じファイル）。補足資料は付けていない。
+- 題は Zenodo の題と同じ。要旨は論文の要旨の全文（4 段落。主張の種類の札と見出しの太字記号だけ外した）。数式は描画されている。分野は Computational Mathematics と Mathematical Physics。キーワードは Zenodo と同じ 11 個。GitHub の欄に公開リポジトリの URL。
+- AI 利用の申告：「AI was used」。プログラム・数値実験・厳密計算・図・日英の本文は、著者の指示のもとで Claude Code（Anthropic）が作ったこと、問題・公理・「著者の読み」（定常波としての読み、位相差で読む等間隔の格子、発展方向の半波長としてのうなり）・何を計算し何を主張するかを著者が決め結果を確かめたこと、英語版は日本語版の AI 翻訳であること、草稿を ChatGPT（OpenAI）・Gemini（Google）・Claude（claude.ai）が読んで講評し、講評は計算と照らしてから採否を決めたこと、計算に Python と C++/GMP の多倍長エンジンを使ったこと、人間の著者は木原 範昭のみであることを書いた。
+- 規約：Submission Agreement、AI and Data Usage Disclosure、Copyright & Licensing Policy は 2026-12-17 の同意が有効と表示され、チェックは「自分は著者である」の 1 つだけだった。
+- 査読：AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で依頼した。費用は 0 ドル。「Order placed. … started.」の表示で 3 種が始まったことを確かめた。報告は 48 時間後に論文のページに公開される。
+- 公開ページで、DOI、題、「Also available on」の Zenodo の DOI、分野を確かめた。
 
 ## 公開前の確認
 
