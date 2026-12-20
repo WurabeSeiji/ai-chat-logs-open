@@ -1,0 +1,22 @@
+TEST 1: reference run without seed, all saved steps: base wave and harmonics 2, 3 must be absent in every direction and sector
+   steps: 4181   largest |c_n| for n = 1, 2, 3, 5, 6, 7 over all steps, directions and sectors: 1.7801e-307
+   nonzero components at n = 0 and 4 (direction, sector, n, |c_n|): ('i', '++', 4, '256.0'); ('i', '+-', 0, '256.0'); ('i', '-+', 4, '256.0'); ('i', '--', 0, '256.0'); ('j', '+-', 0, '256.0'); ('j', '+-', 4, '256.0'); ('j', '-+', 0, '256.0'); ('j', '-+', 4, '256.0'); ('k', '++', 4, '256.0'); ('k', '+-', 4, '256.0'); ('k', '-+', 0, '256.0'); ('k', '--', 0, '256.0')
+
+TEST 2: seeded runs at tau = 0 against the components computed from the formula of the initial value
+   equal_eps_1over16_on_i_j_k: largest |c_n (file) - c_n (formula)| over all directions, sectors, n: 0.0
+      direction i, sector ++: |c_n (file) - (-(eps_j + eps_k) + eps_i exp(-i pi n / 4))| for n = 1, 2, 3: 2.0608e-307
+      |c_1..4| = 0.0921016, 0.139754, 0.174871, 256.188   phi0(1,2), phi0(2,3), phi0(3,4) = 2.1100, 11.9262, 14.6388 degrees
+   different_eps_i_1over16__j_1over32__k_1over64: largest |c_n (file) - c_n (formula)| over all directions, sectors, n: 0.0
+      direction i, sector ++: |c_n (file) - (-(eps_j + eps_k) + eps_i exp(-i pi n / 4))| for n = 1, 2, 3: 2.0608e-307
+      |c_1..4| = 0.0442754, 0.078125, 0.101226, 256.109   phi0(1,2), phi0(2,3), phi0(3,4) = 33.3986, 27.2437, 25.8864 degrees
+
+TEST 3: an array with a value in one cell only, read with this readout: the three phi0 must equal 45 degrees times the index of the cell
+   cell (0, 0, 0):  i: 0.000, 0.000, 0.000   j: 0.000, 0.000, 0.000   k: 0.000, 0.000, 0.000
+   cell (3, 0, 0):  i: 135.000, 135.000, 135.000   j: 0.000, 0.000, 0.000   k: 0.000, 0.000, 0.000
+   cell (1, 5, 6):  i: 45.000, 45.000, 45.000   j: 225.000, 225.000, 225.000   k: 270.000, 270.000, 270.000
+   cell (7, 2, 4):  i: 315.000, 315.000, 315.000   j: 90.000, 90.000, 90.000   k: 180.000, 180.000, 180.000
+
+TEST 1 passed: True
+TEST 2 passed: True
+TEST 3 passed: True
+elapsed: 36 s
