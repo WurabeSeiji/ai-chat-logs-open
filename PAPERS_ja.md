@@ -4,7 +4,7 @@
 全論文は Zenodo で CC BY 4.0 公開。各行：題名（日本語 / 英語）・Version DOI・Concept DOI・公開日・版・PDF・リポジトリ内フォルダ・リリースノート。
 本ファイルは `tools/gen_paper_index.py` により Zenodo API から自動生成。English: [PAPERS_en.md](PAPERS_en.md) / Scholar 用ページ: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**論文数: 204**
+**論文数: 205**
 
 ## グノモン正写像による4次元時空の幾何学的定式化 / Central Projection Framework (Gnomonic Spacetime Geometry)
 
@@ -733,6 +733,10 @@
    Symmetry Required by Attraction: Saddle-Type Singularities of the Triangle-Loop Tensor Map and the Necessary Junction of Lie Theory, the Golden Field and the Octonions  
    DOI [10.5281/zenodo.25443787](https://doi.org/10.5281/zenodo.25443787) · Concept [10.5281/zenodo.24734461](https://doi.org/10.5281/zenodo.24734461) · 2026-12-20 · v1.3 · [PDF en](https://zenodo.org/records/25443787/files/hexagon_tri_specific_initial_data_en_20261202.pdf) [PDF ja](https://zenodo.org/records/25443787/files/hexagon_tri_specific_initial_data_ja_20261202.pdf)  
    フォルダ: [次元の生成構造/三次元正方配列の積と自己無撞着_20261127](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E4%B8%89%E6%AC%A1%E5%85%83%E6%AD%A3%E6%96%B9%E9%85%8D%E5%88%97%E3%81%AE%E7%A9%8D%E3%81%A8%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80_20261127) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/RELEASE_NOTES_triangle_loop_hexagon_symmetry_required_by_attraction_v1.md)
+89. **三次元正方配列の三角形ループ積で、種なしの状態にある局在した倍音構造とベース波**  
+   Localized Harmonic Structure and Base Wave in the Seedless State of the Triangle-Loop Product of a 3D Cubic Array: Reading an Equally Spaced Lattice as Phase Differences Without Placing a Background Space; the Long-Period Beat in the Direction of Development Needs a Seed  
+   DOI [10.5281/zenodo.25454508](https://doi.org/10.5281/zenodo.25454508) · Concept [10.5281/zenodo.25454507](https://doi.org/10.5281/zenodo.25454507) · 2026-12-20 · v1.0 · [PDF en](https://zenodo.org/records/25454508/files/paper_triangle_loop_product_localized_harmonics_and_base_wave_in_the_seedless_state_equally_spaced_lattice_read_as_phase_differences_without_background_long_period_beat_in_development_direction_needs_a_seed_20261220_en.pdf) [PDF ja](https://zenodo.org/records/25454508/files/%E8%AB%96%E6%96%87_%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E7%A8%AE%E3%81%AA%E3%81%97%E3%81%AE%E7%8A%B6%E6%85%8B%E3%81%AB%E3%81%82%E3%82%8B%E5%B1%80%E5%9C%A8%E3%81%97%E3%81%9F%E5%80%8D%E9%9F%B3%E6%A7%8B%E9%80%A0%E3%81%A8%E3%83%99%E3%83%BC%E3%82%B9%E6%B3%A2_%E8%83%8C%E6%99%AF%E3%82%92%E7%BD%AE%E3%81%8B%E3%81%9A%E3%81%AB%E7%AD%89%E9%96%93%E9%9A%94%E3%81%AE%E6%A0%BC%E5%AD%90%E3%82%92%E4%BD%8D%E7%9B%B8%E5%B7%AE%E3%81%A7%E8%AA%AD%E3%82%80_%E7%99%BA%E5%B1%95%E6%96%B9%E5%90%91%E3%81%AE%E9%95%B7%E3%81%84%E5%91%A8%E6%9C%9F%E3%81%AE%E3%81%86%E3%81%AA%E3%82%8A%E3%81%AB%E3%81%AF%E7%A8%AE%E3%81%8C%E8%A6%81%E3%82%8B_20261220.pdf)  
+   フォルダ: [次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E6%AC%A1%E5%85%83%E3%81%AE%E7%94%9F%E6%88%90%E6%A7%8B%E9%80%A0/%E5%9B%9B%E5%85%83%E6%95%B0%E3%81%A8%E5%85%AB%E5%85%83%E6%95%B0%E3%81%AE%E5%80%8D%E9%9F%B3%E3%83%BB%E4%B8%AD%E5%BF%83%E4%BD%8D%E7%9B%B8%E3%83%BB%E6%B3%A2%E3%81%AE%E5%BA%83%E3%81%8C%E3%82%8A_20261204)
 
 ## 時間軸Q軸とフェルミオンの生成構造 / Time Axis, Q Axis, and Fermion Generation
 

@@ -1,0 +1,2369 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\ltjsetparameter{jacharrange={-2,-3,-8}}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup[figure]{labelformat=empty,font=small}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\tabcolsep}{3pt}
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{三次元正方配列の三角形ループ積で、種なしの状態にある局在した倍音構造とベース波}\label{ux4e09ux6b21ux5143ux6b63ux65b9ux914dux5217ux306eux4e09ux89d2ux5f62ux30ebux30fcux30d7ux7a4dux3067ux7a2eux306aux3057ux306eux72b6ux614bux306bux3042ux308bux5c40ux5728ux3057ux305fux500dux97f3ux69cbux9020ux3068ux30d9ux30fcux30b9ux6ce2}
+
+\subsection{―
+背景の空間を置かずに、等間隔の格子を位相差で読む。発展方向の長い周期のうなりには種が要る
+―}\label{ux80ccux666fux306eux7a7aux9593ux3092ux7f6eux304bux305aux306bux7b49ux9593ux9694ux306eux683cux5b50ux3092ux4f4dux76f8ux5deeux3067ux8aadux3080ux767aux5c55ux65b9ux5411ux306eux9577ux3044ux5468ux671fux306eux3046ux306aux308aux306bux306fux7a2eux304cux8981ux308b}
+
+\textbf{著者}：木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID}：0009-0004-6753-4020\\
+\textbf{日付}：2026年12月20日（v1.0）\\
+\textbf{Version DOI}：10.5281/zenodo.25454508\\
+\textbf{Concept DOI}：10.5281/zenodo.25454507\\
+\textbf{ライセンス}：CC BY 4.0\\
+\textbf{位置づけ}：三角形ループ積 \(\mathrm{Tri}(T)\)
+の系についての、厳密計算と数値実験と、その読み方の仮説を報告する論文である。基点として使える初期値の論文
+{[}B{]} に続く。{[}B{]}
+は、基点の状態では区画どうしが区別できず「そのために距離も発展の向きも読めない」と書き、等方性を破る実験と
+\(x, y, z, t\)・\(R\) の読出しを次の課題に残した。本稿は、同じ 2×2×2
+の配列を全てのマスに詰めた状態（{[}B{]}
+の基点の状態とは別の状態である。1.3
+節）を調べ、等方性を破る前の状態の中に、位置を読む材料（局在した倍音構造とベース波）がすでにあることを報告し、そこから等間隔の格子を位相差として読む読み方を仮説として述べる。発展方向については、長い周期のうなりが種を入れたときにだけ現れることを報告する。\\
+\textbf{リポジトリ}：\texttt{https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}WurabeSeiji/\allowbreak{}ai-chat-logs-open}
+の
+\texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}（エンジンは
+\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}4\_\allowbreak{}sparse\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step/\allowbreak{}}、{[}S{]}・{[}B{]}
+と同じもの）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{動機}\label{ux52d5ux6a5f}
+
+この研究は、背景の時空を仮定しないで、状態どうしの関係だけから、時空と粒子と相互作用（観測）を読み出すことを目標にしています。置いている公理（無名性、自己無撞着。{[}H15{]}）と、中心投影の半径
+\(R\) についての読みは、前回の論文 {[}B{]}
+の動機に書いたとおりです。本稿でも同じものを置きます。
+
+\textbf{前回の論文が残したこと}。前回の論文は、基点として使える初期値が一つ見つかったことを報告しました。周期
+2 の 2×2×2 の符号配列を、8×8×8 の区画ごとに同じ 8
+マスに置いた状態は、厳密に置けて、種を入れなければ崩れません。しかしその論文は、局所性を置く段階には進みませんでした。「完全に等方で、安定していて、発展のない状態からは読めない」と予想を書き、等方性を破る実験と
+\(x, y, z, t\)・\(R\) の読出しを次の課題に残しました。
+
+\textbf{本稿の一つ目の問い}。この固い状態は、本当に何も持っていないのでしょうか。著者は以前から、定常波の位置はベース波の中心位相であり、広がりは倍音の次数である、と考えてきました（{[}U{]}
+2.6 節・2.10
+節、{[}O{]}、{[}W{]}）。ベース波が無いと、局在は読めても巻数が読めず、位置が何本も立ちます。倍音が無いと、広がりが読めません。もしこの
+2×2×2
+の配列でできた状態の中に倍音の構造とベース波があるなら、位置を読む材料は、等方性を破る前からすでに状態の中にあるはずです。
+
+\textbf{状態を替えたこと}。本稿が調べるのは、前回の基点の状態そのものではありません。同じ
+2×2×2 の配列を、0
+のマスを残さずに全てのマスに詰めた状態です。前回の状態は、0
+だけの塊が多く、2×2×2 の塊が全部同じではないので、区別できない塊を 1
+つと読む操作が当てはまりません。全てのマスに詰めた状態は、どの塊も同じで、種を入れなければ前回の状態と同じように崩れません（1.3
+節）。
+
+\textbf{本稿の二つ目の問い}。発展の方向は読めるのでしょうか。整数の関係にある波だけでは、空間方向の位置しか読めません。発展方向の位置を読むには、倍音と整数の関係にない、長い周期の波が要ります。種を入れた走行にはうなりが現れます。これがその波にあたるのではないか、というのが著者の見通しです。
+
+\textbf{本稿で置く読み}。以下は、公開済みの論文の結果ではなく、本稿で初めて文章にする著者の読みです。
+
+\begin{itemize}
+\tightlist
+\item
+  区別できない塊は、1 つの 1×1×1
+  として読みます。区別できないものは同じものだからです（無名性）。
+\item
+  全体を 1 周の位相と読むと、対称な状態では、1 つが 2
+  つに分かれるときの中心位相は等間隔です。区別できないものの間隔を不等にする理由が、状態の中に無いからです。
+\item
+  読めるのは位相差です。原点と軸の名前は状態の中に無く、読む側の選択です。実際の
+  3 次元空間でも、軸に名前は無く、便宜上原点と方向を決めているだけです。
+\item
+  1
+  方向の位相差で見ると平らで直交して見えるのに、全体は有限で閉じています。これは、半径
+  \(R\) の中心投影で読まれた \(S^3\)
+  の測地線に住む者の主観空間の特徴です。大円に沿った運動は、住民には直線運動に見えます。住民は距離を測っているつもりで、位相差を測っています。
+\end{itemize}
+
+\textbf{区別できない読み方について}。本稿では、倍音の番号の付け方が二通り出てきます。二つは結果が区別できません。著者の立場は、区別できないならどちらも正しく、どちらを選ぶかは選択の問題である、というものです。本稿ではその旨を隠さずに書きます。
+
+\textbf{本稿が言うことと言わないこと}。本稿の主張は 4
+つです。種が無い場合について 3
+つ（局在した倍音構造がある、ベース波が定義できる、等間隔の格子が位相差で読める）、種がある場合について
+1
+つ（発展方向に半波長のうなりがある）です。種を入れたときに格子の間隔がどう動くのか、局在の中心位相が動くのか、それが励起として見えるのかは、本稿では主張しません。着手もしていません。種を入れた走行で測ったことは、次の課題のための記録として載せます。
+
+この解釈を先に書くのは、書かずに計算結果だけを並べると、物理ではなく数学の性質の話になるからです。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{本稿の性格}\label{ux672cux7a3fux306eux6027ux683c}
+
+本稿は報告論文である。書くことを次の 6 種類に分ける。
+
+\begin{itemize}
+\tightlist
+\item
+  【走行で確かめた事実】保存した走行記録から直接読める事実。
+\item
+  【厳密計算で確かめた事実】整数または分数の計算で確かめた事実。走行は使わない。
+\item
+  【導出済み帰結】式から導ける帰結。
+\item
+  【数値計算】式を多倍長の数値で解いた結果。走行ではない。
+\item
+  【著者の読み】事実の上に置く解釈。仮説であり、検証が必要である。主張 3
+  と主張 4 の後半はこれにあたる。
+\item
+  【未確認の推論】確かめていない推論。そう明記する。
+\end{itemize}
+
+用語は {[}S{]}・{[}B{]} と同じである。反復の回数 \(\tau\)
+は歩であり、時間ではない。配列の添字 \((i, j, k)\)
+は場所ではない。添字で指す 1 つの成分を「マス」と呼ぶ。
+
+\textbf{本稿での「種」の意味}。本稿で種と呼ぶのは、初期値の 3 つのマスに
+1 回だけ掛ける \((1+\varepsilon)\) 倍の変更である（1.5 節）。{[}S{]}
+の「毎歩の種」とは別で、走行の途中では何も足さない。エンジンの毎歩の種の機能は使っていない。
+
+\textbf{読出しの中の割り算}。走行には割り算も正規化も入れていない。読出しでは、物差しのマスに対する比（1.5
+節の \(u_c\)）と、和と差の係数（2.4
+節）を使う。割り算は読出しの中だけにある。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+三角形ループ積
+\(\mathrm{Tri}(T)_{ijk} = \sum_{pqr} T_{ipq} T_{qjr} T_{rpk}\)
+の系で、周期 2 の 2×2×2 の符号配列を \(N \times N \times N\)
+の全てのマスに敷き詰めた状態（全位置に詰めた状態）を調べた。主張 1〜3
+は種が無い場合、主張 4 は種がある場合のもので、条件が違う。
+
+\textbf{種が無い場合}。【厳密計算で確かめた事実】2×2×2
+の配列のマスの対を複素数 \(T_a + i T_b\) と読むと、位相は 45°
+の奇数倍にそろい、和と差で読む双対な読みでは偶数倍にそろう。合わせて
+0〜7 次の 8 本の倍音になる。自分自身との対を含めた 64 対では、8
+本の重みは全部 16 で、余弦波の線形和は円周の 8 点のうち 1
+点だけに立つ（値 128、ほかの 7 点は 0）。\(\mathrm{Tri}\) を 1
+回かけると、対の位相は 1・3・5・7
+倍される。位相の次数で番号を付けても、この倍率で番号を付けても、重みは同じで、線形和の曲線は区別できない。8×8×8
+の全位置に詰めた状態の 262,144 対でも、重みは全部 65,536 で、山は 1
+点だけである。【導出済み帰結】全位置に詰めた状態は、全マス 1 の 2×2×2
+の配列の直積を重ねたものであり、\(\mathrm{Tri}\)
+は直積の因子ごとに分かれる。区別できない 2×2×2 の塊は 1 つの 1×1×1
+と同じに読めるので、この操作を繰り返すと、階層のある構造も、どの
+\(N = 2^k\) でも 2×2×2 に帰着し、段をまたぐのは定数倍（1 段あたり
+8）だけである。帰着した 2×2×2
+の波としてベース波が定義でき、倍音構造は分解能 \(N\)
+で決まる。【走行で確かめた事実】種なしの \(N = 8\) の走行は、40,000
+歩のあいだ 512 マスの比がまったく動かず、符号が 2
+歩で往復するだけである。64 個の塊は、自分の 8 個の値からは 1
+種類にしか分かれない。【著者の読み】全体を 1
+周の位相と読むと、塊が区別できないから、その間隔を不等にする理由が無く、ベース波の中心位相は等間隔
+\(\varphi_n = 360°\,(n + 1/2)/N\) に決まる。3 方向で \(N^3\)
+個の位置が、3
+組の位相差として読める。背景の空間を仮定していないのに、静止して局在した定常波による、等間隔の目盛り（ゲージ）の格子が読み出される。1
+方向では平らに見え、全体は有限で閉じているこの格子は、半径 \(R\)
+の中心投影で読んだ \(S^3\) の測地線の住民の主観空間として読める。
+
+\textbf{種がある場合}。【走行で確かめた事実】初期値の 3 マスを
+\((1 + \varepsilon)\)
+倍にすると、基準の走行からのずれに、長い周期のうなりが現れる。同じ
+\(\varepsilon\) を 3 マスに入れた \(N = 8\) の走行では、1 つの山（0
+から山を経て 0 に戻るまで）の歩数
+\(T\)（本稿ではこれをうなりの周期と呼ぶ。波としては半波長にあたる）は
+\(\varepsilon = 1/16,\ 1/32,\ 1/64\) で 1,920・3,860・7,700 歩（20
+歩おきの保存）で、\(T \varepsilon\) は 120.0〜120.6 である。状態を 64
+変数に縮約した式（走行と 150 桁以上一致）の遅い流れからは
+\(T \varepsilon = 120.507\) が出て、同じ式で \(N\) を変えると \(N^3\)
+に比例する（\(0.2354 \times N^3\)）。同じ種では、走行は \(2T\)
+で発散して別の状態に切り替わる。種を入れない走行には、40,000
+歩のあいだ長い周期は現れない。現れるのは周期 2
+の往復だけである。【著者の読み】このうなりは、発展方向の半波長であり、発展方向の目盛りをつくるベースになりうる。この周期性が読めるには種が要る。
+
+\textbf{主張しないこと}。種が要る発展と、種なしの高い対称性の空間の格子（主張
+3）が両立するのか。種を入れたとき、格子の間隔がどう動くのか、局在の中心位相が動くのか、それが励起として見えるのか。発展方向の位相
+\(t\) をどの量から読むのか。これらは次の課題である（8
+節）。種を入れた走行で測ったこと（2 段の読出し、7 つの成分、階数 1
+の状態、塊の種類、フーリエ変換との比較）は、そのための記録として 7
+節に載せる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{主張}\label{ux4e3bux5f35}
+
+\textbf{種が無い場合}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{局在した倍音構造}：各状態（2×2×2
+  の塊）は互いに区別がつかないが、局在した倍音構造がある。周期 2 の
+  2×2×2 の配列のマスの対を複素数と読むと、位相は 45°
+  の整数倍にそろい、0〜7 次の 8
+  本の倍音になる。重みをつけた余弦波の線形和は、円周の 8 点のうち 1
+  点だけに立つ。倍音の番号の付け方は二通りあり、結果は区別できない（3
+  節）。
+\item
+  \textbf{ベース波}：ベース波が定義できる。区別できない 2×2×2 は 1 つの
+  1×1×1 と同じに読めるので、階層のある構造も、どの \(N = 2^k\) でも
+  2×2×2 に帰着する。倍音構造は、分解能 \(N\) で決まる（4 節）。
+\item
+  \textbf{等間隔の格子}：背景の空間を仮定していない状態でも、全体を 1
+  周の位相と読むと、背景として \(S^3\)
+  に見える、静止して局在した定常波による、ゲージ的な等間隔の格子構造がつくれて、間隔が位相差で読める。塊が互いに区別できないから、等間隔が成立する。位置は、塊の中身の違いではなく、ベース波の中心位相で読む（5
+  節）。【著者の読み。仮説であり、検証が必要である】
+\end{enumerate}
+
+\textbf{種がある場合}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{発展方向の半波長のうなり}：発展方向にも半波長のうなりがあり、発展方向のゲージをつくるベースになりうる。この周期性が読めるには種が要る。種が無いと、長期的な発展（長い周期）は起こらない。短期の周期
+  2 の繰り返しは、種が無くても起こっている。\(N = 8\) の走行で測った周期
+  × \(\varepsilon\) は 120.0〜120.6、縮約した式の値は 120.507
+  で、縮約した式では \(N^3\) に比例し、同じ種では 2 周期で発散する（6
+  節）。ここで周期と呼ぶのは、ずれが 0 から 1 つの山を経て 0
+  に戻るまでの歩数 \(T\)
+  で、波としては半波長にあたる。【うなりの存在と数値は確かめた事実。発展方向のゲージのベースになりうる、は著者の読み】
+\end{enumerate}
+
+\textbf{次の課題（本稿では主張しない。着手もしていない）}
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \tightlist
+  \item
+    種が要る発展と、高い対称性の空間のゲージ（主張
+    3）が両立するのか。主張 3 は種なし、主張 4
+    は種ありで、両方を同時に言えるかは決まっていない。
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    種を追加したとき、ゲージの間隔がどう動くのか。局在の中心位相が並進のように動くのか。それがゲージの励起として見えるのか。あるいは、ゲージは大きくは動かず、粒子的な局在波のベースとなる中心位相が大きく動くのか。
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    発展方向の位相 \(t\) の読み方。
+  \end{enumerate}
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 1　主張の一覧。A：主張 1〜3（種なし）。B：主張 4（種あり）。線は 7 節の成分 c\_\{ik\} で、種なしでは 0 のまま、種ありでは半周期（T/2、960.7 歩）で 0 を通り、2 周期（2T）で発散する。破線は 1 周期（T）と 2 周期（2T）の歩である。C：次の課題（本稿では主張しない）。D：種を入れた走行の観察（記録のみ。C の材料）。図の数は全て保存した結果ファイルから読んでいる。}]{results/figure_claims_panel_claims_1_to_3_without_seed_localized_harmonics_base_wave_equally_spaced_gauge_lattice_claim_4_with_seed_long_period_beat_tasks_for_the_next_paper_and_record_of_observations_20261220.png}}
+\caption{図 1　主張の一覧。A：主張 1〜3（種なし）。B：主張
+4（種あり）。線は 7 節の成分 \(c_{ik}\) で、種なしでは 0
+のまま、種ありでは半周期（\(T/2\)、960.7 歩）で 0 を通り、2
+周期（\(2T\)）で発散する。破線は 1 周期（\(T\)）と 2
+周期（\(2T\)）の歩である。C：次の課題（本稿では主張しない）。D：種を入れた走行の観察（記録のみ。C
+の材料）。図の数は全て保存した結果ファイルから読んでいる。}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 系と状態}\label{ux7cfbux3068ux72b6ux614b}
+
+\subsubsection{1.1 系}\label{ux7cfb}
+
+\(T\) は \(N \times N \times N\) の実数の配列である。更新は
+
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} T_{ipq}\, T_{qjr}\, T_{rpk} \tag{1}\]
+
+で、{[}S{]} の式 (1)、{[}B{]} の 1.1
+節と同じである。共役も正規化も入れない。走行は {[}S{]}・{[}B{]}
+と同じエンジン（無正規化・無制限指数・多倍長、v0\_4、仮数 512
+ビット）で、毎歩の種の機能は使わない。乱数は使わない。
+
+2 番目の添字を固定して \((M_p)_{iq} = T_{ipq}\)
+と置くと、\(\mathrm{Tri}(M)_j = \sum_p M_p M_j M_p\) と書ける（{[}Hex{]}
+命題
+2.2(1)、サンドイッチ恒等式）。同じ三角形の縮約は、対称テンソルの上では
+MacGregor {[}Mac{]} の補題 2.8 に現れる。更新される \(M_j\)
+と、更新の規則として働く \(M_p\) は、同じ一つの配列である。
+
+\subsubsection{1.2 2×2×2 の配列と、積の 8
+つの項}\label{ux306eux914dux5217ux3068ux7a4dux306e-8-ux3064ux306eux9805}
+
+本稿が使う 2×2×2 の配列は、{[}B{]} の 1.2 節の「安定な周期 2 の配列」8
+個のうちの 1 個で、マスを \((i,j,k) = 000, 001, \dots, 111\)
+の順に並べて
+
+\[\sigma = (+1, +1, +1, -1, -1, -1, +1, -1) \tag{2}\]
+
+である（以下「配列 1」）。\(\mathrm{Tri}\) を 1 回かけると全体が 4
+倍になり、第 1 添字と第 3 添字が違う 4
+マス（001、011、100、110）の符号が替わる。2 回かけると 256
+倍で元の符号に戻る。配列 1 は固定点ではなく、周期 2
+である【厳密計算で確かめた事実】。各マスを \(\pm 1/2\) にすると
+\(\mathrm{Tri}^2\) はちょうど恒等になる（4
+回まで厳密な有理数で確かめた。8 マスの二乗和は毎回 2）。
+
+以下、符号が替わる 4 マスを F、替わらない 4 マス（000、010、101、111）を
+U と書く。
+
+式 (1) の 1 つの要素は、2×2×2 では 8 つの項の和である。要素 (0,0,0)
+について書き下すと（添字は 0 始まり。図 2 の中の番号は 1
+始まりで、本文の (0,0,0) は図の (1,1,1) である）、8 項のそれぞれは 3
+つのマスの積で、3 つのマスは添字を 1
+本ずつ受け渡して輪になる（三角形）。配列 1 の上では 8 項の値は \(+1\) が
+6 個、\(-1\) が 2 個で、和は 4 である。24 個の因子の中に、対角のマス
+(1,1,1) は一度も現れない。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 2　2×2×2 の \textbackslash mathrm\{Tri\} の要素 (1,1,1)（1 始まりの番号）の 8 つの項を、8 マスの立方体の上の三角形として描いたもの。各項は 3 つのマスの積で、因子ごとに役割（第 1・第 2・第 3 添字が要素と同じ）が決まっている。2×2×2 の 8 マスを八元数の 8 成分と読むときに、\textbackslash mathrm\{Tri\} の三角形を目で追うための図である。}]{results/figure_tri_on_2x2x2_the_8_terms_of_element_1_1_1_drawn_as_triangles_on_the_cube_of_8_cells_with_the_role_of_each_factor_20261220.png}}
+\caption{図 2　2×2×2 の \(\mathrm{Tri}\) の要素 (1,1,1)（1
+始まりの番号）の 8 つの項を、8
+マスの立方体の上の三角形として描いたもの。各項は 3
+つのマスの積で、因子ごとに役割（第 1・第 2・第 3
+添字が要素と同じ）が決まっている。2×2×2 の 8 マスを八元数の 8
+成分と読むときに、\(\mathrm{Tri}\) の三角形を目で追うための図である。}
+\end{figure}
+
+2×2×2 の 8 個の実数は、いつでも八元数 1 個の 8
+成分として読める。八元数の積表では、虚数単位 7 個のうち 3 個ずつが 7
+本の線（ファノ平面の三角形）をつくる {[}E9{]}。図 2 の三角形は式 (1)
+の添字の受け渡しを描いたもので、ファノ平面の線そのものではない。本稿の主張は、八元数としての読みには依らない。
+
+プログラム：\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}expansion\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}products\_\allowbreak{}for\_\allowbreak{}element\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}term\_\allowbreak{}by\_\allowbreak{}term\_\allowbreak{}and\_\allowbreak{}its\_\allowbreak{}value\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}array\_\allowbreak{}20261220.\allowbreak{}py}
+
+\subsubsection{1.3
+全位置に詰めた状態}\label{ux5168ux4f4dux7f6eux306bux8a70ux3081ux305fux72b6ux614b}
+
+\(N\) は偶数で、\(P = N/2\) と置く。全位置に詰めた状態は、全ての
+\(a, b, c \in \{0, \dots, P-1\}\) について
+
+\[T_{2a+x,\ 2b+y,\ 2c+z} = \alpha \cdot \sigma_{4x+2y+z} \qquad (x, y, z \in \{0, 1\}) \tag{3}\]
+
+と置いた状態である（\(\alpha\) は共通の振幅）。\(N^3\) 個のマスの全部が
+0 でなく、半分が正、半分が負である。\(N = 8\) では 512 マス、2×2×2
+の塊が 64 個ある。
+
+{[}B{]} の基点の状態は、8×8×8 の区画ごとに 8
+マスだけに配列を置いたもので、ほかのマスは 0 だった。式 (3) の状態は、0
+のマスを残さずに同じ配列を詰めたものである。{[}B{]} の公開の後、12 月 18
+日に走らせて、種なしで周期 2 のまま動かないことを確かめた（1.5 節の走行
+R1・R2）。
+
+式 (3) は、「全マス 1 の \(P \times P \times P\) の配列 \(A_P\)」と配列
+1 の直積 \(\alpha\, A_P \otimes \sigma\) である。直積については
+\(\mathrm{Tri}(A \otimes B) = \mathrm{Tri}(A) \otimes \mathrm{Tri}(B)\)
+が成り立つ（{[}S{]} 8.2 節、{[}B{]} 1.3
+節）。\(\mathrm{Tri}(A_P) = P^3 A_P\) なので、
+
+\[\mathrm{Tri}(\alpha\, A_P \otimes \sigma) = 4 P^3 \alpha^3 \cdot A_P \otimes \sigma' \tag{4}\]
+
+となる【導出済み帰結】。\(\sigma'\) は配列 1 の F の 4
+マスの符号を替えたものである。\(N = 8\) では、振幅 1 から始めて 1
+歩後の値が \(\pm 256\)、2 歩後は元の符号の \(4{,}294{,}967{,}296\)
+倍であることを、512
+マス全部について整数で確かめた【厳密計算で確かめた事実】。
+
+プログラム：\texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}no\_\allowbreak{}seed\_\allowbreak{}kronecker\_\allowbreak{}identity\_\allowbreak{}of\_\allowbreak{}tri\_\allowbreak{}weights\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}harmonics\_\allowbreak{}from\_\allowbreak{}all\_\allowbreak{}262144\_\allowbreak{}ordered\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}and\_\allowbreak{}wavenumbers\_\allowbreak{}present\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}whole\_\allowbreak{}array\_\allowbreak{}as\_\allowbreak{}one\_\allowbreak{}period\_\allowbreak{}20261220.\allowbreak{}py}（1
+節と 2 節の部分）
+
+\subsubsection{1.4
+全体の大きさと、マスどうしの比}\label{ux5168ux4f53ux306eux5927ux304dux3055ux3068ux30deux30b9ux3069ux3046ux3057ux306eux6bd4}
+
+式 (4) から、マスの大きさの対数 \(L = \log_2 |T|\) は 1 歩で
+
+\[L' = 3L + \log_2 (4P^3) \tag{5}\]
+
+と変わる。\(N = 8\) では \(L' = 3L + 8\) で、動かない点は
+\(L = -4\)（振幅 \(1/16\)）である。一般には \(\alpha = 1/(2 P^{3/2})\)
+のとき大きさが止まる。\(N = 2\) で \(1/2\)、\(N = 8\) で
+\(1/16\)、\(N = 512\) で \(2^{-13}\) は有理数で、\(N = 64\) では
+\(2^{-8.5}\) となり \(\sqrt{2}\) が残る【導出済み帰結。\(N = 2\)
+は厳密計算で、\(N = 8\) は走行で確かめた。\(N = 64\)・\(512\)
+は式からの値】。
+
+【走行で確かめた事実】\(N = 8\) の全位置に詰めた状態を、振幅
+1・1/2・1/16 で 40,000 歩走らせた（1.5 節の R5・R8）。振幅 1/16
+の種なしの走行は、全ての保存歩で \(L = -4\) のままだった。振幅 1 と 1/2
+では \(L\) は式 (5) のとおりに増える（振幅 1/2 で
+\(-1, 5, 23, 77, 239, \dots\)）。マスどうしの比は、3
+つの振幅でまったく同じだった。種を入れた走行のずれ \(u_c\)（1.5
+節）も、振幅 1 の走行との差が全マス・全保存歩でちょうど 0
+だった。全体の大きさと、マスどうしの比は、切り離されている。本稿が読むのは比である（読めるのは比である、という立場は
+{[}H11{]} の 4.1 節から続くものである）。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 3　種なしの全位置に詰めた状態（N = 8）の、マスの大きさの対数 L。振幅 1 と 1/2 では 1 歩ごとに L\textquotesingle{} = 3L + 8 で増え、振幅 1/16 では増えも減りもしない。マスどうしの比は 3 つとも同じである。}]{results/figure_n8_packed_8x8x8_no_seed_log2_magnitude_of_a_cell_at_every_step_for_amplitude_1_1over2_and_1over16_the_amplitude_1over16_neither_grows_nor_shrinks_20261220.png}}
+\caption{図
+3　種なしの全位置に詰めた状態（\(N = 8\)）の、マスの大きさの対数
+\(L\)。振幅 1 と 1/2 では 1 歩ごとに \(L' = 3L + 8\) で増え、振幅 1/16
+では増えも減りもしない。マスどうしの比は 3 つとも同じである。}
+\end{figure}
+
+\subsubsection{1.5
+種の入れ方と、走行の一覧}\label{ux7a2eux306eux5165ux308cux65b9ux3068ux8d70ux884cux306eux4e00ux89a7}
+
+\textbf{種}。初期値のマス (1,0,0)・(0,1,0)・(0,0,1) を、それぞれ
+\((1+\varepsilon_i)\)・\((1+\varepsilon_j)\)・\((1+\varepsilon_k)\)
+倍にする。マス (0,0,0) の、添字を 1 本だけ変えた 3
+つの隣である。変更は初期値に 1 回だけ入れる。「同じ種」は
+\(\varepsilon_i = \varepsilon_j = \varepsilon_k = \varepsilon\)、「違う種」は
+\((\varepsilon_i, \varepsilon_j, \varepsilon_k) = (1/16, 1/32, 1/64)\)
+である。乱数は使わない。
+
+\textbf{ずれの読み方}。種を入れた走行と、入れない基準の走行を、同じ歩で比べる。物差しのマスを
+\(r = (7,7,7)\) として、マス \(c\) のずれを
+
+\[u_c = \frac{[x_c / x_r]_{\text{種あり}}}{[x_c / x_r]_{\text{基準}}} - 1 \tag{6}\]
+
+と読む。基準の走行では \(x_c/x_r\) はちょうど \(\pm 1\) なので、\(u_c\)
+は 1 つの状態の中のマスどうしの比から決まる量である。
+
+\textbf{走行の一覧}（全て \(N = 8\) または 64、仮数 512
+ビット、毎歩の種なし）
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2316}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+状態
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+歩数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+保存
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & \(N=8\) 全位置に詰めた状態 & なし & 100 & 全歩 \\
+R2 & \(N=64\) 全位置に詰めた状態 & なし／マス (0,0,0) を
+\((1+\varepsilon)\) 倍 & 100 & 全歩 \\
+R3 & \(N=8\) 全位置に詰めた状態 & マス (0,0,0) を \((1+\varepsilon)\)
+倍（\(\varepsilon = 1/16, 1/1024, 1/640000\)） & 100 & 全歩 \\
+R4 & \(N=8\) 全位置に詰めた状態 & 3 つの隣、同じ種 \(1/16\) と違う種 &
+100 & 全歩 \\
+R5 & \(N=8\) 全位置に詰めた状態、振幅 1 & なし（基準）／同じ種
+\(1/16\)／違う種 & 40,000 & \(\tau \le 200\) は全歩、以後 20 歩おきに 2
+歩ずつ \\
+R6 & 同上 & 同じ種 \(1/32\)、\(1/64\) & 40,000 & 同上 \\
+R7 & 同上 & 符号を反転した種（\(1 - \varepsilon\)）、同じ種 \(1/16\)
+と違う種 & 40,000 & 同上 \\
+R8 & \(N=8\) 全位置に詰めた状態、振幅 \(1/2\) と \(1/16\) & なし／同じ種
+\(1/16\)／違う種 & 40,000 & 同上（4,181 歩） \\
+R9 & R8 の振幅 \(1/2\)・同じ種の走行の \(\tau = 4000\)
+の状態を初期値とする & なし／同じ 3 マスを \(17/16\) 倍 & 200 & 全歩 \\
+\end{longtable}
+}
+
+7 節の読出しは、R8 の振幅 \(1/2\)
+の走行（基準、同じ種、違う種）を使う。振幅によって比が変わらないことは
+1.4 節で確かめてある。
+
+走行スクリプトの名前は付録 A.1 に載せる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 読み方}\label{ux8aadux307fux65b9}
+
+\subsubsection{2.1 対を複素数と読む（読み方
+A：位相の次数）}\label{ux5bfeux3092ux8907ux7d20ux6570ux3068ux8aadux3080ux8aadux307fux65b9-aux4f4dux76f8ux306eux6b21ux6570}
+
+2 つのマス \(a, b\) の順序つきの対を、複素数
+
+\[z_{ab} = T_a + i\, T_b \tag{7}\]
+
+と読む。マスの大きさがそろっていれば、\(z_{ab}\) の位相は
+45°・135°・225°・315° のどれかで、\(m = \arg z_{ab} / 45°\) は
+1・3・5・7 のどれかである。\(m\) を、この対の倍音の次数と呼ぶ。
+
+同じ対を、和と差で
+
+\[w_{ab} = (T_a + T_b) + i\,(T_b - T_a) = (1 - i)\, z_{ab} \tag{8}\]
+
+と読むと、位相は 45° だけ戻り、次数は
+\(n = m - 1\)（0・2・4・6）になる。式 (7) の読みを「そのままの読み」、式
+(8)
+の読みを「双対な読み」と呼ぶ。そのままの読みは奇数次を、双対な読みは偶数次を与える。
+
+\subsubsection{\texorpdfstring{2.2 \(\mathrm{Tri}\) 1
+回の倍率で読む（読み方
+B）}{2.2 \textbackslash mathrm\{Tri\} 1 回の倍率で読む（読み方 B）}}\label{mathrmtri-1-ux56deux306eux500dux7387ux3067ux8aadux3080ux8aadux307fux65b9-b}
+
+\(\mathrm{Tri}\) を 1 回かける前後の次数を \(m_0, m_1\)
+として、\(m_1 \equiv h\, m_0 \pmod 8\) となる \(h\)（1・3・5・7
+のどれか）を、この対の倍率と呼ぶ。双対な読みでは
+\(s = h - 1\)（0・2・4・6）を使う。\(h\) は、対の 2 つのマスが F か U
+かだけで決まる（3.2 節）。
+
+読み方 A は 1 つの状態の中の対の位相を読み、読み方 B は 1
+歩の前後での位相の変わり方を読む。
+
+\subsubsection{2.3
+定常波の位置と広がり}\label{ux5b9aux5e38ux6ce2ux306eux4f4dux7f6eux3068ux5e83ux304cux308a}
+
+等しい振幅の余弦波
+\(\cos k\theta\)（\(k = 0, \dots, K\)）を足すと、\(\theta = 0\) に 1
+つの山ができる。山の半値全幅は、\(K = 1\) で 180°、\(K = 3\) で
+67.91°、\(K = 7\) で 30.18° と、最高次数とともに狭くなる（図 4
+の作図プログラムで計算した値）。等振幅の余弦和の閉じた形はディリクレ核として知られている。奇数倍音だけの和について、幅が最高次数
+\(N\) に対して \(1/(N+1)\) で縮むことは、{[}O{]} の 2.3 節 式 (2.9)
+にある。奇数次と偶数次を両方足すと、山の反対側（180°）でちょうど 0
+になる（{[}U{]} 2.6 節）。4 の倍数の次数だけを足すと、同じ高さの山が 90°
+おきに 4 本立つ。
+
+著者の読みでは、定常波の位置は基本の波（ベース波）の中心位相であり、広がりは倍音の最高次数である（{[}U{]}
+2.10 節、{[}W{]}
+§2.1）。ベース波が無いと、局在は読めても、全体に対する位置が何本も立って決まらない。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 4　定常波の読み方の説明図（既知の余弦和。この系の測定値ではない）。位置はベース波の中心位相、広がりは倍音の最高次数で決まり、ベース波が無いと山が何本も立つ。}]{results/figure_schematic_standing_waves_position_is_the_central_phase_of_the_base_wave_spread_is_the_highest_order_of_the_harmonics_and_without_the_base_wave_several_positions_stand_20261220.png}}
+\caption{図
+4　定常波の読み方の説明図（既知の余弦和。この系の測定値ではない）。位置はベース波の中心位相、広がりは倍音の最高次数で決まり、ベース波が無いと山が何本も立つ。}
+\end{figure}
+
+\subsubsection{2.4
+段ごとの和と差で読む}\label{ux6bb5ux3054ux3068ux306eux548cux3068ux5deeux3067ux8aadux3080}
+
+\(N = 8\) の 1 本の添字 \(n = b_0 + 2 b_1 + 4 b_2\) を、3
+つの段に分ける。段 0 は隣り合う 2 マス、段 1 は隣り合う 2 つの 2×2×2
+の塊、段 2 は 2 つの 4×4×4 である。各段で和を取るか差を取るかを
+\(s = s_0 + 2 s_1 + 4 s_2\)（\(s_L = 1\) は段 \(L\) で差）で表し、係数
+\((-1)^{\mathrm{popcount}(s\, \&\, n)}\) を掛けて足す。3
+本の添字のそれぞれに当てる。この分け方は、本稿で置いた定義である。
+
+これは、2×2 の行列 \(\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\) の
+3 回の直積を各添字に当てたものにあたる。この行列の系列はシルベスター
+{[}Sy{]} のアダマール行列、関数系としてはウォルシュ {[}Wa{]}
+の系として知られている（どちらも原論文は未読。定義は事典
+{[}EoM{]}・{[}MW{]} による）。\(\mathrm{Tri}\)
+の系に和と差の変換を当てた先行例は、第 3 速報 {[}R3{]} の 3.1
+節にある（対象は \(N = 64\)
+の外側の添字のエネルギー分布で、本稿とは別）。{[}R3{]} の 3.1
+節の結果は、訂正総括 {[}Err{]} の監査で有効とされている。
+
+この読みは、添字を長さ 8
+の輪と見て波数に分ける離散フーリエ変換とは別の読みである。本稿は、2×2×2
+を 1×1×1 と読む繰り返し（4
+節）と同じ分け方である段ごとの和と差を使う。二つの読みの違いは 7.5
+節で比べる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 主張
+1：区別がつかない状態にある、局在した倍音構造}\label{ux4e3bux5f35-1ux533aux5225ux304cux3064ux304bux306aux3044ux72b6ux614bux306bux3042ux308bux5c40ux5728ux3057ux305fux500dux97f3ux69cbux9020}
+
+\subsubsection{3.1 28 対の位相は 45°
+の整数倍にそろう}\label{ux5bfeux306eux4f4dux76f8ux306f-45-ux306eux6574ux6570ux500dux306bux305dux308dux3046}
+
+【厳密計算で確かめた事実】配列 1（各マス \(\pm 1/2\)）の、異なる 2
+マスの順序つきの対は 56 個ある（順序を無視すれば 28 対）。式 (7)
+で読んだ次数 \(m\) の内訳は
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+次数 \(m\) & 1 & 3 & 5 & 7 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+対の数 & 12 & 16 & 12 & 16 \\
+\end{longtable}
+}
+
+である。双対な読み（式 (8)）では、同じ対が次数 0・2・4・6 に
+12・16・12・16 個ずつ入る。両方を合わせると、0〜7 次の 8
+本の倍音の重みは
+
+\[w_0, \dots, w_7 = 12,\ 12,\ 16,\ 16,\ 12,\ 12,\ 16,\ 16 \tag{9}\]
+
+となる。偶数次の重みの和と奇数次の重みの和は、どちらも 56 である。
+
+各マスの自分自身との対（8 個）を含めた 64 対では、8 本の重みは全部 16
+になる。
+
+\subsubsection{\texorpdfstring{3.2 \(\mathrm{Tri}\) は対の位相を
+1・3・5・7
+倍する}{3.2 \textbackslash mathrm\{Tri\} は対の位相を 1・3・5・7 倍する}}\label{mathrmtri-ux306fux5bfeux306eux4f4dux76f8ux3092-1357-ux500dux3059ux308b}
+
+【厳密計算で確かめた事実】\(\mathrm{Tri}\) を 1 回かけたときの倍率 \(h\)
+は、対の実部のマスと虚部のマスが U か F かで決まる。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+実部 − 虚部 & U−U & F−U & F−F & U−F \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+倍率 \(h\) & 1 & 3 & 5 & 7 \\
+対の数（56 対） & 12 & 16 & 12 & 16 \\
+\end{longtable}
+}
+
+2 回かけると全ての対が元の次数に戻る。倍率どうしの積は 8
+を法として閉じている（\(3 \cdot 5 \equiv 7\)、\(3 \cdot 7 \equiv 5\)、\(5 \cdot 7 \equiv 3\)、どれも
+2 乗すると 1）。自分自身との対では、U のマスが \(h = 1\)、F のマスが
+\(h = 5\) である。
+
+\(\mathrm{Tri}\) は、配列 1 の上で、対ごとに位相を 1・3・5・7
+倍する。対は、倍率を次数とする倍音として読める。偶数次と奇数次の倍音が完全なネットワークをつくる、という見方は
+{[}H10{]} から続くものである（{[}H10{]}
+の対象は有限巡回群の上の別の系である）。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 5　2×2×2 の配列 1 の 28 対を倍音として読む。\textbackslash mathrm\{Tri\} 1 回で位相が 1・3・5・7 倍される対の分類、対応する波、8 マスの完全なネットワーク、和と差で読む双対な読み（偶数の位相）。}]{results/figure_tri_on_2x2x2_the_28_pairs_of_cells_as_harmonics_phase_multiplied_by_1_3_5_7_under_one_tri_waves_complete_network_and_the_dual_reading_by_sum_and_difference_with_even_phases_20261220.png}}
+\caption{図 5　2×2×2 の配列 1 の 28 対を倍音として読む。\(\mathrm{Tri}\)
+1 回で位相が 1・3・5・7 倍される対の分類、対応する波、8
+マスの完全なネットワーク、和と差で読む双対な読み（偶数の位相）。}
+\end{figure}
+
+\subsubsection{3.3 線形和は 1
+点だけに立つ}\label{ux7ddaux5f62ux548cux306f-1-ux70b9ux3060ux3051ux306bux7acbux3064}
+
+重み \(w_k\) をつけた余弦波の線形和
+
+\[S(\theta) = \sum_{k=0}^{7} w_k \cos k\theta \tag{10}\]
+
+を、円周の 8 点 \(\theta = 45° \cdot j\)
+で厳密に計算した【厳密計算で確かめた事実】。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.3099}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0986}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0845}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(j=0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+7
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+56 対（式 (9) の重み） & 112 & 0 & \(-8\) & 0 & 0 & 0 & \(-8\) & 0 \\
+64 対（重みは全部 16） & 128 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\end{longtable}
+}
+
+自分自身との対を含めた 64 対では、線形和は 8 点のうち 1
+点だけに立ち、ほかの 7 点ではちょうど 0
+である。どちらの数え方でも、隣り合う偶数次と奇数次の重みが等しい（\(w_n = w_{n+1}\)、\(n = 0, 2, 4, 6\)）ので、複素数の和
+\(\sum_k w_k e^{ik\theta}\) は \((1 + e^{i\theta})\)
+を因子に持ち、山の反対側 \(\theta = 180°\) でちょうど 0
+になる。\(w_n = w_{n+1}\) は、双対な読みが同じ対を 45°
+回して読み直したものであること（式 (8)）から出る。2.3
+節に書いた「奇数次と偶数次を両方足すと反対側が消える」は、そのままの読みと双対な読みを両方使う、という読み方の選択の結果として成り立っている。配列の性質ではない。偶数次だけ、奇数次だけでは、山は
+1 本に決まらない（図 6）。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 6　28 対の重みをつけた余弦波の和。偶数次だけ、奇数次だけ、両方の線形和。両方を足したときにだけ山が 1 本になる。}]{results/figure_tri_on_2x2x2_the_28_pairs_of_cells_sum_of_the_even_harmonics_only_sum_of_the_odd_harmonics_only_and_linear_sum_of_both_cos_waves_weighted_by_the_number_of_pairs_at_each_phase_20261220.png}}
+\caption{図 6　28
+対の重みをつけた余弦波の和。偶数次だけ、奇数次だけ、両方の線形和。両方を足したときにだけ山が
+1 本になる。}
+\end{figure}
+
+\subsubsection{3.4
+二通りの番号の付け方は区別できない}\label{ux4e8cux901aux308aux306eux756aux53f7ux306eux4ed8ux3051ux65b9ux306fux533aux5225ux3067ux304dux306aux3044}
+
+読み方 A（位相の次数 \(m\)）と読み方 B（\(\mathrm{Tri}\) 1 回の倍率
+\(h\)）は、個々の対に付ける番号が違う。たとえばマス 000 と 001 の対は
+\(m = 1\)、\(h = 7\) である。しかし、番号ごとの対の数は、どちらも
+1・3・5・7 に 12・16・12・16 で一致する（3.1 節と 3.2
+節の表）。重みが同じなので、式 (10)
+の線形和は同じ曲線になる【厳密計算で確かめた事実】。
+
+線形和の曲線からは、二つの読み方は区別できない。区別できないならどちらも正しく、どちらを選ぶかは選択の問題である。本稿は、どちらかを正しい読みとして選ばない。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 7　二通りの番号の付け方（対の位相の次数、\textbackslash mathrm\{Tri\} 1 回の倍率）での線形和。重みが同じなので曲線は重なる。}]{results/figure_tri_on_2x2x2_linear_sum_of_harmonics_by_two_readings_order_of_the_pair_phase_and_multiplier_under_one_tri_same_weights_same_curve_20261220.png}}
+\caption{図 7　二通りの番号の付け方（対の位相の次数、\(\mathrm{Tri}\) 1
+回の倍率）での線形和。重みが同じなので曲線は重なる。}
+\end{figure}
+
+\subsubsection{3.5 8×8×8 の全位置に詰めた状態でも、山は 1
+点だけ}\label{ux306eux5168ux4f4dux7f6eux306bux8a70ux3081ux305fux72b6ux614bux3067ux3082ux5c71ux306f-1-ux70b9ux3060ux3051}
+
+【厳密計算で確かめた事実】\(N = 8\) の全位置に詰めた状態（正のマス
+256、負のマス 256）の、自分自身との対を含めた全ての順序つきの対 262,144
+個を同じ方法で読むと、8 本の倍音の重みは全部 65,536 で、線形和は
+\(j = 0\) の 1 点だけで 524,288、ほかの 7 点はちょうど 0 である。
+
+【走行で確かめた事実】種なしの基準の走行（R8）を 7.1 節の 2
+段の読出しで読むと、保存した 4,181 歩の全てで、上の段の対の重みは
+12・16・12・16、下の段の対の重みは出発点と同じで、位相のずれは 0
+だった。
+
+\subsubsection{\texorpdfstring{3.6 読み方から出ることと、配列 1 と
+\(\mathrm{Tri}\)
+に固有なこと}{3.6 読み方から出ることと、配列 1 と \textbackslash mathrm\{Tri\} に固有なこと}}\label{ux8aadux307fux65b9ux304bux3089ux51faux308bux3053ux3068ux3068ux914dux5217-1-ux3068-mathrmtri-ux306bux56faux6709ux306aux3053ux3068}
+
+3.1〜3.5 節の結果のうち、どれが読み方と数え方から出て、どれが配列 1 と
+\(\mathrm{Tri}\) に固有かを分けておく【導出済み帰結】。
+
+\textbf{読み方と数え方から出ること}
+
+\begin{itemize}
+\tightlist
+\item
+  大きさのそろった符号配列で、正のマスが \(n_+\) 個、負のマスが \(n_-\)
+  個あるとき、自分自身との対を含む順序つきの対のうち、実部と虚部の符号が決まった組み合わせのものは
+  \(n_\pm n_\pm\) 個である。\(n_+ = n_-\) なら 4 通りが同数になり、8
+  本の重みは等しく、線形和は 1 点だけに立つ。64 対の
+  16（\(4 \times 4\)）も、262,144 対の
+  65,536（\(256 \times 256\)）も、正と負のマスが同数であることから出る。56
+  対の 12 と 16（\(4 \times 3\) と \(4 \times 4\)）も同じである。配列 1
+  に限らない。
+\item
+  読み方 A と読み方 B で番号ごとの対の数が一致するのは、U のマスと F
+  のマスが 4 個ずつであることから出る（U−U と F−F が \(4 \times 3\)、F−U
+  と U−F が \(4 \times 4\)）。
+\item
+  偶数次の倍音は、同じ対を 45° 回して読み直したものである（式
+  (8)）。奇数次と独立な量ではない。
+\end{itemize}
+
+\textbf{配列 1 と \(\mathrm{Tri}\) に固有なこと}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathrm{Tri}\)
+  をかけても大きさがそろったままで、正と負のマスが同数のままである。256
+  通りの符号配列のうち、大きさがそろったままなのは 40 個である（{[}B{]}
+  1.2 節）。
+\item
+  \(\mathrm{Tri}\) は対の位相を 1・3・5・7
+  倍し、符号が替わるマス（F）と替わらないマス（U）が 4
+  個ずつに分かれる（3.2 節）。
+\item
+  この構造が、周期 2 の往復で、何歩たっても崩れずに保たれる（3.5 節、6.1
+  節）。
+\end{itemize}
+
+つまり、線形和が 1
+点に立つこと自体は、正と負が同数であることの現れである。この状態の性質は、その構造が
+\(\mathrm{Tri}\) の繰り返しで保たれ、\(\mathrm{Tri}\)
+が位相を奇数倍する倍音の構造として働くことにある。
+
+\textbf{主張 1
+のまとめ}。全位置に詰めた状態の塊は、互いに区別がつかない（5.1
+節）。それでも、マスの対の位相は 8 本の倍音にそろっていて、その線形和は
+1 点に局在する。局在した倍音構造は、種を入れる前から、状態の中にある。
+
+プログラム：\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}all\_\allowbreak{}28\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}read\_\allowbreak{}as\_\allowbreak{}complex\_\allowbreak{}numbers\_\allowbreak{}phase\_\allowbreak{}in\_\allowbreak{}units\_\allowbreak{}of\_\allowbreak{}45\_\allowbreak{}degrees\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}multiplier\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}phase\_\allowbreak{}under\_\allowbreak{}one\_\allowbreak{}application\_\allowbreak{}of\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}array\_\allowbreak{}20261220.\allowbreak{}py}、\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}ordered\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}including\_\allowbreak{}each\_\allowbreak{}cell\_\allowbreak{}with\_\allowbreak{}itself\_\allowbreak{}weights\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}harmonics\_\allowbreak{}0\_\allowbreak{}to\_\allowbreak{}7\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}linear\_\allowbreak{}sum\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}lattice\_\allowbreak{}points\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}factor\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}exp\_\allowbreak{}ix\_\allowbreak{}20261220.\allowbreak{}py}、1.3
+節のプログラムの 2 節の部分。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. 主張
+2：ベース波が定義できる}\label{ux4e3bux5f35-2ux30d9ux30fcux30b9ux6ce2ux304cux5b9aux7fa9ux3067ux304dux308b}
+
+\subsubsection{4.1 2×2×2 を 1 つの 1×1×1
+と読む}\label{ux3092-1-ux3064ux306e-111-ux3068ux8aadux3080}
+
+全位置に詰めた状態では、2×2×2 の塊はどれも同じ 8 個の値を持つ（5.1
+節）。区別できないものは同じものなので、塊を 1 つの 1×1×1
+と読む。すると、\(N \times N \times N\)
+の状態は、\((N/2) \times (N/2) \times (N/2)\)
+の「全部同じ」配列になる。これをまた 2×2×2 ずつまとめて 1
+つと読む。\(N = 2^k\) なら、\(k - 1\) 回で全体が 1 つの 2×2×2 になる。
+
+式で書くと、全マス 1 の配列は
+\(A_P = A_2 \otimes A_2 \otimes \cdots \otimes A_2\)（\(P = 2^{k-1}\)、因子は
+\(k - 1\) 個）で、状態は
+
+\[T = \alpha \cdot A_2 \otimes \cdots \otimes A_2 \otimes \sigma \tag{11}\]
+
+である。\(\mathrm{Tri}\)
+は直積の因子ごとに分かれ、\(\mathrm{Tri}(A_2) = 8 A_2\) なので、
+
+\[\mathrm{Tri}(T) = \alpha^3 \cdot 8^{k-1} \cdot A_2 \otimes \cdots \otimes A_2 \otimes \mathrm{Tri}(\sigma) \tag{12}\]
+
+となる【導出済み帰結】。段をまたいで伝わるのは、1 段あたり 8
+という定数倍だけである。\(N = 8\)（\(k = 3\)）では \(8^2 = 64\) で、1.3
+節で確かめた値（全マス 1 の 4×4×4 の \(\mathrm{Tri}\) は全マス
+64）と一致する。
+
+まとめる順番は一通りではない。隣り合うマスを先にまとめても、添字の偶奇が同じマスを先にまとめても、どちらも最後は
+1 つの 2×2×2 に帰着する（図 8）。違うのは、配列 1
+がどの段に現れるかだけである。どの桁を外側と呼ぶかは、読む側の選択である。直積の因子のうち、配列
+1 は 1 個で、ほかは全マス 1 の 2×2×2
+である。偶奇の同じマスを先にまとめる読みでは、最後に残る 2×2×2 が配列 1
+になる（7.1 節の上の段がこれにあたる）。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 8　種なしの全位置に詰めた状態を、2×2×2 を 1 つの 1×1×1 と読んでまとめる。隣り合うマスを先にまとめる読みと、偶奇の同じマスを先にまとめる読みの二通り。N = 8・64・512 のどれでも、最後は 1 つの 2×2×2 になる（説明図）。}]{results/figure_schematic_packed_array_without_seed_read_2x2x2_as_one_1x1x1_two_readings_adjacent_cells_first_or_cells_of_equal_parity_first_both_end_in_one_2x2x2_for_n_8_64_512_20261220.png}}
+\caption{図 8　種なしの全位置に詰めた状態を、2×2×2 を 1 つの 1×1×1
+と読んでまとめる。隣り合うマスを先にまとめる読みと、偶奇の同じマスを先にまとめる読みの二通り。\(N = 8\)・\(64\)・\(512\)
+のどれでも、最後は 1 つの 2×2×2 になる（説明図）。}
+\end{figure}
+
+\subsubsection{4.2
+ベース波の定義}\label{ux30d9ux30fcux30b9ux6ce2ux306eux5b9aux7fa9}
+
+区別できない 2×2×2 は 1 つの 1×1×1 と同じに読めるので、階層のある構造も
+2×2×2 に帰着する（4.1 節）。直積の因子（式 (11)）のうち、配列 1 は 1
+個だけで、3 節の倍音構造はその 2×2×2
+にある。ほかの因子は全マスが同じ値の 2×2×2 で、8
+個が区別できないので、それ自体が 1 つの 1×1×1 と読める。全マス 1
+の因子を全部 1×1×1 と読むと、残るのは配列 1 の 2×2×2
+ひとつである。隣り合うマスを先にまとめる読みでは、配列 1
+は最初の段にあり、最後に残る 2×2×2 は全マス 1
+である。偶奇の同じマスを先にまとめる読みでは、配列 1 が最後に残る（4.1
+節）。
+
+\textbf{定義}。配列 1
+の因子が最後に残る読み（偶奇の同じマスを先にまとめる読み）で、全体を 1
+つの 2×2×2 と読んだときの波を、全体に対する\textbf{ベース波}と呼ぶ。段を
+1 つ降りるごとに、1 つの区画が各方向に 2 つに分かれる。\(N\)
+が決めるのは、降りられる段の数（分解能）である。倍音構造は、この分解能
+\(N\) で決まる。分解能に合わせて、何段でも降りられる。
+
+本稿は、どの段も同じ倍音構造を持つ、とは主張しない。
+
+この定義では、ベース波は倍音と同じ読み方（値の側の、塊どうしの関係）の中で決まる。添字を輪と見た波数は使わない。ベース波が決まるので、2.3
+節の意味で、全体に対する位置（中心位相）が 1 つに決まる。
+
+格子をセルに分け、セルを 1
+つの変数で表すと同じ型の計算に戻る、という考え方は、カダノフ {[}Ka{]}
+がイジング模型について述べている。{[}Ka{]} ではこれは「モデルの 2
+つの基本的な仮定」として置かれ、セルの 1
+辺は大きいとされている。本稿の式 (12)
+は、直積の式から厳密に成り立ち、仮定ではない。対象も違う（{[}Ka{]}
+は統計力学の自由エネルギー、本稿は写像で更新される 1 つの状態）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. 主張
+3：背景を置かずに、等間隔の格子が位相差で読める}\label{ux4e3bux5f35-3ux80ccux666fux3092ux7f6eux304bux305aux306bux7b49ux9593ux9694ux306eux683cux5b50ux304cux4f4dux76f8ux5deeux3067ux8aadux3081ux308b}
+
+\subsubsection{5.1
+塊は互いに区別できない}\label{ux584aux306fux4e92ux3044ux306bux533aux5225ux3067ux304dux306aux3044}
+
+【走行で確かめた事実】種なしの基準の走行（R8、振幅 \(1/2\)）の
+\(\tau = 0, 1, 2, 1000, 2000, 3000, 4000\) で、64 個の 2×2×2
+の塊を、自分の 8 個の値で分けた。どの歩でも 1 種類（64
+個が全部同じ）だった。3 本の添字のどれについても、塊の番号 0・1・2・3
+をどう入れ替えても、状態は何も変わらない。
+
+塊の中身には、塊どうしを区別する材料が無い。これは位置が読めないということではない。逆である。
+
+\subsubsection{5.2
+区別できないから、等間隔である}\label{ux533aux5225ux3067ux304dux306aux3044ux304bux3089ux7b49ux9593ux9694ux3067ux3042ux308b}
+
+【著者の読み。仮説であり、検証が必要である】
+
+位置は、塊の中身の違いで読むものではない。ベース波の中心位相で読む（2.3
+節）。
+
+4.2 節では、区別できないものを 1 つの 1×1×1 に畳んだ。ここでは逆に、1
+つを分解能 \(N\) まで開く。どこまで開くかは、分解能 \(N\)
+を選ぶ読む側の操作である。
+
+全体を 1 周（360°）の位相と読み、区画を位相の区間と読む。1
+つの区間は、段を 1 つ降りるごとに 2 つの区間に分かれる。分かれた 2
+つは区別できない（5.1 節）。幅が違えば、それが 2
+つを区別する材料になってしまい、5.1 節の事実に反する。したがって、2
+つの幅は等しく、中心位相は元の区間の 1/4 と 3/4
+の位置に決まる。これを段ごとに繰り返すと、同じ段の区間は全部同じ幅になり、中心位相は等間隔になる。
+
+この導出で使う入れ替えは、同じ区間から分かれた 2
+つの入れ替えだけである。状態は塊のどの入れ替えでも変わらない（5.1
+節）が、その全部を位相の置き方に要求することはしない。全部の入れ替えで変わらない置き方は、どの
+2 つの間も等しい配置だけで、4 個以上では円周に載らない。全体を 1
+周の位相と読むことと、どの桁を外側の段と読むかは、読む側が置いたものである。
+
+1 方向について、全体を 360° とすると、\(N\) 個の区画の中心位相は
+
+\[\varphi_n = \frac{360°}{N}\left(n + \frac{1}{2}\right), \qquad n = 0, \dots, N-1 \tag{13}\]
+
+である。\(N = 2\) で 90°・270°、\(N = 4\) で
+45°・135°・225°・315°、\(N = 8\) で 22.5° から 45° おきの 8
+個になる。段を 1 つ降りるごとに、1 つの中心位相がその両側の 2
+つに分かれる。
+
+3 方向について同じことが言えるので、\(N^3\) 個の位置が、3 組の位相の組
+\((\varphi_i, \varphi_j, \varphi_k)\) として読める。
+
+読めるのは位相差である。式 (13) の \(n\)
+は添字の値ではなく、位相差の呼び名である。どこを原点とするか、どの方向を第
+1 の軸と呼ぶかは、状態の中に無く、読む側の選択である。端も無い。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 9　対称な状態の中心位相は等間隔である。1 つの区画は段ごとに 2 つに分かれ、3 方向で N\^{}3 個の位置が位相差として読める（説明図）。}]{results/figure_schematic_central_phases_of_a_symmetric_state_are_equally_spaced_one_cell_splits_into_two_at_each_level_and_three_directions_give_n_cubed_positions_as_phase_differences_20261220.png}}
+\caption{図 9　対称な状態の中心位相は等間隔である。1 つの区画は段ごとに
+2 つに分かれ、3 方向で \(N^3\) 個の位置が位相差として読める（説明図）。}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 10　64 個の 2×2×2 の塊を、自分の 8 個の値で分けたもの（N = 8、振幅 1/2）。種なしでは全部同じ（1 種類）で、間隔を不等にする材料が無い。種を 3 マスに入れると、\textbackslash tau = 0 で 2 種類、\textbackslash tau = 1 以降は 8 種類（各添字で番号が 0 かそうでないか）になる。種ありの部分は 7.4 節の記録である。}]{results/figure_n8_packed_8x8x8_amplitude_1over2_which_of_the_64_blocks_of_2x2x2_cells_can_be_told_apart_by_their_own_8_values_no_seed_1_kind_seed_at_step_0_2_kinds_and_from_step_1_on_8_kinds_20261220.png}}
+\caption{図 10　64 個の 2×2×2 の塊を、自分の 8
+個の値で分けたもの（\(N = 8\)、振幅 \(1/2\)）。種なしでは全部同じ（1
+種類）で、間隔を不等にする材料が無い。種を 3
+マスに入れると、\(\tau = 0\) で 2 種類、\(\tau = 1\) 以降は 8
+種類（各添字で番号が 0 かそうでないか）になる。種ありの部分は 7.4
+節の記録である。}
+\end{figure}
+
+\subsubsection{5.3
+静止して局在した定常波による、ゲージ的な格子}\label{ux9759ux6b62ux3057ux3066ux5c40ux5728ux3057ux305fux5b9aux5e38ux6ce2ux306bux3088ux308bux30b2ux30fcux30b8ux7684ux306aux683cux5b50}
+
+この格子は、次の性質を持つ。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{静止している}。種なしの状態は、40,000
+  歩のあいだ、マスの比がまったく動かない（1.4 節、3.5 節）。符号が 2
+  歩で往復するだけである。
+\item
+  \textbf{局在している}。倍音の線形和は 1 点に立つ（3 節）。
+\item
+  \textbf{ゲージ的である}。ここでゲージと言うのは、目盛りのことである。基本の波の位相が仮の原点になり、そこからの位相差で位置を測る（{[}U{]}
+  2.10
+  節の意味）。原点の取り方は選択で、取り替えても読める位相差は変わらない。
+\end{itemize}
+
+入れたものと、読み出したものを分けて書く。入れたのは、添字が 3
+本であること、\(N\)、配列 1 を全部に詰めたこと、全体を 1
+周の位相と読むこと（5.2 節）である。端が無いことは、1
+周の位相と読むことに含まれている。読み出したのは、位置が位相差であること、等間隔であること、原点が無いことである。空間を
+\(N^3\)
+に分割した格子を、背景として置いたのではない。背景を仮定しないで、背景を読み出している。
+
+\subsubsection{\texorpdfstring{5.4 \(S^3\)
+の測地線の住民の主観空間として読む}{5.4 S\^{}3 の測地線の住民の主観空間として読む}}\label{s3-ux306eux6e2cux5730ux7ddaux306eux4f4fux6c11ux306eux4e3bux89b3ux7a7aux9593ux3068ux3057ux3066ux8aadux3080}
+
+【著者の読み。仮説であり、検証が必要である】
+
+この格子は、1 方向の位相差で見ると平らで、3
+方向は互いに直交して見える。それなのに全体は有限で、\(N\)
+個進むと元に戻る。閉じているのは、全体を 1
+周の位相と読んだからである（5.3 節）。1
+方向では平らに見えて、全体は閉じている。著者はこれを、半径 \(R\)
+の中心投影で読まれた \(S^3\) の測地線に住む者の主観空間として読む。
+
+大円に沿った運動は、住民には直線運動に見える。等しい位相の刻み
+\(\Delta\varphi\) は、住民には等しい長さ \(R\, \Delta\varphi\)
+の刻みに見える。住民は距離を測っているつもりで、位相差を測っている。\(N\)
+個の刻みで 1 周するので、刻み 1 つを単位にすれば \(R = N / 2\pi\)
+である（\(N = 8\) で 1.2732）。3 方向のどれにも、曲がりの方向 \(R\)
+は現れない。\(R\) は、線に沿った読みでは長さとして読めない（{[}H1b{]}
+定理 5.2）。
+
+3 つの位相を独立な 3
+つの円の積（トーラス）と読むのは、この読みではない。住民が読むのは測地線に沿った位相差であり、3
+方向のどれにも曲率の方向が無いだけである。\(S^3\)
+とトーラスを状態から分けるのは、面積を掃いたときに現れる交差項である（{[}H6{]}）。交差項の比較は本稿ではできておらず、次の課題
+(iii) に置く（8.3 節）。
+
+中心投影 {[}H1{]} のローレンツ版の計量が de Sitter 時空の Beltrami
+座標の計量と一致することは、{[}H1{]} の付録 C に書いた。Beltrami
+座標の上で測地線が直線になることは、Guo ほか {[}G{]}
+が示している（{[}G{]}
+は「中心投影」という語は使っていない）。投影中心の軸の選び方ごとに主観空間が作れ、その構造が同一であることは
+{[}H1c{]}
+に書いた。背景を置かずに局所性や距離を読み出す構成には、量子グラフィティ
+{[}X4{]}・{[}X5{]} と、量子状態の相互情報量から距離を作る構成 {[}X8{]}
+がある。本稿との違いは 10.3 節に書く。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 11　大円の上の住民は、等しい位相の刻みを、等しい長さ R\textbackslash,\textbackslash Delta\textbackslash varphi の直線の刻みとして読む。半径 R の中心投影と、N 個の刻みで閉じること（説明図）。}]{results/figure_schematic_resident_on_a_great_circle_reads_equal_phase_steps_as_a_straight_line_of_equal_lengths_r_times_delta_phi_central_projection_of_radius_r_and_closure_after_n_steps_20261220.png}}
+\caption{図 11　大円の上の住民は、等しい位相の刻みを、等しい長さ
+\(R\,\Delta\varphi\) の直線の刻みとして読む。半径 \(R\)
+の中心投影と、\(N\) 個の刻みで閉じること（説明図）。}
+\end{figure}
+
+\textbf{主張 3
+のまとめ}。種なしの状態では、塊が互いに区別できない。だから、全体を 1
+周の位相と読むと、間隔は等間隔で、位置はベース波の中心位相の差として読める。背景の空間を仮定していないのに、静止して局在した定常波による等間隔の目盛りの格子が読み出され、それは背景として
+\(S^3\) に見える。事実として確かめたのは、塊が区別できないこと（5.1
+節）、状態が静止していること、倍音構造が局在していること、ベース波が定義できることである。等間隔の格子と
+\(S^3\) の読みは、その上に置いた著者の仮説である。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 主張
+4：発展方向の半波長のうなり（種がある場合）}\label{ux4e3bux5f35-4ux767aux5c55ux65b9ux5411ux306eux534aux6ce2ux9577ux306eux3046ux306aux308aux7a2eux304cux3042ux308bux5834ux5408}
+
+\subsubsection{6.1
+種が無いと、長い周期は現れない}\label{ux7a2eux304cux7121ux3044ux3068ux9577ux3044ux5468ux671fux306fux73feux308cux306aux3044}
+
+【走行で確かめた事実】種なしの基準の走行（R5・R8、\(N = 8\)、40,000
+歩）では、保存した全ての歩で、512 マスが 0
+でなく、マスどうしの比は出発点と同じで、ずれは 0 だった。符号は 2
+歩で往復する。
+
+種が無い状態で起こっているのは、短期の周期 2
+の繰り返しだけである。長い周期の変化（長期的な発展）は、40,000
+歩のあいだ起こらない。式 (4)
+から、これは全ての歩について成り立つ【導出済み帰結】。
+
+\subsubsection{6.2
+種を入れると、長い周期のうなりが現れる}\label{ux7a2eux3092ux5165ux308cux308bux3068ux9577ux3044ux5468ux671fux306eux3046ux306aux308aux304cux73feux308cux308b}
+
+【走行で確かめた事実】同じ種 \(\varepsilon = 1/16\)
+を入れた走行（R5）では、ずれ \(u_c\) は 2 歩で 512 マスのうち 485
+マスに広がり（残りの 27 マスは物差しのマスと同じ類で、ずれが 0
+なのは読み方の定義による。6.3 節）、\(\varepsilon\)
+に比例する大きさ（偶数歩の最大で 0.0067〜0.0073）の 2
+歩の往復として続く。その上に、ゆっくり動く小さな成分が乗る。1
+歩あたりの動きは \(\varepsilon^2\) に比例し、動きにかかる歩数は
+\(1/\varepsilon\) に比例するので、山の高さは \(\varepsilon\)
+に比例する。マス (2,3,4) のずれの偶数歩の値は、0
+から出て、\(\tau = 960\)
+で山（\(2.834 \times 10^{-5}\)）になり、\(\tau = 1920\) で 0
+に戻る（\(-7.7 \times 10^{-8}\)）。
+
+0 から山を経て 0 に戻るまでの歩数を \(T\) と書く。本稿では \(T\)
+をうなりの周期と呼ぶ。ずれが 0 から 1 つの山を経て 0
+に戻るまでなので、波としては半波長にあたる。0 に戻るのは、マス (2,3,4)
+の類のずれのゆっくり動く成分であって、状態の全体ではない。7.2
+節の成分で見ると、同じ種の走行の \(\tau = 2000\) で、\(c_{ik}\)
+は出発点の \(-1.2203\) から \(1.3172\) に移っている（7.2
+節の表と同じく、\(10^4\) 倍した値）。\(\varepsilon\)
+を変えた走行（R6）と合わせると
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2604}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1562}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+種
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+山の歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(T\)（0 に戻る歩）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(T \varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+切り替わりの歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+切り替わり ÷ \(T\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+同じ種 \(1/16\) & 960 & 1,920 & 120.0 & 3,860 & 2.010 \\
+同じ種 \(1/32\) & 1,920 & 3,860 & 120.6 & 7,700 & 1.995 \\
+同じ種 \(1/64\) & 3,860 & 7,700 & 120.3 & 15,420 & 2.003 \\
+違う種 \((1/16, 1/32, 1/64)\) & 2,440 & 4,880 & -- & 8,260 & 1.693 \\
+\end{longtable}
+}
+
+である（長い走行の保存は 20 歩おきなので、歩の値は 20
+歩の刻みで読んでいる）。切り替わりの歩は、全マスのずれの最大が初めて 0.1
+を超える保存歩である。切り替わった後の状態（7.3
+節）になっている最初の保存歩は、同じ種 \(1/16\) で 3,860、違う種で 8,280
+である。\(T\) は \(1/\varepsilon\) に比例する。山の高さは
+\(\varepsilon\)
+に比例する（\(2.834 \times 10^{-5}\)、\(1.419 \times 10^{-5}\)、\(7.097 \times 10^{-6}\)）。
+
+同じ種では、\(2T\) の歩でずれが発散し、状態は別の形（7.3
+節）に切り替わる。違う種では、切り替わりは \(1.693\, T\) で、2
+から外れる。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 12　種を入れた N = 8 の長い走行での、マス (2,3,4) のずれのうなり。4 通りの種について、歩数に対して描いたものと、歩数を T で割って重ねたもの。}]{results/figure_n8_packed_8x8x8_long_runs_beat_of_the_displacement_of_cell_2_3_4_for_four_seed_settings_against_tau_and_against_tau_over_beat_period_20261219.png}}
+\caption{図 12　種を入れた \(N = 8\) の長い走行での、マス (2,3,4)
+のずれのうなり。4 通りの種について、歩数に対して描いたものと、歩数を
+\(T\) で割って重ねたもの。}
+\end{figure}
+
+\subsubsection{\texorpdfstring{6.3 縮約した式と、\(N^3\)
+への比例}{6.3 縮約した式と、N\^{}3 への比例}}\label{ux7e2eux7d04ux3057ux305fux5f0fux3068n3-ux3078ux306eux6bd4ux4f8b}
+
+種を 3
+つの隣に入れた全位置に詰めた状態は、添字の値を「0」「1」「ほかの対の偶数」「ほかの対の奇数」の
+4 つの類に分けると、\(4^3 = 64\) 個の変数で書ける。\(N\)
+は、「ほか」の類の重み \(m = N/2 - 1\)
+としてだけ入る【導出済み帰結】。この 64
+変数の写像を、保存した走行と比べた【走行で確かめた事実】。
+
+\begin{itemize}
+\tightlist
+\item
+  \(N = 8\)（\(m = 3\)）：基準の走行とは差
+  0。同じ種・違う種の走行とは、512 マスの比の相対差が \(\tau = 3000\)
+  まで \(3 \times 10^{-153}\) 以下。
+\item
+  \(N = 64\)（\(m = 31\)）：マス (0,0,0) を \(17/16\)
+  倍にした走行（R2）と、\(\tau = 100\) まで \(6.7 \times 10^{-154}\)
+  以下。
+\end{itemize}
+
+読むのは物差しのマスに対する比なので、物差しの類のずれは 0
+に固定する。ずれの変数は 63 個で、2 歩ぶんの写像の 1 次の部分は 63×63
+の行列になる。この 1 次の部分は射影である（固有値 1 が 19 個、0 が 44
+個で、合わせて 63 個。\(m = 3, 31, 255\) で同じ。50
+桁の数値計算で、射影からのずれは \(10^{-50}\) 以下）【数値計算】。1
+次では、ずれは 2 歩で 19
+個の方向に落ちて、その後は動かない。ゆっくりした動きは、2
+次の項だけから出る。\(\xi = \varepsilon \tau / 2\) と置いて 2
+次の項から遅い流れの式 \(dA/d\xi = J\, Q(A)\)
+を作り、数値で解いた【数値計算。式は導出済み帰結】。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1889}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1889}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1889}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(m\)（\(N\)）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+同じ種：\(T \varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+発散 × \(\varepsilon\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+発散 ÷ \(T\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+違う種（比 1 : 1/2 : 1/4）：発散 ÷ \(T\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3（8） & 120.507 & 241.013 & 2.0000 & 1.6927 \\
+7（16） & 964.053 & 1,928.107 & 2.0000 & 1.6927 \\
+31（64） & 61,699.4 & 123,398.8 & 2.0000 & 1.6927 \\
+255（512） & 31,590,101 & 63,180,202 & 2.0000 &
+--（発散に届く前に計算を止めた） \\
+\end{longtable}
+}
+
+\(N = 8\) の値は、走行の値（\(T\varepsilon\) = 120.0〜120.6、切り替わり
+÷ \(T\) = 2.00、1.693）と合う。\(\varepsilon = 1/16\) では
+\(T = 1{,}928.1\) 歩、発散は 3,856.2 歩である。3 本の同じ種の走行を
+\(\varepsilon \to 0\) に外挿すると、遅い流れとの差は最大で \(10^{-3}\)
+まで下がる。
+
+\(T \varepsilon\) は、\(N\) を 2 倍にするごとに 8
+倍になる。\(964.053 / 120.507 = 8.000\)、\(61{,}699.4 / 120.507 = 512.0\)
+で、\(T \varepsilon = 0.2354 \times N^3\) である。\(N^3\)
+は全マスの数である。
+
+\(N^3\)
+への比例は、縮約した式の計算から出たものである。種を入れた長い走行で確かめたのは
+\(N = 8\) だけである。縮約した式そのものは、\(N = 64\)
+の走行とも一致している。
+
+\subsubsection{6.4
+半波長と読む}\label{ux534aux6ce2ux9577ux3068ux8aadux3080}
+
+【著者の読み。仮説であり、検証が必要である】
+
+マス (2,3,4) の類のずれが 0 から出て、1 つの山を経て 0
+に戻るまでは、波の半分である（状態の全体が戻るのではない。6.2
+節）。著者はこれを、発展方向の半波長と読む。
+
+\begin{itemize}
+\tightlist
+\item
+  このうなりは、倍音（2
+  歩の往復と、その整数の関係）と整数の関係にない。周期は \(\varepsilon\)
+  と \(N^3\) で決まり、いくらでも長くなる。
+\item
+  ずれ \(u_c\) は、1 つの状態の中のマスどうしの比である（式
+  (6)）。遅い流れを動かすのは 2
+  次の項、つまり状態自身の成分どうしの積（交差項）だけである。うなりは、状態が自分自身と干渉した結果であり、外から相手の波を持ってくる必要は無い。
+\item
+  遅い流れの上の位置 \(\xi\) は、1
+  つの状態の成分の比から読める。歩数を数えなくても、どこまで進んだかが状態から読める。
+\end{itemize}
+
+したがって、このうなりは、発展方向の目盛り（ゲージ）をつくるベースになりうる。空間方向のベース波（4
+節）が種なしで定義できたのに対して、発展方向の半波長は、種を入れたときにだけ読める。
+
+\textbf{主張 4 のまとめ}。種が無いと、起こるのは周期 2
+の繰り返しだけで、長期的な発展は起こらない。種を入れると、\(T = 120.507 / \varepsilon\)
+歩（\(N = 8\)）の半波長のうなりが現れ、縮約した式では \(N^3\)
+に比例し、同じ種では 2
+周期で発散する。これが発展方向のゲージのベースになりうる、というのが著者の読みである。
+
+プログラム：\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}reduced\_\allowbreak{}to\_\allowbreak{}64\_\allowbreak{}variables\_\allowbreak{}with\_\allowbreak{}weights\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}m\_\allowbreak{}m\_\allowbreak{}check\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}n8\_\allowbreak{}runs\_\allowbreak{}and\_\allowbreak{}linear\_\allowbreak{}part\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}map\_\allowbreak{}20261219.\allowbreak{}py}、\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}slow\_\allowbreak{}flow\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}quadratic\_\allowbreak{}term\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}19\_\allowbreak{}unchanged\_\allowbreak{}directions\_\allowbreak{}predicted\_\allowbreak{}beat\_\allowbreak{}period\_\allowbreak{}and\_\allowbreak{}blow\_\allowbreak{}up\_\allowbreak{}for\_\allowbreak{}m\_\allowbreak{}3\_\allowbreak{}31\_\allowbreak{}255\_\allowbreak{}20261219.\allowbreak{}py}、\texttt{analysis\_\allowbreak{}n64\_\allowbreak{}base\_\allowbreak{}point\_\allowbreak{}state\_\allowbreak{}and\_\allowbreak{}n64\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}same\_\allowbreak{}64\_\allowbreak{}variable\_\allowbreak{}reduction\_\allowbreak{}with\_\allowbreak{}m\_\allowbreak{}7\_\allowbreak{}and\_\allowbreak{}m\_\allowbreak{}31\_\allowbreak{}check\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}saved\_\allowbreak{}runs\_\allowbreak{}and\_\allowbreak{}predicted\_\allowbreak{}blow\_\allowbreak{}up\_\allowbreak{}step\_\allowbreak{}20261219.\allowbreak{}py}、\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}slow\_\allowbreak{}flow\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}equal\_\allowbreak{}seed\_\allowbreak{}runs\_\allowbreak{}extrapolated\_\allowbreak{}to\_\allowbreak{}eps\_\allowbreak{}zero\_\allowbreak{}at\_\allowbreak{}equal\_\allowbreak{}eps\_\allowbreak{}times\_\allowbreak{}tau\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}flow\_\allowbreak{}the\_\allowbreak{}limit\_\allowbreak{}and\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}rest\_\allowbreak{}the\_\allowbreak{}next\_\allowbreak{}order\_\allowbreak{}20261219.\allowbreak{}py}、読出し
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}displacement\_\allowbreak{}at\_\allowbreak{}even\_\allowbreak{}and\_\allowbreak{}next\_\allowbreak{}step\_\allowbreak{}every\_\allowbreak{}20\_\allowbreak{}steps\_\allowbreak{}static\_\allowbreak{}swing\_\allowbreak{}moving\_\allowbreak{}parts\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}and\_\allowbreak{}their\_\allowbreak{}turning\_\allowbreak{}points\_\allowbreak{}20261219.\allowbreak{}py}。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7.
+種を入れた走行の観察（記録）}\label{ux7a2eux3092ux5165ux308cux305fux8d70ux884cux306eux89b3ux5bdfux8a18ux9332}
+
+この節は、次の課題（8
+節）のための記録である。主張ではない。ここに書く測定から、格子の間隔の動き、中心位相の移動、並進、励起について、本稿は結論を引かない。
+
+使うのは、R8 の振幅 \(1/2\) の走行（基準、同じ種
+\(1/16\)、違う種）の、保存した 4,181
+歩である。全て【走行で確かめた事実】である。
+
+\subsubsection{7.1 2 段の読出し}\label{ux6bb5ux306eux8aadux51faux3057}
+
+512 マスを、添字の偶奇 \(p = (i \bmod 2,\ j \bmod 2,\ k \bmod 2)\) で 8
+つの組に分ける（各 64 マス）。\textbf{上の段}は、8 つの組の和 \(V_p\)
+どうしの関係（1 つの 2×2×2）、\textbf{下の段}は、各組の中の 64
+マスどうしの違いである。種なしの値からのずれの二乗和を、段ごとに読んだ。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2088}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3956}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3956}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+下の段（組の中）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+上の段（組の間）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+基準（種なし） & 全保存歩で 0 & 全保存歩で 0 \\
+同じ種、\(\tau = 0\) & \(1.154 \times 10^{-2}\) &
+\(1.144 \times 10^{-4}\) \\
+同じ種、\(\tau = 1\) & \(1.014 \times 10^{-3}\) &
+\(1.152 \times 10^{-4}\) \\
+同じ種、\(\tau = 2 \sim 3840\) &
+\(1.013 \times 10^{-3} \sim 1.058 \times 10^{-3}\) &
+\(1.151 \times 10^{-4} \to 5.987 \times 10^{-1}\) \\
+違う種、\(\tau = 2 \sim 8260\) &
+\(4.074 \times 10^{-4} \sim 4.366 \times 10^{-4}\) &
+\(5.690 \times 10^{-5} \to 1.797\) \\
+\end{longtable}
+}
+
+下の段は 1 歩で 1/11
+ほどに下がり、その後は切り替わりの直前までほとんど動かない。動くのは上の段である。上の段が下の段を越える最初の偶数の保存歩は、同じ種で
+\(\tau = 3540\)、違う種で \(\tau = 7760\)
+である。切り替わった後の状態（7.3 節）になる前の最後の保存歩は、同じ種で
+3,841、違う種で 8,261 である。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 13　種を入れた走行の 2 段の読出し。8 つの組の間のずれ（上の段）と、組の中のずれ（下の段）の二乗和を、切り替わりまでの偶数の保存歩で描いたもの。}]{results/figure_n8_packed_8x8x8_seeded_runs_two_levels_squared_deviation_between_the_8_groups_upper_level_and_inside_the_groups_lower_level_at_every_even_saved_step_up_to_the_switch_20261220.png}}
+\caption{図 13　種を入れた走行の 2 段の読出し。8
+つの組の間のずれ（上の段）と、組の中のずれ（下の段）の二乗和を、切り替わりまでの偶数の保存歩で描いたもの。}
+\end{figure}
+
+\subsubsection{7.2 上の段の 7
+つの成分}\label{ux4e0aux306eux6bb5ux306e-7-ux3064ux306eux6210ux5206}
+
+上の段の 8 個の和 \(V_p\) を、3
+本の添字のそれぞれで和と差に分けると、全体の和のほかに 7 つの成分
+\(c_i, c_j, c_k, c_{ij}, c_{jk}, c_{ik}, c_{ijk}\)
+ができる。同じ種の走行の偶数歩の値（\(\times 10^4\)）は次のとおりである。奇数歩では、\(c_j\)・\(c_{ij}\)・\(c_{jk}\)
+の符号が逆になる。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0899}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1236}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1236}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1236}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1348}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(\tau\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_i\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_j\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_k\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_{ij}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_{jk}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_{ik}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(c_{ijk}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 1.2203 & 1.2203 & 1.2203 & \(-1.2203\) & \(-1.2203\) & \(-1.2203\) &
+\(-3.6608\) \\
+1000 & 0.9612 & 1.2198 & 0.9612 & \(-1.5552\) & \(-1.5552\) & 0.0527 &
+\(-3.6717\) \\
+2000 & 1.2701 & 1.2193 & 1.2701 & \(-1.1774\) & \(-1.1774\) & 1.3172 &
+\(-3.6719\) \\
+3000 & 2.8700 & 1.2187 & 2.8700 & \(-0.5214\) & \(-0.5214\) & 3.0804 &
+\(-3.6721\) \\
+3600 & 9.9755 & 1.2161 & 9.9755 & \(-0.1523\) & \(-0.1523\) & 10.0532 &
+\(-3.6729\) \\
+3840 & 193.54 & 1.1487 & 193.54 & \(-0.0773\) & \(-0.0773\) & 193.55 &
+\(-3.6953\) \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  第 2 添字だけの成分 \(c_j\) と、3 本全部の成分 \(c_{ijk}\)
+  は、切り替わりの直前までほとんど動かない。
+\item
+  動くのは、第 1・第 3 添字に関わる 5 つである。\(c_{ik}\) は
+  \(\tau = 960.7\) で 0 を通る。
+\item
+  7 つの二乗和は、\(\tau = 2160\) まで出発点の 5\%
+  以内にとどまる。前半は、二乗和をほぼ保った入れ替わりである。
+\item
+  後半は、\(c_i\)・\(c_k\)・\(c_{ik}\) がそろって大きくなり、発散する。
+\item
+  違う種では、\(c_{ik}\) は \(\tau = 2439.0\) で 0 を通り、\(c_{jk}\) は
+  1,488.4 と 3,395.2 で、\(c_i\) は 5,835.4 で 0 を通る。
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 14　上の段の 8 つの和を、3 本の添字の和と差で 7 つの成分に分けたもの。動かない成分、向きを変える成分、発散する成分。}]{results/analysis_n8_packed_8x8x8_amplitude_1over2_runs_upper_level_8_sums_split_by_sum_and_difference_along_the_three_indices_into_7_components_which_stay_which_turn_and_which_grow_over_the_saved_steps_20261220.png}}
+\caption{図 14　上の段の 8 つの和を、3 本の添字の和と差で 7
+つの成分に分けたもの。動かない成分、向きを変える成分、発散する成分。}
+\end{figure}
+
+\subsubsection{7.3 切り替わりの後は階数
+1}\label{ux5207ux308aux66ffux308fux308aux306eux5f8cux306fux968eux6570-1}
+
+切り替わりの後の状態（同じ種、\(\tau = 3860\) 以降）は、3
+本のベクトルの積 \(T_{ijk} = a_i\, b_j\, c_k\) に一致する（階数
+1）。階数 1 からの相対的な隔たりは、\(\tau = 3860\) で
+\(4.5 \times 10^{-7}\)、\(\tau = 3880\) 以降は \(10^{-154}\)
+台（計算の精度の底）で、40,000
+歩までマスどうしの比は同じ値のままである。
+
+\(\tau = 4000\) の状態を初期値にして、同じ 3 マスをもう一度 \(17/16\)
+倍にした（R9）。階数 1 からの隔たりは
+
+\[0.166 \to 6.1 \times 10^{-5} \to 2.7 \times 10^{-10} \to 2.0 \times 10^{-21} \to 9.1 \times 10^{-43} \to 2.3 \times 10^{-86} \to 8.8 \times 10^{-155}\]
+
+と、1 歩ごとに桁数がほぼ 2 倍になる速さで小さくなり、6
+歩で計算の精度の底に戻った。そのまま 200 歩動かない。この 200
+歩のあいだ、階数 1 の状態にうなりは現れなかった。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 15　切り替わりの後の階数 1 の状態に、同じ種をもう一度入れた走行。階数 1 からの隔たりは 1 歩ごとに桁数がほぼ 2 倍になる速さで小さくなり、6 歩で底に戻る。}]{results/figure_n8_rank_1_state_after_the_switch_same_seed_put_in_again_distance_from_rank_1_at_every_step_squares_at_each_step_and_is_back_at_the_floor_after_6_steps_20261220.png}}
+\caption{図 15　切り替わりの後の階数 1
+の状態に、同じ種をもう一度入れた走行。階数 1 からの隔たりは 1
+歩ごとに桁数がほぼ 2 倍になる速さで小さくなり、6 歩で底に戻る。}
+\end{figure}
+
+\subsubsection{7.4 塊の種類}\label{ux584aux306eux7a2eux985e}
+
+64 個の 2×2×2 の塊を、自分の 8 個の値で分けた（図 10）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3871}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2419}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3710}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種類の数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内訳
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+種なし（全ての読んだ歩） & 1 & 64 \\
+種あり、\(\tau = 0\) & 2 & 1、63 \\
+種あり、\(\tau = 1\) 以降（同じ種・違う種とも、\(\tau = 4000\) まで） &
+8 & 1、3、3、3、9、9、9、27 \\
+\end{longtable}
+}
+
+種を入れた後の 8 種類は、3 本の添字のそれぞれで、塊の番号が
+0（種を入れた塊と同じ）か、そうでないか、だけで分かれる。番号 1・2・3
+の塊は、どの添字についても、入れ替えても何も変わらない。
+
+\subsubsection{7.5
+段ごとの和と差の読みと、フーリエ変換の読みの比較}\label{ux6bb5ux3054ux3068ux306eux548cux3068ux5deeux306eux8aadux307fux3068ux30d5ux30fcux30eaux30a8ux5909ux63dbux306eux8aadux307fux306eux6bd4ux8f03}
+
+基準からのずれを、段ごとの和と差（2.4 節）で読んだ量 \(Q_d(s)\)
+と、添字を長さ 8 の輪と見た離散フーリエ変換で読んだ量 \(P_d(k)\)
+を、全保存歩で比べた。成分は次のようにまとまって対応する。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+段ごとの和と差 \(s\) & フーリエ変換の波数 \(k\) & 意味 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & どの段でも和 \\
+1 & 4 & 段 0 だけで差 \\
+2、3 & 2、6 & 最上位が段 1 の差 \\
+4、5、6、7 & 1、3、5、7 & 最上位が段 2 の差 \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  まとめの和は、二つの読みで全保存歩で一致する（相対差は同じ種で
+  \(9.7 \times 10^{-13}\) 以下、違う種で \(1.8 \times 10^{-12}\)
+  以下）。
+\item
+  違うのは、まとめの中の分け方だけである。同じ種、\(\tau = 2000\)、添字
+  \(i\) で、段ごとの読みは \(s = 2, 4, 6\) が全部
+  0.0079125、\(s = 3, 5, 7\) が全部 0.0392851 の 2
+  つの値になる。フーリエ変換では \(k = 1, 2, 3\) が
+  0.0125069、0.0235988、0.0346907 と傾いて並ぶ。この傾きは、段ごとの 2
+  つの値を混ぜたものである。
+\item
+  段ごとの読みで、塊の間で差を取る成分は、\(\tau = 2\) から 3,840
+  まで、0.00791〜0.00823（段 0 が和）と 0.0393〜0.0421（段 0
+  が差）にとどまる。塊の間で差を取らない 2 つの成分は、0.2756 →
+  203.2、0.3538 → 208.4 と大きくなる。
+\end{itemize}
+
+本研究の途中（12 月 20 日の午後）で、フーリエ変換の波数 1
+の成分を「ベース波」と読んだ読出しを作った。これは、倍音を対の位相（値の側）で定義したのに、ベース波だけ添字の側から持ってきたもので、同じ定常波の基音と倍音になっていなかった。本稿はその読出しを結果として使わない。記録として付録
+A に載せる。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 16　同じ種の走行のずれを、フーリエ変換で読んだもの（\textbackslash tau = 2000）、段ごとの和と差で読んだもの（\textbackslash tau = 2000）、添字 i の成分の歩数に対する変化。まとめの和は一致し、まとめの中の分け方だけが違う。}]{results/figure_n8_packed_8x8x8_equal_seed_deviation_from_the_reference_read_without_fourier_by_sum_and_difference_at_3_levels_against_fourier_wavenumbers_group_sums_equal_split_inside_the_groups_differs_20261220.png}}
+\caption{図
+16　同じ種の走行のずれを、フーリエ変換で読んだもの（\(\tau = 2000\)）、段ごとの和と差で読んだもの（\(\tau = 2000\)）、添字
+\(i\)
+の成分の歩数に対する変化。まとめの和は一致し、まとめの中の分け方だけが違う。}
+\end{figure}
+
+\subsubsection{7.6
+公開ビューア}\label{ux516cux958bux30d3ux30e5ux30fcux30a2}
+
+\(N = 8\) の全位置に詰めた状態のマス (0,0,0) を \(17/16\)
+倍にした走行（R3）の、基準からのずれは、公開ビューア（\texttt{https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}salesweb2.\allowbreak{}jp/\allowbreak{}unity/\allowbreak{}}
+の「三角形ループ積の状態」タブ）で全歩を見られる。ビューアはマスを添字
+\((i, j, k)\)
+の位置に球で描く。添字を場所と読む意図はなく、見るための並べ方である。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 17　公開ビューアで見た、基準からのずれ（N = 8、マス (0,0,0) を 17/16 倍、\textbackslash tau = 0, 1, 2, 10）。ずれは 2 歩で全体の 7/8 のマスに広がる。}]{results/figure_unity_viewer_public_site_packed_n8_displacement_from_the_reference_cell_000_times_17over16_screenshots_at_tau_0_1_2_10_20261220.png}}
+\caption{図 17　公開ビューアで見た、基準からのずれ（\(N = 8\)、マス
+(0,0,0) を \(17/16\) 倍、\(\tau = 0, 1, 2, 10\)）。ずれは 2 歩で全体の
+7/8 のマスに広がる。}
+\end{figure}
+
+プログラムの名前は付録 A.2・A.3 に載せる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 次の課題}\label{ux6b21ux306eux8ab2ux984c}
+
+本稿では主張しない。着手もしていない。
+
+\subsubsection{8.1 (i)
+種が要る発展と、高い対称性の空間のゲージは両立するのか}\label{i-ux7a2eux304cux8981ux308bux767aux5c55ux3068ux9ad8ux3044ux5bfeux79f0ux6027ux306eux7a7aux9593ux306eux30b2ux30fcux30b8ux306fux4e21ux7acbux3059ux308bux306eux304b}
+
+主張 3 の等間隔の格子は、塊が互いに区別できないことから出る。主張 4
+のうなりは、種を入れたときにだけ現れ、種を入れると塊は 8
+種類に分かれる（7.4
+節）。空間方向の等間隔の目盛りと、発展方向の目盛りを、同じ 1
+つの状態で同時に読めるのかは、決まっていない。
+
+\subsubsection{8.2 (ii)
+種を入れたとき、何が動くのか}\label{ii-ux7a2eux3092ux5165ux308cux305fux3068ux304dux4f55ux304cux52d5ux304fux306eux304b}
+
+種を追加したとき、ゲージの間隔がどう動くのか。局在の中心位相が並進のように動くのか。それがゲージの励起として見えるのか。あるいは、ゲージは大きくは動かず、粒子的な局在波のベースとなる中心位相が大きく動くのか。
+
+7
+節の記録は、この問いの材料である。上の段だけが動くこと、動く成分と動かない成分が分かれること、塊の番号
+1・2・3
+が区別できないままであることは測った。それを中心位相の移動として読む方法は、まだ無い。
+
+\subsubsection{\texorpdfstring{8.3 (iii) 発展方向の位相 \(t\)
+の読み方}{8.3 (iii) 発展方向の位相 t の読み方}}\label{iii-ux767aux5c55ux65b9ux5411ux306eux4f4dux76f8-t-ux306eux8aadux307fux65b9}
+
+著者の読みでは、住民に見えない方向の半径 \(R\) には、空間の半径 \(R'\)
+と発展方向の \(t\) がともに入っている。\(R^2 = R'^2 + t^2\)
+と置くと、\(x^2 + y^2 + z^2 = R^2\) は
+
+\[x^2 + y^2 + z^2 - t^2 = R'^2 \tag{14}\]
+
+の形になる。負号が、虚数値の座標を共役を取らずに二乗したときに出ることは、{[}H7{]}
+の 5 節に書いた（{[}H7{]} はその座標を \(R\) や \(t\)
+とは同定していない）。発展の方向が等間隔に見えるのは、光速不変という観測の選択が、そう見えるように刻みを決めているからである、と著者は考える。等間隔なのではなく、等間隔に見えるように読んでいる。
+
+これは解釈であり、本稿の主張ではない。状態のどの量が \(t\)
+にあたるのかは、決まっていない。6
+節のうなりが材料になることまでは言える。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 18　合成した半径 R\^{}2 = R\textquotesingle\^{}2 + t\^{}2 の説明図。x\^{}2 + y\^{}2 + z\^{}2 - t\^{}2 = R\textquotesingle\^{}2 の形と、位相 \textbackslash eta に対する R/R\textquotesingle{} = 1/\textbackslash cos\textbackslash eta（解釈の説明図。測定値ではない）。}]{results/figure_schematic_combined_radius_r_squared_equals_space_radius_squared_plus_t_squared_gives_x2_plus_y2_plus_z2_minus_t2_equals_r_prime_squared_and_r_over_r_prime_against_the_phase_eta_20261220.png}}
+\caption{図 18　合成した半径 \(R^2 = R'^2 + t^2\)
+の説明図。\(x^2 + y^2 + z^2 - t^2 = R'^2\) の形と、位相 \(\eta\)
+に対する \(R/R' = 1/\cos\eta\)（解釈の説明図。測定値ではない）。}
+\end{figure}
+
+\textbf{交差項の計算（材料）}。2 方向の倍率の合成と、1
+つの状態の中の対の位相を、球面の関係と比べた【厳密計算で確かめた事実】。
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathrm{Tri}\) 1 回の倍率は、2 方向を合成すると
+  \(h_{\text{両方}} \equiv h_a h_b \pmod 8\) である。双対な読みの
+  \(s = h - 1\) では \(s_{\text{両方}} = s_a + s_b + s_a s_b\)
+  で、線形和 \(s_a + s_b\) では合わない（\(s_a = 2\)、\(s_b = 6\)
+  で、線形和は 0、読んだ値は 4）。合成には積の項（交差項）が入る。
+\item
+  1 つの状態の中で、添字を 1 本変えた対の位相 \(\alpha\)・\(\beta\)
+  と、2 本変えた対の位相 \(\gamma\) を、球面の関係
+  \(\cos\gamma = \cos\alpha \cos\beta\) に当てた。そのままの読みでは 24
+  通りのうち 0 通りで成り立つ（読んだ \(|\gamma|\) は 45° が 12
+  通り、135° が 12 通り。\(|\alpha| = |\beta| = 45°\) のとき、球面なら
+  60°、平らなら 63.64°）。双対な読みでは 24 通りのうち 12
+  通りで成り立つ。
+\end{itemize}
+
+1
+つの時点の配列だけを球面の式に当てると、発展方向を落とすことになる。著者はそのために合わないと考えるが、発展方向を入れた比較はできていない。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 19　2 方向の交差項。\textbackslash mathrm\{Tri\} 1 回の倍率の合成 s\_a + s\_b + s\_a s\_b と、1 つの状態の中の対の位相を球面・平面の関係と比べたもの。}]{results/figure_tri_on_2x2x2_cross_term_of_two_directions_multiplier_under_one_tri_composed_as_s_a_plus_s_b_plus_s_a_s_b_and_pair_phases_of_one_state_against_the_sphere_and_flat_relations_20261220.png}}
+\caption{図 19　2 方向の交差項。\(\mathrm{Tri}\) 1 回の倍率の合成
+\(s_a + s_b + s_a s_b\) と、1
+つの状態の中の対の位相を球面・平面の関係と比べたもの。}
+\end{figure}
+
+\subsubsection{8.4
+そのほかに残っていること}\label{ux305dux306eux307bux304bux306bux6b8bux3063ux3066ux3044ux308bux3053ux3068}
+
+\begin{itemize}
+\tightlist
+\item
+  うなりと発散の関係。同じ種で発散がちょうど 2 周期になる理由、違う種で
+  1.6927 になる理由、\(0.2354\) と 19
+  という数の閉じた式は、導いていない。
+\item
+  発散の形（どの関数の極にあたるか）は調べていない。
+\item
+  種を入れた長い走行は \(N = 8\) だけで、種の入れ方は、3
+  つの隣への同じ種（\(\varepsilon = 1/16, 1/32, 1/64\)）・違う種・符号を反転した種である。マス
+  1 つに入れた走行は 100 歩までである。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9.
+限界と反証条件}\label{ux9650ux754cux3068ux53cdux8a3cux6761ux4ef6}
+
+\subsubsection{9.1
+本稿が言っていないこと}\label{ux672cux7a3fux304cux8a00ux3063ux3066ux3044ux306aux3044ux3053ux3068}
+
+\begin{itemize}
+\tightlist
+\item
+  64 対・262,144 対の重みが等しく、線形和が 1 点に立つことが、配列 1
+  に固有であること。これは正と負のマスが同数の符号配列なら成り立つ。偶数次の倍音が奇数次と独立な量であること。偶数次は、同じ対を
+  45° 回して読み直したものである（3.6 節）。
+\item
+  どの段も同じ倍音構造を持つこと。本稿が言うのは、階層のある構造が 2×2×2
+  に帰着することまでである（4 節）。
+\item
+  種を入れたときに、格子の間隔・中心位相・励起がどう動くか（8.2
+  節）。並進について、本稿は何も言っていない。
+\item
+  種が要る発展と、種なしの空間のゲージが両立すること（8.1 節）。
+\item
+  発展方向の位相 \(t\) を状態から読む方法。式 (14) は主張ではない。
+\item
+  等間隔の格子が \(S^3\) であって、3
+  つの円の積ではないことを、状態から分ける計算（5.4 節。交差項の比較は
+  8.3 節の材料まで）。
+\item
+  {[}U{]} 3.3 節は、\(S^3\) の上の定常波の位置は 2 つの位相と 1
+  つの混合角で決まり、3
+  つを同時に純粋な位相にはできない、と書いている。本稿の 3
+  組の位相がこれとどう対応するかは、調べていない。
+\item
+  配列 1 以外の 7 個の安定な周期 2 の配列、\(N = 8\)
+  以外での種ありの長い走行。
+\item
+  物理量（長さ、時間、質量）との数値の対応。
+\end{itemize}
+
+\subsubsection{9.2 反証条件}\label{ux53cdux8a3cux6761ux4ef6}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{主張 1}：配列 1 の対の位相の重みが式 (9) と違う、または 64
+  対の線形和が 1 点以外で 0
+  でない、という計算が出れば崩れる。整数の計算なので、プログラムで再現できる。
+\item
+  \textbf{主張 2}：式 (12) の直積の関係が成り立たない \(N = 2^k\)
+  があれば崩れる。
+\item
+  \textbf{主張
+  3}：種なしの全位置に詰めた状態で、塊どうしを区別する量（塊の番号の入れ替えで変わる量）が状態の値から読み出せれば、「区別できないから等間隔」という根拠が崩れる。塊どうしが区別できないまま、不等間隔の中心位相の置き方が状態の値から選び出せることが示されても、5.2
+  節の導出は崩れる。また、面積を掃く読み（交差項）で、球面でなく 3
+  つの円の積の関係が厳密に成り立つことが示されれば、\(S^3\)
+  の読みは崩れる。
+\item
+  \textbf{主張 4}：種なしの走行に、周期 2
+  以外の長い周期が現れれば、「この周期性が読めるには種が要る」が崩れる。種を入れた
+  \(N = 64\) の長い走行で、\(T \varepsilon\) が \(61{,}699\)
+  から外れれば、\(N^3\) への比例が崩れる。
+\end{itemize}
+
+\subsubsection{9.3
+確かめ方の限界}\label{ux78baux304bux3081ux65b9ux306eux9650ux754c}
+
+\begin{itemize}
+\tightlist
+\item
+  走行は仮数 512 ビットである。階数 1 からの隔たりの底（\(10^{-154}\)
+  台）は、この精度による。
+\item
+  長い走行の保存は 20 歩おき（2 歩ずつ）なので、山・0・切り替わりの歩は
+  20 歩の刻みで読んでいる。0 を通る歩（960.7
+  など）は、保存歩の間を線で結んで読んだ値である。
+\item
+  遅い流れの式は数値で解いた。発散は、最大の成分が \(10^6\)
+  を越えた点として読んでいる。
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10.
+引用文献と本稿の関係}\label{ux5f15ux7528ux6587ux732eux3068ux672cux7a3fux306eux95a2ux4fc2}
+
+引用する文献は、本文を読んで、引く箇所を節・式の番号で特定した。読めていないものは、その旨を書く。自分の先行論文は、経緯として引くもので、本稿の主張の根拠にはしていない。本稿が根拠として使う関係（式
+(1)、直積の式、サンドイッチ恒等式）は、本稿のプログラムで確かめ直してある。
+
+\subsubsection{10.1
+定義と道具を引き継ぐ自分の論文}\label{ux5b9aux7fa9ux3068ux9053ux5177ux3092ux5f15ux304dux7d99ux3050ux81eaux5206ux306eux8ad6ux6587}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿が使う内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}B{]} & 1.2 節、1.3 節、3.2 節 & 安定な周期 2 の 2×2×2
+の配列、直積の式。{[}B{]} の状態（区画ごとに 8
+マス）と本稿の状態（全マス）は別である \\
+{[}S{]} & 1.1 節 式 (1)、8.2 節、付録 B & \(\mathrm{Tri}\)
+の定義、直積の関係、エンジン v0\_4 \\
+{[}Hex{]} & 命題 2.2(1) & サンドイッチ恒等式 \\
+{[}Err{]} & 要旨、2 節 & 走行系の系譜。{[}R3{]} の 3.1
+節の結果が有効と監査されていること \\
+\end{longtable}
+}
+
+\subsubsection{10.2
+動機・経緯として引く自分の論文}\label{ux52d5ux6a5fux7d4cux7defux3068ux3057ux3066ux5f15ux304fux81eaux5206ux306eux8ad6ux6587}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1895}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3368}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3158}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原文が言っていること
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原文が言っていないこと（本稿で足したこと）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}U{]} & 2.6 節 &
+等振幅の倍音を合成すると一点に山が局在する。奇数次と偶数次を両方合成すると、反対側でちょうど
+0 になる & \(\mathrm{Tri}\)、3 次元配列、2×2×2 \\
+{[}U{]} & 2.10 節 &
+局在した山ができることと原点が定まることは同じ出来事。基本成分の位相が仮想原点＝ゲージ。成分が
+1 つだけなら位置は複数あって区別できない & 等間隔の格子、\(N^3\)
+個の位置 \\
+{[}U{]} & 3.3 節、3.4 節 & \(S^3\) では位置は 2 つの位相と 1
+つの混合角。山の幅はおよそ \(\pi R/(N+1)\) & 3 方向が対等な 3
+つの位相であること \\
+{[}U{]} & 3.5 節 &
+式に時間は入っておらず、位置の違う波形は別の静止した状態。並進に見えるには共通のパラメータが系の中から出る必要がある
+& そのパラメータの出どころ \\
+{[}U{]} & 5.1 節 &
+位相で等間隔の目盛りに対して、測地線長が不等間隔になる &
+種を入れたときの間隔の変化 \\
+{[}U{]} & 7.5 節、7.6 節 &
+静止した背景の位相とのビートから読む、という読み。ゲージの広がり
+\(s = \omega/k\) は検証して成り立たなかった & \(\mathrm{Tri}\)
+の系のうなり \\
+{[}O{]} & 2.3 節 式 (2.9)、3 節 & 一定振幅の奇数倍音和は中央に 1
+つの主ピークを持ち、幅は \(1/(N+1)\) で縮む。ディリクレ核の特殊な場合 &
+偶数倍音、物理的解釈（与えないと明記している） \\
+{[}W{]} & §2.1、§4.1、§6.2、§7.3 &
+形不変定常波のパラメータは位置位相・基底モードの波長・振幅・最高次数。安定に立つ最小の球面は
+\(S^3\) & 離散的な配列、等間隔の格子 \\
+{[}H1c{]} & 命題 2.1、定理 5.1、7.2 節 &
+投影中心の軸の選び方ごとに主観空間が作れ、構造は同一 &
+位相差を距離と読むこと \\
+{[}H1{]} & 2.1 節 式 (2.1)、付録 C & 中心投影。ローレンツ版の誘導計量は
+de Sitter の Beltrami 座標の計量と一致 & \(R^2 = R'^2 + t^2\) \\
+{[}H1b{]} & 定理 4.1、定理 5.2、定理 6.1 & 軸の対等性。\(R\)
+は長さとしては測れず、面積の次元の量としては測れる & -- \\
+{[}H6{]} & 0.1 節 項目 4、3 節 & 曲率の補正は面積で初めて入る & -- \\
+{[}H7{]} & 5.1、5.3、5.4 節 &
+負号は、虚数値の座標を共役を取らずに二乗したときに出る & その座標を
+\(R\) や \(t\) と同定すること \\
+{[}H10{]} & 要旨、3 節、7 節 &
+有限巡回群の上で厳密に置く。偶奇倍音の完全なネットワーク & -- \\
+{[}H11{]} & 4.1 節、5 節 & 中心投影の段で読めるのは比 & -- \\
+{[}H15{]} & 公理系 1 節、2 節 & 無名性、自己無撞着 & -- \\
+{[}R3{]} & 3.1 節 & \(N = 64\) の系で、外側の添字を \(\mathbb{Z}_2^3\)
+と見てウォルシュ＝アダマール変換を当て、1 軸のエネルギー分布を分けた &
+段としての読み、2×2×2 を 1×1×1 と読む繰り返し、ベース波、中心位相。4
+節の物理的解釈は引かない \\
+\end{longtable}
+}
+
+{[}O{]} の式番号は公開版 v0.6
+のものである。等振幅の余弦和の閉じた形について、{[}O{]}
+は高木貞治『解析概論』のフーリエ級数の章を引いている（『解析概論』そのものは今回開いていない）。
+
+公開済みの {[}H1{]} の参考文献 {[}8{]} は、{[}G{]} に
+arXiv:hep-th/0405137 を付けている。arXiv の記録では {[}G{]} は
+hep-th/0311156 である。本稿は後者を使う。{[}H1{]} の訂正は別に行う。
+
+\subsubsection{10.3 外部の文献}\label{ux5916ux90e8ux306eux6587ux732e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2615}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3692}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3692}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所（読んだ範囲）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿との関係と違い
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}E9{]} & 八元数の積表とファノ平面 & 1.2 節。図 2
+の三角形はファノ平面の線そのものではない \\
+{[}G{]} & II 節 式 (1)(3)(7)、III 節 式 (16)（ar5iv の HTML で読んだ） &
+5 次元ミンコフスキー空間の超曲面と Beltrami
+座標、測地線が直線。「中心投影」という語は無い。球面の版、\(R^2 = R'^2 + t^2\)
+は書かれていない \\
+{[}Ka{]} & 式 (1) の後、式 (6)〜(9)（本文を読んだ） & セルを 2 値の変数
+1
+個で表すと同じ型の計算になる。仮定として置かれ、セルは大きく、繰り返しは書かれていない。本稿の式
+(12) は厳密で、対象も違う \\
+{[}Wa{]} & 原論文は未読。定義は {[}EoM{]} による & 2.4
+節の和と差の関数系 \\
+{[}Sy{]} & 原論文は未読。書誌と内容は {[}MW{]}・{[}EoM{]} による & 2.4
+節の行列。「2×2 の行列の \(n\)
+回の直積」という形の文は、読んだページには無い（ブロックの置き換えとテンソル積の性質から従う） \\
+{[}X4{]}、{[}X5{]} & {[}B{]} 5.3 節と同じ箇所 &
+背景を置かずに局所性が現れるという議論。グラフの辺を力学変数とするハミルトニアンの模型で、本稿の写像の系とは別 \\
+{[}X8{]} & {[}B{]} 5.3 節と同じ箇所 &
+関係の量（相互情報量）から距離を作る構成。本稿は位相差を読む \\
+{[}Mac{]} & 補題 2.8 &
+同じ三角形の縮約が対称テンソルの上で現れる。本稿の主張には使わない \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\textbf{自分の論文}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}B{]}
+  木原範昭「三次元正方配列の三角形ループ積で、基点として使える初期値」v1.1（2026-12-17）。DOI
+  10.5281/zenodo.25325975（Concept DOI 10.5281/zenodo.25323242）
+\item
+  {[}S{]}
+  木原範昭「三次元正方配列の三角形ループ積で、全ての状態に毎歩シードを入れ続ける数値実験」v1.1（2026-12-17）。DOI
+  10.5281/zenodo.25328245（Concept DOI 10.5281/zenodo.25260553）
+\item
+  {[}Hex{]}
+  木原範昭「引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続」v1.3（2026-12）。DOI
+  10.5281/zenodo.25443787（Concept DOI
+  10.5281/zenodo.24734461）。Hexagon 2612.00191（v3 が審査中）
+\item
+  {[}Err{]}
+  木原範昭「三次元正方配列の三角形ループ積における毎歩ノルム正規化廃止・無制限指数多倍長エンジンによる再検証と既存
+  33 論文の訂正総括」v1.0（2026-12-06）。DOI 10.5281/zenodo.24886184
+\item
+  {[}U{]}
+  木原範昭「背景時空を置かない複素波の関係と干渉から、時間・空間・質量・電荷・並進速度・スピンを読み出す」v1.1（2026-10-15）。DOI
+  10.5281/zenodo.23386447
+\item
+  {[}O{]}
+  木原範昭「半波長位相区間における一定振幅奇数倍音和の孤立ピーク波とその局在性に関する観察」v0.6（2026-06-30）。DOI
+  10.5281/zenodo.21073985
+\item
+  {[}W{]} 木原範昭「閉じた球面上の形不変定常波------次元ごとの安定性と
+  3+1 時空の幾何学的必然性」（2026-04-24）。DOI 10.5281/zenodo.19731594
+\item
+  {[}H1{]}
+  木原範昭「中心投影による4次元空間の幾何学的定式化」（2026-04-05）。DOI
+  10.5281/zenodo.19427780
+\item
+  {[}H1b{]}
+  木原範昭「中心投影の幾何学的対称性：多軸モデルの数学的基盤」（2026-04-06）。DOI
+  10.5281/zenodo.19434932
+\item
+  {[}H1c{]}
+  木原範昭「複数の主観空間における観測の相対性：中心投影の対称性の幾何学的帰結」（2026-04-06）。DOI
+  10.5281/zenodo.19435162
+\item
+  {[}H6{]}
+  木原範昭「平方量読出しによる線形単体化と曲率補正候補の次元別整理」（2026-06-21）。DOI
+  10.5281/zenodo.20785540
+\item
+  {[}H7{]}
+  木原範昭「共役複素ノルムと平方量読出しの接続について」v0.5。DOI
+  10.5281/zenodo.21127200
+\item
+  {[}H10{]} 木原範昭「時間発展を頂点化した有限完全関係閉系 ―― \(U^K=I\)
+  による \(N=1, K=4\)
+  最小厳密閉系と偶奇倍音の完全ネットワーク解析」v1.2（2026-09-15）。DOI
+  10.5281/zenodo.22763330
+\item
+  {[}H11{]} 木原範昭「複素数の集合から時空 (1＋3) への写像 ―
+  四元数による読み出しと部分投射 ―」v1.1（2026-10-18）。DOI
+  10.5281/zenodo.23452319
+\item
+  {[}H15{]}
+  木原範昭「木原理論の公理系」「木原理論の到達点」（2026-11-27、DOI
+  なし）。リポジトリの
+  \texttt{関連研究/\allowbreak{}Chandrasekaran\_\allowbreak{}Venkatesa/\allowbreak{}木原理論との比較/\allowbreak{}}
+\item
+  {[}R3{]} 木原範昭「三次元正方配列の三角形ループ積における SO(3)
+  スピン選別、G2/SU(3) ゲージ対称性、空間倍音による局在化、および 2
+  粒子の完全共存（第 3 速報）」（2026-11-28）。DOI
+  10.5281/zenodo.24619357
+\end{itemize}
+
+\textbf{外部の文献}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}E9{]} J. C. Baez, ``The Octonions'', Bull. Amer. Math. Soc. 39(2),
+  145--205 (2002). DOI 10.1090/S0273-0979-01-00934-X
+\item
+  {[}G{]} H.-Y. Guo, C.-G. Huang, Z. Xu, B. Zhou, ``On Beltrami Model of
+  de Sitter Spacetime'', Mod. Phys. Lett. A 19, 1701--1710 (2004). DOI
+  10.1142/S0217732304014033, arXiv:hep-th/0311156
+\item
+  {[}Ka{]} L. P. Kadanoff, ``Scaling laws for Ising models near
+  \(T_c\)'', Physics Physique Fizika 2(6), 263--272 (1966). DOI
+  10.1103/PhysicsPhysiqueFizika.2.263
+\item
+  {[}Wa{]} J. L. Walsh, ``A Closed Set of Normal Orthogonal Functions'',
+  Amer. J. Math. 45, 5--24 (1923). DOI 10.2307/2387224（本文未読）
+\item
+  {[}Sy{]} J. J. Sylvester, ``Thoughts on Orthogonal Matrices,
+  Simultaneous Sign-Successions, and Tessellated Pavements in Two or
+  More Colours, \ldots{}'', Phil. Mag. 34, 461--475
+  (1867)（本文未読。書誌は {[}MW{]} による）
+\item
+  {[}EoM{]} Encyclopedia of Mathematics, ``Walsh system'', ``Hadamard
+  matrix''（EMS Press、オンライン版）
+\item
+  {[}MW{]} E. W. Weisstein, ``Hadamard Matrix'', MathWorld（オンライン）
+\item
+  {[}X4{]} T. Konopka, F. Markopoulou, L. Smolin, ``Quantum Graphity'',
+  arXiv:hep-th/0611197
+\item
+  {[}X5{]} T. Konopka, F. Markopoulou, S. Severini, ``Quantum graphity:
+  A model of emergent locality'', Phys. Rev.~D 77, 104029 (2008). DOI
+  10.1103/PhysRevD.77.104029
+\item
+  {[}X8{]} C. Cao, S. M. Carroll, S. Michalakis, ``Space from Hilbert
+  space: Recovering geometry from bulk entanglement'', Phys. Rev.~D 95,
+  024031 (2017). DOI 10.1103/PhysRevD.95.024031
+\item
+  {[}Mac{]} MacGregor, ``On the planes of Cartan's cubics and the
+  missing seven'', hexagon:2611.01171v3
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+A　全計算の一覧}\label{ux4ed8ux9332-a-ux5168ux8a08ux7b97ux306eux4e00ux89a7}
+
+12 月 18 日から 20
+日までに、全位置に詰めた状態について行った計算の全部である。「採否」は、本稿の主張・記録に使ったかどうかを示す。プログラムは全てリポジトリのフォルダにあり、出力は
+\texttt{results/\allowbreak{}} の同名のファイルにある。
+
+\subsubsection{A.1 走行}\label{a.1-ux8d70ux884c}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+走行
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & \(N=8\) 全位置に詰めた状態、種なし、100 歩 & 周期 2 のまま & 1.3
+節 \\
+R2 & \(N=64\) 同、種なし／マス 1 つを \((1+\varepsilon)\) 倍、100 歩 &
+種なしは周期 2。ずれは 2 歩で 7/8 に広がる & 6.3
+節（縮約した式との照合） \\
+R3 & \(N=8\)、マス 1 つを \((1+\varepsilon)\) 倍、100 歩 & ずれは 2
+歩の往復で減衰しない & 7.6 節（ビューア） \\
+R4 & \(N=8\)、3 つの隣、100 歩 & 類ごとのずれ & 6.2 節の最初の 100 歩 \\
+R5 & \(N=8\)、基準／同じ種 \(1/16\)／違う種、40,000 歩 & 6.1・6.2 節 &
+主張 4 \\
+R6 & \(N=8\)、同じ種 \(1/32\)・\(1/64\)、40,000 歩 & 6.2 節 & 主張 4 \\
+R7 & \(N=8\)、符号を反転した種、40,000 歩 &
+遅い流れの式では、同じ種はうなり無しで 1,928.1 歩、違う種は 3,385.0
+歩で発散し、順向きの道筋を逆向きにたどる。走行の偶数歩の最大のずれは、同じ種で
+1,000 歩の 0.0078 から 2,000 歩の 1.0001 に、違う種で 2,000 歩の 0.0063
+から 5,000 歩の 1.0005 に移り、その後 40,000 歩まで動かない &
+記録のみ（8.4 節の「残っていること」の材料） \\
+R8 & \(N=8\)、振幅 \(1/2\)・\(1/16\)、基準／同じ種／違う種、40,000 歩 &
+比は振幅によらない & 1.4 節、3.5 節、5.1 節、7 節 \\
+R9 & 階数 1 の状態に同じ種、200 歩 & 6 歩で階数 1 に戻る & 7.3 節 \\
+\end{longtable}
+}
+
+走行スクリプト（\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}4\_\allowbreak{}sparse\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step/\allowbreak{}}
+にある）：
+
+\begin{itemize}
+\tightlist
+\item
+  R1：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8x8x8\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}steps\_\allowbreak{}20261218.\allowbreak{}py}
+\item
+  R2：\texttt{run\_\allowbreak{}n64\_\allowbreak{}all\_\allowbreak{}32768\_\allowbreak{}positions\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}64x64x64\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}reference\_\allowbreak{}and\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}steps\_\allowbreak{}20261218.\allowbreak{}py}
+\item
+  R3：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}steps\_\allowbreak{}20261218.\allowbreak{}py}
+\item
+  R4：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}different\_\allowbreak{}or\_\allowbreak{}equal\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}to\_\allowbreak{}100\_\allowbreak{}steps\_\allowbreak{}20261219.\allowbreak{}py}
+\item
+  R5：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}reference\_\allowbreak{}and\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}different\_\allowbreak{}or\_\allowbreak{}equal\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}steps\_\allowbreak{}20261219.\allowbreak{}py}
+\item
+  R6：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}and\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}equal\_\allowbreak{}eps\_\allowbreak{}1over32\_\allowbreak{}and\_\allowbreak{}1over64\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}steps\_\allowbreak{}20261219.\allowbreak{}py}
+\item
+  R7：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}and\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}minus\_\allowbreak{}eps\_\allowbreak{}equal\_\allowbreak{}1over16\_\allowbreak{}and\_\allowbreak{}different\_\allowbreak{}1over16\_\allowbreak{}1over32\_\allowbreak{}1over64\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}steps\_\allowbreak{}20261219.\allowbreak{}py}
+\item
+  R8：\texttt{run\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}times\_\allowbreak{}1over2\_\allowbreak{}or\_\allowbreak{}1over16\_\allowbreak{}reference\_\allowbreak{}and\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}different\_\allowbreak{}or\_\allowbreak{}equal\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}steps\_\allowbreak{}20261220.\allowbreak{}py}
+\item
+  R9：\texttt{run\_\allowbreak{}n8\_\allowbreak{}rank\_\allowbreak{}1\_\allowbreak{}state\_\allowbreak{}reached\_\allowbreak{}after\_\allowbreak{}the\_\allowbreak{}switch\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}equal\_\allowbreak{}seed\_\allowbreak{}run\_\allowbreak{}taken\_\allowbreak{}at\_\allowbreak{}tau\_\allowbreak{}4000\_\allowbreak{}as\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}reference\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}same\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}17over16\_\allowbreak{}again\_\allowbreak{}to\_\allowbreak{}200\_\allowbreak{}steps\_\allowbreak{}20261220.\allowbreak{}py}
+\end{itemize}
+
+同じ期間に、{[}B{]} の基点の状態（\(N = 64\)）と、32
+個の添字の対に配列を置く配置についても走行を行った（12 月 18 日・19
+日）。本稿の対象ではないので使っていない。記録は
+\texttt{分析記録\_\allowbreak{}基点の状態と全位置に詰めた状態に変更を1回入れる実験\_\allowbreak{}安定な配列の探索\_\allowbreak{}20261218.\allowbreak{}md}
+にある。
+
+\subsubsection{A.2
+厳密計算・解析}\label{a.2-ux53b3ux5bc6ux8a08ux7b97ux89e3ux6790}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4255}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3085}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+プログラム
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}expansion\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}products\_\allowbreak{}for\_\allowbreak{}element\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}term\_\allowbreak{}by\_\allowbreak{}term\_\allowbreak{}and\_\allowbreak{}its\_\allowbreak{}value\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}array\_\allowbreak{}20261220.\allowbreak{}py}
+& 要素 (1,1,1) の 8 項、周期 2 & 1.2 節 \\
+\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}all\_\allowbreak{}28\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}read\_\allowbreak{}as\_\allowbreak{}complex\_\allowbreak{}numbers\_\allowbreak{}phase\_\allowbreak{}in\_\allowbreak{}units\_\allowbreak{}of\_\allowbreak{}45\_\allowbreak{}degrees\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}multiplier\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}phase\_\allowbreak{}under\_\allowbreak{}one\_\allowbreak{}application\_\allowbreak{}of\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}period\_\allowbreak{}2\_\allowbreak{}array\_\allowbreak{}20261220.\allowbreak{}py}
+& 対の位相と倍率 & 主張 1 \\
+\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}ordered\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}including\_\allowbreak{}each\_\allowbreak{}cell\_\allowbreak{}with\_\allowbreak{}itself\_\allowbreak{}weights\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}harmonics\_\allowbreak{}0\_\allowbreak{}to\_\allowbreak{}7\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}linear\_\allowbreak{}sum\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}lattice\_\allowbreak{}points\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}factor\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}exp\_\allowbreak{}ix\_\allowbreak{}20261220.\allowbreak{}py}
+& 8 本の重み、線形和 & 主張 1 \\
+\texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}no\_\allowbreak{}seed\_\allowbreak{}kronecker\_\allowbreak{}identity\_\allowbreak{}of\_\allowbreak{}tri\_\allowbreak{}weights\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}harmonics\_\allowbreak{}from\_\allowbreak{}all\_\allowbreak{}262144\_\allowbreak{}ordered\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}and\_\allowbreak{}wavenumbers\_\allowbreak{}present\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}whole\_\allowbreak{}array\_\allowbreak{}as\_\allowbreak{}one\_\allowbreak{}period\_\allowbreak{}20261220.\allowbreak{}py}
+& 直積の式、262,144 対（1・2 節）、添字方向の波数（3 節） & 1・2
+節は主張 1・2。3 節（フーリエ変換）は結果に使わない \\
+\texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}cross\_\allowbreak{}term\_\allowbreak{}of\_\allowbreak{}two\_\allowbreak{}index\_\allowbreak{}directions\_\allowbreak{}phase\_\allowbreak{}of\_\allowbreak{}pairs\_\allowbreak{}differing\_\allowbreak{}in\_\allowbreak{}one\_\allowbreak{}index\_\allowbreak{}and\_\allowbreak{}in\_\allowbreak{}two\_\allowbreak{}indices\_\allowbreak{}compared\_\allowbreak{}with\_\allowbreak{}cos\_\allowbreak{}gamma\_\allowbreak{}equals\_\allowbreak{}cos\_\allowbreak{}alpha\_\allowbreak{}cos\_\allowbreak{}beta\_\allowbreak{}and\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}flat\_\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}squares\_\allowbreak{}20261220.\allowbreak{}py}
+& 倍率の合成、球面の関係との比較 & 8.3 節（材料） \\
+\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}reduced\_\allowbreak{}to\_\allowbreak{}64\_\allowbreak{}variables\_\allowbreak{}with\_\allowbreak{}weights\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}m\_\allowbreak{}m\_\allowbreak{}check\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}n8\_\allowbreak{}runs\_\allowbreak{}and\_\allowbreak{}linear\_\allowbreak{}part\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}map\_\allowbreak{}20261219.\allowbreak{}py}
+& 64 変数への縮約、走行との照合、2 歩の写像の 1 次の部分 & 主張 4 \\
+\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}slow\_\allowbreak{}flow\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}quadratic\_\allowbreak{}term\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}map\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}19\_\allowbreak{}unchanged\_\allowbreak{}directions\_\allowbreak{}predicted\_\allowbreak{}beat\_\allowbreak{}period\_\allowbreak{}and\_\allowbreak{}blow\_\allowbreak{}up\_\allowbreak{}for\_\allowbreak{}m\_\allowbreak{}3\_\allowbreak{}31\_\allowbreak{}255\_\allowbreak{}20261219.\allowbreak{}py}
+& 遅い流れ、周期と発散 & 主張 4 \\
+\texttt{analysis\_\allowbreak{}n64\_\allowbreak{}base\_\allowbreak{}point\_\allowbreak{}state\_\allowbreak{}and\_\allowbreak{}n64\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}with\_\allowbreak{}seeds\_\allowbreak{}on\_\allowbreak{}pair\_\allowbreak{}0\_\allowbreak{}same\_\allowbreak{}64\_\allowbreak{}variable\_\allowbreak{}reduction\_\allowbreak{}with\_\allowbreak{}m\_\allowbreak{}7\_\allowbreak{}and\_\allowbreak{}m\_\allowbreak{}31\_\allowbreak{}check\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}saved\_\allowbreak{}runs\_\allowbreak{}and\_\allowbreak{}predicted\_\allowbreak{}blow\_\allowbreak{}up\_\allowbreak{}step\_\allowbreak{}20261219.\allowbreak{}py}
+& \(m = 7\)・\(31\) での同じ縮約と走行との照合 & 6.3 節 \\
+\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}slow\_\allowbreak{}flow\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}equal\_\allowbreak{}seed\_\allowbreak{}runs\_\allowbreak{}extrapolated\_\allowbreak{}to\_\allowbreak{}eps\_\allowbreak{}zero\_\allowbreak{}at\_\allowbreak{}equal\_\allowbreak{}eps\_\allowbreak{}times\_\allowbreak{}tau\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}flow\_\allowbreak{}the\_\allowbreak{}limit\_\allowbreak{}and\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}rest\_\allowbreak{}the\_\allowbreak{}next\_\allowbreak{}order\_\allowbreak{}20261219.\allowbreak{}py}
+& \(\varepsilon \to 0\) への外挿 & 6.3 節 \\
+\texttt{analysis\_\allowbreak{}packed\_\allowbreak{}state\_\allowbreak{}slow\_\allowbreak{}flow\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}sign\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}seeds\_\allowbreak{}reversed\_\allowbreak{}same\_\allowbreak{}path\_\allowbreak{}backwards\_\allowbreak{}blow\_\allowbreak{}up\_\allowbreak{}and\_\allowbreak{}turning\_\allowbreak{}points\_\allowbreak{}for\_\allowbreak{}m\_\allowbreak{}3\_\allowbreak{}20261219.\allowbreak{}py}
+& 種の符号の反転 & 記録のみ \\
+\texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}upper\_\allowbreak{}level\_\allowbreak{}8\_\allowbreak{}sums\_\allowbreak{}split\_\allowbreak{}by\_\allowbreak{}sum\_\allowbreak{}and\_\allowbreak{}difference\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}indices\_\allowbreak{}into\_\allowbreak{}7\_\allowbreak{}components\_\allowbreak{}which\_\allowbreak{}stay\_\allowbreak{}which\_\allowbreak{}turn\_\allowbreak{}and\_\allowbreak{}which\_\allowbreak{}grow\_\allowbreak{}over\_\allowbreak{}the\_\allowbreak{}saved\_\allowbreak{}steps\_\allowbreak{}20261220.\allowbreak{}py}
+& 7 つの成分 & 7.2 節 \\
+\texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}g\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}as\_\allowbreak{}exact\_\allowbreak{}polynomial\_\allowbreak{}in\_\allowbreak{}the\_\allowbreak{}seed\_\allowbreak{}factor\_\allowbreak{}g\_\allowbreak{}powers\_\allowbreak{}present\_\allowbreak{}even\_\allowbreak{}and\_\allowbreak{}odd\_\allowbreak{}parts\_\allowbreak{}and\_\allowbreak{}profile\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}circle\_\allowbreak{}g\_\allowbreak{}exp\_\allowbreak{}i\_\allowbreak{}theta\_\allowbreak{}20261220.\allowbreak{}py}
+& 各マスを種の因子 \(g\) の厳密な多項式で書く（\(\tau = 1 \sim 5\)） &
+使わない。種の因子の指数を位相と読む試みで、本稿の読み方（対の位相）とは別の読みだった \\
+\texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}g\_\allowbreak{}exponent\_\allowbreak{}read\_\allowbreak{}as\_\allowbreak{}phase\_\allowbreak{}turns\_\allowbreak{}of\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}per\_\allowbreak{}turn\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}seed\_\allowbreak{}exponent\_\allowbreak{}local\_\allowbreak{}harmonic\_\allowbreak{}number\_\allowbreak{}and\_\allowbreak{}sum\_\allowbreak{}over\_\allowbreak{}the\_\allowbreak{}512\_\allowbreak{}cells\_\allowbreak{}20261220.\allowbreak{}py}
+& 上の多項式の指数を位相と読む & 使わない（同上） \\
+\end{longtable}
+}
+
+\subsubsection{A.3 読出し}\label{a.3-ux8aadux51faux3057}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4894}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2447}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2660}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+プログラム
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}all\_\allowbreak{}64\_\allowbreak{}positions\_\allowbreak{}filled\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}stable\_\allowbreak{}2x2x2\_\allowbreak{}array\_\allowbreak{}signs\_\allowbreak{}magnitudes\_\allowbreak{}and\_\allowbreak{}multiplier\_\allowbreak{}per\_\allowbreak{}step\_\allowbreak{}20261218.\allowbreak{}py}
+& R1 の符号・大きさ・1 歩の倍率 & 1.3 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}displacement\_\allowbreak{}of\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}reference\_\allowbreak{}run\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}and\_\allowbreak{}frames\_\allowbreak{}for\_\allowbreak{}the\_\allowbreak{}viewer\_\allowbreak{}20261218.\allowbreak{}py}
+& R3 のずれ（全歩）とビューア用のデータ & 7.6 節 \\
+\texttt{readout\_\allowbreak{}n64\_\allowbreak{}packed\_\allowbreak{}64x64x64\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}displacement\_\allowbreak{}of\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}reference\_\allowbreak{}run\_\allowbreak{}step\_\allowbreak{}by\_\allowbreak{}step\_\allowbreak{}while\_\allowbreak{}the\_\allowbreak{}runs\_\allowbreak{}proceed\_\allowbreak{}20261218.\allowbreak{}py}
+& R2 のずれ & 6.3 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}of\_\allowbreak{}cell\_\allowbreak{}000\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}different\_\allowbreak{}or\_\allowbreak{}equal\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}displacement\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}reference\_\allowbreak{}run\_\allowbreak{}by\_\allowbreak{}class\_\allowbreak{}20261219.\allowbreak{}py}
+& 類ごとのずれ（100 歩） & 6.2 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}displacement\_\allowbreak{}split\_\allowbreak{}into\_\allowbreak{}static\_\allowbreak{}part\_\allowbreak{}common\_\allowbreak{}swing\_\allowbreak{}and\_\allowbreak{}part\_\allowbreak{}moving\_\allowbreak{}one\_\allowbreak{}position\_\allowbreak{}per\_\allowbreak{}step\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}growth\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}ruler\_\allowbreak{}cell\_\allowbreak{}per\_\allowbreak{}step\_\allowbreak{}20261219.\allowbreak{}py}、\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}time\_\allowbreak{}series\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}displacement\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}cells\_\allowbreak{}sign\_\allowbreak{}and\_\allowbreak{}value\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}which\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}other\_\allowbreak{}index\_\allowbreak{}share\_\allowbreak{}a\_\allowbreak{}value\_\allowbreak{}20261219.\allowbreak{}py}
+& ずれを動かない部分・共通の揺れ・添字に沿って移る部分に分ける &
+使わない。「1 歩に 1
+つ添字が進む」という名札の読みで、本稿の読み方ではない \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}1\_\allowbreak{}plus\_\allowbreak{}eps\_\allowbreak{}displacement\_\allowbreak{}at\_\allowbreak{}even\_\allowbreak{}and\_\allowbreak{}next\_\allowbreak{}step\_\allowbreak{}every\_\allowbreak{}20\_\allowbreak{}steps\_\allowbreak{}static\_\allowbreak{}swing\_\allowbreak{}moving\_\allowbreak{}parts\_\allowbreak{}along\_\allowbreak{}i\_\allowbreak{}j\_\allowbreak{}k\_\allowbreak{}and\_\allowbreak{}their\_\allowbreak{}turning\_\allowbreak{}points\_\allowbreak{}20261219.\allowbreak{}py}
+& 長い走行のずれ、向きを変える歩 & 主張 4 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}long\_\allowbreak{}runs\_\allowbreak{}equal\_\allowbreak{}seeds\_\allowbreak{}1over16\_\allowbreak{}1over32\_\allowbreak{}1over64\_\allowbreak{}compared\_\allowbreak{}at\_\allowbreak{}equal\_\allowbreak{}eps\_\allowbreak{}times\_\allowbreak{}tau\_\allowbreak{}power\_\allowbreak{}of\_\allowbreak{}eps\_\allowbreak{}of\_\allowbreak{}every\_\allowbreak{}component\_\allowbreak{}and\_\allowbreak{}what\_\allowbreak{}remains\_\allowbreak{}after\_\allowbreak{}removing\_\allowbreak{}it\_\allowbreak{}20261219.\allowbreak{}py}
+& \(\varepsilon\) のべき & 主張 4 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}every\_\allowbreak{}cell\_\allowbreak{}times\_\allowbreak{}1over2\_\allowbreak{}or\_\allowbreak{}1over16\_\allowbreak{}long\_\allowbreak{}runs\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}displacement\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}runs\_\allowbreak{}with\_\allowbreak{}amplitude\_\allowbreak{}1\_\allowbreak{}and\_\allowbreak{}log2\_\allowbreak{}magnitude\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}ruler\_\allowbreak{}cell\_\allowbreak{}20261220.\allowbreak{}py}
+& 振幅を変えた走行 & 1.4 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}two\_\allowbreak{}levels\_\allowbreak{}upper\_\allowbreak{}2x2x2\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}sums\_\allowbreak{}over\_\allowbreak{}64\_\allowbreak{}cells\_\allowbreak{}of\_\allowbreak{}equal\_\allowbreak{}parity\_\allowbreak{}and\_\allowbreak{}lower\_\allowbreak{}level\_\allowbreak{}inside\_\allowbreak{}each\_\allowbreak{}64\_\allowbreak{}pair\_\allowbreak{}phases\_\allowbreak{}and\_\allowbreak{}deviation\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}saved\_\allowbreak{}step\_\allowbreak{}20261220.\allowbreak{}py}
+& 2 段の読出し & 7.1 節、3.5 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}seeded\_\allowbreak{}runs\_\allowbreak{}state\_\allowbreak{}after\_\allowbreak{}the\_\allowbreak{}switch\_\allowbreak{}distinct\_\allowbreak{}values\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}cells\_\allowbreak{}dependence\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}rank\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}i\_\allowbreak{}k\_\allowbreak{}table\_\allowbreak{}and\_\allowbreak{}change\_\allowbreak{}from\_\allowbreak{}one\_\allowbreak{}step\_\allowbreak{}to\_\allowbreak{}the\_\allowbreak{}next\_\allowbreak{}20261220.\allowbreak{}py}
+& 切り替わりの後の状態 & 7.3 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}rank\_\allowbreak{}1\_\allowbreak{}state\_\allowbreak{}after\_\allowbreak{}the\_\allowbreak{}switch\_\allowbreak{}as\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}reference\_\allowbreak{}and\_\allowbreak{}same\_\allowbreak{}seed\_\allowbreak{}again\_\allowbreak{}rank\_\allowbreak{}1\_\allowbreak{}residual\_\allowbreak{}change\_\allowbreak{}per\_\allowbreak{}step\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}three\_\allowbreak{}factors\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}to\_\allowbreak{}200\_\allowbreak{}20261220.\allowbreak{}py}
+& 階数 1 への戻り & 7.3 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}how\_\allowbreak{}many\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}64\_\allowbreak{}blocks\_\allowbreak{}of\_\allowbreak{}2x2x2\_\allowbreak{}cells\_\allowbreak{}can\_\allowbreak{}be\_\allowbreak{}told\_\allowbreak{}apart\_\allowbreak{}from\_\allowbreak{}their\_\allowbreak{}own\_\allowbreak{}8\_\allowbreak{}values\_\allowbreak{}and\_\allowbreak{}which\_\allowbreak{}blocks\_\allowbreak{}coincide\_\allowbreak{}20261220.\allowbreak{}py}
+& 塊の種類 & 5.1 節、7.4 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}deviation\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}reference\_\allowbreak{}read\_\allowbreak{}by\_\allowbreak{}sum\_\allowbreak{}and\_\allowbreak{}difference\_\allowbreak{}at\_\allowbreak{}each\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}3\_\allowbreak{}levels\_\allowbreak{}along\_\allowbreak{}each\_\allowbreak{}index\_\allowbreak{}and\_\allowbreak{}compared\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}fourier\_\allowbreak{}wavenumbers\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}saved\_\allowbreak{}step\_\allowbreak{}20261220.\allowbreak{}py}
+& 段ごとの和と差、フーリエ変換との比較 & 7.5 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}to\_\allowbreak{}40000\_\allowbreak{}wavenumbers\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}deviation\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}reference\_\allowbreak{}run\_\allowbreak{}and\_\allowbreak{}phases\_\allowbreak{}of\_\allowbreak{}all\_\allowbreak{}262144\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}sum\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}lattice\_\allowbreak{}points\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}saved\_\allowbreak{}step\_\allowbreak{}20261220.\allowbreak{}py}
+& フーリエ変換の波数と、全ての対の位相 & 波数の部分は使わない（7.5
+節に経緯）。対の位相の部分は 3.5 節 \\
+\texttt{readout\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}amplitude\_\allowbreak{}1over2\_\allowbreak{}runs\_\allowbreak{}central\_\allowbreak{}phase\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}base\_\allowbreak{}wave\_\allowbreak{}from\_\allowbreak{}phase\_\allowbreak{}differences\_\allowbreak{}of\_\allowbreak{}neighbouring\_\allowbreak{}harmonics\_\allowbreak{}along\_\allowbreak{}each\_\allowbreak{}index\_\allowbreak{}order\_\allowbreak{}present\_\allowbreak{}and\_\allowbreak{}its\_\allowbreak{}motion\_\allowbreak{}over\_\allowbreak{}the\_\allowbreak{}saved\_\allowbreak{}steps\_\allowbreak{}20261220.\allowbreak{}py}
+& フーリエ変換の波数 1 を「ベース波」と読んだ中心位相 &
+使わない。ベース波を添字の側から持ってきた誤った読みだった（7.5 節） \\
+\texttt{readout\_\allowbreak{}n64\_\allowbreak{}…\_\allowbreak{}20261219.\allowbreak{}py}（5
+本） & {[}B{]} の基点の状態と、32 個の対の巡回 & 本稿の対象外 \\
+\end{longtable}
+}
+
+\subsubsection{A.4 図}\label{a.4-ux56f3}
+
+本文の図 1〜19 の作図プログラムは、\texttt{results/\allowbreak{}}
+の図と同じ名前の \texttt{figure\_\allowbreak{}….\allowbreak{}py}（図 14
+は
+\texttt{analysis\_\allowbreak{}….\allowbreak{}py}）である。共通の部品は
+\texttt{paper\_\allowbreak{}figures\_\allowbreak{}harmonics\_\allowbreak{}and\_\allowbreak{}central\_\allowbreak{}phase\_\allowbreak{}common\_\allowbreak{}style\_\allowbreak{}and\_\allowbreak{}saving\_\allowbreak{}20261220.\allowbreak{}py}。各図には、縦長版（\texttt{\_\allowbreak{}portrait\_\allowbreak{}for\_\allowbreak{}phone.\allowbreak{}png}）、ベクター版（\texttt{.\allowbreak{}svg}）、入力と実行の記録（\texttt{.\allowbreak{}txt}）がある。
+
+本文に使わなかった図：\texttt{figure\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}no\_\allowbreak{}seed\_\allowbreak{}one\_\allowbreak{}localization\_\allowbreak{}from\_\allowbreak{}all\_\allowbreak{}262144\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}and\_\allowbreak{}wavenumbers\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}whole\_\allowbreak{}array\_\allowbreak{}as\_\allowbreak{}one\_\allowbreak{}period\_\allowbreak{}without\_\allowbreak{}seed\_\allowbreak{}and\_\allowbreak{}with\_\allowbreak{}one\_\allowbreak{}cell\_\allowbreak{}times\_\allowbreak{}17over16\_\allowbreak{}20261220.\allowbreak{}py}（フーリエ変換の波数の部分を含む）、\texttt{figure\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}three\_\allowbreak{}neighbours\_\allowbreak{}times\_\allowbreak{}g\_\allowbreak{}…}（2
+点。種の因子の多項式）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+B　再現手順}\label{ux4ed8ux9332-b-ux518dux73feux624bux9806}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  リポジトリを取得し、フォルダ
+  \texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}
+  に移る。
+\item
+  厳密計算（3 節、4 節、8.3 節）は、付録 A.2 の
+  \texttt{analysis\_\allowbreak{}tri\_\allowbreak{}on\_\allowbreak{}2x2x2\_\allowbreak{}….\allowbreak{}py}
+  と
+  \texttt{analysis\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}8x8x8\_\allowbreak{}no\_\allowbreak{}seed\_\allowbreak{}kronecker\_\allowbreak{}identity\_\allowbreak{}of\_\allowbreak{}tri\_\allowbreak{}weights\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}8\_\allowbreak{}harmonics\_\allowbreak{}from\_\allowbreak{}all\_\allowbreak{}262144\_\allowbreak{}ordered\_\allowbreak{}pairs\_\allowbreak{}of\_\allowbreak{}cells\_\allowbreak{}and\_\allowbreak{}wavenumbers\_\allowbreak{}present\_\allowbreak{}along\_\allowbreak{}the\_\allowbreak{}indices\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}whole\_\allowbreak{}array\_\allowbreak{}as\_\allowbreak{}one\_\allowbreak{}period\_\allowbreak{}20261220.\allowbreak{}py}
+  を Python 3 でそのまま実行する。走行は要らない。整数と分数だけを使う。
+\item
+  走行（R1〜R9）は、\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}4\_\allowbreak{}sparse\_\allowbreak{}seed\_\allowbreak{}every\_\allowbreak{}step/\allowbreak{}}
+  でエンジンをビルドし（手順は {[}S{]} 付録 B）、同じフォルダにある付録
+  A.1
+  の走行スクリプト（R1〜R9）を実行する。状態ファイルは大きいので、リポジトリには入れていない。走行の記録（設定と標準出力）は
+  \texttt{runs/\allowbreak{}} にある。
+\item
+  読出しと解析は、走行の後に、付録 A.2・A.3
+  のプログラムを実行する。出力は \texttt{results/\allowbreak{}}
+  に同じ名前で書かれる。
+\item
+  図は、\texttt{figure\_\allowbreak{}….\allowbreak{}py}
+  を実行する。入力のファイルとそのハッシュ値は、各図の
+  \texttt{.\allowbreak{}txt} に書いてある。
+\end{enumerate}
+
+乱数は、どのプログラムにも使っていない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+C　記号と用語}\label{ux4ed8ux9332-c-ux8a18ux53f7ux3068ux7528ux8a9e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2703}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7297}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号・用語
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathrm{Tri}\) & 三角形ループ積（式 (1)） \\
+\(\tau\) & 反復の回数（歩）。時間ではない \\
+マス & 配列の 1 つの成分 \\
+配列 1 & 2×2×2 の符号配列 \((+1, +1, +1, -1, -1, -1, +1, -1)\)（式
+(2)） \\
+F、U & \(\mathrm{Tri}\) 1 回で符号が替わる 4 マス、替わらない 4 マス \\
+全位置に詰めた状態 & 配列 1 を全てのマスに敷き詰めた状態（式 (3)） \\
+塊 & 全位置に詰めた状態の中の 1 つの 2×2×2（\(N = 8\) で 64 個） \\
+\(P\) & \(N/2\) \\
+種 & 初期値の 3 マスに 1 回だけ掛ける \((1 + \varepsilon)\)
+倍の変更。{[}S{]} の毎歩の種とは別 \\
+同じ種、違う種 &
+\(\varepsilon_i = \varepsilon_j = \varepsilon_k\)、\((1/16, 1/32, 1/64)\) \\
+\(u_c\) & 基準の走行からのずれ（式 (6)） \\
+次数 \(m\)、\(n\) & 対の位相を 45°
+で割った数。そのままの読みで奇数、双対な読みで偶数 \\
+倍率 \(h\)、\(s\) & \(\mathrm{Tri}\) 1
+回で次数に掛かる数。\(s = h - 1\)（2.2 節、8.3 節） \\
+\(s\)（2.4 節、7.5 節） & 段ごとに和を取るか差を取るかの番号
+\(s_0 + 2 s_1 + 4 s_2\)。倍率の \(s\) とは別 \\
+\(\xi\) & 遅い流れの上の位置 \(\varepsilon \tau / 2\)（6.3 節） \\
+ベース波 & 配列 1 の因子が最後に残る読みで、全体を 1 つの 2×2×2
+と読んだときの波（4.2 節） \\
+中心位相 & 定常波の山の位置の位相。式 (13) \\
+ゲージ & 目盛り。基本の波の位相を仮の原点として位相差で測ること \\
+段 & 2×2×2 を 1×1×1 と読む操作の 1 回ぶん。\(N = 8\) で 3 段 \\
+上の段、下の段 & 添字の偶奇で分けた 8
+つの組の間の関係、組の中の違い（7.1 節） \\
+段 0・1・2（2.4 節） & 添字の 2 進の桁 \(b_0, b_1, b_2\)
+ごとの和と差。段 0 は添字の偶奇にあたる。7.1 節の上の段は、段 1・段 2
+で和を取り、段 0 で和か差を取ったものである \\
+\(T\) & うなりの 1 つの山（0 から 0 まで）の歩数。半波長 \\
+\(m\)（6.3 節） & 縮約した式の重み \(N/2 - 1\)。3 節の次数 \(m\)
+とは別 \\
+切り替わり & ずれが発散して、状態が階数 1 の形に移ること \\
+\end{longtable}
+}
+
+\end{document}
