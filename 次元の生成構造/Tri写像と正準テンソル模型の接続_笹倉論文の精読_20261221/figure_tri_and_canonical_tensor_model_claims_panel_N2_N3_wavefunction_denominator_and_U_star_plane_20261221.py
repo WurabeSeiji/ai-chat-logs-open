@@ -4,7 +4,7 @@
 
 図 1：主張のパネル（本稿の主張・気づき・課題の要約。文字だけの図）
 図 2：N = 2 の完全対称なテンソル（ゲージ P_112 = 0）の球面の上の B/|P|^4 と、Tri の固定点・B の停留点（実験 1）
-図 3：N = 3 の S3 不変部分空間（射影平面を半球で表示）の上の B/|P|^4、1410.2683 の 4 つの発散面 L1〜L4、
+図 3：N = 3 の S3 不変部分空間（射影平面を半球で表示）の上の B/|P|^4、1410.2683 の 4 つのピーク候補の面 L1〜L4、
       Tri の固定点（実験 2）。固定点の分類（B = 0 か、核か）は実験 2 の厳密な値から決める。
 図 4：結晶 U* の平面 x B_f + y Σ B_cc の上で、T と Tri(T) のなす角の正弦（実験 3 の厳密な式から描く）。
       0 になる向きが Tri の固定点。
@@ -58,7 +58,7 @@ def fig1():
           "・ B = 0（局所性が最大）の上で、Tri は各点の重みを 3 乗する",
           "・ N = 2：λ ≠ 0 の Tri の固定点は全て B = 0 の上",
           "・ N = 3（S3 不変部分空間）：B = 0 の実数の点は 3 個で、全て",
-          "   Tri の固定点。発散面 L3・L4（「力学に根ざす」面）の上の",
+          "   Tri の固定点。ピーク候補の面 L3・L4（「力学に根ざす」面）の上の",
           "   B の零点は、ちょうど Tri の固定点",
           "・ 部分空間の中で反発しない固定点は B = 0 の 3 点だけ"]),
         (8.1, 4.55, 7.6, 4.1, "#e9f5ee", GREEN, "主張 2：結晶 U* と 2005 年の解の形",
@@ -199,8 +199,8 @@ def fig3(e2):
         ax.plot([], [], mk, color=col, ms=13, mec="white", label=kind)
     ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.01), ncol=2, fontsize=12.5, framealpha=0.95)
     ax.set_aspect("equal"); ax.set_xlim(-1.08, 1.08); ax.set_ylim(-1.08, 1.08); ax.set_axis_off()
-    fig.suptitle("N = 3（S3 不変部分空間）：B = 0 の点は全て Tri の固定点で、発散面の上にある", fontsize=20, color=INK, x=0.02, ha="left", weight="bold")
-    fig.text(0.02, 0.925, "P_aaa = x₁, P_abb = x₂, P_abc = x₃。射影平面を半球の正射影で表示（P と −P は同じ点）。線は 1410.2683 の 4 つの発散面。",
+    fig.suptitle("N = 3（S3 不変部分空間）：B = 0 の点は全て Tri の固定点で、ピーク候補の面の上にある", fontsize=20, color=INK, x=0.02, ha="left", weight="bold")
+    fig.text(0.02, 0.925, "P_aaa = x₁, P_abb = x₂, P_abc = x₃。射影平面を半球の正射影で表示（P と −P は同じ点）。線は 1410.2683 の 4 つのピーク候補の面。",
              fontsize=13, color=INK2)
     fig.subplots_adjust(0.02, 0.17, 0.98, 0.91); fig.savefig(str(OUT) + "_fig3.png", dpi=110); plt.close(fig)
 

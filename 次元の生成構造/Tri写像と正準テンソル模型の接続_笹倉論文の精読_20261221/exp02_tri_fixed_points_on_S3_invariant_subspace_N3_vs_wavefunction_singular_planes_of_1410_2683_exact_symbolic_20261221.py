@@ -236,6 +236,8 @@ for q, pt, lam_t, nreal in sols:
             Mj = mpm.matrix([[mpm.mpf(str(sp.N(J[i, j].subs(sub), 45))) for j in range(3)] for i in range(3)])
             ev = [complex(e / mpm.mpf(str(sp.N(L, 45)))) for e in mpm.eig(Mj)[0]]
             say(f"        補助（数値 40 桁）：t = {sp.N(r, 20)}、(x1,x2,x3) = {[sp.N(sub[v], 15) for v in (x1, x2, x3)]}、倍率 = {[f'{e.real:.12g}' + (f'{e.imag:+.3g}i' if abs(e.imag) > 1e-20 else '') for e in ev]}")
+            # 表に載せる値（数値）：lam、lam/|P|^2（固定点の値を読むだけの割り算）、B
+            say(f"        補助（数値）：lam = {sp.N(L, 15)}、lam/|P|^2 = {sp.N(L / norm2.subs(sub), 15)}、B = {sp.N(B.subs(sub), 15)}")
 
 sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
 say("")
