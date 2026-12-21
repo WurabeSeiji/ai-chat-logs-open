@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""論文『Tri 写像とテンソル模型』の図（2026-12-21）
+
+図 1：主張のパネル（本稿の主張・気づき・課題の要約。文字だけの図）
+図 2：N = 2 の完全対称なテンソル（ゲージ P_112 = 0）の球面の上の B/|P|^4 と、Tri の固定点・B の停留点（実験 1）
+図 3：N = 3 の S3 不変部分空間（射影平面を半球で表示）の上の B/|P|^4、1410.2683 の 4 つの発散面 L1〜L4、
+      Tri の固定点（実験 2）。固定点の分類（B = 0 か、核か）は実験 2 の厳密な値から決める。
+図 4：結晶 U* の平面 x B_f + y Σ B_cc の上で、T と Tri(T) のなす角の正弦（実験 3 の厳密な式から描く）。
+      0 になる向きが Tri の固定点。
+
+数値は全て実験のプログラムを読み込んで取り出す（手で打った定数は使わない）。作図のための格子の評価だけ浮動小数点を使う。
+乱数は使わない。
+出力：results/<このファイル名>_fig1.png … _fig4.png と .txt（実行記録）
+"""
+import hashlib, importlib.util, math, pathlib, sys, time
+import numpy as np
+import sympy as sp
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+plt.rcParams["font.family"] = "Hiragino Sans"
+BLUE, RED, GREEN, ORANGE, SKY, PURPLE, GREY = "#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#666666"
+INK, INK2, EDGE = "#191919", "#555555", "#c8c8c8"
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE / "results" / pathlib.Path(__file__).stem
+REC = []
+
+
+def load(prefix):
+    path = next(HERE.glob(prefix + "*.py"))
+    spec = importlib.util.spec_from_file_location(path.stem.replace(".", "_"), path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    REC.append(f"loaded {path.name}  sha256 {hashlib.sha256(path.read_bytes()).hexdigest()}")
+    return mod
+
+
+def clean(ax):
+    ax.tick_params(labelsize=12, colors=INK2, length=3)
+    for sp_ in ("top", "right"):
+        ax.spines[sp_].set_visible(False)
+    for sp_ in ("left", "bottom"):
+        ax.spines[sp_].set_color(EDGE)
+
+
+# ---------------------------------------------------------------- 図 1
+def fig1():
+    fig, ax = plt.subplots(figsize=(16, 10)); ax.set_axis_off(); ax.set_xlim(0, 16); ax.set_ylim(0, 10)
+    ax.text(0.3, 9.45, "Tri 写像とテンソル模型：主張・気づき・課題", fontsize=26, color=INK, weight="bold")
+    ax.text(0.3, 8.95, "Tri(T)_ijk = Σ T_ipq T_qjr T_rpk を発展そのものとして反復する系から、笹倉のテンソル模型の研究に照らして", fontsize=14, color=INK2)
+    boxes = [
+        (0.3, 4.55, 7.6, 4.1, "#e8f1f8", BLUE, "主張 1：波動関数の分母の中の Tri（本稿で新しく示す）",
+         ["・ B = 輪 − 四面体 = ½Σ‖[M^a,M^b]‖²（一般の N）。四面体の勾配が 4 Tri",
+          "・ B = 0（局所性が最大）の上で、Tri は各点の重みを 3 乗する",
+          "・ N = 2：λ ≠ 0 の Tri の固定点は全て B = 0 の上",
+          "・ N = 3（S3 不変部分空間）：B = 0 の実数の点は 3 個で、全て",
+          "   Tri の固定点。発散面 L3・L4（「力学に根ざす」面）の上の",
+          "   B の零点は、ちょうど Tri の固定点",
+          "・ 部分空間の中で反発しない固定点は B = 0 の 3 点だけ"]),
+        (8.1, 4.55, 7.6, 4.1, "#e9f5ee", GREEN, "主張 2：結晶 U* と 2005 年の解の形",
+         ["・ 2005 年の形 C_iBC = k(J_i)_BC をそのまま置くと Tri = 0（核）",
+          "・ 全反対称化した生成子のブロックだけでは固定点でない",
+          "・ 構造定数 B_f と生成子のブロック Σ B_cc の平面の上の",
+          "   固定点は 2 つだけ：純粋なリー代数と U*（比 −3 : 5）",
+          "・ 全空間では鞍、対称性で動かない部分空間の中では引き込む",
+          "   （N = 3 の完全対称な側でも同じ形：同じ重みの点は倍率 3 の鞍）"]),
+        (0.3, 0.35, 7.6, 3.95, "#fbeee4", RED, "主張 3：先行研究の課題に、Tri の反復の側で答えた点",
+         ["・ 対称性は選ばれるか → 引き込みが対称性を要求する [K1]",
+          "・ 対称な固定点の安定性 → 倍率を有理数で厳密に [K1]",
+          "・ 作用を選ぶ原理 → 作用を選ばず Tri だけを置く",
+          "・ 反対称の側 → 結果はリー代数の側にある [K1]",
+          "・ 振動が無い → 2 歩周期の振動と長い周期のうなり [K3, K4]",
+          "・ 解を空間として読めない → 倍音と位相差の格子（仮説）[K4]"]),
+        (8.1, 0.35, 7.6, 3.95, "#f3eef7", PURPLE, "気づきと課題",
+         ["気づき：固定点はリー群の不変テンソルから作れる [S05a]、",
+          "  倍率は 2010 年に先に求められていた [S10]、非結合は必要 [S11a]、",
+          "  対称な部分空間に制限して厳密に解く手続きは同じ [NSS14]",
+          "課題：N が 4 以上と大きな N、反対称の側を含む一般化エルミートな",
+          "  模型での波動関数、2 次のモーメントで計量を読む [SS15, CSS16]、",
+          "  時間の扱い（1 階の流れと振動）"]),
+    ]
+    for x, y, w, h, bg, col, head, lines in boxes:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15", fc=bg, ec=col, lw=2.2))
+        ax.text(x + 0.25, y + h - 0.45, head, fontsize=16, color=col, weight="bold")
+        for n, s in enumerate(lines):
+            ax.text(x + 0.25, y + h - 1.0 - 0.45 * n, s, fontsize=13.2, color=INK)
+    fig.subplots_adjust(0, 0, 1, 1); fig.savefig(str(OUT) + "_fig1.png", dpi=110); plt.close(fig)
+
+
+# ---------------------------------------------------------------- 図 2（N = 2）
+def fig2(e1):
+    N = 2
+    P, comps = e1.sym_tensor(N)
+    a, x, y = sp.symbols("a x y")
+    keys = {k: s for k, s in comps.items()}
+    sub = {}
+    for k, s in keys.items():
+        n2 = sum(1 for i in k if i == 1)                   # 添字の中の 2 の数（0 始まりの 1）
+        sub[s] = {0: a, 1: 0, 2: x, 3: y}[n2]               # P111 = a, P112 = 0, P122 = x, P222 = y
+    B = sp.expand((e1.ring(P, N) - e1.tetra(P, N)).subs(sub))
+    T3 = e1.tri(P, N)
+    tri_c = [sp.expand(T3[(0, 0, 0)].subs(sub)), sp.expand(T3[(0, 0, 1)].subs(sub)), sp.expand(T3[(0, 1, 1)].subs(sub)), sp.expand(T3[(1, 1, 1)].subs(sub))]
+    norm2 = a ** 2 + 3 * x ** 2 + y ** 2                   # |P|^2（P112 = 0）
+    REC.append(f"fig2: N=2 gauge P112=0: B = {sp.factor(B)}, |P|^2 = {norm2}")
+    # 固定点：Tri(P) = lam P（実験 1 の [6a] と同じ方程式をここで解く）
+    lam = sp.symbols("lam")
+    fps = []
+    for s in sp.solve([tri_c[0] - lam * a, tri_c[1], tri_c[2] - lam * x, tri_c[3] - lam * y], [a, x, y, lam], dict=True):
+        v = [s.get(a, a), s.get(x, x), s.get(y, y)]
+        free = [w for w in (a, x, y) if any(w in sp.sympify(c).free_symbols for c in v)]
+        v = [sp.sympify(c).subs({w: 1 for w in free}) for c in v]
+        if all(c == 0 for c in v):
+            continue
+        L = sp.sympify(s[lam]).subs({w: 1 for w in free})
+        Bv = B.subs(dict(zip((a, x, y), v)))
+        fps.append((v, L, Bv))
+        REC.append(f"fig2: fixed point (a,x,y) = {v}, lam = {L}, B = {Bv}")
+    # 球面：u = (a, sqrt3 x, y) / |P|。緯度経度で描く
+    th = np.linspace(0, np.pi, 361); ph = np.linspace(-np.pi, np.pi, 721)
+    TH, PH = np.meshgrid(th, ph, indexing="ij")
+    U = np.stack([np.sin(TH) * np.cos(PH), np.sin(TH) * np.sin(PH), np.cos(TH)])
+    fB = sp.lambdify((a, x, y), B, "numpy")
+    Z = fB(U[0], U[1] / math.sqrt(3), U[2])
+    fig, ax = plt.subplots(figsize=(16, 8.6))
+    im = ax.pcolormesh(np.degrees(PH), np.degrees(TH), Z, cmap="Blues_r", shading="auto", vmin=0, vmax=float(np.max(Z)))
+    cb = fig.colorbar(im, ax=ax, pad=0.01); cb.set_label("B / |P|⁴（0 は波動関数の分母がゼロ）", fontsize=13); cb.ax.tick_params(labelsize=11)
+    for v, L, Bv in fps:
+        u = np.array([float(v[0]), math.sqrt(3) * float(v[1]), float(v[2])]); u /= np.linalg.norm(u)
+        for sgn in (1, -1):
+            w = sgn * u
+            t_, p_ = math.degrees(math.acos(max(-1, min(1, w[2])))), math.degrees(math.atan2(w[1], w[0]))
+            col = RED if L != 0 else ORANGE
+            mk = "o" if L != 0 else "s"
+            ax.plot(p_, t_, mk, color=col, ms=13, mec="white", mew=2, zorder=5)
+    ax.plot([], [], "o", color=RED, ms=12, mec="white", label="Tri の固定点（λ ≠ 0）")
+    ax.plot([], [], "s", color=ORANGE, ms=12, mec="white", label="Tri の核（Tri(P) = 0）")
+    ax.legend(loc="lower right", fontsize=13, framealpha=0.95)
+    ax.set_xlabel("経度 φ（度）  u = (P111, √3 P122, P222)/|P|、ゲージ P112 = 0", fontsize=13, color=INK2)
+    ax.set_ylabel("余緯度 θ（度）", fontsize=13, color=INK2); clean(ax)
+    fig.suptitle("N = 2：λ ≠ 0 の Tri の固定点は、全て波動関数の分母 B がゼロの場所にある", fontsize=21, color=INK, x=0.02, ha="left", weight="bold")
+    fig.text(0.02, 0.905, "B = 輪 − 四面体（1410.2683 の式 (3.14)）。濃い所が B = 0。P と −P は同じ配位として両方に印を付けた。", fontsize=13.5, color=INK2)
+    fig.tight_layout(rect=(0, 0, 1, 0.89)); fig.savefig(str(OUT) + "_fig2.png", dpi=110); plt.close(fig)
+
+
+# ---------------------------------------------------------------- 図 3（N = 3）
+def fig3(e2):
+    x1, x2, x3 = e2.x1, e2.x2, e2.x3
+    S = np.diag([math.sqrt(3), math.sqrt(18), math.sqrt(6)])  # |P|^2 = 3x1^2 + 18x2^2 + 6x3^2 → 正規直交座標 u = S x
+    fB = sp.lambdify((x1, x2, x3), e2.B, "numpy")
+    # 半球（u_z >= 0）を正射影で円板に描く。u と −u は同じ配位（射影平面）
+    g = np.linspace(-1, 1, 801)
+    X, Y = np.meshgrid(g, g)
+    R2 = X ** 2 + Y ** 2
+    Zc = np.sqrt(np.clip(1 - R2, 0, None))
+    xs = np.stack([X / S[0, 0], Y / S[1, 1], Zc / S[2, 2]])
+    Bv = np.where(R2 <= 1, fB(*xs), np.nan)
+    fig, ax = plt.subplots(figsize=(13, 11.5))
+    im = ax.pcolormesh(X, Y, Bv, cmap="Blues_r", shading="auto", vmin=0, vmax=float(np.nanmax(Bv)))
+    cb = fig.colorbar(im, ax=ax, pad=0.06, shrink=0.75); cb.set_label("B / |P|⁴（0 は局所性が最大）", fontsize=13); cb.ax.tick_params(labelsize=11)
+    ax.add_patch(plt.Circle((0, 0), 1, fill=False, ec=GREY, lw=1.2))
+    pcols = {"L1 (SO(2))": PURPLE, "L2 (Grassmann)": GREY, "L3 (2x2+x3)": GREEN, "L4 (-x1+x3)": ORANGE}
+    plabel = {"L1 (SO(2))": "L1：SO(2) で不変", "L2 (Grassmann)": "L2：グラスマンの点", "L3 (2x2+x3)": "L3：2x₂+x₃ = 0（力学に根ざす）", "L4 (-x1+x3)": "L4：−x₁+x₃ = 0（力学に根ざす）"}
+    for name, f in e2.planes.items():
+        c = np.array([float(f.coeff(v)) for v in (x1, x2, x3)])
+        n = c / np.diag(S); n /= np.linalg.norm(n)            # 面の法線（u 座標）
+        e_a = np.cross(n, [0, 0, 1.0]) if abs(n[2]) < 0.999 else np.array([1.0, 0, 0])
+        e_a /= np.linalg.norm(e_a); e_b = np.cross(n, e_a)
+        tt = np.linspace(0, 2 * np.pi, 721)
+        pts = np.outer(np.cos(tt), e_a) + np.outer(np.sin(tt), e_b)
+        pts[pts[:, 2] < 0] *= -1
+        order = np.argsort(np.arctan2(pts[:, 1], pts[:, 0]))
+        ax.plot(pts[:, 0], pts[:, 1], ".", color=pcols[name], ms=1.6)
+        ax.plot([], [], "-", color=pcols[name], lw=3, label=plabel[name])
+    kinds = []
+    for q, pt, lam_t, nreal in e2.sols:
+        for r in sp.Poly(q, e2.t).real_roots():
+            v = np.array([float(sp.N(sp.sympify(c).subs(e2.t, r), 30)) for c in pt])
+            Bval = sp.rem(sp.expand(e2.B.subs(dict(zip((x1, x2, x3), pt)))), q, e2.t)
+            u = S @ v; u /= np.linalg.norm(u)
+            if u[2] < 0:
+                u = -u
+            if lam_t == 0:
+                kind, col, mk = "核（λ = 0）", GREY, "s"
+            elif Bval == 0:
+                kind, col, mk = "固定点、B = 0（部分空間の中で反発なし）", RED, "o"
+            else:
+                kind, col, mk = "固定点、B ≠ 0（反発）", BLUE, "D"
+            kinds.append(kind)
+            ax.plot(u[0], u[1], mk, color=col, ms=16, mec="white", mew=2.2, zorder=6)
+            lab = "(" + ", ".join(str(sp.nsimplify(sp.sympify(c).subs(e2.t, r))) if sp.degree(q, e2.t) == 1 else f"{float(sp.N(sp.sympify(c).subs(e2.t, r))):.3f}" for c in pt) + ")"
+            right = u[0] > 0.6
+            ax.text(u[0] + (-0.035 if right else 0.035), u[1] + 0.045, lab, fontsize=12, color=INK, zorder=7, ha="right" if right else "left")
+            REC.append(f"fig3: point {lab}: {kind}")
+    for kind, col, mk in [("固定点、B = 0（部分空間の中で反発なし）", RED, "o"), ("固定点、B ≠ 0（反発）", BLUE, "D"), ("核（λ = 0）", GREY, "s")]:
+        ax.plot([], [], mk, color=col, ms=13, mec="white", label=kind)
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.01), ncol=2, fontsize=12.5, framealpha=0.95)
+    ax.set_aspect("equal"); ax.set_xlim(-1.08, 1.08); ax.set_ylim(-1.08, 1.08); ax.set_axis_off()
+    fig.suptitle("N = 3（S3 不変部分空間）：B = 0 の点は全て Tri の固定点で、発散面の上にある", fontsize=20, color=INK, x=0.02, ha="left", weight="bold")
+    fig.text(0.02, 0.925, "P_aaa = x₁, P_abb = x₂, P_abc = x₃。射影平面を半球の正射影で表示（P と −P は同じ点）。線は 1410.2683 の 4 つの発散面。",
+             fontsize=13, color=INK2)
+    fig.subplots_adjust(0.02, 0.17, 0.98, 0.91); fig.savefig(str(OUT) + "_fig3.png", dpi=110); plt.close(fig)
+
+
+# ---------------------------------------------------------------- 図 4（U* の平面）
+def fig4(e3):
+    x, y = e3.x, e3.y
+    g1, g2 = (float(e3.G[0, 0]), float(e3.G[1, 1]))
+    REC.append(f"fig4: plane coefficients: Tri B_f-component = {e3.cx}, Y-component = {e3.cy}, Gram diag (x120^3) = {e3.G[0, 0]}, {e3.G[1, 1]}")
+    th = np.linspace(0, np.pi, 2001)
+    xs, ys = np.cos(th) / math.sqrt(g1), np.sin(th) / math.sqrt(g2)
+    fx, fy = sp.lambdify((x, y), e3.cx, "numpy"), sp.lambdify((x, y), e3.cy, "numpy")
+    Tx, Ty = fx(xs, ys), fy(xs, ys)
+    # 正規直交座標での T と Tri(T) のなす角の正弦（符号つき）
+    a1, a2 = np.cos(th), np.sin(th)
+    b1, b2 = Tx * math.sqrt(g1), Ty * math.sqrt(g2)
+    sn = (a1 * b2 - a2 * b1) / np.hypot(b1, b2)
+    cs = (a1 * b1 + a2 * b2) / np.hypot(b1, b2)
+    fig, ax = plt.subplots(figsize=(16, 8.6))
+    ax.plot(np.degrees(th), sn, color=BLUE, lw=3)
+    ax.axhline(0, color=EDGE, lw=1.2)
+    for xr, yr in [(1, 0), (sp.Rational(-3, 5), 1)]:
+        u1, u2 = float(xr) * math.sqrt(g1), float(yr) * math.sqrt(g2)
+        d = math.degrees(math.atan2(u2, u1)) % 180
+        lamv = sp.simplify(e3.cx.subs({x: xr, y: yr}) / xr)
+        label = "純粋なリー代数 B_f" if yr == 0 else "結晶 U*（x : y = −3/5 : 1）"
+        ax.plot(d, 0, "o", color=RED, ms=15, mec="white", mew=2.2, zorder=5)
+        ax.annotate(f"{label}\nλ = {lamv}", (d, 0), (d + (6 if d < 120 else -40), 0.55), fontsize=15, color=INK,
+                    arrowprops=dict(arrowstyle="-", color=GREY))
+        REC.append(f"fig4: fixed point (x:y) = ({xr}:{yr}) at angle {d:.4f} deg, lam = {lamv}")
+    ax.set_xlim(0, 180); ax.set_ylim(-1.05, 1.05); clean(ax)
+    ax.set_xlabel("平面の中の向き（度）  0° = 構造定数のブロック B_f、90° = 生成子のブロック Σ B_cc（正規直交の座標）", fontsize=13.5, color=INK2)
+    ax.set_ylabel("T と Tri(T) のなす角の正弦", fontsize=14, color=INK2)
+    fig.suptitle("結晶 U* の平面：Tri の固定点は、純粋なリー代数と U* の 2 つだけ", fontsize=22, color=INK, x=0.02, ha="left", weight="bold")
+    fig.text(0.02, 0.905, "2005 年の解の形（群の生成子を表現の上に置く）を全反対称化したブロックだけ（90°）では固定点でなく、構造定数と −3 : 5 で混ぜたときに固定点になる", fontsize=13, color=INK2)
+    fig.tight_layout(rect=(0, 0, 1, 0.89)); fig.savefig(str(OUT) + "_fig4.png", dpi=110); plt.close(fig)
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    e1 = load("exp01_"); e2 = load("exp02_"); e3 = load("exp03_")
+    fig1(); fig2(e1); fig3(e2); fig4(e3)
+    REC += ["", "program sha256: " + hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),
+            time.strftime("run at %Y-%m-%d %H:%M:%S") + f", {time.time() - t0:.1f} s"]
+    pathlib.Path(str(OUT) + ".txt").write_text("\n".join(REC) + "\n", encoding="utf-8")
+    print("\n".join(REC))
