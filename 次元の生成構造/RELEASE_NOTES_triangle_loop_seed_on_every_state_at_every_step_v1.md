@@ -8,7 +8,7 @@
 - **Version DOI（v1.2）**：`10.5281/zenodo.25462875`（https://doi.org/10.5281/zenodo.25462875）
 - **Version DOI（v1.1）**：`10.5281/zenodo.25328245`（https://doi.org/10.5281/zenodo.25328245）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25260554`（https://doi.org/10.5281/zenodo.25260554）
-- **XSci**：DOI `10.66977/xsci.2612.001i`（https://xsci.com/manuscript/5ba991f4-442a-4beb-9ed7-93f398c9a3b9 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼。v2 は 2026-12-18、v3（Zenodo の v1.2）は 2026-12-21 に公開し、それぞれ AI 査読 3 種を公開で依頼
+- **XSci**：DOI `10.66977/xsci.2612.001i`（https://xsci.com/manuscript/5ba991f4-442a-4beb-9ed7-93f398c9a3b9 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼。v2 は 2026-12-18、v3（Zenodo の v1.2）と v4（Zenodo の v1.3）は 2026-12-21 に公開し、それぞれ AI 査読 3 種を公開で依頼
 - **Zenn 記事**：`articles/triangle-loop-seed-on-every-state-at-every-step.md`
 - **副題**：8×8×8 の系で 8 マスへの縮退は止まり、残る状態は 2×2×2 の空間に入る：種なし対照、3 つの精度、64×64×64 との比較
 - **英語題**：Numerical Experiment of Adding a Seed to Every State at Every Step in the Triangle-Loop Product of a 3D Cubic Array — In the 8×8×8 System the Degeneration to 8 Cells Stops and the Remaining State Enters a 2×2×2 Space: No-Seed Controls, 3 Precisions, and Comparison with 64×64×64
@@ -36,6 +36,8 @@ v1.2（XSci の v3）への AI 査読 3 本（xPeerd、Reviewer3、AI Review by 
 **公開ファイル（9 点）**：日本語の md・tex・PDF（83 ページ）、英語の md・tex・PDF（101 ページ、11.4 MB）、zip 3 つ（part1 849 ファイル、part2 668 ファイル、part3 478 ファイル）。公開後に Zenodo の 9 ファイルの MD5 が手元と一致することを確かめた。Concept DOI の転送先は 25467178。
 
 **公開スクリプト**：`zenodo_publish_paper_seed_every_step_v1_3_20261221.py`（`newversion`・`metadata`・`list`・`zip`・`publish`・`verify`）、メタデータ・下書きの記録・応答の json は同じ名前の系列。
+
+**XSci の v4**：Zenodo の v1.3 を公開した後、英語版の PDF（101 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001i`）の v4 として上げた。PDF は 10 MB を超えるので、変更の要約と AI 利用の申告を入力したダイアログに、木原さんがドラッグして入れた。申告は v3 の文に「v1.2 への AI 査読 3 本を Claude Code が読んで本文と元データに照合したこと、仮説の検証に使える種についての整数の確認と本文の改訂を著者の指示のもとで Claude Code が行ったこと」を足した。要旨は、項目 6・7・9 の 8 か所を直して保存し、読み込み直して表示を確かめた。v4 の AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で注文した（0 ドル。木原さんの指示により 2026-12-21 に注文。「Order placed. … started.」の表示を確認）。
 
 ## v1.2（2026-12-21）
 
