@@ -6,7 +6,7 @@
   results/readout_…_read_by_sum_and_difference_at_each_of_the_3_levels_…_20261220_equal_eps.tsv
   列: tau, Q_d_s（段ごとの読み、d = i, j, k、s = 0〜7）, P_d_k（フーリエの読み、k = 0〜7）, まとめの和の相対差の最大
 左: τ = 2000 のフーリエの読み P_d(k)。横軸は波数 k を、まとめ（差を取る一番上の段）ごとに並べ替えたもの：0 | 4 | 2, 6 | 1, 3, 5, 7。
-中: 同じ歩の段ごとの読み Q_d(s)。横軸は差を取る段の組：none | 0 | 1, 0+1 | 2, 0+2, 1+2, 0+1+2。
+中: 同じ歩の段ごとの読み Q_d(s)。横軸は差を取る段の組：none | 0 | 1, 0+1 | 2, 0+2, 1+2, 0+1+2（s = 0, 1, 2, …, 7 の順。s = s_0 + 2 s_1 + 4 s_2）。
 右: 添字 i の成分を、偶数の保存歩で切り替わりの手前（τ = 3840）まで。実線 = 段ごとの読み、破線 = フーリエの読みの k = 1, 2, 3（k = 7, 6, 5 と同じ値）。
 出力: results/<このファイル名>.png / .svg、_portrait_for_phone.png / .svg、.txt
 使い方: python3 このファイル
@@ -48,7 +48,7 @@ def stems(ax, V, order, labels, fs, title, xlabel, ylabel):
 
 def trace(ax, fs):
     t = E[:, 0]
-    for s, col, lab in ((0, C.BLUE, "none"), (1, C.RED, "level 0 only"), (2, C.GREEN, "upper levels, sum at level 0  (s = 1, 2, 1+2: one line)"), (3, C.ORANGE, "upper levels, difference at level 0  (three lines, one value)")):
+    for s, col, lab in ((0, C.BLUE, "none"), (1, C.RED, "level 0 only"), (2, C.GREEN, "upper levels, sum at level 0  (s = 2, 4, 6: one line)"), (3, C.ORANGE, "upper levels, difference at level 0  (s = 3, 5, 7: one value)")):
         ax.plot(t, E[:, 1 + s], color=col, lw=2.4, zorder=3)
         y = {0: E[100, 1] * 0.52, 1: E[100, 2] * 1.25, 2: E[100, 3] * 0.5, 3: E[100, 4] * 1.2}[s]
         ax.text(60, y, lab, fontsize=fs - 2, color=C.INK, va="bottom")
@@ -78,13 +78,13 @@ def draw(portrait):
     return fig
 
 
-txt = [f"tau = {TAU0}, equal seed. nested reading Q_d(s), s = " + ", ".join(SLAB)]
+txt = [f"tau = {TAU0}, equal seed. nested reading Q_d(s), s = 0..7, levels where the difference is taken: " + ", ".join(SLAB)]
 txt += [f"   index {d}: " + "  ".join(f"{v:.6g}" for v in Q[d]) for d in "ijk"]
 txt += ["Fourier reading P_d(k), k = 0..7"] + [f"   index {d}: " + "  ".join(f"{v:.6g}" for v in P[d]) for d in "ijk"]
 txt += ["group sums (nested | Fourier): " + "; ".join(f"index {d} level1_top {Q[d][2:4].sum():.6g} | {P[d][[2, 6]].sum():.6g}, level2_top {Q[d][4:].sum():.6g} | {P[d][[1, 3, 5, 7]].sum():.6g}" for d in "ijk")]
 txt += [f"largest relative difference of a group sum over all {len(D)} saved steps: {D[:, 49].max():.3g}"]
 up = E[:, 3:9]
 txt += [f"index i, even saved steps tau = 0..{LAST} after tau = 0: components with a difference between blocks, sum at level 0: min {E[1:, [3, 5, 7]].min():.6g}, max {E[1:, [3, 5, 7]].max():.6g};  difference at level 0: min {E[1:, [4, 6, 8]].min():.6g}, max {E[1:, [4, 6, 8]].max():.6g}",
-        f"   largest spread among s = 1, 2, 1+2: {np.ptp(E[1:, [3, 5, 7]], axis=1).max():.3g};  among s = 0+1, 0+2, 0+1+2: {np.ptp(E[1:, [4, 6, 8]], axis=1).max():.3g}",
+        f"   largest spread among s = 2, 4, 6 (difference at levels 1, 2, 1+2): {np.ptp(E[1:, [3, 5, 7]], axis=1).max():.3g};  among s = 3, 5, 7 (difference at levels 0+1, 0+2, 0+1+2): {np.ptp(E[1:, [4, 6, 8]], axis=1).max():.3g}",
         f"   components without a difference between blocks at tau = 2, {LAST}: none {E[1, 1]:.6g}, {E[-1, 1]:.6g};  level 0 only {E[1, 2]:.6g}, {E[-1, 2]:.6g}"]
 C.save_both(__file__, draw, txt, [SRC])

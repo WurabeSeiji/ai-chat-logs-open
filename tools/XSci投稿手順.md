@@ -118,3 +118,9 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 - ページ：https://xsci.com/manuscript/d7329e35-072e-4597-8147-be0a35801e42
 - 出したファイル：`hexagon_tri_specific_initial_data_en_20261202.pdf`、`hexagon_submission_en_20261202.zip`、`figures_and_programs_hexagon_20261202.zip`
 - 詳細：`次元の生成構造/RELEASE_NOTES_triangle_loop_hexagon_symmetry_required_by_attraction_v1.md` の「XSci で公開し、AI 査読を依頼」の節
+
+補足（2026-12-21、3 論文の版上げ）：
+
+- 要旨の一部だけを足すときは、全文を打ち直さなくてよい。エディタを開き、足す位置のテキストノードにカーソルを置いてから（ページの中でスクリプトから選択範囲を設定する）、足す文だけを打つ。数式の直後に足すときは、数式の次のテキストノードの先頭にカーソルを置く。保存の後は読み込み直して、足した文が出ていることを確かめる。
+- 各版の AI 利用の申告は、原稿のページの「Versions」の各版の下に全文が出ている。次の版の申告は、そこから前の版の文を読んで書く。
+- 「Upload Version」を押した直後の画面には新しい版が出ないことがある。読み込み直して「Download v<n> (PDF)」のボタンで確かめる。

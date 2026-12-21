@@ -302,8 +302,8 @@ def fig4():
             a.set_ylabel("number of nonzero cells")
             axes[1][col].set_ylabel("bit length of the\ncommon exponent of 2")
         axes[1][col].set_xlabel("step τ (a count of Tri, not a time)")
-    axes[1][0].text(0.97, 0.05, "magnitude m → 4n³m³ at every step:\nthe exponent triples, so its bit length\ngrows by log2 3 ≈ 1.585 per step",
-                    transform=axes[1][0].transAxes, va="bottom", ha="right", fontsize=8.5)
+    axes[1][0].text(0.04, 0.96, "m → 4n³m³ at every step:\nlog2 m → 3 log2 m\n     + (2 + 3 log2 n),\nso the bit length of the\nexponent grows by\nlog2 3 ≈ 1.585 per step",
+                    transform=axes[1][0].transAxes, va="top", ha="left", fontsize=8)
     fig.suptitle("No seed, 512-bit mantissa: the number of nonzero cells does not change while the common magnitude keeps growing", x=0.125, y=0.985, ha="left", fontsize=11)
     save(fig, "fig5_runs_without_seed", ["size", "run", "tau_first", "tau_last", "nz_min", "nz_max", "E_bitlen_last"], rows)
     return info

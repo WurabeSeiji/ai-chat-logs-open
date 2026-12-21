@@ -1,12 +1,13 @@
-# リリースノート：三次元正方配列の三角形ループ積で、種なしの状態にある局在した倍音構造とベース波（v1.0・v1.1）
+# リリースノート：三次元正方配列の三角形ループ積で、種なしの状態にある局在した倍音構造とベース波（v1.0・v1.1・v1.2）
 
 - **公開日**：2026-12-20（Zenodo のレコードの日付。送信の完了は日本時間 2026-12-21 未明）
 - **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
-- **Zenodo URL**：https://zenodo.org/records/25464092（v1.1、最新）、https://zenodo.org/records/25454508（v1.0）
+- **Zenodo URL**：https://zenodo.org/records/25467179（v1.2、最新）、https://zenodo.org/records/25464092（v1.1）、https://zenodo.org/records/25454508（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25454507`（https://doi.org/10.5281/zenodo.25454507）
+- **Version DOI（v1.2）**：`10.5281/zenodo.25467179`（https://doi.org/10.5281/zenodo.25467179）、2026-12-21
 - **Version DOI（v1.1）**：`10.5281/zenodo.25464092`（https://doi.org/10.5281/zenodo.25464092）、2026-12-21
 - **Version DOI（v1.0）**：`10.5281/zenodo.25454508`（https://doi.org/10.5281/zenodo.25454508）
-- **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼。v2（Zenodo の v1.1）は 2026-12-21 に公開し、AI 査読 3 種を公開で依頼
+- **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼。v2（Zenodo の v1.1）と v3（Zenodo の v1.2）は 2026-12-21 に公開し、それぞれ AI 査読 3 種を公開で依頼
 - **Hexagon**：出さない（仮説を含む報告論文のため）
 - **Zenn 記事**：`articles/triangle-loop-harmonics-base-wave-phase-lattice.md`
 - **note 記事（一般向け、日本語）**：原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_ja_v1.md`。12/16・12/17 の 2 本と今回の 1 本をまとめた記事
@@ -16,6 +17,25 @@
   - 基点として使える初期値の論文 [B]（本稿はその続き）：`10.5281/zenodo.25323242`（v1.1 は `10.5281/zenodo.25325975`）
   - 全ての状態に毎歩種を入れ続けた実験の論文 [S]：`10.5281/zenodo.25260553`（v1.1 は `10.5281/zenodo.25328245`）
   - 『引き込みが要求する対称性』[Hex]：`10.5281/zenodo.24734461`（v1.3 は `10.5281/zenodo.25443787`）
+
+## v1.2（2026-12-21）
+
+v1.1（XSci の v2）への AI 査読 3 本（Reviewer3、AI Review by XSci、xPeerd）を読み、指摘を本文・図・作図プログラムと照合して直した版。主張 1〜4 と数値は変わらない。走行と計算は足していない。指摘ごとの結果と、採らなかった指摘は、論文の付録 E に載せた。
+
+**直した点**
+
+- 図 16 の右のパネルの注記が、差を取る段の組（1、2、1+2）を s と書いていた。2.4 節の定義では s = 2, 4, 6 である。作図プログラム（`figure_n8_packed_8x8x8_equal_seed_deviation_from_the_reference_read_without_fourier_by_sum_and_difference_at_3_levels_…_20261220.py`）を直して、横・縦の図と出力のテキストを作り直した。線と数値は同じ。
+- 主張 2 の「倍音構造は分解能 N で決まる」について、N が決めるのは降りられる段の数で、8 本の倍音と重みが等しいことは N によらない、と要旨と主張 2 に書いた（主張の文は変えていない）。
+- 5.2 節に、1 本の添字ごとの導出が使う写像 A は第 1 添字と第 3 添字の半分を同時に入れ替えること、3 本の添字の等間隔は互いに独立に示されたものではないことを書いた。
+- 要旨の「主張しないこと」に、1 つの状態の中の対の位相が球面の関係に合ったのは 24 通りのうち 0 通り（双対な読みで 12 通り）だったこと（8.3 節）を書いた。
+
+**公開ファイル（7 点）**：日本語の md・tex・PDF（41 ページ）、英語の md・tex・PDF（50 ページ）、`programs_data_figures_paper_harmonics_base_wave_and_phase_lattice_20261220.zip`（632 ファイル）。公開後に Zenodo の 7 ファイルの MD5 が手元と一致することを確かめた。Concept DOI の転送先は 25467179。
+
+**公開の経過**：最初の送信で一部のファイルの送信が失敗して止まった。同じスクリプトをもう一度実行し、送信済みの分を飛ばして残りを送って公開した。
+
+**公開スクリプト**：`zenodo_publish_paper_harmonics_base_wave_and_phase_lattice_v1_2_20261221.py`（`newversion`・`metadata`・`list`・`zip`・`publish`・`verify`）、メタデータ・下書きの記録・応答の json は同じ名前の系列。
+
+**XSci の v3**：Zenodo の v1.2 を公開した後、英語版の PDF（50 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001j`）の v3 として上げた。「Changes Summary」に変更の要約と Zenodo の Version DOI を書き、AI 利用の申告は v2 の文に「v1.1 への AI 査読 3 本を Claude Code が読んで本文・図・作図プログラムに照合したこと、図 16 の注記の訂正と本文の改訂を著者の指示のもとで Claude Code が行ったこと」を足した。要旨は、足した 2 か所を入れて保存し、読み込み直して表示を確かめた。v3 の AI 査読 3 種を、報告を公開する条件で注文した（0 ドル。木原さんの指示により 2026-12-21 に注文。「Order placed. … started.」の表示を確認）。
 
 ## v1.1（2026-12-21）
 

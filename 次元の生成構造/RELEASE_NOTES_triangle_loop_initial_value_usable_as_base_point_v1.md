@@ -1,13 +1,14 @@
-# リリースノート：三次元正方配列の三角形ループ積で、基点として使える初期値（v1.0・v1.1・v1.2）
+# リリースノート：三次元正方配列の三角形ループ積で、基点として使える初期値（v1.0・v1.1・v1.2・v1.3）
 
 - **公開日**：2026-12-17
 - **著者**：木原 範昭（株式会社WFシステム、ORCID: `0009-0004-6753-4020`）
-- **Zenodo URL**：https://zenodo.org/records/25462879（v1.2、最新）、https://zenodo.org/records/25325975（v1.1）、https://zenodo.org/records/25323243（v1.0）
+- **Zenodo URL**：https://zenodo.org/records/25467177（v1.3、最新）、https://zenodo.org/records/25462879（v1.2）、https://zenodo.org/records/25325975（v1.1）、https://zenodo.org/records/25323243（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25323242`（https://doi.org/10.5281/zenodo.25323242）
+- **Version DOI（v1.3）**：`10.5281/zenodo.25467177`（https://doi.org/10.5281/zenodo.25467177）。2026-12-21 公開
 - **Version DOI（v1.2）**：`10.5281/zenodo.25462879`（https://doi.org/10.5281/zenodo.25462879）。2026-12-21 公開
 - **Version DOI（v1.1）**：`10.5281/zenodo.25325975`（https://doi.org/10.5281/zenodo.25325975）。2026-12-17 公開
 - **Version DOI（v1.0）**：`10.5281/zenodo.25323243`（https://doi.org/10.5281/zenodo.25323243）
-- **XSci**：DOI `10.66977/xsci.2612.001h`（https://xsci.com/manuscript/ce51aa47-4095-4c26-b56b-55e7ae660d88 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼。v2（2026-12-17）、v3（2026-12-21、Zenodo の v1.2）
+- **XSci**：DOI `10.66977/xsci.2612.001h`（https://xsci.com/manuscript/ce51aa47-4095-4c26-b56b-55e7ae660d88 ）。2026-12-17 公開（英語版）。AI 査読 3 種を公開で依頼。v2（2026-12-17）、v3（2026-12-21、Zenodo の v1.2）、v4（2026-12-21、Zenodo の v1.3）
 - **Zenn 記事**：`articles/triangle-loop-initial-value-usable-as-base-point.md`
 - **副題**：2×2×2 の符号配列を全区画の同じ位置に敷き詰めた状態は、種なしで崩れない：8×8×8・64×64×64 で 40,000 歩、512×512×512 で 100 歩、小さな乱れに 1 次で増える方向が、区画の数によらず無い
 - **英語題**：An Initial Value Usable as a Base Point in the Triangle-Loop Product of a 3D Cubic Array — A State with a 2×2×2 Sign Array Laid at the Same Position in Every Block Does Not Collapse Without a Seed: 40,000 Steps for 8×8×8 and 64×64×64, 100 Steps for 512×512×512, and No Direction in Which a Small Perturbation Grows to First Order, Whatever the Number of Blocks
@@ -15,6 +16,27 @@
   - 全ての状態に毎歩種を入れ続けた実験の論文 [S]（本稿はその続き）：`10.5281/zenodo.25260553`
   - 訂正総括論文 [Err]：`10.5281/zenodo.24886183`
   - 『引き込みが要求する対称性』[Hex]：`10.5281/zenodo.24734461`
+
+## v1.3（2026-12-21）
+
+v1.2（XSci の v3）への AI 査読 3 本（xPeerd、Reviewer3、AI Review by XSci）を読み、指摘を本文・保存した結果・整数の計算と照合して直した版。数値と数え上げた数は変わらない。走行は足していない。指摘ごとの確かめた結果と直した箇所、採らなかった指摘と理由は、論文の付録 F に載せた。
+
+**直した点**
+
+- 3.2 節の導出に抜けていた一段を書いた。混ぜた札の一方の符号を替えることは、係数が + の側の元 E_+ でスライスをはさむ取り替えと同じで、Tri(M)_j = 4 E_+ M_j E_+^{-1} になる。安定な 8 個の配列では E_+ = ±diag(1, −1) で、これが 4 a_i a_k T_ijk の形である。256 通りの符号配列について整数の計算で確かめ、E_+ が対角でない例（査読が挙げた形）も計算した。
+- 主張 5 と 3.4 節の「場所ごとの曲がりの違い」を「区画ごとの違い」に改めた。1 区画の中では、マスは結合の数で 4 種類、結合は大きさで 2 種類に分かれる。
+- 要旨に、1 マスを 1/16 だけ大きくした状態が約 15,400 歩で離れることを入れた。4.1 節に、10 万歩離れなかった 2 本は引き込みの範囲を示さないことを書いた（離れる歩数が ε の −2 乗で延びる場合の歩数を条件つきで書いた）。
+- 3.3 節の生成元の掛け方を成分で書いた。3.4 節の、式から数えた n の値を書き直した。
+- 図 5 の注記「指数部が 3 倍になる」を直した。対数は 1 歩ごとに 3 倍して定数を足す形で、N = 8 の 63,399 と N = 64 の 63,401 の差はこの式から出る（2.3 節に式）。作図プログラムを直して図 5 を作り直した。
+- 図 1 の説明に、色の付け方の理由を書いた（図は変えていない）。
+
+**足したプログラム**：`check_base_point_2x2x2_sign_arrays_mixed_label_sign_flip_equals_conjugation_by_the_slice_combination_with_plus_coefficient_which_is_plus_minus_diag_1_minus1_for_all_8_stable_arrays_exact_integers_20261221.py` と `results/` の同名の `.txt`。
+
+**公開ファイル（7 点）**：日本語の md・tex・PDF（30 ページ）、英語の md・tex・PDF（39 ページ）、`programs_data_figures_paper_base_point_initial_value_20261217.zip`（480 ファイル）。公開後に Zenodo の 7 ファイルの MD5 が手元と一致することを確かめた。Concept DOI の転送先は 25467177。
+
+**公開スクリプト**：`zenodo_publish_paper_base_point_initial_value_v1_3_20261221.py`（`newversion`・`metadata`・`list`・`zip`・`publish`・`verify`）、メタデータ・下書きの記録・応答の json は同じ名前の系列。
+
+**XSci の v4**：Zenodo の v1.3 を公開した後、英語版の PDF（39 ページ、Zenodo のものと同じファイル）を XSci の同じ原稿（DOI `10.66977/xsci.2612.001h`）の v4 として上げた。「Changes Summary」に変更の要約と Zenodo の Version DOI を書き、AI 利用の申告は v3 の文に「v1.2 への AI 査読 3 本を Claude Code が読んで本文と保存した結果に照合したこと、3.2 節の導出の一段と整数の確認・図 5 の注記の訂正・本文の改訂を著者の指示のもとで Claude Code が行ったこと」を足した。要旨は、足した 3 文を入れて保存し、読み込み直して表示を確かめた。v4 の AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を、報告を公開する条件で注文した（0 ドル。木原さんの指示により 2026-12-21 に注文。「Order placed. … started.」の表示を確認）。
 
 ## v1.2（2026-12-21）
 
