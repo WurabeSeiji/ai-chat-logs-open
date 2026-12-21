@@ -56,28 +56,30 @@ def clean(ax):
 
 
 BOXES_JA = [
-    (0.3, 4.55, 7.6, 4.1, "#e8f1f8", BLUE, "主張 1：波動関数の分母の中の Tri（本稿で新しく示す）",
-     ["・ B = 輪 − 四面体 = ½Σ‖[M^a,M^b]‖²（一般の N）。四面体の勾配が 4 Tri",
-      "・ B = 0（局所性が最大）の上で、Tri は各点の重みを 3 乗する",
+    (0.3, 4.55, 7.6, 4.1, "#e8f1f8", BLUE, "主張 1：波動関数の分母の中の Tri",
+     ["・ 分母 B = 輪 − 四面体 = ½Σ‖[M^a,M^b]‖² は [S13b] の式 (74)(75)",
+      "・ 四面体の項は Tri の母関数（勾配 4 Tri [K1]）。B = 0（零点で同時",
+      "   対角化 [S13b]、直交分解 [BDHR17]）の上で Tri は重みを 3 乗する",
       "・ N = 2：λ ≠ 0 の Tri の固定点は全て B = 0 の上",
-      "・ N = 3（S3 不変部分空間）：B = 0 の実数の点は 3 個で、全て",
-      "   Tri の固定点。ピーク候補の面 L3・L4（「力学に根ざす」面）の上の",
-      "   B の零点は、ちょうど Tri の固定点",
-      "・ 部分空間の中で反発しない固定点は B = 0 の 3 点だけ"]),
+      "・ N = 3（S3 不変）：M(v) = Σ v_a M^a = (x1 − x3) I + (2x2 + x3) v v^T。",
+      "   ピーク候補の面 L3 は M(v) ∝ I、L4 は M(v) ∝ v v^T",
+      "・ B = 0 の 3 点は S3 で閉じた枠の上の等しい重みの配位で、対称性から",
+      "   固定点。(1,1,1) は L4 の上、他の 2 点は L3 の上（v1.0 の主張を訂正）"]),
     (8.1, 4.55, 7.6, 4.1, "#e9f5ee", GREEN, "主張 2：結晶 U* と 2005 年の解の形",
      ["・ 2005 年の形 C_iBC = k(J_i)_BC をそのまま置くと Tri = 0（核）",
       "・ 全反対称化した生成子のブロックだけでは固定点でない",
       "・ 構造定数 B_f と生成子のブロック Σ B_cc の平面の上の",
       "   固定点は 2 つだけ：純粋なリー代数と U*（比 −3 : 5）",
-      "・ 全空間では鞍、対称性で動かない部分空間の中では引き込む",
-      "   （N = 3 の完全対称な側でも同じ形：同じ重みの点は倍率 3 の鞍）"]),
-    (0.3, 0.35, 7.6, 3.95, "#fbeee4", RED, "主張 3：先行研究の課題に、Tri の反復の側で答えた点",
-     ["・ 対称性は選ばれるか → 引き込みが対称性を要求する [K1]",
+      "・ F の平面の中の倍率：リー代数 0、U* は −21/8（反発）",
+      "   引き込むのは減衰つきの写像（0 < κ < 16/29）のときだけ [K1]"]),
+    (0.3, 0.35, 7.6, 3.95, "#fbeee4", RED, "主張 3：先行研究の課題と Tri の反復の側の結果の対応",
+     ["・ 対称性は選ばれるか → 引き込みが対称性を要求する例 [K1]",
       "・ 対称な固定点の安定性 → 倍率を有理数で厳密に [K1]",
       "・ 作用を選ぶ原理 → 作用を選ばず Tri だけを置く",
       "・ 反対称の側 → 結果はリー代数の側にある [K1]",
       "・ 振動が無い → 2 歩周期の振動と長い周期のうなり [K3, K4]",
-      "・ 解を空間として読めない → 倍音と位相差の格子（仮説）[K4]"]),
+      "・ 解を空間として読めない → 倍音と位相差の格子（仮説）[K4]",
+      "   いずれも別の系の結果。正準テンソル模型の力学との対応は未証明"]),
     (8.1, 0.35, 7.6, 3.95, "#f3eef7", PURPLE, "気づきと課題",
      ["気づき：固定点はリー群の不変テンソルから作れる [S05a]、",
       "  倍率は 2010 年に先に求められていた [S10]、非結合は必要 [S11a]、",
@@ -88,28 +90,30 @@ BOXES_JA = [
 ]
 
 BOXES_EN = [
-    ("Claim 1: Tri in the wavefunction denominator (new)",
-     ["• B = ring − tetra = ½Σ‖[M^a,M^b]‖² (any N); grad tetra = 4 Tri",
-      "• On B = 0 (maximal locality) Tri cubes the weight of each point",
+    ("Claim 1: Tri in the wavefunction denominator",
+     ["• Denominator B = ring − tetra = ½Σ‖[M^a,M^b]‖²: eqs. (74)(75) of [S13b]",
+      "• tetra generates Tri (grad = 4 Tri [K1]). On B = 0 (simultaneously",
+      "   diagonal [S13b], odeco [BDHR17]) Tri cubes the weight of each point",
       "• N = 2: every Tri fixed point with λ ≠ 0 lies on B = 0",
-      "• N = 3 (S3-invariant subspace): the real points with B = 0 are 3,",
-      "   all Tri fixed points; on the possible-peak planes L3, L4 ('rooted in",
-      "   dynamics') the real zeros of B are exactly the Tri fixed points",
-      "• Not repelling in the subspace: only the 3 points with B = 0"]),
+      "• N = 3 (S3-invariant): M(v) = Σ v_a M^a = (x1 − x3) I + (2x2 + x3) v v^T;",
+      "   possible-peak plane L3 is M(v) ∝ I, L4 is M(v) ∝ v v^T",
+      "• The 3 points with B = 0 are equal weights on S3-closed frames, fixed",
+      "   by symmetry; (1,1,1) on L4, the other two on L3 (v1.0 corrected)"]),
     ("Claim 2: the crystal U* and the 2005 ansatz",
      ["• The 2005 ansatz C_iBC = k(J_i)_BC as it is: Tri = 0 (kernel)",
       "• The antisymmetrized generator block alone is not a fixed point",
       "• On the plane of the structure constants B_f and Σ B_cc",
       "   only 2 fixed points: the pure Lie algebra and U* (ratio −3 : 5)",
-      "• Saddle in the full space, attracting in the symmetric subspace",
-      "   (same shape for symmetric N = 3: equal weights, saddle with 3)"]),
-    ("Claim 3: earlier open problems answered on the Tri side",
-     ["• Are symmetries selected? → attraction requires a symmetry [K1]",
+      "• In-plane multipliers of F: Lie algebra 0, U* −21/8 (repelling);",
+      "   attracting only under the damped map, 0 < κ < 16/29 [K1]"]),
+    ("Claim 3: earlier open problems and results on the Tri side",
+     ["• Are symmetries selected? → an example where attraction requires one [K1]",
       "• Stability of symmetric fixed points → exact rational multipliers [K1]",
       "• Principle to choose the action → no action; Tri only",
       "• The antisymmetric side → results on the Lie-algebra side [K1]",
       "• No oscillation → period-2 oscillation and a long-period beat [K3, K4]",
-      "• Not read as space → harmonics, phase lattice (hypothesis) [K4]"]),
+      "• Not read as space → harmonics, phase lattice (hypothesis) [K4]",
+      "   Results of another system; no link to CTM dynamics is shown"]),
     ("Things learned and open issues",
      ["Learned: fixed points from invariant tensors of Lie groups [S05a];",
       "  multipliers computed first in 2010 [S10]; non-associativity needed [S11a];",
@@ -129,8 +133,9 @@ def fig1():
     for x, y, w, h, bg, col, head, lines in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15", fc=bg, ec=col, lw=2.2))
         ax.text(x + 0.25, y + h - 0.45, head, fontsize=tx(16, 15), color=col, weight="bold")
+        step = min(0.45, (h - 1.15) / max(len(lines) - 1, 1))  # boxes with more lines are packed tighter
         for n, s in enumerate(lines):
-            ax.text(x + 0.25, y + h - 1.0 - 0.45 * n, s, fontsize=tx(13.2, 12.4), color=INK)
+            ax.text(x + 0.25, y + h - 1.0 - step * n, s, fontsize=tx(13.2, 12.4), color=INK)
     fig.subplots_adjust(0, 0, 1, 1); fig.savefig(str(OUT) + "_fig1.png", dpi=110); plt.close(fig)
 
 
