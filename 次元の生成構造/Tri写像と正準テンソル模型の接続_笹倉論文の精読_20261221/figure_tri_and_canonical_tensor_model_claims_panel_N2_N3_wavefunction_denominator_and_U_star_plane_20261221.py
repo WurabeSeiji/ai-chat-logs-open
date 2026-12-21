@@ -57,19 +57,19 @@ def clean(ax):
 
 BOXES_JA = [
     (0.3, 4.55, 7.6, 4.1, "#e8f1f8", BLUE, "主張 1：波動関数の分母の中の Tri",
-     ["・ 分母 B = 輪 − 四面体 = ½Σ‖[M^a,M^b]‖² は [S13b] の式 (74)(75)",
-      "・ 四面体の項は Tri の母関数（勾配 4 Tri [K1]）。B = 0（零点で同時",
-      "   対角化 [S13b]、直交分解 [BDHR17]）の上で Tri は重みを 3 乗する",
-      "・ N = 2：λ ≠ 0 の Tri の固定点は全て B = 0 の上",
-      "・ N = 3（S3 不変）：M(v) = Σ v_a M^a = (x1 − x3) I + (2x2 + x3) v v^T。",
-      "   ピーク候補の面 L3 は M(v) ∝ I、L4 は M(v) ∝ v v^T",
-      "・ B = 0 の 3 点は S3 で閉じた枠の上の等しい重みの配位で、対称性から",
-      "   固定点。(1,1,1) は L4 の上、他の 2 点は L3 の上（v1.0 の主張を訂正）"]),
+     ["・ [NSS14] の分母 B = 輪 − 四面体 = ½Σ‖[M^a,M^b]‖²（[S13b] (74) の 2 倍）",
+      "・ 四面体の項は Tri の母関数（勾配 4 Tri [K1]）。B = 0（同時対角化",
+      "   [S13b]、直交分解 [BDHR17]）の上で Tri は重みを 3 乗する",
+      "・ B = 0 の固定点の全空間での倍率（一般の N）：1 点（ランク 1）は",
+      "   反発する向きなし、2 点以上は倍率 3 の鞍",
+      "・ N = 2：λ ≠ 0 の固定点は全て B = 0 の上（O(2) で 2 種類）",
+      "・ N = 3（S3 不変）：λ ≠ 0 の固定点は O(3) で 4 種類、B = 0 は 2 種類。",
+      "   全空間で反発しないのはランク 1 だけ"]),
     (8.1, 4.55, 7.6, 4.1, "#e9f5ee", GREEN, "主張 2：結晶 U* と 2005 年の解の形",
      ["・ 2005 年の形 C_iBC = k(J_i)_BC をそのまま置くと Tri = 0（核）",
       "・ 全反対称化した生成子のブロックだけでは固定点でない",
       "・ 構造定数 B_f と生成子のブロック Σ B_cc の平面の上の",
-      "   固定点は 2 つだけ：純粋なリー代数と U*（比 −3 : 5）",
+      "   固定点は 2 つだけ：リー代数と U*（−3 : 5、正規直交で −1 : √5）",
       "・ F の平面の中の倍率：リー代数 0、U* は −21/8（反発）",
       "   引き込むのは減衰つきの写像（0 < κ < 16/29）のときだけ [K1]"]),
     (0.3, 0.35, 7.6, 3.95, "#fbeee4", RED, "主張 3：先行研究の課題と Tri の反復の側の結果の対応",
@@ -91,19 +91,19 @@ BOXES_JA = [
 
 BOXES_EN = [
     ("Claim 1: Tri in the wavefunction denominator",
-     ["• Denominator B = ring − tetra = ½Σ‖[M^a,M^b]‖²: eqs. (74)(75) of [S13b]",
+     ["• [NSS14] denominator B = ring − tetra = ½Σ‖[M^a,M^b]‖² (twice [S13b] (74))",
       "• tetra generates Tri (grad = 4 Tri [K1]). On B = 0 (simultaneously",
       "   diagonal [S13b], odeco [BDHR17]) Tri cubes the weight of each point",
-      "• N = 2: every Tri fixed point with λ ≠ 0 lies on B = 0",
-      "• N = 3 (S3-invariant): M(v) = Σ v_a M^a = (x1 − x3) I + (2x2 + x3) v v^T;",
-      "   possible-peak plane L3 is M(v) ∝ I, L4 is M(v) ∝ v v^T",
-      "• The 3 points with B = 0 are equal weights on S3-closed frames, fixed",
-      "   by symmetry; (1,1,1) on L4, the other two on L3 (v1.0 corrected)"]),
+      "• Full-space multipliers of B = 0 fixed points (any N): one point (rank 1)",
+      "   has no repelling direction; two or more points: saddle, multiplier 3",
+      "• N = 2: every fixed point with λ ≠ 0 lies on B = 0 (2 classes under O(2))",
+      "• N = 3 (S3-invariant): 4 classes of λ ≠ 0 fixed points under O(3), 2 on B = 0;",
+      "   only rank 1 has no repelling direction in the full space"]),
     ("Claim 2: the crystal U* and the 2005 ansatz",
      ["• The 2005 ansatz C_iBC = k(J_i)_BC as it is: Tri = 0 (kernel)",
       "• The antisymmetrized generator block alone is not a fixed point",
       "• On the plane of the structure constants B_f and Σ B_cc",
-      "   only 2 fixed points: the pure Lie algebra and U* (ratio −3 : 5)",
+      "   only 2 fixed points: Lie algebra and U* (−3 : 5; orthonormal −1 : √5)",
       "• In-plane multipliers of F: Lie algebra 0, U* −21/8 (repelling);",
       "   attracting only under the damped map, 0 < κ < 16/29 [K1]"]),
     ("Claim 3: earlier open problems and results on the Tri side",
@@ -212,7 +212,7 @@ def fig3(e2):
     ax.add_patch(plt.Circle((0, 0), 1, fill=False, ec=GREY, lw=1.2))
     pcols = {"L1 (SO(2))": PURPLE, "L2 (Grassmann)": GREY, "L3 (2x2+x3)": GREEN, "L4 (-x1+x3)": ORANGE}
     plabel = {"L1 (SO(2))": tx("L1：SO(2) で不変", "L1: SO(2) invariant"), "L2 (Grassmann)": tx("L2：グラスマンの点", "L2: Grassmann point"),
-              "L3 (2x2+x3)": tx("L3：2x₂+x₃ = 0（力学に根ざす）", "L3: 2x₂+x₃ = 0 (rooted in dynamics)"), "L4 (-x1+x3)": tx("L4：−x₁+x₃ = 0（力学に根ざす）", "L4: −x₁+x₃ = 0 (rooted in dynamics)")}
+              "L3 (2x2+x3)": tx("L3：2x₂+x₃ = 0（[NSS14] は力学に根ざすと推測）", "L3: 2x₂+x₃ = 0 (dynamical origin suggested in [NSS14])"), "L4 (-x1+x3)": tx("L4：−x₁+x₃ = 0（[NSS14] は力学に根ざすと推測）", "L4: −x₁+x₃ = 0 (dynamical origin suggested in [NSS14])")}
     for name, f in e2.planes.items():
         c = np.array([float(f.coeff(v)) for v in (x1, x2, x3)])
         n = c / np.diag(S); n /= np.linalg.norm(n)            # 面の法線（u 座標）
@@ -251,7 +251,7 @@ def fig3(e2):
         ax.plot([], [], mk, color=col, ms=13, mec="white", label=kind)
     ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.01), ncol=2, fontsize=12.5, framealpha=0.95)
     ax.set_aspect("equal"); ax.set_xlim(-1.08, 1.08); ax.set_ylim(-1.08, 1.08); ax.set_axis_off()
-    fig.suptitle(tx("N = 3（S3 不変部分空間）：B = 0 の点は全て Tri の固定点で、ピーク候補の面の上にある", "N = 3 (S3 subspace): every point with B = 0 is a Tri fixed point"), fontsize=20, color=INK, x=0.02, ha="left", weight="bold")
+    fig.suptitle(tx("N = 3（S3 不変部分空間）：Tri の固定点と B（B = 0 の点は O(3) で 2 種類）", "N = 3 (S3 subspace): Tri fixed points and B (B = 0 points: 2 classes under O(3))"), fontsize=20, color=INK, x=0.02, ha="left", weight="bold")
     fig.text(0.02, 0.925, tx("P_aaa = x₁, P_abb = x₂, P_abc = x₃。射影平面を半球の正射影で表示（P と −P は同じ点）。線は 1410.2683 の 4 つのピーク候補の面。", "P_aaa = x₁, P_abb = x₂, P_abc = x₃; hemisphere view (P and −P are one point); lines: the 4 possible-peak planes of 1410.2683"),
              fontsize=13, color=INK2)
     fig.subplots_adjust(0.02, 0.17, 0.98, 0.91); fig.savefig(str(OUT) + "_fig3.png", dpi=110); plt.close(fig)
@@ -278,7 +278,7 @@ def fig4(e3):
         u1, u2 = float(xr) * math.sqrt(g1), float(yr) * math.sqrt(g2)
         d = math.degrees(math.atan2(u2, u1)) % 180
         lamv = sp.simplify(e3.cx.subs({x: xr, y: yr}) / xr)
-        label = tx("純粋なリー代数 B_f", "pure Lie algebra B_f") if yr == 0 else tx("結晶 U*（x : y = −3/5 : 1）", "crystal U* (x : y = −3/5 : 1)")
+        label = tx("純粋なリー代数 B_f", "pure Lie algebra B_f") if yr == 0 else tx("結晶 U*\n整数の基底で x : y = −3 : 5\n正規直交の座標で −1 : √5", "crystal U*\nx : y = −3 : 5 in the integer basis\n−1 : √5 in orthonormal coordinates")
         ax.plot(d, 0, "o", color=RED, ms=15, mec="white", mew=2.2, zorder=5)
         ax.annotate(f"{label}\nλ = {lamv}", (d, 0), (d + (6 if d < 120 else -40), 0.55), fontsize=15, color=INK,
                     arrowprops=dict(arrowstyle="-", color=GREY))
@@ -287,7 +287,7 @@ def fig4(e3):
     ax.set_xlabel(tx("平面の中の向き（度）  0° = 構造定数のブロック B_f、90° = 生成子のブロック Σ B_cc（正規直交の座標）", "direction in the plane (deg)  0° = structure-constant block B_f, 90° = generator block Σ B_cc (orthonormal coordinates)"), fontsize=13.5, color=INK2)
     ax.set_ylabel(tx("T と Tri(T) のなす角の正弦", "sine of the angle between T and Tri(T)"), fontsize=14, color=INK2)
     fig.suptitle(tx("結晶 U* の平面：Tri の固定点は、純粋なリー代数と U* の 2 つだけ", "Plane of the crystal U*: the only Tri fixed points are the pure Lie algebra and U*"), fontsize=22, color=INK, x=0.02, ha="left", weight="bold")
-    fig.text(0.02, 0.905, tx("2005 年の解の形（群の生成子を表現の上に置く）を全反対称化したブロックだけ（90°）では固定点でなく、構造定数と −3 : 5 で混ぜたときに固定点になる", "The antisymmetrized block of the 2005 ansatz (group generators on a representation) alone (90°) is not a fixed point; mixed −3 : 5 with the structure constants it is"), fontsize=13, color=INK2)
+    fig.text(0.02, 0.905, tx("2005 年の解の形（群の生成子を表現の上に置く）を全反対称化したブロックだけ（90°）では固定点でなく、構造定数と整数の基底で −3 : 5 で混ぜたときに固定点になる", "The antisymmetrized 2005-ansatz block alone (90°) is not fixed; mixed with the structure constants at −3 : 5 (integer basis), it is"), fontsize=13, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 0.89)); fig.savefig(str(OUT) + "_fig4.png", dpi=110); plt.close(fig)
 
 

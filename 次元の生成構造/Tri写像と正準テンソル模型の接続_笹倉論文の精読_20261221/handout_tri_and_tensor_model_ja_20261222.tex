@@ -1,10 +1,10 @@
-% A4 1 枚のハンドアウト（論文「三角形ループ積 Tri の反復とテンソル模型」v1.1 の要約）
+% A4 1 枚のハンドアウト（論文「三角形ループ積 Tri の反復とテンソル模型」v1.2 の要約）
 % 組版：このフォルダで  python3 build_handout_tri_and_tensor_model_20261222.py
 %   公開版（メールなし）と、印刷用の版（メール入り、*_print.pdf、Git に入れない）を作る。
 %   メールアドレスは環境変数 HANDOUT_EMAIL から読み、このファイルには書かない。
-% 数値と式は全て論文本文と実験 1〜6 の実行記録（results/）からとった。
+% 数値と式は全て論文本文と実験 1〜7 の実行記録（results/）からとった。
 \documentclass[a4paper,9pt]{ltjsarticle}
-\usepackage[margin=12mm,top=9mm,bottom=8mm]{geometry}
+\usepackage[margin=12mm,top=8mm,bottom=6mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -21,7 +21,7 @@
 {\Large\bfseries 三角形ループ積 Tri の反復とテンソル模型}\\[1pt]
 {\small 正準テンソル模型の波動関数の分母の中の Tri，結晶 $U^*$ と 2005 年の解の形}\\[2pt]
 {\normalsize\bfseries 木原 範昭}\quad{\small 所属：株式会社WFシステム\ifdefined\contactemail\quad メール：\href{mailto:\contactemail}{\contactemail}\fi\quad ORCID：0009-0004-6753-4020}\\[1pt]
-{\small 論文 v1.1（日本語・英語。3 本の AI 査読を受けて改訂）\quad DOI \href{https://doi.org/10.5281/zenodo.25504073}{10.5281/zenodo.25504073}（Concept DOI 10.5281/zenodo.25495029）\quad
+{\small 論文 v1.2（日本語・英語。2 回・6 本の AI 査読を受けて改訂）\quad DOI \href{https://doi.org/10.5281/zenodo.25507132}{10.5281/zenodo.25507132}（Concept DOI 10.5281/zenodo.25495029）\quad
 \href{https://github.com/WurabeSeiji/ai-chat-logs-open}{github.com/WurabeSeiji/ai-chat-logs-open}}
 
 \vspace{-2pt}\noindent\rule{\linewidth}{0.4pt}
@@ -35,24 +35,22 @@
 \[
 B=\mathrm{ring}-\mathrm{tetra}=\tfrac12\textstyle\sum_{a,b}\lVert[M^{(a)},M^{(b)}]\rVert^2\ge0,\qquad \nabla\,\mathrm{tetra}=4\,\Tri(P).
 \]
-$B$ は 1410.2683 の式 (3.14) です。2 つの形と，零点で $M^{(a)}$ が同時に対角化されることは，1305.6389 の式 (74)〜(78) に既にあります（v1.0 ではこれを見落としていました）。私が加えたのは，四面体の項が $\mathrm{tetra}=\langle P,\Tri P\rangle$，つまり $\Tri$ の母関数であるという点です（勾配の式は前報）。
+$B$ は 1410.2683 の式 (3.14) で，1305.6389 の式 (74) の分母の 2 倍です。2 つの形と，零点で $M^{(a)}$ が同時に対角化されることは，1305.6389 の式 (74)〜(78) に既にあります（v1.0 ではこれを見落としていました）。私が加えたのは，四面体の項が $\mathrm{tetra}=\langle P,\Tri P\rangle$，つまり $\Tri$ の母関数であるという点です（勾配の式は前報）。
 \begin{itemize}
 \item $B=0$ $\Leftrightarrow$ $P=\sum_sp_s\,u_s^{\otimes3}$（$u_s$ は正規直交。1305.6389 の式 (78)，テンソル分解の文献でも既知）。そこでは $\Tri$ は各点の重みを 3 乗する写像。
-\item $N=2$：$\lambda\neq0$ の $\Tri$ の固定点は全て $B=0$ の上にある。
-\item $N=3$ の $S_3$ 不変部分空間（1410.2683 の 4.1 節）：$v=(1,1,1)$ との縮約で
-$\sum_av_aM^{(a)}=(x_1-x_3)\,I+(2x_2+x_3)\,vv^{\mathsf T}$。
-ピークの候補の面 $2x_2+x_3=0$ は「$\sum_av_aM^{(a)}\propto I$」，$-x_1+x_3=0$ は「$\propto vv^{\mathsf T}$」と書けます（$x_1+6x_2+2x_3=0$ が $v_av_bP_{abc}=0$ であるのと同じ種類の条件）。
-\item 同じ式の $B$ が 0 の点は 3 個（$S_3$ で閉じた枠の上の等しい重みの配位）で，上の形から $(1,1,1)$ は後者，他の 2 個は前者の面の上にあり，対称性から $\Tri$ の固定点です（AI 査読のご指摘）。
+\item $B=0$ の上の固定点（重みの絶対値が等しい点の集まり）の全空間での倍率は，どの $N$ でも 3・1・0 だけで，1 点（ランク 1）の配位だけが反発する向きをもちません（2 点以上は倍率 3 の鞍）。
+\item $N=2$：$\lambda\neq0$ の $\Tri$ の固定点は全て $B=0$ の上にあり，回転で同一視すると 2 種類です。
+\item $N=3$ の $S_3$ 不変部分空間（1410.2683 の 4.1 節）：$\lambda\neq0$ の固定点は $O(3)$ で同一視すると 4 種類（$B=0$ が 2 種類，$B\neq0$ が 2 種類）で，全空間で反発する向きをもたないのはランク 1 の配位だけです。
 \end{itemize}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}
 \vspace{0pt}
 \includegraphics[width=\linewidth]{results/figure_tri_and_canonical_tensor_model_claims_panel_N2_N3_wavefunction_denominator_and_U_star_plane_20261221_fig3.png}\\[-1pt]
-{\footnotesize $N=3$ の $S_3$ 不変部分空間の上の $B/\lVert P\rVert^4$。線はピークの候補の 4 つの面，赤い丸が $B=0$ の $\Tri$ の固定点。}
+{\footnotesize $N=3$ の $S_3$ 不変部分空間の上の $B/\lVert P\rVert^4$。線はピークの候補の 4 つの面，赤い丸が $B=0$ の $\Tri$ の固定点（$O(3)$ で 2 種類）。}
 \end{minipage}
 
 \sect{3\quad 主結果 B：結晶 $U^*$ は 2005 年の解の形から作れる}
-2005 年の形 $C_{iBC}=k(J_i)_{BC}$（hep-th/0511154 の式 (23)）をそのまま置くと，$\Tri$ の輪がつながらず $\Tri(C)=0$ です。生成子のブロックを全反対称化した $\sum_cB_{cc}$ と構造定数のブロック $B_f$ の平面 $xB_f+y\sum_cB_{cc}$ では，固定点の条件は $y(5x+3y)(5x^2-8xy+5y^2)=0$ となり，実数の固定点は純粋なリー代数 $(1:0)$ と，前報の 54 次元の結晶 $U^*$ $(-3:5)$ の 2 つだけです。$U^*$ は，先生の言われる「リー群の不変テンソルから作る解」の一つでした。
+2005 年の形 $C_{iBC}=k(J_i)_{BC}$（hep-th/0511154 の式 (23)）をそのまま置くと，$\Tri$ の輪がつながらず $\Tri(C)=0$ です。生成子のブロックを全反対称化した $\sum_cB_{cc}$ と構造定数のブロック $B_f$ の平面 $xB_f+y\sum_cB_{cc}$ では，固定点の条件は $y(5x+3y)(5x^2-8xy+5y^2)=0$ となり，実数の固定点は純粋なリー代数 $(1:0)$ と，前報の 54 次元の結晶 $U^*$（整数の基底で $-3:5$，正規直交の座標で $-1:\sqrt5$）の 2 つだけです（$\mathfrak{su}(5)$ と 3 つの複製の場合）。$U^*$ は，先生の言われる「リー群の不変テンソルから作る解」の一つでした。
 
 \sect{4\quad ご論文の課題と，Tri の反復の側の結果の対応}
 \begin{itemize}
@@ -65,11 +63,11 @@ $\sum_av_aM^{(a)}=(x_1-x_3)\,I+(2x_2+x_3)\,vv^{\mathsf T}$。
 固定点はリー群の不変テンソルから一般に作れること（2005）。固定点のまわりの倍率は 1005.3088 で先に求められていたこと（$K=0$ の 3 は動径方向）。非結合性が必要なこと（1104.1463 脚注 34）。対称な部分空間に制限して厳密に解く手続き（1410.2683）。計量を 2 次のモーメントで読む式（1506.04872，1609.01946）。
 
 \sect{6\quad 示していないこと}
-$N=3$ の $B$ は同じ縮約の式で定めた局所性の尺度で，$N=3$ の解の分母ではありません。v1.0 で「$B=0$ の点が固定点」を主張としたのは誤りで，対称性の帰結でした（3 本の AI 査読を受けて v1.1 で直しました）。$N=3$ の全空間での固定点の数え上げ，$N\ge4$ はまだです。
+$N=3$ の $B$ は同じ縮約の式で定めた局所性の尺度で，$N=3$ の解の分母ではありません。v1.1 までは対称性から自動的に出ることを主張に含め，回転で写り合う点を別に数えていました（v1.2 で訂正）。面 $2x_2+x_3=0$，$-x_1+x_3=0$ の運動学的な特徴づけは得られていません。$N=3$ の全空間での固定点の数え上げ，$N\ge4$ はまだです。
 
 \sect{7\quad 先生にお伺いしたいこと}
 \begin{enumerate}[label=(\arabic*)]
-\item $2x_2+x_3=0$ と $-x_1+x_3=0$ が「$\sum_av_aM^{(a)}\propto I$」「$\propto vv^{\mathsf T}$」と書けることは，1410.2683 で探しておられた特徴づけに当たるでしょうか。それとも，力学に根ざすというお見通しとは別の話でしょうか。
+\item 1710.07449 の一般の $N$ の波動関数で，ランク 1 の配位や，重みの等しい点の集まり（$B=0$ の上の $\Tri$ の固定点）は，どのような値になるでしょうか。ピークとの関係を調べる手がかりをお教えいただけましたら幸いです。
 \item 反対称の側を含む一般化エルミートな模型（1111.2790）で，$U^*$ のような構造定数型の結晶は波動関数のピークの候補になりうるでしょうか。
 \item $N=3$ の完全対称な側で調べた固定点のうち，全空間で反発する向きをもたないのはランク 1 の配位だけで，1805.04800 の古典解で宇宙が生まれる $t=-1$ の配位と同じ形です。この一致に意味があるとお考えでしょうか。
 \end{enumerate}
