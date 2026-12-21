@@ -10,7 +10,12 @@
 - **XSci**：DOI `10.66977/xsci.2612.001j`（https://xsci.com/manuscript/abd0cfb6-b0c2-4ff9-9890-0f4ae5ae5085 ）。2026-12-21 公開（英語版）。AI 査読 3 種を公開で依頼。v2（Zenodo の v1.1）と v3（Zenodo の v1.2）は 2026-12-21 に公開し、それぞれ AI 査読 3 種を公開で依頼
 - **Hexagon**：出さない（仮説を含む報告論文のため）
 - **Zenn 記事**：`articles/triangle-loop-harmonics-base-wave-phase-lattice.md`
-- **note 記事（一般向け、日本語）**：原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_ja_v1.md`。12/16・12/17 の 2 本と今回の 1 本をまとめた記事
+- **note 記事（一般向け、日本語）**：https://note.com/kiharanoriaki/n/nec6ef7d6c4d6 （2026-12-21 公開）。原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_ja_v1.md`。12/16・12/17 の 2 本と今回の 1 本をまとめた記事。リンクは最新版（v1.3・v1.3・v1.2）の PDF、内容は 3 本の AI 査読による改訂を反映
+- **note 記事（一般向け、英語）**：https://note.com/kiharanoriaki/n/nc9b522366338 （2026-12-21 公開）。原稿は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/note_harmonics_base_wave_phase_lattice_en_v1.md`（日本語版の訳。英語 PDF だけを載せる）。図 1〜4 は `figure_note_article_general_audience_english_four_figures_…_20261221.py` で作った英語版（数値は日本語版の実行記録と一致）、図 5 は日本語版と共通
+- **Facebook（日本語）**：https://www.facebook.com/kihara.noriaki/posts/pfbid0hJmbKWKXta6zMSPds8GsMo3vuYgyZSpCDBRQWAxRBqYohgihfBhkNtY4JWbbA3oBl （2026-12-21 投稿）。文面は `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/fb_message_harmonics_base_wave_phase_lattice_ja.md`
+- **Facebook（英語）**：https://www.facebook.com/kihara.noriaki/posts/pfbid0URfRZ4BJv4wmDKkpnmmXKprxuhKJft3EU4yr9yvf42tpqizz49yk1xDs1iCPq78Jl （2026-12-21 投稿）。文面は同じフォルダの `fb_message_harmonics_base_wave_phase_lattice_en.md`
+- **X（日本語）**：https://x.com/NoriakiKihara/status/2134992494257746283 （2026-12-21 投稿）。文面は同じフォルダの `x_message_harmonics_base_wave_phase_lattice_ja.md`
+- **X（英語）**：https://x.com/NoriakiKihara/status/2134992814668914692 （2026-12-21 投稿）。文面は同じフォルダの `x_message_harmonics_base_wave_phase_lattice_en.md`
 - **副題**：背景の空間を置かずに、等間隔の格子を位相差で読む。発展方向の長い周期のうなりには種が要る
 - **英語題**：Localized Harmonic Structure and Base Wave in the Seedless State of the Triangle-Loop Product of a 3D Cubic Array: Reading an Equally Spaced Lattice as Phase Differences Without Placing a Background Space; the Long-Period Beat in the Direction of Development Needs a Seed
 - **関連する先行論文**：

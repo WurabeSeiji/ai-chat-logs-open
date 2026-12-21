@@ -138,6 +138,8 @@ https://zenodo.org/records/25467177/files/%E8%AB%96%E6%96%87_%E4%B8%89%E8%A7%92%
 ![公開ビューアで見た、種を入れた直後の広がり](results/figure_unity_viewer_public_site_packed_n8_displacement_from_the_reference_cell_000_times_17over16_screenshots_at_tau_0_1_2_10_20261220.png)
 *図 5：公開しているビューアの画面。1 つのマスを少し大きくすると、基準からのずれは 2 回で全体の 8 分の 7 のマスに広がります。球の並びは見やすくするためのもので、場所を表しているわけではありません。*
 
+公開ビューア：https://www.salesweb2.jp/unity/
+
 ---
 
 ## 5. まだ分かっていないこと
