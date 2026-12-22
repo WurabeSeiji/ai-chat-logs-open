@@ -1,0 +1,166 @@
+--- v0_5
++++ tri_system_0_engine.cpp
+@@ -1,3 +1,17 @@
++// tri_system_0_engine.cpp   (bigexp_v0_6, SYSTEM 0: Tri only)   2026-12-22
++//
++// Rule:  T(tau+1) = Tri(T(tau)),  Tri(T)_ijk = sum_pqr T_ipq T_qjr T_rpk.  Nothing else.
++//   No division, no norm, no mixing, no damping, no seed after the start. The whole size is kept:
++//   T = M * 2^E, E is an integer without limit (only exact powers of 2 are moved from M to E).
++//   Options of older versions that change the rule (--kappa, --sign-align, --antisym, --complex, --seed-imag,
++//   --seed-all-*) are not accepted: the engine stops with an error.
++// Made from bigexp_v0_5 by make_the_two_engines_from_v0_5_20261222.py. The Tri computation, the order of every
++//   sum, every rounding and the state file are untouched (checked against v0_5, not assumed).
++// New record (both systems): plate_sizes.tsv = for every tau and every plate j (second index) that is not zero:
++//   the size sqrt(sum_ik M_ijk^2) of the stored state M. All digits (hex mantissa and exponent) and log2 as a double.
++//
++// Header of v0_5 follows.
++//
+ // tri_bigexp_sparse_seed_every_step_engine.cpp
+ // Unlimited-Exponent Arbitrary-Precision Tri Engine, sparse storage (bigexp_v0_4_sparse_seed_every_step)
+ //
+@@ -508,16 +522,11 @@
+         << "  --seed <i,j,k,val>                  Add exact decimal/rational seed (repeatable)\n"
+         << "  --prec <bits>                       GMP mpf mantissa bits (default: 256)\n"
+         << "  --steps <tau_max>                   Number of steps (default: 1000)\n"
+-        << "  --kappa <val>                       Mixing parameter in (0,1] (default: 1 = pure Tri)\n"
+-        << "  --sign-align                        Align sign of P_sc with M when kappa < 1\n"
+-        << "  --antisym                           Project Q onto Lambda^3 each step (default: off)\n"
+         << "  --threads <T>                       Worker threads (default: auto hardware cores)\n"
+         << "  --save-steps <list>                 Steps to save .tri2 snapshots (e.g. 0..10,100,1000)\n"
+         << "  --save-every <K>                    Also save snapshot every K steps\n"
+         << "  --out-dir <path>                    Output directory (required)\n"
+-        << "  --seed-all-every-step <val>         [v0_4] Before every Tri step add sigma*val (stored unit) to every cell\n"
+-        << "  --seed-all-sign <plus|minus|alternating>  [v0_4] sigma (default: plus; alternating = + when s even)\n"
+-        << "  --seed-all-origin <tau>             [v0_4] tau where s = 0 (default: the starting tau)\n";
++        ;
+ }
+ 
+ static Config parse_args(int argc, char** argv) {
+@@ -532,21 +541,12 @@
+         else if (arg == "--init") cfg.init_builtin = need(arg);
+         else if (arg == "--init-file") cfg.init_file = need(arg);
+         else if (arg == "--seed") cfg.seeds.push_back(parse_seed(need(arg), false));
+-        else if (arg == "--seed-imag") { cfg.seeds.push_back(parse_seed(need(arg), true)); cfg.complex_mode = true; }
+-        else if (arg == "--complex") cfg.complex_mode = true;
+         else if (arg == "--prec") cfg.prec_bits = std::stoul(need(arg));
+         else if (arg == "--steps") cfg.steps = std::stoll(need(arg));
+-        else if (arg == "--kappa") cfg.kappa_str = need(arg);
+-        else if (arg == "--sign-align") cfg.sign_align = true;
+-        else if (arg == "--antisym") cfg.antisym = true;
+         else if (arg == "--threads") cfg.threads = std::stoi(need(arg));
+         else if (arg == "--save-steps") cfg.save_steps = parse_save_steps(need(arg));
+         else if (arg == "--save-every") cfg.save_every = std::stoll(need(arg));
+         else if (arg == "--out-dir") cfg.out_dir = need(arg);
+-        else if (arg == "--seed-all-every-step") cfg.seed_all_val = need(arg);
+-        else if (arg == "--seed-all-sign") cfg.seed_all_sign = need(arg);
+-        else if (arg == "--seed-all-only-cells-zero-at-start") cfg.seed_all_only_zero_at_start = true;  // NEW in v0_5
+-        else if (arg == "--seed-all-origin") { cfg.seed_all_origin = std::stoll(need(arg)); cfg.seed_all_origin_set = true; }
+         else throw std::runtime_error("Unknown argument: " + arg);
+     }
+     if (cfg.out_dir.empty()) throw std::runtime_error("--out-dir is required");
+@@ -1450,7 +1450,7 @@
+     double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
+     {
+         std::ofstream mf(out_dir / "run_meta.json");
+-        mf << "{\n  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5_complex\",\n"
++        mf << "{\n  \"engine\": \"tri_system_0_engine_v0_6_complex\",\n"
+            << "  \"storage\": \"sparse_row_blocked\",\n"
+            << "  \"gmp_version\": \"" << gmp_version << "\",\n"
+            << "  \"complex_mode\": true,\n  \"N\": " << M.N << ",\n"
+@@ -1471,6 +1471,50 @@
+ // =============================================================================
+ // Real mode driver (same sequence as bigexp_v0_1 main)
+ // =============================================================================
++
++// ===== NEW in v0_6: size of every plate (second index) =====
++static void bef_sqrt(BigExpFloat& x) {
++    if (x.is_zero) return;
++    if (mpz_odd_p(x.e)) { mpf_div_2exp(x.m, x.m, 1); mpz_add_ui(x.e, x.e, 1); }
++    mpf_sqrt(x.m, x.m);
++    mpz_divexact_ui(x.e, x.e, 2);
++    x.normalize();
++}
++static double bef_log2(const BigExpFloat& x) {
++    long es = 0;
++    double d = mpf_get_d_2exp(&es, x.m);
++    return std::log2(d) + static_cast<double>(es) + mpz_get_d(x.e);
++}
++struct PlateSizes {
++    std::unique_ptr<BigExpFloat[]> s;
++    std::vector<size_t> nz;
++};
++static void plate_sizes(const SparseTensor<BigExpFloat>& X, unsigned long guard_bits, PlateSizes& R) {
++    const uint32_t N = static_cast<uint32_t>(X.N);
++    R.s.reset(new BigExpFloat[N]);
++    R.nz.assign(N, 0);
++    BigExpFloat sq;
++    mpf_t tm; mpz_t td;
++    mpf_init(tm); mpz_init(td);
++    for (const auto& r : X.rows)
++        for (size_t c = 0; c < r.n; ++c) {
++            const uint32_t j = r.jk[c] / N;
++            bef_mul(sq, r.val[c], r.val[c]);
++            bef_add_inplace(R.s[j], sq, guard_bits, tm, td);
++            ++R.nz[j];
++        }
++    for (uint32_t j = 0; j < N; ++j) bef_sqrt(R.s[j]);
++    mpf_clear(tm); mpz_clear(td);
++}
++static void write_plate_sizes(std::ofstream& f, long long tau, const PlateSizes& R) {
++    for (size_t j = 0; j < R.nz.size(); ++j)
++        if (!R.s[j].is_zero)
++            f << tau << "\t" << j << "\t" << R.nz[j] << "\t" << bef_log2(R.s[j]) << "\t"
++              << mpf_to_hex_token_full(R.s[j].m) << "\t" << mpz_to_dec(R.s[j].e) << "\n";
++    f.flush();
++}
++// ===== END NEW in v0_6 =====
++
+ int main(int argc, char** argv) {
+     try {
+         Config cfg = parse_args(argc, argv);
+@@ -1618,6 +1662,12 @@
+             for (unsigned char b : seed_cells) seed_cells_count += b;
+         }
+ 
++        std::ofstream platef(out_dir / "plate_sizes.tsv");
++        platef << "tau\tplate_j\tnz\tlog2_size\tsize_mantissa_hex\tsize_exponent2\n";
++        platef << std::setprecision(17);
++        PlateSizes psz;
++        plate_sizes(M, guard_bits, psz);
++        write_plate_sizes(platef, tau_start, psz);
+         BigExpStats st0 = measure_sparse(M, guard_bits);
+         write_traj_row(tau_start, zero_z, zero_z, st0);
+         if (should_save(tau_start)) {
+@@ -1694,6 +1744,8 @@
+ 
+             BigExpStats st = measure_sparse(M, guard_bits);
+             write_traj_row(tau, k_tri, k_mix, st);
++            plate_sizes(M, guard_bits, psz);
++            write_plate_sizes(platef, tau, psz);
+ 
+             if (should_save(tau)) {
+                 save_sparse_state(snap_path(tau), M, actual_prec, tau, E);
+@@ -1723,12 +1775,13 @@
+         {
+             std::ofstream mf(out_dir / "run_meta.json");
+             mf << "{\n";
+-            mf << "  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5\",\n";
++            mf << "  \"engine\": \"tri_system_0_engine_v0_6\",\n";
+             mf << "  \"seed_all_every_step\": \"" << json_escape(cfg.seed_all_val) << "\",\n";
+             mf << "  \"seed_all_sign\": \"" << json_escape(seed_all ? cfg.seed_all_sign : "") << "\",\n";
+             mf << "  \"seed_all_origin\": " << (seed_all ? seed_all_origin : 0) << ",\n";
+             mf << "  \"seed_all_only_cells_zero_at_start\": " << (cfg.seed_all_only_zero_at_start ? "true" : "false") << ",\n";
+             mf << "  \"seed_all_cells_that_receive_the_seed\": " << seed_cells_count << ",\n";
++            mf << "  \"rule\": \"Tri only\",\n";
+             mf << "  \"storage\": \"sparse_row_blocked\",\n";
+             mf << "  \"gmp_version\": \"" << gmp_version << "\",\n";
+             mf << "  \"exponent_type\": \"mpz_t_unlimited\",\n";
+@@ -1762,7 +1815,7 @@
+         }
+ 
+         mpz_clear(E);
+-        std::cout << "Done [bigexp]: N=" << M.N << " prec=" << actual_prec
++        std::cout << "Done [system 0]: N=" << M.N << " prec=" << actual_prec
+                   << " final_tau=" << final_tau << " status=" << stopped_reason
+                   << " elapsed=" << std::fixed << std::setprecision(3) << elapsed << "s\n";
+         return 0;

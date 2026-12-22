@@ -1,0 +1,359 @@
+--- v0_5
++++ tri_normalization_by_parameter_engine.cpp
+@@ -1,3 +1,27 @@
++// tri_normalization_by_parameter_engine.cpp   (bigexp_v0_7)   2026-12-22
++//
++// One program, five ways of normalization, chosen by --normalize (required, no default).
++//   Tri(T)_ijk = sum_pqr T_ipq T_qjr T_rpk.   One step T -> T':
++//   none      T' = Tri(T).  No division. The whole size is kept as 2^E (as in v0_5; same bits).
++//   whole     T' = Tri(T) / R,  R = sqrt(sum over all cells of Tri(T)^2).
++//   block8    the N x N x N array is cut into blocks of 8 x 8 x 8 cells; every block of Tri(T) is divided by its own
++//             sqrt(sum of squares).  (N = 8: the same as whole.)
++//   cell      T'_ijk = Tri(T)_ijk / sqrt( sum_pqr (T_ipq T_qjr T_rpk)^2 ): every updated cell is divided by the
++//             root of the sum of the squares of the triangles that were added into it.
++//   triangle  T'_ijk = sum_pqr T_ipq T_qjr T_rpk / ( a_pq b_qr c_rp ),  a_pq = sqrt(sum_i T_ipq^2),
++//             b_qr = sqrt(sum_j T_qjr^2),  c_rp = sqrt(sum_k T_rpk^2): every triangle (p,q,r) is divided by the
++//             product of the lengths of its three sides BEFORE the sum. A triangle with a side of length exactly 0
++//             is not added.
++//   A block or a cell that is exactly zero stays zero (nothing is divided by zero). There is no threshold.
++//   In all modes but none, E stays 0. Rounding: GMP mpf (truncating), as in v0_5, also for sqrt and division.
++// The divided numbers: whole: every step, all digits (divided_whole.tsv). Every mode: divided_summary.tsv = number,
++//   smallest and largest log2 of the divided numbers at every step. They follow from the state of the step before.
++// The start state is used as it is given (it is not divided).
++// Options of v0_5 that change the rule in other ways (--kappa, --sign-align, --antisym, --complex, --seed-imag,
++//   --seed-all-*) are not accepted. Made from v0_5 by make_the_engine_from_v0_5_20261222.py.
++//
++// Header of v0_5 follows.
++//
+ // tri_bigexp_sparse_seed_every_step_engine.cpp
+ // Unlimited-Exponent Arbitrary-Precision Tri Engine, sparse storage (bigexp_v0_4_sparse_seed_every_step)
+ //
+@@ -469,6 +493,7 @@
+     bool seed_all_origin_set = false;
+     long long seed_all_origin = 0;
+     bool seed_all_only_zero_at_start = false;  // NEW in v0_5
++    std::string normalize;                     // NEW in v0_7 (required)
+ };
+ 
+ static std::vector<long long> parse_save_steps(const std::string& spec) {
+@@ -508,16 +533,11 @@
+         << "  --seed <i,j,k,val>                  Add exact decimal/rational seed (repeatable)\n"
+         << "  --prec <bits>                       GMP mpf mantissa bits (default: 256)\n"
+         << "  --steps <tau_max>                   Number of steps (default: 1000)\n"
+-        << "  --kappa <val>                       Mixing parameter in (0,1] (default: 1 = pure Tri)\n"
+-        << "  --sign-align                        Align sign of P_sc with M when kappa < 1\n"
+-        << "  --antisym                           Project Q onto Lambda^3 each step (default: off)\n"
+         << "  --threads <T>                       Worker threads (default: auto hardware cores)\n"
+         << "  --save-steps <list>                 Steps to save .tri2 snapshots (e.g. 0..10,100,1000)\n"
+         << "  --save-every <K>                    Also save snapshot every K steps\n"
+         << "  --out-dir <path>                    Output directory (required)\n"
+-        << "  --seed-all-every-step <val>         [v0_4] Before every Tri step add sigma*val (stored unit) to every cell\n"
+-        << "  --seed-all-sign <plus|minus|alternating>  [v0_4] sigma (default: plus; alternating = + when s even)\n"
+-        << "  --seed-all-origin <tau>             [v0_4] tau where s = 0 (default: the starting tau)\n";
++        << "  --normalize <none|whole|block8|cell|triangle>   Way of normalization (required)\n";
+ }
+ 
+ static Config parse_args(int argc, char** argv) {
+@@ -532,24 +552,18 @@
+         else if (arg == "--init") cfg.init_builtin = need(arg);
+         else if (arg == "--init-file") cfg.init_file = need(arg);
+         else if (arg == "--seed") cfg.seeds.push_back(parse_seed(need(arg), false));
+-        else if (arg == "--seed-imag") { cfg.seeds.push_back(parse_seed(need(arg), true)); cfg.complex_mode = true; }
+-        else if (arg == "--complex") cfg.complex_mode = true;
+         else if (arg == "--prec") cfg.prec_bits = std::stoul(need(arg));
+         else if (arg == "--steps") cfg.steps = std::stoll(need(arg));
+-        else if (arg == "--kappa") cfg.kappa_str = need(arg);
+-        else if (arg == "--sign-align") cfg.sign_align = true;
+-        else if (arg == "--antisym") cfg.antisym = true;
+         else if (arg == "--threads") cfg.threads = std::stoi(need(arg));
+         else if (arg == "--save-steps") cfg.save_steps = parse_save_steps(need(arg));
+         else if (arg == "--save-every") cfg.save_every = std::stoll(need(arg));
+         else if (arg == "--out-dir") cfg.out_dir = need(arg);
+-        else if (arg == "--seed-all-every-step") cfg.seed_all_val = need(arg);
+-        else if (arg == "--seed-all-sign") cfg.seed_all_sign = need(arg);
+-        else if (arg == "--seed-all-only-cells-zero-at-start") cfg.seed_all_only_zero_at_start = true;  // NEW in v0_5
+-        else if (arg == "--seed-all-origin") { cfg.seed_all_origin = std::stoll(need(arg)); cfg.seed_all_origin_set = true; }
++        else if (arg == "--normalize") cfg.normalize = need(arg);
+         else throw std::runtime_error("Unknown argument: " + arg);
+     }
+     if (cfg.out_dir.empty()) throw std::runtime_error("--out-dir is required");
++    if (cfg.normalize != "none" && cfg.normalize != "whole" && cfg.normalize != "block8" && cfg.normalize != "cell" && cfg.normalize != "triangle")
++        throw std::runtime_error("--normalize none|whole|block8|cell|triangle is required");
+     if (cfg.seed_all_sign != "plus" && cfg.seed_all_sign != "minus" && cfg.seed_all_sign != "alternating")
+         throw std::runtime_error("--seed-all-sign must be plus, minus or alternating");
+     if (!cfg.seed_all_val.empty() && cfg.seed_all_val[0] == '-')
+@@ -1450,7 +1464,7 @@
+     double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
+     {
+         std::ofstream mf(out_dir / "run_meta.json");
+-        mf << "{\n  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5_complex\",\n"
++        mf << "{\n  \"engine\": \"tri_normalization_by_parameter_engine_v0_7_complex\",\n"
+            << "  \"storage\": \"sparse_row_blocked\",\n"
+            << "  \"gmp_version\": \"" << gmp_version << "\",\n"
+            << "  \"complex_mode\": true,\n  \"N\": " << M.N << ",\n"
+@@ -1471,6 +1485,174 @@
+ // =============================================================================
+ // Real mode driver (same sequence as bigexp_v0_1 main)
+ // =============================================================================
++// ===== NEW in v0_7 =====
++// compute_tri_sparse with one array for each side of the triangle (same nonzero cells); a copy of the function above.
++template <class V>
++static void compute_tri_sparse_3(const SparseTensor<V>& M, const SparseTensor<V>& MB, const SparseTensor<V>& MC, SparseTensor<V>& P,
++                               unsigned long guard_bits, int num_threads) {
++    const int N = M.N;
++    P.reset(N);
++
++    std::vector<std::vector<EntryPv<V>>> ipq_by_iq(static_cast<size_t>(N) * N);
++    std::vector<std::vector<EntryRKv<V>>> rpk_by_p(N);
++    std::vector<std::vector<EntryJv<V>>> qjr_by_qr(static_cast<size_t>(N) * N);
++    std::vector<uint8_t> has_qr(static_cast<size_t>(N) * N, 0);
++    std::vector<uint8_t> has_q(N, 0);
++
++    // Entries in flat order (a ascending, then (b,c) ascending), as in bigexp_v0_1
++    for (int a = 0; a < N; ++a) {
++        const auto& row = M.rows[static_cast<size_t>(a)];
++        for (size_t c_i = 0; c_i < row.n; ++c_i) {
++            int b = static_cast<int>(row.jk[c_i] / static_cast<uint32_t>(N));
++            int c = static_cast<int>(row.jk[c_i] % static_cast<uint32_t>(N));
++            const V* v = &row.val[c_i];
++            const V* vb = &MB.rows[static_cast<size_t>(a)].val[c_i];  // the same cell, side q-r
++            const V* vc = &MC.rows[static_cast<size_t>(a)].val[c_i];  // the same cell, side r-p
++            ipq_by_iq[static_cast<size_t>(a) * N + c].push_back({b, v});
++            rpk_by_p[b].push_back({a, c, vc});
++            size_t qr = static_cast<size_t>(a) * N + c;
++            qjr_by_qr[qr].push_back({b, vb});
++            has_qr[qr] = 1;
++            has_q[a] = 1;
++        }
++    }
++
++    int T = std::max(1, std::min(num_threads, N));
++    std::atomic<int> next_i(0);
++
++    auto worker = [&]() {
++        const size_t N2 = static_cast<size_t>(N) * N;
++        LazyBuf<V> acc(N2);   // stage-1 accumulator indexed by r*N + k
++        LazyBuf<V> outrow(N2);  // output row i indexed by j*N + k
++        V prod;
++        Scratch sc;
++
++        while (true) {
++            int i = next_i.fetch_add(1, std::memory_order_relaxed);
++            if (i >= N) break;
++
++            for (int q = 0; q < N; ++q) {
++                if (!has_q[q]) continue;
++                const auto& plist = ipq_by_iq[static_cast<size_t>(i) * N + q];
++                if (plist.empty()) continue;
++
++                acc.reset();
++
++                const size_t q_off = static_cast<size_t>(q) * N;
++                for (const auto& ep : plist) {
++                    const V& a = *ep.v;
++                    const auto& rklist = rpk_by_p[ep.p];
++                    for (const auto& erk : rklist) {
++                        if (!has_qr[q_off + erk.r]) continue;
++                        size_t rk = static_cast<size_t>(erk.r) * N + erk.k;
++                        vmul(prod, a, *erk.v, guard_bits, sc);
++                        if (!acc.has(rk)) {
++                            acc.touch(rk).set_from(prod);
++                        } else {
++                            vadd(acc.get(rk), prod, guard_bits, sc);
++                        }
++                    }
++                }
++
++                if (acc.touched.empty()) continue;
++                std::sort(acc.touched.begin(), acc.touched.end());
++
++                for (size_t rk : acc.touched) {
++                    const V& av = acc.get(rk);
++                    if (vz(av)) continue;
++                    int r = static_cast<int>(rk / N);
++                    int k = static_cast<int>(rk % N);
++                    const auto& jlist = qjr_by_qr[q_off + r];
++                    for (const auto& ej : jlist) {
++                        vmul(prod, av, *ej.v, guard_bits, sc);
++                        size_t jk = static_cast<size_t>(ej.j) * N + static_cast<size_t>(k);
++                        V& dst = outrow.has(jk) ? outrow.get(jk) : outrow.touch(jk);
++                        vadd(dst, prod, guard_bits, sc);
++                    }
++                }
++            }
++
++            // Store row i: nonzero entries in ascending (j,k)
++            acc.reset();
++            std::sort(outrow.touched.begin(), outrow.touched.end());
++            size_t cnt = 0;
++            for (size_t jk : outrow.touched) if (!vz(outrow.get(jk))) ++cnt;
++            auto& prow = P.rows[static_cast<size_t>(i)];
++            prow.jk.reserve(cnt);
++            prow.val.reset(cnt ? new V[cnt] : nullptr);
++            prow.n = 0;
++            for (size_t jk : outrow.touched) {
++                V& v = outrow.get(jk);
++                if (vz(v)) continue;
++                prow.jk.push_back(static_cast<uint32_t>(jk));
++                vswap(prow.val[prow.n], v);
++                ++prow.n;
++            }
++            outrow.reset();
++        }
++    };
++
++    if (T == 1) {
++        worker();
++    } else {
++        std::vector<std::thread> threads;
++        threads.reserve(T);
++        for (int t = 0; t < T; ++t) threads.emplace_back(worker);
++        for (auto& th : threads) th.join();
++    }
++}
++
++
++static void bef_sqrt(BigExpFloat& x) {
++    if (x.is_zero) return;
++    if (mpz_odd_p(x.e)) { mpf_div_2exp(x.m, x.m, 1); mpz_add_ui(x.e, x.e, 1); }
++    mpf_sqrt(x.m, x.m);
++    mpz_divexact_ui(x.e, x.e, 2);
++    x.normalize();
++}
++static inline void bef_div_inplace(BigExpFloat& v, const BigExpFloat& d) {
++    mpf_div(v.m, v.m, d.m);
++    mpz_sub(v.e, v.e, d.e);
++    v.normalize();
++}
++static double bef_log2(const BigExpFloat& x) {
++    long es = 0;
++    const double d = mpf_get_d_2exp(&es, x.m);
++    return std::log2(std::fabs(d)) + static_cast<double>(es) + mpz_get_d(x.e);
++}
++struct DivSummary { size_t n = 0; double lo = 0, hi = 0; void add(double l) { if (!n || l < lo) lo = l; if (!n || l > hi) hi = l; ++n; } };
++
++// Divides every cell of X by the size of its group. group(i, j, k) in [0, G). Sum of squares in the order of the cells.
++template <class F>
++static void divide_by_group_size(SparseTensor<BigExpFloat>& X, size_t G, F group, unsigned long guard_bits, DivSummary& ds, BigExpFloat* only = nullptr) {
++    const uint32_t N = static_cast<uint32_t>(X.N);
++    std::unique_ptr<BigExpFloat[]> s(new BigExpFloat[G]);
++    BigExpFloat sq; mpf_t tm; mpz_t td; mpf_init(tm); mpz_init(td);
++    for (uint32_t i = 0; i < N; ++i) { const auto& r = X.rows[i]; for (size_t c = 0; c < r.n; ++c) { bef_mul(sq, r.val[c], r.val[c]); bef_add_inplace(s[group(i, r.jk[c] / N, r.jk[c] % N)], sq, guard_bits, tm, td); } }
++    for (size_t g = 0; g < G; ++g) if (!s[g].is_zero) { bef_sqrt(s[g]); ds.add(bef_log2(s[g])); }
++    for (uint32_t i = 0; i < N; ++i) { auto& r = X.rows[i]; for (size_t c = 0; c < r.n; ++c) bef_div_inplace(r.val[c], s[group(i, r.jk[c] / N, r.jk[c] % N)]); }
++    if (only) only->set_from(s[0]);
++    mpf_clear(tm); mpz_clear(td);
++}
++static void copy_sparse(const SparseTensor<BigExpFloat>& X, SparseTensor<BigExpFloat>& Y, bool square) {
++    Y.reset(X.N);
++    for (int i = 0; i < X.N; ++i) {
++        const auto& r = X.rows[static_cast<size_t>(i)]; auto& q = Y.rows[static_cast<size_t>(i)];
++        q.jk = r.jk; q.n = r.n; q.val.reset(r.n ? new BigExpFloat[r.n] : nullptr);
++        for (size_t c = 0; c < r.n; ++c) { if (square) bef_mul(q.val[c], r.val[c], r.val[c]); else q.val[c].set_from(r.val[c]); }
++    }
++}
++// Every nonzero cell of P divided by sqrt of the same cell of Q (Q = Tri of the squares: nonzero wherever P is)
++static void divide_by_root_of_cells(SparseTensor<BigExpFloat>& P, const SparseTensor<BigExpFloat>& Q, DivSummary& ds) {
++    BigExpFloat d;
++    const uint32_t N = static_cast<uint32_t>(P.N);
++    for (int i = 0; i < P.N; ++i) { auto& r = P.rows[static_cast<size_t>(i)]; for (size_t c = 0; c < r.n; ++c) {
++        const BigExpFloat* q = Q.find(i, static_cast<int>(r.jk[c] / N), static_cast<int>(r.jk[c] % N));
++        if (!q) throw std::runtime_error("cell mode: the sum of squares is zero where Tri is not");
++        d.set_from(*q); bef_sqrt(d); ds.add(bef_log2(d)); bef_div_inplace(r.val[c], d); } }
++}
++// ===== END NEW in v0_7 =====
++
+ int main(int argc, char** argv) {
+     try {
+         Config cfg = parse_args(argc, argv);
+@@ -1618,6 +1800,12 @@
+             for (unsigned char b : seed_cells) seed_cells_count += b;
+         }
+ 
++        const std::string& nmode = cfg.normalize;
++        std::ofstream dsf(out_dir / "divided_summary.tsv"), dwf;
++        dsf << "tau\tnumber_of_divisors\tlog2_smallest\tlog2_largest\n" << std::setprecision(17);
++        if (nmode == "whole") { dwf.open(out_dir / "divided_whole.tsv"); dwf << "tau\tlog2_R\tR_mantissa_hex\tR_exponent2\n" << std::setprecision(17); }
++        if (nmode == "block8" && M.N % 8 != 0) throw std::runtime_error("block8 needs N divisible by 8");
++        if (nmode != "none" && mpz_sgn(E) != 0) throw std::runtime_error("the start state has E != 0");
+         BigExpStats st0 = measure_sparse(M, guard_bits);
+         write_traj_row(tau_start, zero_z, zero_z, st0);
+         if (should_save(tau_start)) {
+@@ -1647,7 +1835,18 @@
+                       << sa.norm_log2 << "\n";
+                 seedf.flush();
+             }
+-            compute_tri_sparse(M, P, guard_bits, cfg.threads);
++            DivSummary ds;
++            if (nmode == "triangle") {
++                const size_t Nn = static_cast<size_t>(M.N);
++                SparseTensor<BigExpFloat> SA, SB, SC;  // sides p-q, q-r, r-p with unit length
++                copy_sparse(M, SA, false); copy_sparse(M, SB, false); copy_sparse(M, SC, false);
++                divide_by_group_size(SA, Nn * Nn, [Nn](size_t, size_t j, size_t k) { return j * Nn + k; }, guard_bits, ds);
++                divide_by_group_size(SB, Nn * Nn, [Nn](size_t i, size_t, size_t k) { return i * Nn + k; }, guard_bits, ds);
++                divide_by_group_size(SC, Nn * Nn, [Nn](size_t i, size_t j, size_t) { return i * Nn + j; }, guard_bits, ds);
++                compute_tri_sparse_3(SA, SB, SC, P, guard_bits, cfg.threads);
++            } else {
++                compute_tri_sparse(M, P, guard_bits, cfg.threads);
++            }
+ 
+             size_t nz_p = 0;
+             if (!find_max_exp_sparse(P, k_tri, nz_p)) {
+@@ -1655,13 +1854,30 @@
+                 final_tau = tau;
+                 break;
+             }
+-            scale_pow2_sparse(P, k_tri);
++            if (nmode == "none") {
++                scale_pow2_sparse(P, k_tri);
++            } else if (nmode == "whole") {
++                BigExpFloat Rw;
++                divide_by_group_size(P, 1, [](size_t, size_t, size_t) { return size_t(0); }, guard_bits, ds, &Rw);
++                dwf << tau << "\t" << bef_log2(Rw) << "\t" << mpf_to_hex_token_full(Rw.m) << "\t" << mpz_to_dec(Rw.e) << "\n"; dwf.flush();
++            } else if (nmode == "block8") {
++                const size_t B = static_cast<size_t>(M.N) / 8;
++                divide_by_group_size(P, B * B * B, [B](size_t i, size_t j, size_t k) { return ((i / 8) * B + j / 8) * B + k / 8; }, guard_bits, ds);
++            } else if (nmode == "cell") {
++                SparseTensor<BigExpFloat> S2, Q2;
++                copy_sparse(M, S2, true);
++                compute_tri_sparse(S2, Q2, guard_bits, cfg.threads);
++                divide_by_root_of_cells(P, Q2, ds);
++            }
++            if (nmode != "none") { dsf << tau << "\t" << ds.n << "\t" << ds.lo << "\t" << ds.hi << "\n"; dsf.flush(); }
+ 
+             mpz_set_ui(k_mix, 0);
+             if (is_pure_tri) {
+                 M.swap_with(P);
+-                mpz_mul_ui(E, E, 3);
+-                mpz_add(E, E, k_tri);
++                if (nmode == "none") {
++                    mpz_mul_ui(E, E, 3);
++                    mpz_add(E, E, k_tri);
++                }
+             } else {
+                 int sgn = cfg.sign_align ? inner_product_sign_sparse(M, P, guard_bits) : 1;
+                 // Q = (1-kappa) M + kappa P over the union of the nonzero entries, in flat order
+@@ -1723,12 +1939,13 @@
+         {
+             std::ofstream mf(out_dir / "run_meta.json");
+             mf << "{\n";
+-            mf << "  \"engine\": \"tri_bigexp_sparse_seed_every_step_on_chosen_cells_engine_v0_5\",\n";
++            mf << "  \"engine\": \"tri_normalization_by_parameter_engine_v0_7\",\n";
+             mf << "  \"seed_all_every_step\": \"" << json_escape(cfg.seed_all_val) << "\",\n";
+             mf << "  \"seed_all_sign\": \"" << json_escape(seed_all ? cfg.seed_all_sign : "") << "\",\n";
+             mf << "  \"seed_all_origin\": " << (seed_all ? seed_all_origin : 0) << ",\n";
+             mf << "  \"seed_all_only_cells_zero_at_start\": " << (cfg.seed_all_only_zero_at_start ? "true" : "false") << ",\n";
+             mf << "  \"seed_all_cells_that_receive_the_seed\": " << seed_cells_count << ",\n";
++            mf << "  \"normalize\": \"" << cfg.normalize << "\",\n";
+             mf << "  \"storage\": \"sparse_row_blocked\",\n";
+             mf << "  \"gmp_version\": \"" << gmp_version << "\",\n";
+             mf << "  \"exponent_type\": \"mpz_t_unlimited\",\n";
+@@ -1762,7 +1979,7 @@
+         }
+ 
+         mpz_clear(E);
+-        std::cout << "Done [bigexp]: N=" << M.N << " prec=" << actual_prec
++        std::cout << "Done [v0_7]: N=" << M.N << " prec=" << actual_prec
+                   << " final_tau=" << final_tau << " status=" << stopped_reason
+                   << " elapsed=" << std::fixed << std::setprecision(3) << elapsed << "s\n";
+         return 0;
