@@ -112,3 +112,7 @@
 行っていない計算（付録 C.2）：$N=2$ のグレブナー基底での確認、$N=4$ の $S_4$ 不変部分空間、$B_f$ の全空間での倍率。
 
 **公開スクリプト**：`zenodo_publish_paper_tri_and_tensor_model_v1_3_20261222.py`
+
+**公開の経過**：
+- Zenodo：新しい版の下書き（25508874）は 1 回で作られたが、直後の読み直しに失敗したので、公開スクリプトに `readdraft` を足して下書きを読み込んだ。公開の後、7 ファイル全部が手元と一致することを確かめた。応答は `zenodo_publish_response_paper_tri_and_tensor_model_v1_3_20261222.json`。
+- XSci：同じ原稿ページに v4 として英語版 PDF を上げた（DOI は同じ `10.66977/xsci.2612.001l`）。Changes Summary に Version DOI と変更の要約、AI 利用の申告に v1.3 で行った分を足した。題は変えず、要旨に命題 5 の 1 文を足し、最後の段落を v4 のものに替えた。v4 の AI 査読 3 種（AI Review by XSci、Reviewer3、xPeerd）を公開・$0 で依頼した（2026-12-22）。
