@@ -33,8 +33,12 @@ using UnityEngine.UI;
 
 public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 {
-    public string Id => "tri_state";
-    public string Title => "三角形ループ積の状態";
+    // 2026-12-23：画面とボタンを変えずに、データだけを替えたタブ（TriStateTriangleNormalizedModule）を作れるように、
+    //   名前・データの表・説明の末尾の 3 つを継承先で差し替えられるようにした。
+    public virtual string Id => "tri_state";
+    public virtual string Title => "三角形ループ積の状態";
+    protected virtual string[,] Folders => PureTriFolders;
+    protected virtual string NoteTail => "";
 
     [Serializable] public class FrameInfo { public int tau; public string file; public int count; public int count_total; public float dmax; public string source_sha256; }
     [Serializable] public class IndexInfo { public int N; public string desc; public string source_states; public float dmax; public FrameInfo[] frames; }
@@ -56,7 +60,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     // n64_packed_displacement_1〜3（2026-12-19）は 64×64×64 のギチギチの同じ読出し（readout_n64_packed_64x64x64_..._20261218.py）。
     //   写すのは tools/copy_displacement_frames_of_packed_n8_and_n64_runs_into_unity_streaming_assets_20261219.py。
     // n64 と n512 は 12/12 のフォルダ名のまま（変換スクリプト export_states_for_unity_viewer_20261212.py の表と同じ）。
-    private static readonly string[,] Folders =
+    private static readonly string[,] PureTriFolders =
     {
         { "n8_noseed", "n8_seed1", "n8_seed2", "n8_noseed2", "n8_every_plus_a", "n8_every_plus_b", "n8_every_plus_c", "n8_every_alt_a", "n8_every_alt_b", "n8_every_alt_c", "n8_packed_displacement_1", "n8_packed_displacement_2", "n8_packed_displacement_3", null, null, null },
         { "n64_noseed", "n64", "n64_seed2", "n64_noseed2", "n64_every_plus_a", null, null, "n64_every_alt_a", null, null, "n64_packed_displacement_1", "n64_packed_displacement_2", "n64_packed_displacement_3", "n64_base_eps_1", "n64_base_eps_2", "n64_base_eps_3" },
@@ -141,6 +145,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
 
     private RectTransform _uiContainer;
     private readonly List<Image> _sizeBtnImages = new List<Image>();
+    private readonly List<TextMeshProUGUI> _sizeBtnLabels = new List<TextMeshProUGUI>();
     private readonly List<Image> _seedBtnImages = new List<Image>();
     private readonly List<Button> _seedBtns = new List<Button>();
     private readonly List<TextMeshProUGUI> _seedBtnLabels = new List<TextMeshProUGUI>();
@@ -658,8 +663,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             int captured = i;
             TextMeshProUGUI dummy;
             var img = CreateButton(dock, "N = " + Sizes[i], 12f + i * 90f, 84f, 8f, 30f, out dummy,
-                () => { if (_sel != captured) Select(captured, _seed); });
+                () => { if (_sel != captured && HasSize(captured)) Select(captured, _seed); });
             _sizeBtnImages.Add(img);
+            _sizeBtnLabels.Add(dummy);
         }
         for (int i = 0; i < SeedNames.Length; i++)
         {
@@ -790,9 +796,22 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         RequestFrame();
     }
 
+    // その N に走行が 1 つでもあるか（無ければ N のボタンも押せない）
+    private bool HasSize(int size)
+    {
+        for (int k = 0; k < SeedNames.Length; k++) if (Folders[size, k] != null) return true;
+        return false;
+    }
+
     private void RefreshButtons()
     {
-        for (int i = 0; i < _sizeBtnImages.Count; i++) _sizeBtnImages[i].color = (i == _sel) ? BtnOn : BtnOff;
+        for (int i = 0; i < _sizeBtnImages.Count; i++)
+        {
+            bool has = HasSize(i);
+            _sizeBtnImages[i].color = !has ? BtnNone : (i == _sel ? BtnOn : BtnOff);
+            _sizeBtnImages[i].GetComponent<Button>().interactable = has;
+            _sizeBtnLabels[i].color = has ? Color.white : SubCol;
+        }
         for (int i = 0; i < _seedBtnImages.Count; i++)
         {
             bool has = Folders[_sel, i] != null;
@@ -803,7 +822,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         if (_autoBtnImage != null) _autoBtnImage.color = _auto ? BtnOn : BtnOff;
         if (_autoBtnLabel != null) _autoBtnLabel.text = _auto ? "Auto ON" : "Auto OFF";
         if (_noteLabel != null)
-            _noteLabel.text = "N = " + Sizes[_sel] + "：" + (_seed == NoSeed2 || _seed >= FirstDisp ? "" : TableNames[_sel] + "、") + SeedNotes[_seed] + "、512 ビット";
+            _noteLabel.text = "N = " + Sizes[_sel] + "：" + (_seed == NoSeed2 || _seed >= FirstDisp ? "" : TableNames[_sel] + "、") + SeedNotes[_seed] + "、512 ビット" + NoteTail;
     }
 
     private void SyncUI()

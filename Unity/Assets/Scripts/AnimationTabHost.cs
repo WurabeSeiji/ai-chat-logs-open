@@ -55,6 +55,7 @@ public class AnimationTabHost : MonoBehaviour
         // Register animation modules here (add future animations to this list)
         RegisterModule(gameObject.AddComponent<InflationAnimationModule>());
         RegisterModule(gameObject.AddComponent<TriStateAnimationModule>());
+        RegisterModule(gameObject.AddComponent<TriStateTriangleNormalizedModule>());   // 2026-12-23
 
         if (_modules.Count > 0)
         {

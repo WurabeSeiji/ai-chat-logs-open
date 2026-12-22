@@ -22,7 +22,7 @@ public static class TriFontBuilder
 
         var set = new SortedSet<char>();
         for (int c = 0x20; c <= 0x7e; c++) set.Add((char)c);
-        foreach (string f in new[] { "Assets/Scripts/TriStateAnimationModule.cs" })
+        foreach (string f in new[] { "Assets/Scripts/TriStateAnimationModule.cs", "Assets/Scripts/TriStateTriangleNormalizedModule.cs" })
             foreach (char ch in File.ReadAllText(f)) if (ch > 0x7f && !char.IsControl(ch)) set.Add(ch);
         string chars = new string(set.ToArray());
 
