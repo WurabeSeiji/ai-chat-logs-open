@@ -52,8 +52,9 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private const int FirstRowSeeds = 4;     // SeedNames の先頭 4 つは 1 段目、残り（毎歩の種）は 2 段目に置く
     private const int FirstDisp = 10;        // 2026-12-18：SeedNames の 10 番から先は「基準からの変位」（3 段目。N = 8 と、2026-12-19 から N = 64。ボタンは (1)(2)(3) で兼用）
     private const int FirstBase = 13;        // 2026-12-18：SeedNames の 13 番から先は「基点＋ε」（4 段目、N = 64 だけ）
+    private const int FirstSeeded = 16;      // 2026-12-23：SeedNames の 16 番から先は「種ありの 2×2×2」（3・4 段目の右側）。データの表にこの列があるタブにだけボタンを出す
     private const int NoSeed2 = 3;           // 「種なし 2」の添字（2026-12-17）。初期値が積表ではないので、説明の行を別に作る
-    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C", "(1)", "(2)", "(3)", "(1)", "(2)", "(3)" };
+    private static readonly string[] SeedNames = { "種なし", "種 1", "種 2", "種なし 2", "＋ε A", "＋ε B", "＋ε C", "交互 A", "交互 B", "交互 C", "(1)", "(2)", "(3)", "(1)", "(2)", "(3)", "2×2×2 種あり（スカスカ）", "2×2×2 種あり（ギチギチ）" };
     // データの置き場所（StreamingAssets/tri_states の下のフォルダ）。[N の添字, 種の添字]。null は走行なし。
     // n8_packed_displacement_1〜3（2026-12-18）は状態そのものではなく基準の走行からの変位で、別の読出しスクリプトが書く
     //   （論文フォルダの readout_n8_packed_8x8x8_cell_000_times_1_plus_eps_displacement_..._20261218.py）。
@@ -85,6 +86,8 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         "基点＋ε (1)：種なし 2 の状態で 1 マスだけ ×(1＋1/16)。τ = 15414〜15423 で c が −2 から 0 に移る（τ = 15300〜15500 は毎歩）",
         "基点＋ε (2)：種なし 2 の状態で 1 マスだけ ×(1＋1/1024)。c は −2 のまま",
         "基点＋ε (3)：種なし 2 の状態で 1 マスだけ ×(1＋1/640000)。c は −2 のまま",
+        "2×2×2 種あり：種なし 2 の状態で、区画 (0,0,0) のマス (6,0,6) の i・j・k 方向の隣の 3 マスだけ ×(1＋1/16)",
+        "2×2×2 種あり：全てのマスに安定な配列を置いた状態で、マス (0,0,0) の i・j・k 方向の隣の 3 マスだけ ×(1＋1/16)",
     };
 
     private static readonly Color DockBg = new Color(0.05f, 0.06f, 0.09f, 0.94f);
@@ -160,7 +163,8 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     private bool _active;
 
     private float CutoffBits { get { float s = Mathf.Max(_cutoffS, 0.02f); return AxisMaxBits * s * s * s; } }
-    private string CurFolder { get { return Folders[_sel, _seed]; } }
+    private string CurFolder { get { return FolderOf(_sel, _seed); } }
+    private string FolderOf(int size, int seed) { return seed < Folders.GetLength(1) ? Folders[size, seed] : null; }
     private IndexInfo CurIndex { get { IndexInfo x; string f = CurFolder; return f != null && _indexes.TryGetValue(f, out x) ? x : null; } }
 
     public void Activate(RectTransform panelRoot, Camera mainCamera, TMP_FontAsset font)
@@ -667,15 +671,16 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
             _sizeBtnImages.Add(img);
             _sizeBtnLabels.Add(dummy);
         }
-        for (int i = 0; i < SeedNames.Length; i++)
+        for (int i = 0; i < Folders.GetLength(1); i++)
         {
             int captured = i;
             TextMeshProUGUI lab;
             bool row1 = i < FirstRowSeeds;
             bool row3 = i >= FirstDisp && i < FirstBase;
-            bool row4 = i >= FirstBase;
-            var img = CreateButton(dock, SeedNames[i], row1 ? 300f + i * 90f : row4 ? 112f + (i - FirstBase) * 90f : row3 ? 112f + (i - FirstDisp) * 90f : 112f + (i - FirstRowSeeds) * 90f, 84f, row1 ? 8f : row4 ? 122f : row3 ? 84f : 46f, 30f, out lab,
-                () => { if (_seed != captured && Folders[_sel, captured] != null) Select(_sel, captured); });
+            bool row4 = i >= FirstBase && i < FirstSeeded;
+            bool seeded = i >= FirstSeeded;
+            var img = CreateButton(dock, SeedNames[i], seeded ? 382f : row1 ? 300f + i * 90f : row4 ? 112f + (i - FirstBase) * 90f : row3 ? 112f + (i - FirstDisp) * 90f : 112f + (i - FirstRowSeeds) * 90f, seeded ? 264f : 84f, seeded ? 84f + (i - FirstSeeded) * 38f : row1 ? 8f : row4 ? 122f : row3 ? 84f : 46f, 30f, out lab,
+                () => { if (_seed != captured && FolderOf(_sel, captured) != null) Select(_sel, captured); });
             _seedBtnImages.Add(img);
             _seedBtns.Add(img.GetComponent<Button>());
             _seedBtnLabels.Add(lab);
@@ -781,11 +786,11 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     // （N = 512 は種 2 と種なし 2 だけ。無いときは種 2 を先に探す）。τ は最初の歩に戻す。
     private void Select(int sel, int seed)
     {
-        if (Folders[sel, seed] == null)
+        if (FolderOf(sel, seed) == null)
         {
             foreach (int k in new[] { 2, 1, 0, NoSeed2 }) if (Folders[sel, k] != null) { seed = k; break; }
         }
-        if (seed >= FirstDisp && _seed < FirstDisp && _cutoffS < 0.315f)
+        if (seed >= FirstDisp && seed < FirstSeeded && _seed < FirstDisp && _cutoffS < 0.315f)
         {
             _cutoffS = 0.315f;      // 2026-12-18：基点＋ε は 34 ビット下の段まで見せる（カットオフ 64 ビット）。2026-12-19：基準とのずれも同じにした（ε が小さい走行は 32 ビットだとほとんど隠れる）
             if (_cutoffSlider != null) _cutoffSlider.SetValueWithoutNotify(_cutoffS);
@@ -799,7 +804,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
     // その N に走行が 1 つでもあるか（無ければ N のボタンも押せない）
     private bool HasSize(int size)
     {
-        for (int k = 0; k < SeedNames.Length; k++) if (Folders[size, k] != null) return true;
+        for (int k = 0; k < Folders.GetLength(1); k++) if (Folders[size, k] != null) return true;
         return false;
     }
 
@@ -814,7 +819,7 @@ public class TriStateAnimationModule : MonoBehaviour, IAnimationModule
         }
         for (int i = 0; i < _seedBtnImages.Count; i++)
         {
-            bool has = Folders[_sel, i] != null;
+            bool has = FolderOf(_sel, i) != null;
             _seedBtnImages[i].color = !has ? BtnNone : (i == _seed ? BtnOn : BtnOff);
             _seedBtns[i].interactable = has;
             _seedBtnLabels[i].color = has ? Color.white : SubCol;
