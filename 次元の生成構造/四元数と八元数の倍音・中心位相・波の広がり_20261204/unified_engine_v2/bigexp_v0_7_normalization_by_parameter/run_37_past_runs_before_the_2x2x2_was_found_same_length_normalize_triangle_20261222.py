@@ -51,7 +51,7 @@ def one(name, old):
     past = sorted(int(p.stem[-6:]) for p in (old / "states").glob("state_tau_*.tri2")); save = sorted(set(past) | {0} | set(range(last - 5, last + 1))); d.mkdir(parents=True, exist_ok=True)
     cmd = [str(EXE), "--normalize", "triangle", "--prec", str(m["prec_bits_requested"]), "--steps", str(last), "--save-steps", ",".join(map(str, save)), "--threads", "8", "--out-dir", str(d)]
     if m.get("init_file"):
-        i = pathlib.Path(m["init_file"])
+        i = pathlib.Path(m["init_file"].replace("<unified_engine_v2>", str(UE)))  # 公開用に印に置き換えた場所を戻す
         if not i.exists():
             c = [p for q in (old, old.parent, old.parent.parent) for p in q.rglob(i.name)]; assert c and len({sha(p) for p in c}) == 1, (name, i.name, len(c)); i = c[0]
         cmd += ["--init-file", str(i)]
