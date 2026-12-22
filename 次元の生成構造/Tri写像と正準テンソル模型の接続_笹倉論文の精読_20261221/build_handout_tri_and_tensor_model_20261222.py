@@ -7,9 +7,10 @@ The e-mail address is read from the environment variable HANDOUT_EMAIL and is no
 import os
 import pathlib
 import subprocess
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-STEM = "handout_tri_and_tensor_model_ja_20261222"
+STEM = sys.argv[1] if len(sys.argv) > 1 else "handout_tri_and_tensor_model_ja_20261222"   # v1.3: handout_tri_and_tensor_model_v1_3_ja_20261222
 
 
 def run(jobname, pre=""):
