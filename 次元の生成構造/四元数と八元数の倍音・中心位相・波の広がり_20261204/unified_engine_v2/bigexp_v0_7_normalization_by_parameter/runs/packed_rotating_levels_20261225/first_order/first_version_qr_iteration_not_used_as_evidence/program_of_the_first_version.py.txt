@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""段階 0（その 2）：ギチギチの段に回転を入れた状態のまわりで、小さい乱れは 1 歩に何倍に育つか（1 次）。エンジンの走行はしない。2026-12-25
+計画: 実験計画_ギチギチの段に回転を入れた状態_角23over124_…_20261225.md（6 節の予想 3・4、7 節の段階 0）
+やり方:
+  状態は式で進めたもの（毎歩、式から作り直すので、状態の誤差は積み重ならない）。大きさ 1 にそろえた状態 T のまわりの 1 歩の微分
+     K δ = [τ(δ, T, T) + τ(T, δ, T) + τ(T, T, δ)] / |Tri(T)|      （τ は Tri の 3 つの席に別々の配列を入れたもの）
+  を N³ × N³ の行列として作る。K は、状態の大きさに対する乱れの比が 1 歩で何倍になるかを表す。
+  A QR の繰り返し（Q R = K Q を歩ごとに続け、log2 |R の対角| の平均を取る）で、育ち方の指数（1 歩あたりのビット数）を N³ 本求める（倍精度）。
+    0 より大きい指数 = その向きの乱れが、状態に対して育つ。0 = 変わらない。負 = 減る。−inf は 1 歩で消える向き（表では −60 以下を「消える」と数える）。
+    どの状態にもある育つ向き：全体の大きさ（3 次の式なので 3 倍 = 1.585 ビット）。回転の段がある状態では、角の向きも 3 倍。
+  B 確認：N = 4 の RA は、30 歩の巡回 1 回分の K の積を 600 ビットで作り、固有値の大きさから指数を求めて、A と比べる。
+     K は、3 次の式の恒等式 Df(T)e = [f(T + e) − f(T − e)] / 2 − f(e) で、定義どおりの和 P.tri から作る（多倍長）。倍精度の K とも比べる。
+出力: runs/packed_rotating_levels_20261225/first_order/exponents_<状態>_n<N>.tsv、summary.txt
+使い方: python3 <このファイル> [n=4,8] [steps=240]
+"""
+import importlib, sys
+import mpmath as mp
+import numpy as np
+P = importlib.import_module("packed_lib_product_states_of_2x2x2_levels_state_files_engine_and_readout_20261225"); OUT = P.OUT / "first_order"; TXT = []
+
+
+def say(s):
+    TXT.append(s); print(s, flush=True)
+
+
+def state(name, N, tau):
+    L = N.bit_length() - 1; T = np.array(P.product(P.factors(P.spec(name, L), tau, 1024)).tolist(), dtype=float); return T / np.linalg.norm(T)
+
+
+def tri_f(T):
+    return np.einsum("ipq,qjr,rpk->ijk", T, T, T, optimize=True)
+
+
+def K_of(T):
+    N = T.shape[0]; n = N ** 3; I = np.eye(N); W1 = np.einsum("cjr,rbk->cjbk", T, T); W2 = np.einsum("ipa,cpk->iack", T, T); W3 = np.einsum("ibq,qja->ibja", T, T)
+    J = np.einsum("ia,cjbk->ijkabc", I, W1) + np.einsum("jb,iack->ijkabc", I, W2) + np.einsum("kc,ibja->ijkabc", I, W3); return J.reshape(n, n) / np.linalg.norm(tri_f(T))
+
+
+def exponents(name, N, steps):
+    n = N ** 3; Q = np.eye(n); S = np.zeros(n)
+    for tau in range(steps):
+        Q, R = np.linalg.qr(K_of(state(name, N, tau)) @ Q); d = np.abs(np.diag(R)); S += np.log2(np.maximum(d, 1e-300))
+    return np.sort(S / steps)[::-1]
+
+
+def check_n4_ra():
+    """N = 4 の RA：30 歩の巡回 1 回分の K の積を多倍長で作り、固有値の大きさの log2 ÷ 30 を求める"""
+    mp.mp.prec = 600; N = 4; n = 64; M = mp.eye(n); worst = 0.0
+    for tau in range(30):
+        T = P.product(P.factors(P.spec("RA", 2), tau, 600)); mp.mp.prec = 600; nrm = mp.sqrt(mp.fsum(v * v for v in T.flat)); T = T / nrm; g = mp.sqrt(mp.fsum(v * v for v in P.tri(T).flat)); K = mp.zeros(n)
+        for c in range(n):
+            e = np.empty(n, dtype=object); e.fill(mp.mpf(0)); e[c] = mp.mpf(1); e = e.reshape(N, N, N); col = (P.tri(T + e) - P.tri(T - e)) / 2 - P.tri(e)
+            for r, v in enumerate(col.flat):
+                K[r, c] = v / g
+        Kd = K_of(np.array(T.tolist(), dtype=float)); worst = max(worst, max(abs(float(K[r, c]) - Kd[r, c]) for r in range(n) for c in range(n))); M = K * M
+    ev = mp.eig(M, left=False, right=False); lam = sorted((float(mp.log(abs(x), 2) / 30) if abs(x) > mp.mpf(2) ** -500 else float("-inf") for x in ev), reverse=True)
+    say(f"B N = 4, RA: largest difference between the multiprecision K (from the definition) and the double K (from the three seats), 30 steps: {worst:.3g}"); return np.array(lam)
+
+
+def table(tag, ex):
+    grow = ex[ex > 0.01]; keep = ex[np.abs(ex) <= 0.01]; shrink = ex[(ex < -0.01) & (ex > -60)]; gone = ex[ex <= -60]
+    say(f"{tag}: exponents > 0.01: {len(grow)} ({', '.join(f'{x:.4f}' for x in grow[:12])}{' ...' if len(grow) > 12 else ''}); within 0.01 of 0: {len(keep)}; between -60 and -0.01: {len(shrink)}{'' if not len(shrink) else f' (from {shrink[0]:.4f} to {shrink[-1]:.4f})'}; vanish: {len(gone)}")
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True); ns = [int(x) for a in sys.argv[1:] if a.startswith("n=") for x in a[2:].split(",")] or [4, 8]; steps = next((int(a[6:]) for a in sys.argv[1:] if a.startswith("steps=")), 240)
+    say(f"log2 3 = {np.log2(3):.6f}; steps = {steps}; sizes N = {ns}")
+    for N in ns:
+        for name in ("R0", "RA", "RB", "RC"):
+            ex = exponents(name, N, steps); (OUT / f"exponents_{name}_n{N}_{steps}_steps.tsv").write_text("rank\tbits_per_step\n" + "\n".join(f"{i}\t{x:.10g}" for i, x in enumerate(ex)) + "\n"); table(f"A {name} N = {N}", ex)
+    if 4 in ns:
+        lam = check_n4_ra(); (OUT / "check_n4_RA_one_cycle_of_30_steps_multiprecision.tsv").write_text("rank\tbits_per_step\n" + "\n".join(f"{i}\t{x:.12g}" for i, x in enumerate(lam)) + "\n"); table("B RA N = 4, one cycle of 30 steps, multiprecision eigenvalues", lam)
+    (OUT / f"summary_n{'_'.join(map(str, ns))}_{steps}_steps.txt").write_text("\n".join(TXT) + "\n")
