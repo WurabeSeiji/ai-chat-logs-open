@@ -1,0 +1,17 @@
+19c19,20
+< 使い方（セッションから切り離して起動する）: nohup python3 <このファイル> all > runs/speed_1_n64_20261226/logs/all.txt 2>&1 &
+---
+> 使い方（セッションから切り離して起動する。このプログラムのあるフォルダで打つ）: mkdir -p runs/speed_1_n64_20261226/logs && nohup python3 <このファイル> all > runs/speed_1_n64_20261226/logs/all.txt 2>&1 &
+>   プログラムは最初に fork する。親は子の PID を表示してすぐ終わり、子が os.setsid() でセッションから離れて続ける（失敗したらログに書いて止まる）。子の PID と起動時の親の PID は logs/pid_and_parent_pid.txt。
+40a42,45
+>     (OUT / "logs").mkdir(parents=True, exist_ok=True); child = os.fork()                 # 走行系を起動する前に fork する。親は子の PID を表示してすぐ終わる
+>     if child > 0:
+>         print("started; pid of the child that goes on:", child, "; its records:", rel(OUT / "logs" / "pid_and_parent_pid.txt"), flush=True); os._exit(0)
+>     parent_at_start = os.getppid()
+43,44c48,50
+<     except OSError:
+<         pass
+---
+>     except OSError as ex:
+>         print("os.setsid() failed; the process is not detached from the session; stopped without doing anything:", ex, flush=True); sys.exit(1)
+>     (OUT / "logs" / "pid_and_parent_pid.txt").write_text(f"pid {os.getpid()}\nparent pid at the start {parent_at_start}\n(after the parent has ended, the parent of this process should be 1 = launchd: ps -o pid,ppid -p {os.getpid()})\n")

@@ -1,0 +1,24 @@
+9c9,10
+< //   number of bits kept depended on where the leading bit fell inside a limb (512 requested: up to 576 kept), and the
+---
+> //   number of bits kept depended on where the leading bit fell inside a limb (512 requested: more than 512 kept;
+> //   mantissas of 589 and 596 bits are found in state files written by v0_7 and v0_8 with --prec 512), and the
+37c38,40
+< //   A file written by v0_8 with --prec 512 can hold mantissas of up to 576 bits; such a file needs --prec 576 here.
+---
+> //   A state file written by v0_7 or v0_8 with --prec 512 holds mantissas longer than 512 bits (589 and 596 bits have
+> //   been found; the header of v0_3 below says up to 640). Such a file is refused at --prec 512.
+> //   The start states written by the Python programs of 2026-12-25 with "512 bits" hold mantissas of up to 576 bits.
+41a45,56
+> // Four things in this engine besides the change of the numbers. Each turns an input that would silently give another
+> // value, or never finish, into an error. They were made without asking first and declared afterwards; the author
+> // decided on 2026-12-26 to keep them:
+> //   a. Strict reading (set_from_hex_tokens, parse_dec_exact). v0_8 passed the text to mpf_set_str / mpz_set_str, which
+> //      also accept other spellings (white space inside, for example). With mpf gone the accepted spellings had to be
+> //      defined again; the loose grammar of v0_8 could not be reproduced with certainty, so anything outside the forms
+> //      given above is an error.
+> //   b. At most 18 digits in an exponent written in a text (parse_small_int: after "@" in a mantissa, after "e" in a
+> //      decimal). More digits would overflow a long long and silently give another value.
+> //   c. A decimal exponent beyond +-1000000 is an error (parse_dec_exact). This is a fence against an absurd input that
+> //      would never finish; the number 1000000 is not derived from anything.
+> //   d. --prec 0 is an error (main). With P = 0 the form of a number is not defined.

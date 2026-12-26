@@ -1,0 +1,158 @@
+4c4
+< 内容は bitexact_v1_0 の照合 3（../bitexact_v1_0_complex_cells/check_3_…_20261226.py）の S・B・T・R・G・N2・I・L と、新しく加える V・F・K。
+---
+> 内容は bitexact_v1_0 の照合 3（../bitexact_v1_0_complex_cells/check_3_…_20261226.py）の S・B・T・R・G・N2・I・L と、新しく加える F・K。
+25,30d24
+< V  v0_8 との一致（加える確認 a）。組み込みの出発状態 O8、正規化なし、--prec 576、1,000 歩を、v0_8 と v1_1 の両方で同じ引数で走らせ、状態ファイルの SHA-256 を歩ごとに比べる。
+<    どの歩までビットを落とさないはずかは見込みで決めず、整数の計算で求めて書く: 照合 2 の計算を P = 9216 ビットにして O8 から 1 歩ずつ進め（切り捨てが 1 回でも起これば止まるようにしてある）、
+<    1 歩の中に現れる全部の掛け算・足し算の結果について「先頭の 1 から最後の 1 までのビット数」の最大と、足し算の 2 項の指数の差の最大を歩ごとに書く。
+<    ビット数の最大が 576 以下の歩では、v1_1 は何も切り捨てない（結果が 576 ビットに収まるから）。v0_8 については、結果が 576 ビットに収まり、指数の差が guard_bits（704）以下なら
+<    何も落とさない、と mpf の作りから読んでいる（これは読みであって、確かめた事実ではない。実際に何歩目から違うかは SHA-256 の比較が示す）。
+<    ビット数の最大が 2304 を超えたら、その先の整数の計算はやめる（1 歩の中でビット数はおよそ 3 倍になるので、9216 ビットに収まらなくなる前に止める）。v1_1 の走行には答え合わせも当てる。
+33c27
+<       H4・S16・H4xO8（N = 4・16・32）は使わない大きさ、O8xO8 は N = 64 なので、どれも走らせない（確かめないまま残る）。
+---
+>       H4・S16・H4xO8（N = 4・16・32）は実験系にない大きさなので対象外。O8xO8（N = 64）は、N = 64 は今の段階では実行しない。
+39c33,35
+<    種類ごとに、いちばん小さいファイルを 1 個選び、v1_1 に --normalize none --prec 576 --steps 0 --save-every 1 で読ませる。仮数が長いと拒否されたら、そのファイルの全部の行から
+---
+>    種類ごとに、見出しの N が 2 か 8 のファイルの中でいちばん小さいものを 1 個選び、v1_1 に --normalize none --prec 576 --steps 0 --save-every 1 で読ませる。
+>    N = 2・8 のファイルが 1 個も無い種類は走行系に読ませず、表に「読ませていない（N = 2・8 のファイルがない）」と書く（その種類のファイルの N の一覧は表に書く）。
+>    仮数が長いと拒否されたら（標準エラーの全文に「significant bits」があるかで判定する）、そのファイルの全部の行から
+42,46c38,41
+< 先に書いておく読み: S・T・R・I は全部一致、B・G・N2・F は答え合わせが全部の歩で一致、L は表の期待どおり。V は分からない: O8 の Tri が O8 の定数倍で、その定数が 2 の累乗なら
+<   仮数は短いままで全部の歩が同じになり、丸めの違いは試されない弱い確認になる。定数が 2 の累乗でなければ仮数は数歩で 576 ビットを超え、そこから先は二つの走行系の切り捨て方の比較になって、
+<   違いが出るかもしれない。どちらかは走らせる前には決めない（result_V_bits_needed… の表が示す）。外れたら最初に合わなかった所をそのまま書く。合否を自分で丸めない。
+< 出力: runs/check_3_n8_and_2x2x2_20261226/（init/、S/・B/・T/・R/・G/・N2/・L/・V/・F/・K/ の走行フォルダ、answer_check_per_run/、result_*.tsv、summary.txt、sha256.tsv、logs/）
+< 使い方（セッションから切り離して起動する）: nohup python3 <このファイル> all [procs=8] > runs/check_3_n8_and_2x2x2_20261226/logs/all.txt 2>&1 &
+---
+> 先に書いておく読み: S・T・R・I は全部一致、B・G・N2・F は答え合わせが全部の歩で一致、L は表の期待どおり。外れたら最初に合わなかった所をそのまま書く。合否を自分で丸めない。
+> 出力: runs/check_3_n8_and_2x2x2_20261226/（init/、S/・B/・T/・R/・G/・N2/・L/・F/・K/ の走行フォルダ、answer_check_per_run/、result_*.tsv、summary.txt、sha256.tsv、logs/）
+> 使い方（セッションから切り離して起動する。このプログラムのあるフォルダで打つ）: mkdir -p runs/check_3_n8_and_2x2x2_20261226/logs && nohup python3 <このファイル> all [procs=8] > runs/check_3_n8_and_2x2x2_20261226/logs/all.txt 2>&1 &
+>   プログラムは最初に fork する。親は子の PID を表示してすぐ終わり、子が os.setsid() でセッションから離れて続ける（失敗したらログに書いて止まる）。子の PID と起動時の親の PID は logs/pid_and_parent_pid.txt。
+52d46
+< V8EXE = HERE.parent / "bigexp_v0_8_complex_cells_normalization_by_parameter" / "tri_complex_normalization_by_parameter_engine"
+212,246d205
+< # ----- V: O8 から、何も切り捨てない計算で進めたときのビット数 -----
+< def exact_bits(max_steps):
+<     """照合 2 の計算を P = 9216 で進め、歩ごとに、掛け算・足し算の結果のビット数（先頭の 1 から最後の 1 まで）の最大と、足し算の 2 項の指数の差の最大を返す。切り捨てが起これば assert で止まる"""
+<     BIG = 16 * P; C2.P = BIG; rec = {"bits": 0, "gap": 0}; nrm0, add0 = C2.nrm, C2.add
+< 
+<     def nrm(m, e):
+<         if m:
+<             a = abs(m); b = a.bit_length() - ((a & -a).bit_length() - 1); rec["bits"] = max(rec["bits"], b)
+<             if b > BIG:
+<                 raise OverflowError("a result does not fit: the exact computation is no longer exact")
+<         return nrm0(m, e)
+< 
+<     def add(x, y):
+<         if x[0] != 0 and y[0] != 0:
+<             rec["gap"] = max(rec["gap"], abs(x[1] - y[1]))
+<         return add0(x, y)
+<     C2.nrm, C2.add = nrm, add; rows = []
+<     try:
+<         M = {c: (nrm0(v, 0), C2.Z) for c, v in cd_table(8).items()}; E = 0
+<         for t in range(max_steps):
+<             rec["bits"] = rec["gap"] = 0
+<             try:
+<                 M, E = C2.step(M, E, 8, "none")
+<             except OverflowError:
+<                 rows.append((t, t + 1, f"stopped: a result needed {rec['bits']} bits, more than the {BIG} bits of this computation", "", "")); break
+<             if M is None:
+<                 rows.append((t, t + 1, "Tri is all zero", "", 0)); break
+<             rows.append((t, t + 1, rec["bits"], rec["gap"], len(M)))
+<             if rec["bits"] > 4 * P:
+<                 break
+<     finally:
+<         C2.nrm, C2.add = nrm0, add0; C2.P = P
+<     return rows
+< 
+< 
+259,260c218,219
+<     """1 個のファイル → (種類を表す文字列, 見た行の中でいちばん長い仮数のビット数, ファイルの大きさ)。見るのは先頭 2,000 行まで"""
+<     comments, keys, fmt, fields, shapes, longest = [], [], "", set(), set(), 0
+---
+>     """1 個のファイル → (種類を表す文字列, 見た行の中でいちばん長い仮数のビット数, ファイルの大きさ, 見出しの N（整数として読めなければ文字のまま、無ければ None）)。見るのは先頭 2,000 行まで"""
+>     comments, keys, fmt, fields, shapes, longest, size_n = [], [], "", set(), set(), 0, None
+272a232,233
+>                     if a[0] == "N" and len(a) > 1:
+>                         size_n = int(a[1]) if a[1].isdigit() else a[1]
+286,287c247,248
+<         return f"COULD NOT BE READ: {ex}", 0, 0
+<     return " | ".join(["comments: " + "; ".join(comments), "header: " + " ".join(keys), "format: " + fmt, "fields per line: " + ",".join(str(x) for x in sorted(fields)), "shapes: " + "; ".join(sorted(shapes))]), longest, os.path.getsize(p)
+---
+>         return f"COULD NOT BE READ: {ex}", 0, 0, None
+>     return " | ".join(["comments: " + "; ".join(comments), "header: " + " ".join(keys), "format: " + fmt, "fields per line: " + ",".join(str(x) for x in sorted(fields)), "shapes: " + "; ".join(sorted(shapes))]), longest, os.path.getsize(p), size_n
+315c276
+<     """v1_1 に 0 歩で読ませる。(戻り値, メッセージ, 出発の歩の比較)"""
+---
+>     """v1_1 に 0 歩で読ませる。(戻り値, メッセージ（表に書く用に 200 文字で切ったもの）, 出発の歩の比較, 標準エラーの全文)"""
+324c285
+<     return r.returncode, r.stderr.strip().replace("\n", " ").replace(str(HERE.parent), "..")[:200], cmp
+---
+>     return r.returncode, r.stderr.strip().replace("\n", " ").replace(str(HERE.parent), "..")[:200], cmp, r.stderr
+326a288,290
+> NOT_READ = "not read (no file of this kind with N = 2 or 8)"
+> 
+> 
+329,331c293,295
+<     for p, (kind, longest, size) in zip(files, pool.imap(kind_of, files, chunksize=64)):
+<         k = K.setdefault(kind, dict(files=0, longest=0, example=None, size=None)); k["files"] += 1; k["longest"] = max(k["longest"], longest)
+<         if k["size"] is None or size < k["size"]:
+---
+>     for p, (kind, longest, size, size_n) in zip(files, pool.imap(kind_of, files, chunksize=64)):
+>         k = K.setdefault(kind, dict(files=0, longest=0, example=None, size=None, sizes=set())); k["files"] += 1; k["longest"] = max(k["longest"], longest); k["sizes"].add(size_n)
+>         if size_n in (2, 8) and (k["size"] is None or size < k["size"]):
+335,340c299,306
+<         d = OUT / "K" / f"kind_{n:03d}"; rc, msg, cmp = read_once(d / "prec_576", k["example"], 576); r = dict(kind=n, files_of_this_kind=k["files"], longest_mantissa_bits_in_the_lines_looked_at=k["longest"], example=os.path.relpath(k["example"], root), example_bytes=k["size"], read_at_prec_576_returned=rc, message=msg, comparison=cmp, longest_mantissa_bits_of_the_example="", read_at_that_prec_returned="", message_2="", comparison_2="", description=kind)
+<         if rc != 0 and "significant bits" in msg:
+<             try:
+<                 L = longest_mantissa(k["example"]); rc2, msg2, cmp2 = read_once(d / f"prec_{L}", k["example"], L); r.update(longest_mantissa_bits_of_the_example=L, read_at_that_prec_returned=rc2, message_2=msg2, comparison_2=cmp2)
+<             except Exception as ex:
+<                 r.update(message_2=f"THE CHECK COULD NOT FIND THE LONGEST MANTISSA OF THE FILE: {type(ex).__name__} {str(ex)[:80]}")
+---
+>         r = dict(kind=n, files_of_this_kind=k["files"], N_in_the_headers_of_these_files=",".join(sorted((str(x) for x in k["sizes"]), key=lambda s: (len(s), s))), longest_mantissa_bits_in_the_lines_looked_at=k["longest"], example=NOT_READ, example_bytes="", read_at_prec_576_returned="", message="", comparison="", longest_mantissa_bits_of_the_example="", read_at_that_prec_returned="", message_2="", comparison_2="", description=kind)
+>         if k["example"] is not None:
+>             d = OUT / "K" / f"kind_{n:03d}"; rc, msg, cmp, err = read_once(d / "prec_576", k["example"], 576); r.update(example=os.path.relpath(k["example"], root), example_bytes=k["size"], read_at_prec_576_returned=rc, message=msg, comparison=cmp)
+>             if rc != 0 and "significant bits" in err:
+>                 try:
+>                     L = longest_mantissa(k["example"]); rc2, msg2, cmp2, _ = read_once(d / f"prec_{L}", k["example"], L); r.update(longest_mantissa_bits_of_the_example=L, read_at_that_prec_returned=rc2, message_2=msg2, comparison_2=cmp2)
+>                 except Exception as ex:
+>                     r.update(message_2=f"THE CHECK COULD NOT FIND THE LONGEST MANTISSA OF THE FILE: {type(ex).__name__} {str(ex)[:80]}")
+397a364,367
+>     (OUT / "logs").mkdir(parents=True, exist_ok=True); child = os.fork()                 # Pool を作る前に fork する。親は子の PID を表示してすぐ終わる
+>     if child > 0:
+>         print("started; pid of the child that goes on:", child, "; its records:", rel(OUT / "logs" / "pid_and_parent_pid.txt"), flush=True); os._exit(0)
+>     parent_at_start = os.getppid()
+400,401c370,372
+<     except OSError:
+<         pass
+---
+>     except OSError as ex:
+>         print("os.setsid() failed; the process is not detached from the session; stopped without doing anything:", ex, flush=True); sys.exit(1)
+>     (OUT / "logs" / "pid_and_parent_pid.txt").write_text(f"pid {os.getpid()}\nparent pid at the start {parent_at_start}\n(after the parent has ended, the parent of this process should be 1 = launchd: ps -o pid,ppid -p {os.getpid()})\n")
+419,420d389
+<     # V: O8、正規化なし、v0_8 と v1_1
+<     vargs = ["--init", "O8", "--normalize", "none", "--prec", P, "--steps", STEPS, "--save-steps", "0..1000", "--threads", 2]; Vn, Vo = OUT / "V" / "O8__none__bitexact_v1_1", OUT / "V" / "O8__none__v0_8"; J += [(str(Vn), vargs, STEPS + 1, EXE), (str(Vo), vargs, STEPS + 1, V8EXE)]
+457,469d425
+<         # V
+<         A, Bs = shas(Vn), shas(Vo); fd = next((k for k in sorted(Bs) if A.get(k) != Bs[k]), None); eb = exact_bits(STEPS)
+<         (OUT / "result_V_bits_needed_without_any_truncation_O8_none.tsv").write_text("from_tau\tto_tau\tlargest_number_of_bits_from_first_1_to_last_1_of_any_product_or_sum\tlargest_difference_of_exponents_in_an_addition\tcells_not_zero\n" + "".join("\t".join(str(x) for x in r) + "\n" for r in eb))
+<         last_fit = 0
+<         for r in eb:
+<             if isinstance(r[2], int) and r[2] <= P and r[3] <= P + 128:
+<                 last_fit = r[1]
+<             else:
+<                 break
+<         va = answer(pool, Vn, "none", P, 0, STEPS); table("result_V_answer_check.tsv", [va])
+<         L.append(f"V (builtin O8, none, --prec {P}, {STEPS} steps; v0_8 against bitexact_v1_1, SHA-256 of every state file): " + (f"same at all {len(Bs)} steps" if fd is None and len(A) == len(Bs) else f"DIFFERENT first at {fd}") + "\n"
+<                  + f"   exact integer computation: {len(eb)} steps computed; steps 1 to {last_fit} need at most {P} bits in every product and sum and at most {P + 128} in every difference of exponents (largest bits over these steps: {max((r[2] for r in eb[:last_fit]), default='none')}); " + ("the computation was stopped when a result needed more than 2304 bits\n" if eb and isinstance(eb[-1][2], int) and eb[-1][2] > 4 * P else "all steps computed\n")
+<                  + f"   answer check of the bitexact_v1_1 run: {va['steps_same']} of {va['steps_checked']} steps same; first not same: {va['first_step_not_same']}\n"); print(L[-1], end="", flush=True)
+478c434
+<         L.append(f"K (existing state files under unified_engine_v2: {nfiles} files of .tri and .tri2 looked at, first 2000 lines each): {len(rk)} kinds\n" + "".join(f"   kind {r['kind']}: {r['files_of_this_kind']} files, longest mantissa seen {r['longest_mantissa_bits_in_the_lines_looked_at']} bits; example {r['example']}: --prec 576 returned {r['read_at_prec_576_returned']} {r['comparison']}{r['message']}" + (f"; --prec {r['longest_mantissa_bits_of_the_example']} returned {r['read_at_that_prec_returned']} {r['comparison_2']}{r['message_2']}" if r["longest_mantissa_bits_of_the_example"] != "" else "") + "\n" for r in rk)); print(L[-1], end="", flush=True)
+---
+>         L.append(f"K (existing state files under unified_engine_v2: {nfiles} files of .tri and .tri2 looked at, first 2000 lines each): {len(rk)} kinds\n" + "".join(f"   kind {r['kind']}: {r['files_of_this_kind']} files, longest mantissa seen {r['longest_mantissa_bits_in_the_lines_looked_at']} bits; N in the headers {r['N_in_the_headers_of_these_files']}; example {r['example']}" + (f": --prec 576 returned {r['read_at_prec_576_returned']} {r['comparison']}{r['message']}" if r["example"] != NOT_READ else "") + (f"; --prec {r['longest_mantissa_bits_of_the_example']} returned {r['read_at_that_prec_returned']} {r['comparison_2']}{r['message_2']}" if r["longest_mantissa_bits_of_the_example"] != "" else "") + "\n" for r in rk)); print(L[-1], end="", flush=True)
+481c437
+<     fs = [pathlib.Path(__file__).resolve(), pathlib.Path(C2.__file__).resolve(), EXE.with_suffix(".cpp"), HERE / "Makefile", OUT / "summary.txt"] + sorted(OUT.glob("result_*.tsv")) + sorted((OUT / "answer_check_per_run").glob("*.tsv")) + sorted((OUT / "init").glob("*")) + sorted((OUT / "L" / "init").glob("*")) + sorted(p for g in ("S", "B", "T", "R", "G", "N2", "L", "V", "F") for d in (OUT / g).glob("*") for p in d.glob("*") if p.is_file()) + sorted(p for p in (OUT / "K").rglob("*") if p.is_file() and p.parent.name != "states")
+---
+>     fs = [pathlib.Path(__file__).resolve(), pathlib.Path(C2.__file__).resolve(), EXE.with_suffix(".cpp"), HERE / "Makefile", OUT / "summary.txt"] + sorted(OUT.glob("result_*.tsv")) + sorted((OUT / "answer_check_per_run").glob("*.tsv")) + sorted((OUT / "init").glob("*")) + sorted((OUT / "L" / "init").glob("*")) + sorted(p for g in ("S", "B", "T", "R", "G", "N2", "L", "F") for d in (OUT / g).glob("*") for p in d.glob("*") if p.is_file()) + sorted(p for p in (OUT / "K").rglob("*") if p.is_file() and p.parent.name != "states")

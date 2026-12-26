@@ -1,0 +1,744 @@
+--- bigexp_v0_8/tri_complex_normalization_by_parameter_engine.cpp
++++ bitexact_v1_1/tri_bitexact_complex_normalization_by_parameter_engine.cpp
+@@ -1,2 +1,48 @@
++// tri_bitexact_complex_normalization_by_parameter_engine.cpp   (bitexact_v1_1)   2026-12-26
++//
++// Made from bigexp_v0_8 by make_the_engine_from_v0_8_20261226.py. The rule, the storage (only the nonzero cells), the
++// order of every sum, the options, the output files and the state file format are those of v0_8 (its header follows).
++// What is changed is the representation of a number and the elementary operations, nothing else:
++//
++//   v0_8 and all earlier versions kept the mantissa in a GMP mpf value. An mpf value has its own exponent in units of
++//   64-bit limbs and is cut at limb boundaries, so the mantissa and the exponent of a number were not independent: the
++//   number of bits kept depended on where the leading bit fell inside a limb (512 requested: up to 576 kept), and the
++//   rounding of the same computation changed when the state was multiplied by 2.
++//
++//   Here a number is 0, or  x = m * 2^(e - P):
++//     m  integer (mpz) with exactly P bits, 2^(P-1) <= |m| < 2^P, carrying the sign;   P = --prec, exactly
++//     e  integer (mpz) of any size; the same meaning as in v0_8 (x = f * 2^e with 0.5 <= |f| < 1, f = m / 2^P)
++//   trunc_P(v) = the number of this form nearest to v between 0 and v (rounding toward zero; v itself if it fits).
++//   Every elementary operation returns trunc_P of the EXACT result of that one operation on its stored operands:
++//     bef_mul(a, b)          trunc_P(a * b)
++//     bef_add_inplace(d, s)  trunc_P(d + s)        (no guard-bit cut: a far smaller addend is not dropped, see the proof there)
++//     bef_div_inplace(v, d)  trunc_P(v / d)
++//     bef_sqrt(x)            trunc_P(sqrt(x))
++//   Only integer operations of GMP (mpz) are used for values. No mpf anywhere. No floating point enters a value.
++//   Consequences expected to hold exactly, for every way of normalization (they follow from the definitions above;
++//   when this file was made NO run of this engine had been made and nothing had been checked by running):
++//     multiplying the start state by 2^k changes only exponents (none: E; others: nothing after the first division);
++//     multiplying it by -1 changes only signs.
++//   The sequence of operations is the one of v0_8. In particular the complex product is still
++//     re = add(mul(a.re, b.re), -mul(a.im, b.im)),  im = add(mul(a.re, b.im), mul(a.im, b.re))
++//   (three roundings per part), and sums are accumulated one term at a time in the order of v0_8.
++//   A result of this engine is NOT digit for digit equal to a result of v0_8, because v0_8 kept more than P bits in a
++//   way that depended on the limb position. The two are expected to agree exactly as long as no operation of either
++//   engine has had to drop a nonzero bit and v0_8's guard-bit cut has not been used (not checked by running).
++//
++// State files (.tri2, TRI_BIGEXP_STATE_V1): the format of v0_8, unchanged. A mantissa is written as "0.<hex digits>@0"
++//   (all P bits, trailing zero digits removed) followed by the exponent e in decimal: the exact value.
++//   Reading: a mantissa token [-]H[.H][@[+-]D] (hexadecimal digits H, decimal exponent D of 16) is taken as its exact
++//   value. If it has more than P significant bits the engine stops with an error; it never shortens an input.
++//   A file written by v0_8 with --prec 512 can hold mantissas of up to 576 bits; such a file needs --prec 576 here.
++// Seeds (--seed, --seed-imag) and FORMAT DEC values: [+-]D[.D][(e|E|@)[+-]D], or two of them joined by "/".
++//   The text is read as an exact rational number; the value used is trunc_P of it.
++// Doubles appear only in the columns for looking at (norm_log2, min_e_log10_abs, log2 of the divisors); they are made
++//   from the exact values at the end and never go back into the computation.
++// guard_bits: still passed through the functions as in v0_8 (so that their text is unchanged) and written to
++//   run_meta.json, but no operation on values uses it. It is used only for the display column norm_log2.
++//
++// Header of v0_8 follows.
++//
+ // tri_complex_normalization_by_parameter_engine.cpp   (bigexp_v0_8)   2026-12-26
+ //
+@@ -161,19 +207,21 @@
+ namespace fs = std::filesystem;
+ 
+-// ===== VERBATIM BEGIN: bigexp_v0_1 lines 35-159 (BigExpFloat, bef_mul, bef_add_inplace) =====
+-// BigExpFloat: x = m * 2^e, with m in [0.5, 1) (or 0) and e in mpz_t
++// ===== REPLACED in bitexact_v1_1 (v0_8 had here, verbatim from bigexp_v0_1 lines 35-159: BigExpFloat, bef_mul, bef_add_inplace on mpf) =====
++// BigExpFloat: x = 0, or x = m * 2^(e - P) with m an integer of exactly P bits (sign in m) and e in mpz_t.
+ // -----------------------------------------------------------------------------
++static unsigned long g_P = 0;  // P = --prec. Set once at the start of main, before any value exists; only read afterwards.
++
+ struct BigExpFloat {
+     bool is_zero = true;
+-    mpf_t m;
++    mpz_t m;
+     mpz_t e;
+ 
+     BigExpFloat() {
+-        mpf_init_set_ui(m, 0);
++        mpz_init_set_ui(m, 0);
+         mpz_init_set_ui(e, 0);
+     }
+ 
+     ~BigExpFloat() {
+-        mpf_clear(m);
++        mpz_clear(m);
+         mpz_clear(e);
+     }
+@@ -184,23 +232,27 @@
+     void set_zero() {
+         is_zero = true;
+-        mpf_set_ui(m, 0);
++        mpz_set_ui(m, 0);
+         mpz_set_ui(e, 0);
+     }
+ 
++    // The one place where bits are dropped.
++    // On entry:  the EXACT value is  m * 2^e  with m ANY integer (not yet P bits).
++    // On exit:   the stored form of trunc_P(value).
++    //   Let L = number of bits of |m|. Then value = (m / 2^L) * 2^(e + L) with 0.5 <= |m / 2^L| < 1, so the stored
++    //   exponent is e + L. The stored mantissa is m shifted to P bits: L > P: the low L - P bits are dropped by
++    //   mpz_tdiv_q_2exp (quotient rounded toward zero, sign and magnitude); L < P: shifted left (exact); L = P: as is.
+     void normalize() {
+-        if (mpf_sgn(m) == 0) {
++        if (mpz_sgn(m) == 0) {
+             set_zero();
+             return;
+         }
+         is_zero = false;
+-        long de = 0;
+-        mpf_get_d_2exp(&de, m);
+-        if (de > 0) {
+-            mpf_div_2exp(m, m, static_cast<unsigned long>(de));
+-            mpz_add_ui(e, e, static_cast<unsigned long>(de));
+-        } else if (de < 0) {
+-            mpf_mul_2exp(m, m, static_cast<unsigned long>(-de));
+-            mpz_sub_ui(e, e, static_cast<unsigned long>(-de));
+-        }
++        const size_t L = mpz_sizeinbase(m, 2);  // exact for base 2; the sign is ignored
++        if (L > g_P) {
++            mpz_tdiv_q_2exp(m, m, L - g_P);
++        } else if (L < g_P) {
++            mpz_mul_2exp(m, m, g_P - L);
++        }
++        mpz_add_ui(e, e, L);
+     }
+ 
+@@ -211,5 +263,5 @@
+         }
+         is_zero = false;
+-        mpf_set(m, other.m);
++        mpz_set(m, other.m);
+         mpz_set(e, other.e);
+     }
+@@ -221,25 +273,15 @@
+         }
+         is_zero = false;
+-        mpf_set_si(m, v);
++        mpz_set_si(m, v);
+         mpz_set_ui(e, 0);
+         normalize();
+     }
+ 
+-    void set_from_mpf(const mpf_t x) {
+-        if (mpf_sgn(x) == 0) {
+-            set_zero();
+-            return;
+-        }
+-        is_zero = false;
+-        mpf_set(m, x);
+-        mpz_set_ui(e, 0);
+-        normalize();
+-    }
+-
+     void neg_inplace() {
+-        if (!is_zero) mpf_neg(m, m);
++        if (!is_zero) mpz_neg(m, m);
+     }
+ };
+ 
++// trunc_P(a * b).  a * b = (a.m * b.m) * 2^(a.e + b.e - 2P) exactly; a.m * b.m has 2P - 1 or 2P bits.
+ static inline void bef_mul(BigExpFloat& out, const BigExpFloat& a, const BigExpFloat& b) {
+     if (a.is_zero || b.is_zero) {
+@@ -248,11 +290,28 @@
+     }
+     out.is_zero = false;
+-    mpf_mul(out.m, a.m, b.m);
++    mpz_mul(out.m, a.m, b.m);
+     mpz_add(out.e, a.e, b.e);
++    mpz_sub_ui(out.e, out.e, 2 * g_P);
+     out.normalize();
+ }
+ 
++// dst = trunc_P(dst + src).  dst and src must be different objects.  (guard_bits is not used: see the header.)
++// Write A for the operand with the larger stored exponent (dst if they are equal), B for the other, d = e_A - e_B >= 0.
++//   A = m_A * 2^(e_A - P),  B = m_B * 2^(e_B - P).
++// Near case, d <= P + 2:  A + B = (m_A * 2^d + m_B) * 2^(e_B - P), an exact integer sum; normalize() truncates it.
++//   If the sum is exactly zero the result is zero.
++// Far case, d >= P + 3:  the exact sum is not formed (d has no bound). Instead X = 4 m_A + sign(m_B) is given to
++//   normalize() as the value X * 2^(e_A - P - 2). Proof that trunc_P(X * 2^(e_A-P-2)) = trunc_P(A + B):
++//   in the unit u = 2^(e_A - P - 2), A = 4 m_A exactly, and 0 < |B| < 2^(e_B) <= 2^(e_A - P - 3) = u / 2 < u.
++//   Take m_A > 0 (the other sign is the mirror image; all operations treat sign and magnitude).
++//   (i)  B > 0:  4 m_A < (A + B)/u < 4 m_A + 1 = X.  4 m_A + 1 < 2^(P+2), so both have P + 2 bits; truncation to P bits
++//        drops the two low bits: both give 4 m_A, i.e. the result is A.
++//   (ii) B < 0:  X = 4 m_A - 1 < (A + B)/u < 4 m_A.
++//        m_A > 2^(P-1): X >= 2^(P+1) + 3 has P + 2 bits; dropping two bits gives 4 m_A - 4 for X and for every real
++//        number in (4 m_A - 1, 4 m_A): the result is (m_A - 1) * 2^(e_A - P).
++//        m_A = 2^(P-1): 4 m_A = 2^(P+1); X = 2^(P+1) - 1 and every real number in (X, 2^(P+1)) lie below 2^(P+1),
++//        where P-bit numbers are the even integers; truncation gives 2^(P+1) - 2 for both.
+ static inline void bef_add_inplace(BigExpFloat& dst, const BigExpFloat& src,
+-                                   unsigned long guard_bits, mpf_t tmp_m, mpz_t tmp_diff) {
++                                   unsigned long /*guard_bits*/, mpz_t tmp_m, mpz_t tmp_diff) {
+     if (src.is_zero) return;
+     if (dst.is_zero) {
+@@ -263,31 +322,38 @@
+     if (cmp >= 0) {
+         mpz_sub(tmp_diff, dst.e, src.e);
+-        if (mpz_cmp_ui(tmp_diff, guard_bits) > 0) {
+-            return;  // src is below mantissa precision + guard bits
++        if (mpz_cmp_ui(tmp_diff, g_P + 3) >= 0) {
++            // far case, A = dst, B = src
++            mpz_mul_2exp(dst.m, dst.m, 2);
++            if (mpz_sgn(src.m) > 0) mpz_add_ui(dst.m, dst.m, 1); else mpz_sub_ui(dst.m, dst.m, 1);
++            mpz_sub_ui(dst.e, dst.e, g_P + 2);
++            dst.normalize();
++            return;
+         }
+         unsigned long sh = mpz_get_ui(tmp_diff);
+-        if (sh == 0) {
+-            mpf_add(dst.m, dst.m, src.m);
+-        } else {
+-            mpf_div_2exp(tmp_m, src.m, sh);
+-            mpf_add(dst.m, dst.m, tmp_m);
+-        }
++        mpz_mul_2exp(dst.m, dst.m, sh);
++        mpz_add(dst.m, dst.m, src.m);
++        mpz_sub_ui(dst.e, src.e, g_P);
+         dst.normalize();
+     } else {
+         mpz_sub(tmp_diff, src.e, dst.e);
+-        if (mpz_cmp_ui(tmp_diff, guard_bits) > 0) {
+-            dst.set_from(src);
++        if (mpz_cmp_ui(tmp_diff, g_P + 3) >= 0) {
++            // far case, A = src, B = dst
++            const int sign_b = mpz_sgn(dst.m);
++            mpz_mul_2exp(dst.m, src.m, 2);
++            if (sign_b > 0) mpz_add_ui(dst.m, dst.m, 1); else mpz_sub_ui(dst.m, dst.m, 1);
++            mpz_sub_ui(dst.e, src.e, g_P + 2);
++            dst.normalize();
+             return;
+         }
+         unsigned long sh = mpz_get_ui(tmp_diff);
+-        mpf_div_2exp(tmp_m, dst.m, sh);
+-        mpf_add(dst.m, src.m, tmp_m);
+-        mpz_set(dst.e, src.e);
++        mpz_mul_2exp(tmp_m, src.m, sh);
++        mpz_add(dst.m, dst.m, tmp_m);
++        mpz_sub_ui(dst.e, dst.e, g_P);
+         dst.normalize();
+     }
+ }
+-// ===== VERBATIM END: bigexp_v0_1 lines 35-159 =====
+-
+-// ===== VERBATIM BEGIN: bigexp_v0_1 lines 208-343 (parsing/formatting helpers, Cayley-Dickson tables) =====
++// ===== END REPLACED (was VERBATIM END: bigexp_v0_1 lines 35-159) =====
++
++// ===== bigexp_v0_1 lines 208-343 (parsing/formatting helpers, Cayley-Dickson tables); in bitexact_v1_1 the three mpf helpers are REPLACED, the rest is verbatim =====
+ // -----------------------------------------------------------------------------
+ // Parsing & Formatting Helpers
+@@ -302,81 +368,120 @@
+ }
+ 
+-static std::string mpf_to_hex_token(const mpf_t x) {
+-    if (mpf_sgn(x) == 0) return "0";
+-    mp_exp_t exp16 = 0;
+-    char* raw = mpf_get_str(nullptr, &exp16, 16, 0, x);
+-    std::string s(raw);
++// ===== REPLACED in bitexact_v1_1: v0_8 had here mpf_to_hex_token (not used), mpf_to_hex_token_full, mpf_set_from_dec_or_rat =====
++static void gmp_free_str(char* raw) {
+     void (*freefunc)(void*, size_t);
+     mp_get_memory_functions(nullptr, nullptr, &freefunc);
+     freefunc(raw, std::strlen(raw) + 1);
+-
+-    if (s.empty()) return "0";
+-    std::ostringstream oss;
+-    if (s[0] == '-') {
+-        oss << "-0." << s.substr(1) << "@" << static_cast<long long>(exp16);
+-    } else {
+-        oss << "0." << s << "@" << static_cast<long long>(exp16);
+-    }
+-    return oss.str();
+-}
+-
+-// NEW in v0_3: exact hexadecimal output of an mpf value (all limbs in use).
+-// mpf_get_str cannot be used: it caps the number of digits at what the precision guarantees
+-// (129 hex digits at --prec 512) even when more digits are requested. So the limbs are printed directly.
+-// An mpf value is  sign * 0.L[size-1] L[size-2] ... L[0] (base 2^GMP_NUMB_BITS) * (2^GMP_NUMB_BITS)^exp.
+-// Each limb is GMP_NUMB_BITS / 4 hex digits, so the same digits read in base 16 with exponent
+-// exp * GMP_NUMB_BITS / 4 are the exact value. Leading zero digits are removed (exponent adjusted) and
+-// trailing zero digits are removed, so the token looks like the ones mpf_get_str produced.
+-static std::string mpf_to_hex_token_full(const mpf_t x) {
+-    if (mpf_sgn(x) == 0) return "0";
+-    static_assert(GMP_NUMB_BITS % 4 == 0 && GMP_NAIL_BITS == 0, "limbs must be whole hex digits");
+-    const int per = GMP_NUMB_BITS / 4;
+-    const long size = x->_mp_size < 0 ? -static_cast<long>(x->_mp_size) : static_cast<long>(x->_mp_size);
+-    static const char* HEX = "0123456789abcdef";
+-    std::string digits;
+-    digits.reserve(static_cast<size_t>(size) * per);
+-    for (long l = size - 1; l >= 0; --l) {
+-        mp_limb_t w = x->_mp_d[l];
+-        for (int d = per - 1; d >= 0; --d) digits.push_back(HEX[(w >> (4 * d)) & 0xf]);
+-    }
+-    long long exp16 = static_cast<long long>(x->_mp_exp) * per;
+-    size_t lead = 0;
+-    while (lead < digits.size() && digits[lead] == '0') ++lead;
+-    if (lead == digits.size()) return "0";
+-    exp16 -= static_cast<long long>(lead);
++}
++
++// The mantissa m (L bits, L = P for every stored value) as the token of v0_8: "[-]0.<hex digits>@0" = |m| / 2^L exactly.
++// |m| is shifted left by 0..3 bits to a whole number n of hex digits: (|m| * 2^pad) / 16^n = |m| / 2^L, first digit 8..f.
++// Trailing zero digits are removed, as in v0_8.
++static std::string mant_to_hex_token_full(const mpz_t m) {
++    if (mpz_sgn(m) == 0) return "0";
++    mpz_t t;
++    mpz_init(t);
++    mpz_abs(t, m);
++    const size_t L = mpz_sizeinbase(t, 2);
++    mpz_mul_2exp(t, t, (4 - L % 4) % 4);
++    char* raw = mpz_get_str(nullptr, 16, t);
++    std::string digits(raw);
++    gmp_free_str(raw);
++    mpz_clear(t);
+     size_t end = digits.size();
+-    while (end > lead && digits[end - 1] == '0') --end;
+-    std::ostringstream oss;
+-    oss << (x->_mp_size < 0 ? "-0." : "0.") << digits.substr(lead, end - lead) << "@" << exp16;
+-    return oss.str();
+-}
+-
+-static void mpf_set_from_dec_or_rat(mpf_t out, const std::string& s) {
+-    auto slash = s.find('/');
+-    if (slash == std::string::npos) {
+-        if (mpf_set_str(out, s.c_str(), 10) != 0) {
+-            throw std::runtime_error("Invalid decimal number: " + s);
+-        }
+-    } else {
+-        std::string num_s = s.substr(0, slash);
+-        std::string den_s = s.substr(slash + 1);
+-        mpf_t num, den;
+-        mpf_init(num);
+-        mpf_init(den);
+-        if (mpf_set_str(num, num_s.c_str(), 10) != 0 || mpf_set_str(den, den_s.c_str(), 10) != 0) {
+-            mpf_clear(num);
+-            mpf_clear(den);
+-            throw std::runtime_error("Invalid rational number: " + s);
+-        }
+-        if (mpf_sgn(den) == 0) {
+-            mpf_clear(num);
+-            mpf_clear(den);
+-            throw std::runtime_error("Zero denominator in rational: " + s);
+-        }
+-        mpf_div(out, num, den);
+-        mpf_clear(num);
+-        mpf_clear(den);
+-    }
+-}
++    while (end > 1 && digits[end - 1] == '0') --end;
++    return std::string(mpz_sgn(m) < 0 ? "-0." : "0.") + digits.substr(0, end) + "@0";
++}
++
++static bool all_of_set(const std::string& t, const char* set) {
++    if (t.empty()) return false;
++    for (char c : t) if (!std::strchr(set, c)) return false;
++    return true;
++}
++
++// A small signed decimal integer "[+-]D" (at most 18 digits) as long long; anything else is an error.
++static long long parse_small_int(const std::string& t, const std::string& what) {
++    size_t p = 0;
++    bool neg = false;
++    if (p < t.size() && (t[p] == '+' || t[p] == '-')) { neg = (t[p] == '-'); ++p; }
++    const std::string d = t.substr(p);
++    if (!all_of_set(d, "0123456789") || d.size() > 18) throw std::runtime_error("Invalid exponent in " + what);
++    long long v = 0;
++    for (char c : d) v = v * 10 + (c - '0');
++    return neg ? -v : v;
++}
++
++// Exact value of a decimal text  [+-]D[.D][(e|E|@)[+-]D]  as num / den (den > 0). Nothing is rounded.
++static void parse_dec_exact(const std::string& text, mpz_t num, mpz_t den) {
++    size_t p = 0;
++    bool neg = false;
++    if (p < text.size() && (text[p] == '+' || text[p] == '-')) { neg = (text[p] == '-'); ++p; }
++    size_t x = text.find_first_of("eE@", p);
++    const std::string mant = text.substr(p, x == std::string::npos ? std::string::npos : x - p);
++    long long ex = 0;
++    if (x != std::string::npos) ex = parse_small_int(text.substr(x + 1), text);
++    const size_t dot = mant.find('.');
++    const std::string ip = mant.substr(0, dot);
++    const std::string fp = (dot == std::string::npos) ? std::string() : mant.substr(dot + 1);
++    const std::string digits = ip + fp;
++    if (!all_of_set(digits, "0123456789") || (dot != std::string::npos && fp.empty() && ip.empty()))
++        throw std::runtime_error("Invalid decimal number: " + text);
++    if (mpz_set_str(num, digits.c_str(), 10) != 0) throw std::runtime_error("Invalid decimal number: " + text);
++    if (neg) mpz_neg(num, num);
++    ex -= static_cast<long long>(fp.size());
++    if (ex > 1000000 || ex < -1000000) throw std::runtime_error("Decimal exponent out of range: " + text);
++    mpz_set_ui(den, 1);
++    mpz_t p10;
++    mpz_init(p10);
++    mpz_ui_pow_ui(p10, 10, static_cast<unsigned long>(ex >= 0 ? ex : -ex));
++    if (ex >= 0) mpz_mul(num, num, p10); else mpz_mul(den, den, p10);
++    mpz_clear(p10);
++}
++
++// out = trunc_P(value of the text), the text a decimal or "decimal/decimal", read as an exact rational number n / d.
++// With s >= 0 chosen so that |n| * 2^s has at least P + 1 more bits than d, the quotient q of |n| * 2^s by d
++// (mpz_tdiv_q, rounded toward zero) has at least P + 1 bits, and  q <= |n| 2^s / d < q + 1.  Truncating q to P bits is
++// therefore the truncation of |n| / d to P bits. The value given to normalize() is  sign * q * 2^(-s).
++static void bef_set_from_dec_or_rat(BigExpFloat& out, const std::string& s) {
++    mpz_t n, d, n2, d2;
++    mpz_init(n); mpz_init(d); mpz_init(n2); mpz_init(d2);
++    try {
++        auto slash = s.find('/');
++        if (slash == std::string::npos) {
++            parse_dec_exact(s, n, d);
++        } else {
++            try {
++                parse_dec_exact(s.substr(0, slash), n, d);
++                parse_dec_exact(s.substr(slash + 1), n2, d2);
++            } catch (const std::exception&) {
++                throw std::runtime_error("Invalid rational number: " + s);
++            }
++            if (mpz_sgn(n2) == 0) throw std::runtime_error("Zero denominator in rational: " + s);
++            mpz_mul(n, n, d2);   // (n/d) / (n2/d2) = (n d2) / (d n2)
++            mpz_mul(d, d, n2);
++            if (mpz_sgn(d) < 0) { mpz_neg(n, n); mpz_neg(d, d); }
++        }
++        if (mpz_sgn(n) == 0) {
++            out.set_zero();
++        } else {
++            const int sign = mpz_sgn(n);
++            mpz_abs(n, n);
++            const size_t bn = mpz_sizeinbase(n, 2), bd = mpz_sizeinbase(d, 2);
++            const size_t want = g_P + 1 + bd;
++            const size_t sh = (want > bn) ? (want - bn) : 0;
++            mpz_mul_2exp(n, n, sh);
++            mpz_tdiv_q(out.m, n, d);
++            if (sign < 0) mpz_neg(out.m, out.m);
++            mpz_set_ui(out.e, 0);
++            mpz_sub_ui(out.e, out.e, sh);
++            out.normalize();
++        }
++    } catch (...) {
++        mpz_clear(n); mpz_clear(d); mpz_clear(n2); mpz_clear(d2);
++        throw;
++    }
++    mpz_clear(n); mpz_clear(d); mpz_clear(n2); mpz_clear(d2);
++}
++// ===== END REPLACED =====
+ 
+ static double mpz_log10_abs(const mpz_t z) {
+@@ -457,5 +562,5 @@
+     return C;
+ }
+-// ===== VERBATIM END: bigexp_v0_1 lines 208-343 =====
++// ===== END of bigexp_v0_1 lines 208-343 (see the note at its beginning) =====
+ 
+ // ===== VERBATIM BEGIN: bigexp_v0_1 lines 849-886 (BigExpComplex, bec_mul, bec_add_inplace) =====
+@@ -474,5 +579,5 @@
+ static inline void bec_mul(BigExpComplex& out, const BigExpComplex& a, const BigExpComplex& b,
+                            unsigned long guard_bits, BigExpFloat& t1, BigExpFloat& t2,
+-                           mpf_t tmp_m, mpz_t tmp_diff) {
++                           mpz_t tmp_m, mpz_t tmp_diff) {
+     if (a.is_zero() || b.is_zero()) {
+         out.set_zero();
+@@ -494,5 +599,5 @@
+ 
+ static inline void bec_add_inplace(BigExpComplex& dst, const BigExpComplex& src,
+-                                   unsigned long guard_bits, mpf_t tmp_m, mpz_t tmp_diff) {
++                                   unsigned long guard_bits, mpz_t tmp_m, mpz_t tmp_diff) {
+     bef_add_inplace(dst.re, src.re, guard_bits, tmp_m, tmp_diff);
+     bef_add_inplace(dst.im, src.im, guard_bits, tmp_m, tmp_diff);
+@@ -565,5 +670,5 @@
+         << "  --seed <i,j,k,val>                  Add exact decimal/rational seed to the real part (repeatable)\n"
+         << "  --seed-imag <i,j,k,val>             The same, to the imaginary part (repeatable)\n"
+-        << "  --prec <bits>                       GMP mpf mantissa bits (default: 256)\n"
++        << "  --prec <bits>                       Mantissa bits, exactly this number (default: 256)\n"
+         << "  --steps <tau_max>                   Number of steps (default: 1000)\n"
+         << "  --threads <T>                       Worker threads (default: auto hardware cores)\n"
+@@ -627,9 +732,8 @@
+ static inline bool vz(const BigExpComplex& v) { return v.is_zero(); }
+ 
+-// Exchange two values without copying limbs (mpf_swap / mpz_swap keep each precision field with
+-// its limbs; all values are initialised at the same default precision, as in bigexp_v0_1).
++// Exchange two values without copying limbs (bitexact_v1_1: both fields are mpz).
+ static inline void vswap(BigExpFloat& a, BigExpFloat& b) {
+     std::swap(a.is_zero, b.is_zero);
+-    mpf_swap(a.m, b.m);
++    mpz_swap(a.m, b.m);
+     mpz_swap(a.e, b.e);
+ }
+@@ -642,8 +746,8 @@
+ struct Scratch {
+     BigExpFloat t1, t2;
+-    mpf_t tmp_m;
++    mpz_t tmp_m;
+     mpz_t tmp_diff;
+-    Scratch() { mpf_init(tmp_m); mpz_init(tmp_diff); }
+-    ~Scratch() { mpf_clear(tmp_m); mpz_clear(tmp_diff); }
++    Scratch() { mpz_init(tmp_m); mpz_init(tmp_diff); }
++    ~Scratch() { mpz_clear(tmp_m); mpz_clear(tmp_diff); }
+     Scratch(const Scratch&) = delete;
+     Scratch& operator=(const Scratch&) = delete;
+@@ -827,10 +931,10 @@
+             if (real_only) {
+                 ofs << i << ' ' << (r.jk[c] / N) << ' ' << (r.jk[c] % N) << ' '
+-                    << mpf_to_hex_token_full(v.re.m) << ' ' << mpz_to_dec(v.re.e) << '\n';
++                    << mant_to_hex_token_full(v.re.m) << ' ' << mpz_to_dec(v.re.e) << '\n';
+             } else {
+                 ofs << i << ' ' << (r.jk[c] / N) << ' ' << (r.jk[c] % N) << ' '
+-                    << (v.re.is_zero ? "0" : mpf_to_hex_token_full(v.re.m)) << ' '
++                    << (v.re.is_zero ? "0" : mant_to_hex_token_full(v.re.m)) << ' '
+                     << (v.re.is_zero ? "0" : mpz_to_dec(v.re.e)) << ' '
+-                    << (v.im.is_zero ? "0" : mpf_to_hex_token_full(v.im.m)) << ' '
++                    << (v.im.is_zero ? "0" : mant_to_hex_token_full(v.im.m)) << ' '
+                     << (v.im.is_zero ? "0" : mpz_to_dec(v.im.e)) << '\n';
+             }
+@@ -841,11 +945,41 @@
+ // One value from the two tokens of a state file (the statements of load_state_sparse of v0_7)
+ static void set_from_hex_tokens(BigExpFloat& v, const std::string& m_tok, const std::string& e_tok, const fs::path& path) {
++    // bitexact_v1_1: the token [-]H[.H][@[+-]D] is read as its exact value
++    //   sign * (the hex digits as one integer) * 16^(D - number of digits after the point) * 2^(e_tok - 0),
++    //   where the stored exponent convention of the file is  value = (mantissa value) * 2^(e_tok).
++    //   More than P significant bits: error (the engine never shortens an input). Otherwise normalize() only shifts.
+     if (m_tok == "0") {
+         v.set_zero();
+     } else {
+-        if (mpf_set_str(v.m, m_tok.c_str(), 16) != 0 ||
++        size_t p = 0;
++        const bool neg = (m_tok[0] == '-');
++        if (neg) ++p;
++        const size_t at = m_tok.find('@', p);
++        const std::string mant = m_tok.substr(p, at == std::string::npos ? std::string::npos : at - p);
++        const long long ex16 = (at == std::string::npos) ? 0 : parse_small_int(m_tok.substr(at + 1), path.string());
++        const size_t dot = mant.find('.');
++        const std::string ip = mant.substr(0, dot);
++        const std::string fp = (dot == std::string::npos) ? std::string() : mant.substr(dot + 1);
++        const std::string digits = ip + fp;
++        const std::string edig = (!e_tok.empty() && e_tok[0] == '-') ? e_tok.substr(1) : e_tok;
++        if (!all_of_set(digits, "0123456789abcdefABCDEF") || !all_of_set(edig, "0123456789") ||
++            mpz_set_str(v.m, digits.c_str(), 16) != 0 ||
+             mpz_set_str(v.e, e_tok.c_str(), 10) != 0) {
+             throw std::runtime_error("Invalid BIGEXP_HEX token in " + path.string());
+         }
++        if (mpz_sgn(v.m) != 0) {  // v.m is still the magnitude here (the sign is applied below)
++            const size_t L = mpz_sizeinbase(v.m, 2);
++            const size_t low = mpz_scan1(v.m, 0);  // index of the lowest 1 bit of a positive number
++            if (L - low > g_P) {
++                throw std::runtime_error("A mantissa in " + path.string() + " has " + std::to_string(L - low) +
++                                         " significant bits, more than --prec " + std::to_string(g_P) +
++                                         "; the engine does not shorten an input");
++            }
++        }
++        if (neg) mpz_neg(v.m, v.m);
++        // value = m * 16^(ex16 - number of digits after the point) * 2^(e_tok) = m * 2^(e_tok + 4 * (ex16 - nfrac))
++        const long long sh4 = 4 * (ex16 - static_cast<long long>(fp.size()));
++        if (sh4 >= 0) mpz_add_ui(v.e, v.e, static_cast<unsigned long>(sh4));
++        else mpz_sub_ui(v.e, v.e, static_cast<unsigned long>(-sh4));
+         v.is_zero = false;
+         v.normalize();
+@@ -897,6 +1031,4 @@
+     if (fmt != "BIGEXP_HEX" && fmt != "BIGEXP_COMPLEX_HEX" && fmt != "DEC") throw std::runtime_error("Unsupported FORMAT: " + fmt);
+ 
+-    mpf_t tmp;
+-    mpf_init(tmp);
+     while (std::getline(ifs, line)) {
+         if (line.empty() || line[0] == '#') continue;
+@@ -905,5 +1037,4 @@
+         if (!(iss >> i >> j >> k)) continue;
+         if (i < 0 || i >= N || j < 0 || j >= N || k < 0 || k >= N) {
+-            mpf_clear(tmp);
+             throw std::runtime_error("Index out of range in " + path.string());
+         }
+@@ -916,5 +1047,5 @@
+         } else if (fmt == "BIGEXP_COMPLEX_HEX") {
+             std::string rm, re, im, ie;
+-            if (!(iss >> rm >> re >> im >> ie)) { mpf_clear(tmp); throw std::runtime_error("Short BIGEXP_COMPLEX_HEX line in " + path.string()); }
++            if (!(iss >> rm >> re >> im >> ie)) { throw std::runtime_error("Short BIGEXP_COMPLEX_HEX line in " + path.string()); }
+             set_from_hex_tokens(v.re, rm, re, path);
+             set_from_hex_tokens(v.im, im, ie, path);
+@@ -922,10 +1053,8 @@
+             std::string val_tok;
+             iss >> val_tok;
+-            mpf_set_from_dec_or_rat(tmp, val_tok);
+-            v.re.set_from_mpf(tmp);
++            bef_set_from_dec_or_rat(v.re, val_tok);
+             v.im.set_zero();
+         }
+     }
+-    mpf_clear(tmp);
+ }
+ 
+@@ -1121,6 +1250,9 @@
+         st.min_e_bitlen = (st.min_e_sign == 0) ? 0 : mpz_sizeinbase(e_min, 2);
+         st.min_e_log10_abs = mpz_log10_abs(e_min);
+-        mpf_t sum_sq, scaled, sq;
+-        mpf_init_set_ui(sum_sq, 0); mpf_init(scaled); mpf_init(sq);
++        // bitexact_v1_1: the same quantity as in v0_8 (display only), with integers:
++        //   sum_sq = sum over the parts with e_max - e <= sq_guard of  m^2 * 2^(2 (sq_guard - (e_max - e)))   (exact)
++        //          = 2^(2 P + 2 sq_guard) * sum of ((m / 2^P) * 2^-(e_max - e))^2
++        mpz_t sum_sq, sq;
++        mpz_init_set_ui(sum_sq, 0); mpz_init(sq);
+         unsigned long sq_guard = (guard_bits / 2) + 64;
+         auto add_sq = [&](const BigExpFloat& f) {
+@@ -1129,7 +1261,7 @@
+             if (mpz_cmp_ui(diff, sq_guard) > 0) return;
+             unsigned long sh = mpz_get_ui(diff);
+-            if (sh == 0) mpf_set(scaled, f.m); else mpf_div_2exp(scaled, f.m, sh);
+-            mpf_mul(sq, scaled, scaled);
+-            mpf_add(sum_sq, sum_sq, sq);
++            mpz_mul(sq, f.m, f.m);
++            mpz_mul_2exp(sq, sq, 2 * (sq_guard - sh));
++            mpz_add(sum_sq, sum_sq, sq);
+         };
+         for (const auto& r : X.rows)
+@@ -1139,10 +1271,11 @@
+                 add_sq(r.val[c].im);
+             }
+-        if (mpf_sgn(sum_sq) > 0) {
++        if (mpz_sgn(sum_sq) > 0) {
+             long es = 0;
+-            double ms = mpf_get_d_2exp(&es, sum_sq);
++            double ms = mpz_get_d_2exp(&es, sum_sq);  // sum_sq = ms * 2^es, 0.5 <= ms < 1 (truncated to a double: display)
++            es -= 2 * static_cast<long>(g_P) + 2 * static_cast<long>(sq_guard);
+             st.norm_log2 = 0.5 * (static_cast<double>(es) + std::log2(ms)) + mpz_get_d(e_max);
+         }
+-        mpf_clear(sum_sq); mpf_clear(scaled); mpf_clear(sq);
++        mpz_clear(sum_sq); mpz_clear(sq);
+     }
+     mpz_clear(e_max); mpz_clear(e_min); mpz_clear(diff);
+@@ -1282,21 +1415,40 @@
+ 
+ 
++// ===== REPLACED in bitexact_v1_1: bef_sqrt, bef_div_inplace, bef_log2 (v0_8: mpf_sqrt, mpf_div, mpf_get_d_2exp) =====
++// x = trunc_P(sqrt(x)), x > 0.  x = m * 2^(e - P) = (m * 2^s) * 2^(e - P - s). s = P if e is even, P + 1 if e is odd:
++// then e - P - s = e - 2P or e - 2P - 1 is even, and m * 2^s has 2P or 2P + 1 bits, so its integer square root
++// r = floor(sqrt(m * 2^s)) (mpz_sqrt: the truncated integer part) has P or P + 1 bits, at least P.
++// r <= sqrt(m 2^s) < r + 1, so truncating r to P bits is the truncation of sqrt(m 2^s) to P bits.
++// The value given to normalize() is  r * 2^((e - P - s) / 2).
+ static void bef_sqrt(BigExpFloat& x) {
+     if (x.is_zero) return;
+-    if (mpz_odd_p(x.e)) { mpf_div_2exp(x.m, x.m, 1); mpz_add_ui(x.e, x.e, 1); }
+-    mpf_sqrt(x.m, x.m);
++    const unsigned long s = mpz_odd_p(x.e) ? g_P + 1 : g_P;
++    mpz_mul_2exp(x.m, x.m, s);
++    mpz_sqrt(x.m, x.m);
++    mpz_sub_ui(x.e, x.e, g_P);
++    mpz_sub_ui(x.e, x.e, s);
+     mpz_divexact_ui(x.e, x.e, 2);
+     x.normalize();
+ }
++// v = trunc_P(v / d), v and d not zero, v and d different objects.
++// v / d = (m_v / m_d) * 2^(e_v - e_d) = (m_v * 2^(P+1) / m_d) * 2^(e_v - e_d - P - 1).
++// |m_v| 2^(P+1) / |m_d| lies in (2^P, 2^(P+2)), so the quotient q (mpz_tdiv_q, rounded toward zero) has P + 1 or
++// P + 2 bits, at least P, and |q| <= |m_v| 2^(P+1) / |m_d| < |q| + 1: truncating q to P bits is the truncation of
++// the exact quotient to P bits. The value given to normalize() is  q * 2^(e_v - e_d - P - 1).
+ static inline void bef_div_inplace(BigExpFloat& v, const BigExpFloat& d) {
+-    mpf_div(v.m, v.m, d.m);
++    mpz_mul_2exp(v.m, v.m, g_P + 1);
++    mpz_tdiv_q(v.m, v.m, d.m);
+     mpz_sub(v.e, v.e, d.e);
++    mpz_sub_ui(v.e, v.e, g_P + 1);
+     v.normalize();
+ }
++// For looking at only (a double). x.m = d * 2^es with 0.5 <= |d| < 1 (es = P), so x = d * 2^(es - P + e).
+ static double bef_log2(const BigExpFloat& x) {
+     long es = 0;
+-    const double d = mpf_get_d_2exp(&es, x.m);
++    const double d = mpz_get_d_2exp(&es, x.m);
++    es -= static_cast<long>(g_P);
+     return std::log2(std::fabs(d)) + static_cast<double>(es) + mpz_get_d(x.e);
+ }
++// ===== END REPLACED =====
+ struct DivSummary { size_t n = 0; double lo = 0, hi = 0; void add(double l) { if (!n || l < lo) lo = l; if (!n || l > hi) hi = l; ++n; } };
+ 
+@@ -1307,5 +1459,5 @@
+     const uint32_t N = static_cast<uint32_t>(X.N);
+     std::unique_ptr<BigExpFloat[]> s(new BigExpFloat[G]);
+-    BigExpFloat sq; mpf_t tm; mpz_t td; mpf_init(tm); mpz_init(td);
++    BigExpFloat sq; mpz_t tm; mpz_t td; mpz_init(tm); mpz_init(td);
+     for (uint32_t i = 0; i < N; ++i) { const auto& r = X.rows[i]; for (size_t c = 0; c < r.n; ++c) {
+         BigExpFloat& sg = s[group(i, r.jk[c] / N, r.jk[c] % N)];
+@@ -1318,5 +1470,5 @@
+         if (!r.val[c].im.is_zero) bef_div_inplace(r.val[c].im, sg); } }
+     if (only) only->set_from(s[0]);
+-    mpf_clear(tm); mpz_clear(td);
++    mpz_clear(tm); mpz_clear(td);
+ }
+ static void copy_sparse(const SparseTensor<BigExpComplex>& X, SparseTensor<BigExpComplex>& Y) {
+@@ -1331,5 +1483,5 @@
+ static void abs2_sparse(const SparseTensor<BigExpComplex>& X, SparseTensor<BigExpFloat>& Y, unsigned long guard_bits) {
+     Y.reset(X.N);
+-    BigExpFloat sq; mpf_t tm; mpz_t td; mpf_init(tm); mpz_init(td);
++    BigExpFloat sq; mpz_t tm; mpz_t td; mpz_init(tm); mpz_init(td);
+     for (int i = 0; i < X.N; ++i) {
+         const auto& r = X.rows[static_cast<size_t>(i)]; auto& q = Y.rows[static_cast<size_t>(i)];
+@@ -1340,5 +1492,5 @@
+         }
+     }
+-    mpf_clear(tm); mpz_clear(td);
++    mpz_clear(tm); mpz_clear(td);
+ }
+ // Every nonzero cell of P divided by sqrt of the same cell of Q (Q = real Tri of the a^2 + b^2: nonzero wherever P is)
+@@ -1363,7 +1515,9 @@
+         Config cfg = parse_args(argc, argv);
+ 
+-        mpf_set_default_prec(cfg.prec_bits);
+-        unsigned long actual_prec = mpf_get_default_prec();
+-        unsigned long guard_bits = actual_prec + 128;
++        // bitexact_v1_1: P is exactly --prec (v0_8: mpf_set_default_prec, which gave more bits than asked for)
++        if (cfg.prec_bits < 1) throw std::runtime_error("--prec must be at least 1");
++        g_P = cfg.prec_bits;
++        unsigned long actual_prec = g_P;
++        unsigned long guard_bits = actual_prec + 128;  // no operation on values uses it; display column norm_log2 only
+ 
+         auto t_start = std::chrono::steady_clock::now();
+@@ -1394,8 +1548,7 @@
+         // Apply explicit seeds (the statements of v0_7; --seed-imag goes to the imaginary part)
+         {
+-            mpf_t seed_mpf, tmp_m;
++            mpz_t tmp_m;
+             mpz_t tmp_diff;
+-            mpf_init(seed_mpf);
+-            mpf_init(tmp_m);
++            mpz_init(tmp_m);
+             mpz_init(tmp_diff);
+             BigExpFloat seed_bef;
+@@ -1404,11 +1557,9 @@
+                     throw std::runtime_error("Seed index out of range");
+                 }
+-                mpf_set_from_dec_or_rat(seed_mpf, sd.val_str);
+-                seed_bef.set_from_mpf(seed_mpf);
++                bef_set_from_dec_or_rat(seed_bef, sd.val_str);
+                 BigExpComplex& cell = B.at(sd.i, sd.j, sd.k);
+                 bef_add_inplace(sd.is_imag ? cell.im : cell.re, seed_bef, guard_bits, tmp_m, tmp_diff);
+             }
+-            mpf_clear(seed_mpf);
+-            mpf_clear(tmp_m);
++            mpz_clear(tmp_m);
+             mpz_clear(tmp_diff);
+         }
+@@ -1497,5 +1648,5 @@
+                 BigExpFloat Rw;
+                 divide_by_group_size(P, 1, [](size_t, size_t, size_t) { return size_t(0); }, guard_bits, ds, &Rw);
+-                dwf << tau << "\t" << bef_log2(Rw) << "\t" << mpf_to_hex_token_full(Rw.m) << "\t" << mpz_to_dec(Rw.e) << "\n"; dwf.flush();
++                dwf << tau << "\t" << bef_log2(Rw) << "\t" << mant_to_hex_token_full(Rw.m) << "\t" << mpz_to_dec(Rw.e) << "\n"; dwf.flush();
+             } else if (nmode == "block8") {
+                 const size_t Bk = static_cast<size_t>(M.N) / 8;
+@@ -1547,5 +1698,5 @@
+             std::ofstream mf(out_dir / "run_meta.json");
+             mf << "{\n";
+-            mf << "  \"engine\": \"tri_complex_normalization_by_parameter_engine_v0_8\",\n";
++            mf << "  \"engine\": \"tri_bitexact_complex_normalization_by_parameter_engine_bitexact_v1_1\",\n";
+             mf << "  \"cells\": \"complex, product without conjugate, size of a cell a^2 + b^2\",\n";
+             mf << "  \"normalize\": \"" << cfg.normalize << "\",\n";
+@@ -1582,5 +1733,5 @@
+ 
+         mpz_clear(E);
+-        std::cout << "Done [v0_8]: N=" << M.N << " prec=" << actual_prec
++        std::cout << "Done [bitexact_v1_1]: N=" << M.N << " prec=" << actual_prec
+                   << " final_tau=" << final_tau << " status=" << stopped_reason
+                   << " elapsed=" << std::fixed << std::setprecision(3) << elapsed << "s\n";
