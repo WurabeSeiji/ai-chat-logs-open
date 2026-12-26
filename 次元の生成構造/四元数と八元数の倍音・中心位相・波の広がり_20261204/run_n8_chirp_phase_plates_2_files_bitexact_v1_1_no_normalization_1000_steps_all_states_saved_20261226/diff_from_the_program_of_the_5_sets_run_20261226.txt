@@ -1,0 +1,103 @@
+2c2,3
+< """複素数の初期値 5 組（N = 8、全マスの仮数部が 1 ビット）を走行系 bitexact_v1_1 で走らせ、保存された状態ファイルから読み出す。2026-12-26
+---
+> """2 次式の位相で置いた初期値 2 種（N = 8、値のあるマス 64 個、全部 ±1 か ±i）を走行系 bitexact_v1_1 で走らせ、保存された状態ファイルから読み出す。2026-12-26
+> 同じ日の 5 組の走行のプログラム（run_5_sets_detached_and_readout_..._20261226.py）を写し、初期値の場所と名前を替え、読出しに「値のあるマスの位置」（下の 4）を足したもの。
+4c5
+< 走行の条件（5 組 × 1 条件 = 5 本。1 本ずつ順に）:
+---
+> 走行の条件（2 種 × 1 条件 = 2 本。1 本ずつ順に）:
+7,8c8,9
+<    初期値   complex_initial_value_sets_n8_exact_cells_5_sets_initial_values_only_20261226/init/ の 5 個。
+<             走らせる前に、5 個の SHA-256 が同じフォルダの sha256.tsv と同じことを確かめる。違えば走らせずに止まる。
+---
+>    初期値   chirp_phase_plates_n8_twisted_shift_c8_equals_i_table_of_s_for_all_c_b_mod_32_and_initial_values_20261226/init/ の 2 個。
+>             走らせる前に、2 個の SHA-256 が同じフォルダの sha256.tsv と同じことを確かめる。違えば走らせずに止まる。
+10c11
+<       走行系が 0 以外で終わったら、その記録を残して止まる（やり直さない。残りの組も走らせない）。5 本が終わったら続けて readout を行う。
+---
+>       走行系が 0 以外で終わったら、その記録を残して止まる（やり直さない。残りの組も走らせない）。2 本が終わったら続けて readout を行う。
+16c17,20
+<    4 状態の繰り返し   状態ファイルの FORMAT の行より後（マスの行だけ。TAU と E_DEC の行は入らない）の SHA-256 を歩ごとに取り、
+---
+>    4 マスの位置       各歩の、値のあるマスの位置 (i, j, k) の集まりを、0 歩目の位置と比べる。
+>                       「0 歩目と同じ」「0 歩目の位置の添字 i を d だけずらしたもの（d = 1..7、8 で折り返す）と同じ」「どちらでもない」に分け、歩ごとに記録する。
+>                       位置の集まりの種類の数と、同じ分け方が続く歩の並びも書く。
+>    5 状態の繰り返し   状態ファイルの FORMAT の行より後（マスの行だけ。TAU と E_DEC の行は入らない）の SHA-256 を歩ごとに取り、
+19,20c23,24
+<    5 指数             各歩の k_tri（trajectory.tsv）と E_DEC（状態ファイルの見出し）
+<    6 所要時間         step_times.tsv の合計と、起動から終了までの時間
+---
+>    6 指数             各歩の k_tri（trajectory.tsv）と E_DEC（状態ファイルの見出し）
+>    7 所要時間         step_times.tsv の合計と、起動から終了までの時間
+23c27
+< 使い方（このフォルダで）: python3 このファイル start     （切り離して 5 本を走らせ、続けて読み出す）
+---
+> 使い方（このフォルダで）: python3 このファイル start     （切り離して 2 本を走らせ、続けて読み出す）
+28c32
+< SUB = F / "complex_initial_value_sets_n8_exact_cells_5_sets_initial_values_only_20261226"
+---
+> SUB = F / "chirp_phase_plates_n8_twisted_shift_c8_equals_i_table_of_s_for_all_c_b_mod_32_and_initial_values_20261226"
+31c35
+< SETS = ["set_1_real_control_array_1", "set_2_shape_period_1_phase_fixed", "set_3_shape_period_2_phase_period_8", "set_4_cells_of_different_sizes", "set_5_zero_cells_at_the_end_of_the_2x2x2_enumeration"]
+---
+> SETS = ["chirp_c_1_b_3_moving_pattern", "chirp_c_1_b_15_control_pattern_does_not_move"]
+63c67
+<     say(f"all 5 runs ended, {time.time() - t0:.1f} s from the start"); return True
+---
+>     say(f"all 2 runs ended, {time.time() - t0:.1f} s from the start"); return True
+76c80
+<     nz = n_re = n_im = 0; mx = 0; over = 0; first = None
+---
+>     nz = n_re = n_im = 0; mx = 0; over = 0; first = None; pos = []
+79a84
+>         pos.append((int(t[0]), int(t[1]), int(t[2])))
+83,84c88,89
+<     assert int(H["NZ"]) == nz, p
+<     return dict(tau=int(H["TAU"]), E=H["E_DEC"], fmt=fmt, nz=nz, n_re=n_re, n_im=n_im, max_bits=mx, parts_over_1=over, first_cell_with_max=first, body=hashlib.sha256(cells).hexdigest(), file=hashlib.sha256(raw).hexdigest())
+---
+>     assert int(H["NZ"]) == nz and len(set(pos)) == nz, p
+>     return dict(pos=frozenset(pos), tau=int(H["TAU"]), E=H["E_DEC"], fmt=fmt, nz=nz, n_re=n_re, n_im=n_im, max_bits=mx, parts_over_1=over, first_cell_with_max=first, body=hashlib.sha256(cells).hexdigest(), file=hashlib.sha256(raw).hexdigest())
+102a108,113
+>         p0 = S[0]["pos"]; shifted = {dd: frozenset(((i + dd) % 8, j, k) for (i, j, k) in p0) for dd in range(1, 8)}
+>         def where(x):
+>             if x["pos"] == p0: return "same as step 0"
+>             hit = [dd for dd in range(1, 8) if x["pos"] == shifted[dd]]
+>             return ("step 0 moved in the first index by " + " or ".join(map(str, hit))) if hit else "neither"
+>         W = [where(x) for x in S]
+104,105c115,116
+<             f.write("tau\tFORMAT\tmax_significant_bits_of_a_mantissa\tparts_with_more_than_1_bit\tcells_not_zero\treal_part_not_zero\timaginary_part_not_zero\tk_tri\tE_DEC\tsha256_of_the_cell_lines\n")
+<             for x in S: f.write(f"{x['tau']}\t{x['fmt']}\t{x['max_bits']}\t{x['parts_over_1']}\t{x['nz']}\t{x['n_re']}\t{x['n_im']}\t{ktri.get(x['tau'], '')}\t{x['E']}\t{x['body']}\n")
+---
+>             f.write("tau\tFORMAT\tmax_significant_bits_of_a_mantissa\tparts_with_more_than_1_bit\tcells_not_zero\treal_part_not_zero\timaginary_part_not_zero\tk_tri\tE_DEC\tsha256_of_the_cell_lines\tpositions_of_the_cells_not_zero_against_step_0\n")
+>             for x, w in zip(S, W): f.write(f"{x['tau']}\t{x['fmt']}\t{x['max_bits']}\t{x['parts_over_1']}\t{x['nz']}\t{x['n_re']}\t{x['n_im']}\t{ktri.get(x['tau'], '')}\t{x['E']}\t{x['body']}\t{w}\n")
+124a136,146
+>         wr = []
+>         for t, w in enumerate(W):
+>             if wr and wr[-1][2] == w: wr[-1][1] = t
+>             else: wr.append([t, t, w])
+>         P(f"   4 positions of the cells not zero against step 0: different sets of positions among all steps: {len({x['pos'] for x in S})}; steps by kind: " + ", ".join(f"{v}: {W.count(v)}" for v in sorted(set(W))) + f"; stretches of steps of the same kind: {len(wr)}")
+>         for a, b, w in wr[:12]: P(f"     tau {a}..{b}: {w}")
+>         if len(wr) > 12:
+>             P(f"     ... ({len(wr) - 24 if len(wr) > 24 else 0} more stretches not printed; all steps are in readout/per_step_{s}.tsv)")
+>             for a, b, w in wr[-12:] if len(wr) > 24 else wr[12:]: P(f"     tau {a}..{b}: {w}")
+>         P(f"     kind at odd steps: {dict((v, W[1::2].count(v)) for v in sorted(set(W[1::2])))}; kind at even steps: {dict((v, W[0::2].count(v)) for v in sorted(set(W[0::2])))}")
+>         # 5 (see the docstring: repetition) 
+126c148
+<         if p is None: P(f"   4 repetition: the cell lines of step {last} are not the same as those of any earlier step; different cell-line contents among all steps: {len(set(B))}")
+---
+>         if p is None: P(f"   5 repetition: the cell lines of step {last} are not the same as those of any earlier step; different cell-line contents among all steps: {len(set(B))}")
+130,131c152,153
+<             P(f"   4 repetition: smallest interval p with cell lines of step {last} = cell lines of step {last} - p: p = {p}; 'step s and step s + p are the same' holds for every s from {t0} to {last - p}; different cell-line contents among all steps: {len(set(B))}; among steps {t0}..{last}: {len(set(B[t0:]))}")
+<         # 5
+---
+>             P(f"   5 repetition: smallest interval p with cell lines of step {last} = cell lines of step {last} - p: p = {p}; 'step s and step s + p are the same' holds for every s from {t0} to {last - p}; different cell-line contents among all steps: {len(set(B))}; among steps {t0}..{last}: {len(set(B[t0:]))}")
+>         # 5 (see the docstring: repetition) 
+133c155
+<         P(f"   5 exponents: k_tri at steps 0..12: {ks[:13]}; values of k_tri met at steps 1..{last} (value: steps): " + ", ".join(f"{v}: {ks[1:].count(v)}" for v in sorted(set(ks[1:]), key=lambda z: int(z))[:20]) + (" ..." if len(set(ks[1:])) > 20 else ""))
+---
+>         P(f"   6 exponents: k_tri at steps 0..12: {ks[:13]}; values of k_tri met at steps 1..{last} (value: steps): " + ", ".join(f"{v}: {ks[1:].count(v)}" for v in sorted(set(ks[1:]), key=lambda z: int(z))[:20]) + (" ..." if len(set(ks[1:])) > 20 else ""))
+136c158
+<         P(f"   6 time: sum of sec_step of step_times.tsv {sum(float(r[1]) for r in times):.2f} s over {len(times)} rows")
+---
+>         P(f"   7 time: sum of sec_step of step_times.tsv {sum(float(r[1]) for r in times):.2f} s over {len(times)} rows")
