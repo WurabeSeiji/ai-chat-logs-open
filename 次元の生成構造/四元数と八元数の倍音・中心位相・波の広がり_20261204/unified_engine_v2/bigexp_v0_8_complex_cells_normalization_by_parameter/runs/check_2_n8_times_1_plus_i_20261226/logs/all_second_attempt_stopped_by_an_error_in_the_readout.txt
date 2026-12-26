@@ -1,0 +1,31 @@
+start 2026-12-26 11:58:43 pid 38278
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "~/.pyenv/versions/3.11.0/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "~/.pyenv/versions/3.11.0/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_8_complex_cells_normalization_by_parameter/check_2_n8_v0_8_start_state_times_1_plus_i_cross_terms_of_the_complex_product_against_v0_7_20261226.py", line 70, in dev_one
+    sh = KS[t] - (int(H8["E_DEC"]) - int(H7["E_DEC"])); assert abs(sh) < 64, (name, t, sh); u = mp.ldexp(mp.mpc(1 if t % 2 == 0 else -1, 1), sh)
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.pyenv/versions/3.11.0/lib/python3.11/site-packages/mpmath/ctx_mp.py", line 766, in ldexp
+    return ctx.make_mpf(libmp.mpf_shift(x._mpf_, n))
+                                        ^^^^^^^
+AttributeError: 'mpc' object has no attribute '_mpf_'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/unified_engine_v2/bigexp_v0_8_complex_cells_normalization_by_parameter/check_2_n8_v0_8_start_state_times_1_plus_i_cross_terms_of_the_complex_product_against_v0_7_20261226.py", line 94, in <module>
+    D = pool.map(dev_one, [(name, mode, t) for t in range(STEPS + 1)], chunksize=16)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.pyenv/versions/3.11.0/lib/python3.11/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.pyenv/versions/3.11.0/lib/python3.11/multiprocessing/pool.py", line 774, in get
+    raise self._value
+AttributeError: 'mpc' object has no attribute '_mpf_'
