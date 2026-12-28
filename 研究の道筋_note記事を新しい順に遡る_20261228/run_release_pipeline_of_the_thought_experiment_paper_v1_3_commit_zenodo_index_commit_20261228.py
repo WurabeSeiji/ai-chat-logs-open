@@ -200,18 +200,33 @@ def step_zip():
     mark("zip", zip_files=len(names), zip_mb=round(zp.stat().st_size / 1e6, 1), longest_name_bytes=longest)
 
 
+RELIST_TIMES, RELIST_EVERY_S = 10, 60
+
+
 def step_publish():
-    for attempt in range(ATTEMPTS):
-        log(f"publish attempt {attempt + 1}")
-        if sh([sys.executable, PUB, "published"]) == 0:
-            break
-        sh([sys.executable, PUB, "clean"])
-        if sh([sys.executable, PUB, "publish"]) == 0:
-            time.sleep(30)
-            continue                    # the next turn of the loop confirms it through the public API
-        wait(attempt)
-    else:
-        raise RuntimeError("publish failed")
+    """One pass of uploads only.  A file whose upload answered 504 is NOT sent again by this program: Zenodo often
+    stores it anyway and it shows up in the list of the draft later.  After the pass the list is read again every
+    60 s (10 times).  If all 7 files are there, the record is published; if a file is still missing, the program
+    stops with exit code 3 and leaves the decision to the operator (changed 2026-12-28 22:20 on the instruction of
+    Kihara: the earlier form waited and sent the file again)."""
+    if sh([sys.executable, PUB, "published"]) != 0:
+        if sh([sys.executable, PUB, "verify"]) != 0:
+            sh([sys.executable, PUB, "clean"])
+            sh([sys.executable, PUB, "publish"])        # one pass; it publishes by itself if every upload answered 200/201
+        for k in range(RELIST_TIMES):
+            if sh([sys.executable, PUB, "published"]) == 0:
+                break
+            if sh([sys.executable, PUB, "verify"]) == 0:
+                log("all 7 files are in the draft and identical to the local files; sending the publish action")
+                sh([sys.executable, PUB, "publish"])    # every file is 'already uploaded'; only the publish action is sent
+                time.sleep(30)
+                continue
+            log(f"list read again {k + 1}/{RELIST_TIMES}: a file is still missing; nothing is sent again; next reading in {RELIST_EVERY_S} s")
+            time.sleep(RELIST_EVERY_S)
+        else:
+            log("HAND BACK: after one pass and the readings of the list the record is not public. Nothing more is sent. "
+                "Decide by hand, then run this program again (finished steps are skipped).")
+            raise SystemExit(3)
     mark("publish")
 
 
