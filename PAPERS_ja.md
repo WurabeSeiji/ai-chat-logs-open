@@ -4,7 +4,7 @@
 全論文は Zenodo で CC BY 4.0 公開。各行：題名（日本語 / 英語）・Version DOI・Concept DOI・公開日・版・PDF・リポジトリ内フォルダ・リリースノート。
 本ファイルは `tools/gen_paper_index.py` により Zenodo API から自動生成。English: [PAPERS_en.md](PAPERS_en.md) / Scholar 用ページ: https://wurabeseiji.github.io/ai-chat-logs-open/
 
-**論文数: 207**
+**論文数: 208**
 
 ## グノモン正写像による4次元時空の幾何学的定式化 / Central Projection Framework (Gnomonic Spacetime Geometry)
 
@@ -848,6 +848,13 @@
    Emergent Condensate, Center of Mass, and Mass-Like Measure from an Anonymous Complex Standing-Wave Vacuum: An Anonymous Fourier-Mellin Readout of Condensation Strength, Finite Extent, and Vacuum-State Gauge Distortion  
    DOI [10.5281/zenodo.22282690](https://doi.org/10.5281/zenodo.22282690) · Concept [10.5281/zenodo.22282689](https://doi.org/10.5281/zenodo.22282689) · 2026-09-03 · v3.0 · [PDF en](https://zenodo.org/records/22282690/files/anonymous_complex_vacuum_condensate_mass_readout_en_v3.pdf) [PDF ja](https://zenodo.org/records/22282690/files/anonymous_complex_vacuum_condensate_mass_readout_ja_v3.pdf)  
    フォルダ: [複素旋回波の面積交差項による曲率振動の読出し](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E8%A4%87%E7%B4%A0%E6%97%8B%E5%9B%9E%E6%B3%A2%E3%81%AE%E9%9D%A2%E7%A9%8D%E4%BA%A4%E5%B7%AE%E9%A0%85%E3%81%AB%E3%82%88%E3%82%8B%E6%9B%B2%E7%8E%87%E6%8C%AF%E5%8B%95%E3%81%AE%E8%AA%AD%E5%87%BA%E3%81%97) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E8%A4%87%E7%B4%A0%E6%97%8B%E5%9B%9E%E6%B3%A2%E3%81%AE%E9%9D%A2%E7%A9%8D%E4%BA%A4%E5%B7%AE%E9%A0%85%E3%81%AB%E3%82%88%E3%82%8B%E6%9B%B2%E7%8E%87%E6%8C%AF%E5%8B%95%E3%81%AE%E8%AA%AD%E5%87%BA%E3%81%97/RELEASE_NOTES_vacuum_condensate_mass_readout.md)
+
+## 研究の道筋_note記事を新しい順に遡る_20261228 / 研究の道筋_note記事を新しい順に遡る_20261228
+
+1. **思考実験：一般相対性理論と標準理論は、なぜ近傍平坦では極めて高精度で、なぜ統合できないのか**  
+   Thought Experiment: Why Are General Relativity and the Standard Theory Extremely Accurate in the Locally Flat Regime, and Why Can They Not Be Unified? — The Hypothesis That a Sum Is Right on Self-Consistent States Where the Cross Terms Cancel, and the Direction After the Suspension of the Triangle-Loop Product  
+   DOI [10.5281/zenodo.25710208](https://doi.org/10.5281/zenodo.25710208) · Concept [10.5281/zenodo.25710207](https://doi.org/10.5281/zenodo.25710207) · 2026-12-28 · v1.0 · [PDF en](https://zenodo.org/records/25710208/files/paper_thought_experiment_why_general_relativity_and_the_standard_theory_are_highly_accurate_in_the_locally_flat_regime_and_not_unified_sums_are_right_on_self_consistent_states_where_cross_terms_cancel_20261228_en.pdf) [PDF ja](https://zenodo.org/records/25710208/files/%E8%AB%96%E6%96%87_%E6%80%9D%E8%80%83%E5%AE%9F%E9%A8%93_%E4%B8%80%E8%88%AC%E7%9B%B8%E5%AF%BE%E6%80%A7%E7%90%86%E8%AB%96%E3%81%A8%E6%A8%99%E6%BA%96%E7%90%86%E8%AB%96%E3%81%AF%E3%81%AA%E3%81%9C%E8%BF%91%E5%82%8D%E5%B9%B3%E5%9D%A6%E3%81%A7%E3%81%AF%E6%A5%B5%E3%82%81%E3%81%A6%E9%AB%98%E7%B2%BE%E5%BA%A6%E3%81%A7%E3%81%AA%E3%81%9C%E7%B5%B1%E5%90%88%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B_%E5%92%8C%E3%81%AF%E4%BA%A4%E5%B7%AE%E9%A0%85%E3%81%8C%E6%89%93%E3%81%A1%E6%B6%88%E3%81%97%E5%90%88%E3%81%86%E8%87%AA%E5%B7%B1%E7%84%A1%E6%92%9E%E7%9D%80%E3%81%AA%E7%8A%B6%E6%85%8B%E3%81%A7%E3%81%AF%E6%AD%A3%E3%81%97%E3%81%84%E3%81%A8%E3%81%84%E3%81%86%E4%BB%AE%E8%AA%AC%E3%81%A8%E4%B8%89%E8%A7%92%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%97%E7%A9%8D%E3%81%AE%E4%B8%AD%E6%96%AD%E5%BE%8C%E3%81%AE%E6%96%B9%E9%87%9D_20261228.pdf)  
+   フォルダ: [研究の道筋_note記事を新しい順に遡る_20261228](https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E7%A0%94%E7%A9%B6%E3%81%AE%E9%81%93%E7%AD%8B_note%E8%A8%98%E4%BA%8B%E3%82%92%E6%96%B0%E3%81%97%E3%81%84%E9%A0%86%E3%81%AB%E9%81%A1%E3%82%8B_20261228) · [リリースノート](https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/%E7%A0%94%E7%A9%B6%E3%81%AE%E9%81%93%E7%AD%8B_note%E8%A8%98%E4%BA%8B%E3%82%92%E6%96%B0%E3%81%97%E3%81%84%E9%A0%86%E3%81%AB%E9%81%A1%E3%82%8B_20261228/RELEASE_NOTES_thought_experiment_why_gr_and_sm_are_accurate_in_locally_flat_and_not_unified_v1.md)
 
 ## その他（本リポジトリ未収録） / Other (not stored in this repository)
 
