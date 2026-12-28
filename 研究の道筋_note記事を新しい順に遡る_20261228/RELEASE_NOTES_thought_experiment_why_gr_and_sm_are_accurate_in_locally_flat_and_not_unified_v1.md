@@ -5,7 +5,7 @@
 - **Zenodo URL**：https://zenodo.org/records/25710208（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25710207`（https://doi.org/10.5281/zenodo.25710207）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25710208`（https://doi.org/10.5281/zenodo.25710208）
-- **XSci**：まだ出していない（今回の公開の指示に含まれていない）
+- **XSci**：DOI `10.66977/xsci.2612.001u`（https://xsci.com/manuscript/e3b7b765-b2e6-4857-acb7-ed4e7bef0418 ）。2026-12-28 公開（英語版）。AI 査読 3 種を公開で依頼（下の「XSci で公開し、AI 査読を依頼」）
 - **Hexagon**：出さない（仮説・検討論文で、数学的に厳密な証明の論文ではないため）
 - **Zenn 記事**：`articles/thought-experiment-gr-sm-locally-flat-cross-terms.md`
 - **note・Facebook・X**：出していない（今回の公開の指示に含まれていない）
@@ -67,3 +67,25 @@
 ## 手順の記録
 
 木原さんの指示により、DOI の予約、日本語 md への DOI の埋め込み、英訳、英語の図、tex・PDF の作成、zip の作成、送信と公開、Zenn 記事、リリースノート、論文目録と docs の更新の順に行った。送信は 1 回で通った。
+
+## XSci で公開し、AI 査読を依頼（2026-12-28）
+
+Zenodo の公開とコミット・プッシュの後、木原さんの指示により XSci に公開し、AI 査読を注文した。正本は Zenodo で、XSci には英語版の PDF だけを出した（zip は付けていない）。
+
+- **XSci の DOI**：`10.66977/xsci.2612.001u`
+- **ページ**：https://xsci.com/manuscript/e3b7b765-b2e6-4857-acb7-ed4e7bef0418
+- **出したファイル**：英語版の PDF（29 ページ、Zenodo のものと同じファイル）
+- **題**：英語版の題と副題（Zenodo と同じ）
+- **要旨**：英語版の要旨の 8 段落（`**` は外した。数式 1 つは画面の数式表示に変換され、`$` は残っていない）。公開ページでは段落の切れ目が詰まって表示される
+- **Also available on**：Other (DOI) で Zenodo の Concept DOI `10.5281/zenodo.25710207`（「Sync」は押していない）
+- **分野**：Mathematical Physics、Theoretical Physics。Target journals は空欄
+- **キーワード**：Zenodo と同じ 15 個
+- **GitHub**：https://github.com/WurabeSeiji/ai-chat-logs-open
+- **著者**：Noriaki Kihara（「This is me」。メール欄は空欄、「Corresponding author」のチェックは入れていない）
+- **AI 利用の申告**：「AI was used」。日本語の下書きは著者との対話と著者の過去の論文・記事の読み直しにもとづいて Claude Code（Claude Fable 5.2）が書いたこと、仮説と方針の内容は著者のものであること、12/28 の著者と ChatGPT の思考実験の記録を 8 節の材料に使ったこと、図と付録 A の確かめの計算は Claude Code が作ったこと、下書き 1 を Claude Code の別の会話・Gemini・ChatGPT が査読し著者が採った指摘を後の下書きに入れたこと、外部文献は Claude Code が書いたプログラムで Crossref と照合したこと、英語版は日本語版の AI 翻訳で、プログラムと別の AI の読み手が行ごとに確かめたこと、日本語の本文は公開前に著者が読んで了承したこと、を書いた
+- **同意**：Submission Agreement、AI and Data Usage Disclosure、Copyright & Licensing Policy は 2026-12-17 に同意済みと表示され、チェックは「自分は著者である」の 1 つだけだった。注文の確定のときの利用規約と返金規定の確認も出なかった
+- **査読**：AI Review by XSci、Reviewer3、xPeerd の 3 種を、報告を公開する条件で注文した（合計 0 ドル。「Order placed. AI Review by XSci started. … Reviewer3 started. … xPeerd started.」の表示を確認）
+
+**公開前の確認**：公開のボタンを押す前に、Zenodo の DOI・題・キーワード・GitHub・著者名・申告の各欄が意図した文と 1 字ずつ等しいこと、要旨の 8 段落がそれぞれ意図した文と等しいこと（数式の要素は `$…$` に戻して比べた）を、ページの中のスクリプトで確かめた。
+
+**公開後の確認**：原稿のページで、DOI、題、著者、公開日（December 28, 2026）、Also available on の Zenodo の DOI、分野 2 つ、キーワード 15 個、GitHub、v1 の申告を読んで確かめた。査読報告は届いていない（確認した時点で 3 種とも進行中）。

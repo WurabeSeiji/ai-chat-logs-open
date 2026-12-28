@@ -134,3 +134,10 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 - 分野の欄は、名前を打って出た候補を押す。打った字が落ちても候補で選ぶので害は無い。
 - 記録：DOI `10.66977/xsci.2612.001t`、https://xsci.com/manuscript/d831367b-7a69-46a9-96bb-a3df65f7446b 。詳細は `次元の生成構造/RELEASE_NOTES_triangle_loop_numerical_experiments_exactness_and_development_v1.md` の「XSci で公開し、AI 査読を依頼」の節。
 
+補足（2026-12-28、『思考実験：一般相対性理論と標準理論はなぜ近傍平坦では極めて高精度で、なぜ統合できないのか』の最初の投稿）：
+
+- 入力の画面の欄は、プレースホルダの文字で探せる（題「Manuscript title」、キーワード「e.g. "machine…」、GitHub「https://github.com/you/project」、著者「Author name」、Zenodo の DOI は `#preprint-meta-external-id-0`）。申告の欄は、「AI was used」を選んだ後に出る textarea。
+- 番号つきの段落（「1. 」で始まる）を含む 8 段落の要旨も、空行区切りの貼り付けで 8 段落のまま入った。
+- ページの中のスクリプトの戻り値にラジオボタンの状態と欄の名前を並べて返したところ、拡張が戻り値を伏せた（「BLOCKED: Cookie/query string data」）。スクリプト自体は実行されている。戻り値を短い文字列にして取り直す。
+- 記録：DOI `10.66977/xsci.2612.001u`、https://xsci.com/manuscript/e3b7b765-b2e6-4857-acb7-ed4e7bef0418 。詳細は `研究の道筋_note記事を新しい順に遡る_20261228/RELEASE_NOTES_thought_experiment_why_gr_and_sm_are_accurate_in_locally_flat_and_not_unified_v1.md` の「XSci で公開し、AI 査読を依頼」の節。
+
