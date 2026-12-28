@@ -175,3 +175,14 @@ Facebook の公開の後、木原さんの指示により X の文面を作っ�
 - **v2 の AI 査読**：3 種（AI Review by XSci、Reviewer3、xPeerd）を公開条件、合計 0 ドルで注文した。同意は 12 月 17 日の分が有効で、チェックは「自分は著者」の 1 つだけだった。「Order placed. AI Review by XSci started. Reviewer3 started. xPeerd started.」の表示を確かめた。報告は 48 時間後に自動で公開される。
 - **順番**：Zenodo v1.2 の公開と 2 回目のコミットまでを切り離したプロセスで行い（上の節）、そのあとに XSci をブラウザで操作した。XSci は画面の操作でしか行えない。
 
+## Zenodo に v1.3 を公開した（2026-12-28）
+
+- **Version DOI（v1.3）**：10.5281/zenodo.25717433　https://zenodo.org/records/25717433
+- **Concept DOI**：10.5281/zenodo.25710207（変わらない）
+- **前の版**：v1.2 は 10.5281/zenodo.25716193、v1.1 は 10.5281/zenodo.25714735、v1.0 は 10.5281/zenodo.25710208。どれも公開されたまま残っている。
+- **変えたこと**：XSci の v2（Zenodo v1.2）への AI 査読 3 本（xPeerd、AI Review by XSci、Reviewer3）の指摘を本文と [数値実験] に照らして確かめ、食い違いと説明の足りない所を直した。直した所は論文の版管理の v1.3 の項に、指摘ごとの判断は `確認記録_XSciのv2へのAI査読3本の指摘を本文に照らして確かめた_思考実験論文v1.2_20261228.md` にある。主張は弱めていない。
+- **ページ数と zip**：{"論文_思考": 24, "論文_思考_unresolved_marks": 0, "paper": 32, "paper_unresolved_marks": 0}、zip は 198 ファイル・4.2 MB（最長のファイル名 215 バイト）。
+- **公開の手順**：`run_release_pipeline_of_the_thought_experiment_paper_v1_3_commit_zenodo_index_commit_20261228.py` を、チャットから切り離したプロセスで実行した。最初のコミット、新しい版の下書き、DOI の記入、tex と pdf、メタデータ、zip、公開、公開後の照合、目録と Zenn の更新、2 回目のコミットまでを 1 本で行う。Zenodo が不調だったので、失敗した段は間をおいてやり直す作りにした。実行の記録は `logs/release_v1_3_pipeline_run_log_20261228.txt`、段ごとの完了の記録は `logs/release_v1_3_pipeline_state_20261228.json` にある。
+- **公開後の確認**：公開 API で、版が v1.3 であること、7 ファイルの MD5 が手元と全部一致することを確かめた（スクリプトの verify の段）。
+- **目録と Zenn**：`tools/gen_paper_index.py --add-id 25717433` で PAPERS と docs を v1.3 に切り替えた。Zenn の記事の Version DOI と pdf の直リンクを v1.3 に直した。
+- **直していないもの**：note（日本語・英語）と Facebook のコメントにある pdf の直リンクは Zenodo v1.0 を指したままである。DOI のリンクは Concept DOI なので v1.3 に届く。

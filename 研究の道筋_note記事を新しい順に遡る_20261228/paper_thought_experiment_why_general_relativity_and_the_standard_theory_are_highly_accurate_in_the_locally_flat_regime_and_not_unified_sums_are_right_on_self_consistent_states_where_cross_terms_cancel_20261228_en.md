@@ -3,8 +3,8 @@
 
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
-**Date**: December 28, 2026 (v1.2)
-**Version DOI**: 10.5281/zenodo.25716193 (v1.2; v1.1 is 10.5281/zenodo.25714735, v1.0 is 10.5281/zenodo.25710208)
+**Date**: December 28, 2026 (v1.3)
+**Version DOI**: 10.5281/zenodo.25717433 (v1.3; v1.2 is 10.5281/zenodo.25716193, v1.1 is 10.5281/zenodo.25714735, v1.0 is 10.5281/zenodo.25710208)
 **Concept DOI**: 10.5281/zenodo.25710207
 **License**: CC BY 4.0
 **Type**: A hypothesis and discussion paper. It is not a paper of proofs, and not a paper of numerical experiments. It also serves as a summary of the research since April 2026, and it reconsiders the direction from here. No new runs were made.
@@ -629,7 +629,7 @@ Among the external references, the ones read as far as the relevant passages of 
   - Section 5.3: it was written that the $x$ of $\sum x^2 = 0$ is complex.
   - Sections 6.1 and 8.3: it was written that 576 bits is the precision set for the run.
   - Section 8.2: the explanation that the periods 1, 2, 4 and 8 of the phase of the whole are "because the constant $c$ is added" was wrong. $n' = 3n + c$ alone does not give the period 8. The explanation was withdrawn, and it was written that this has not been checked.
-- Draft of v1.3 (2026-12-28; not yet published; the lines of date, version and Version DOI are still those of v1.2): the points raised by the 3 AI reviews of v2 on XSci (Zenodo v1.2) were checked against the text and against [NumExp], and the inconsistencies and the places where the explanation was not enough were corrected. The claims have not been weakened.
+- v1.3 (2026-12-28): the points raised by the 3 AI reviews of v2 on XSci (Zenodo v1.2) were checked against the text and against [NumExp], and the inconsistencies and the places where the explanation was not enough were corrected. The claims have not been weakened.
   - Section 3.1: that the generator is a real antisymmetric matrix and that $\omega \neq 0$ were written in the definition of self-consistency.
   - Section 3.3: it was written that the square taken with the conjugate itself has the interference term, and that it is dropped when the components are added and read one by one.
   - Section 4.1: the meaning of "what normalization drops begins at second order" was made exact (the divisor moves away from 1 from second order).
