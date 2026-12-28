@@ -3,9 +3,10 @@
 
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
-**Date**: December 28, 2026 (v1.0)
-**Version DOI**: 10.5281/zenodo.25706848 (v1.0)
+**Date**: December 28, 2026 (v1.1; v1.0 is of the same day)
+**Version DOI**: 10.5281/zenodo.25714206 (v1.1). v1.0 is 10.5281/zenodo.25706848
 **Concept DOI**: 10.5281/zenodo.25706847
+**Version history**: v1.1 is the version corrected after the 3 AI reviews that v1.0 received on XSci. Every point raised was checked against the text, the original programs and the saved data. The 8 claims and the numbers are unchanged. No run was added. The points corrected, and the points not adopted, are written in Appendix E.
 **License**: CC BY 4.0
 **Positioning**: This is a paper of numerical experiments on the system of the triangle-loop product $\mathrm{Tri}(T)$. After the previous paper [Har] (2026-12-21), it lists all the experiments carried out from December 22 to 28, including those that did not go well, and fixes the results. It also lists the two errors that the engines had so far (the handling of the mantissa, and the order in which the three factors are multiplied) and their effect on the published papers.
 **Repository**: `次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/` in `https://github.com/WurabeSeiji/ai-chat-logs-open`. The engines are `bigexp_v0_7_normalization_by_parameter/` (old engine) and `bitexact_v1_0_complex_cells/` and `bitexact_v1_2_from_v1_1_octonion_cells_product_in_the_order_of_the_formula/` (rebuilt engine) in `unified_engine_v2/`.
@@ -72,7 +73,7 @@ What this paper wants to say is the reason why it could not be derived. **Within
 
 ## Claims
 
-![Figure 1  The claims of this paper](figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v11/figure_1_panel_of_the_claims_the_authors_reading_and_claims_1_to_8_en.png)
+![Figure 1  The claims of this paper](figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v12/figure_1_panel_of_the_claims_the_authors_reading_and_claims_1_to_8_en.png)
 
 **Figure 1**  The panel of the claims of this paper. The upper box is the author's reading, and the 8 boxes below are Claims 1–8. Claims 2–4 are results of the old engine (not yet taken again).
 
@@ -112,7 +113,7 @@ The results of the old engine (Claims 2–4) are not counted among the grounds o
 
 **Claim 5  A complex state that can be written with exponents alone does not move from the shape it was given** [Fact confirmed by exact computation] [Fact confirmed by runs] (Section 6)
 
-- For 2×2×2, all the states of cells that can be written with exponents alone were enumerated (16,777,216 for stage A, 64,000,000 for stage B). For most of them, at step 1 the sum can no longer be written with exponents alone (98.6 % for stage A). Among the states followed to 40 steps, there is no state that became impossible to write at step 5 or later.
+- For 2×2×2, the states of cells that can be written with exponents alone were enumerated in full over 2 ranges (16,777,216 for stage A, 64,000,000 for stage B). For most of them, at step 1 the sum can no longer be written with exponents alone (98.6 % for stage A). Among the states followed to 40 steps, there is no state that became impossible to write at step 5 or later.
 - The states that could be written with exponents alone up to step 4 divide into three. They remain writable with exponents alone up to 40 steps (38,656 and 2,908), all cells become 0 (43,328 and 2,882), or the ratio of magnitudes between cells exceeds $2^{30}$ at step 3–4 (8,576 and 1,692; the following was stopped there).
 - The period of the shape of the states that remained for 40 steps was only 1 or 2 (stage A: 15,808 with period 1, 22,848 with period 2. Stage B: 1,364 and 1,544).
 - The states whose ratio exceeded $2^{30}$ can be written with exponents alone up to that point. They are not in the repetition of period 1 or 2. Since they were not followed further, it is not known whether the ratio goes on opening or what becomes of the relations of the phases.
@@ -125,7 +126,8 @@ The results of the old engine (Claims 2–4) are not counted among the grounds o
 - However, there is no motion that keeps rotating in the same direction. In the setting of 45 degrees (pattern 1), each of the 8 plates swings with a period of 2 steps near a fixed direction. In the setting of magnitude 1, the direction changes within a limited range for each cell.
 - In the initial value in which plate $j$ is set in the direction of $e_j$, the sum of 512 terms collapses to one term, and all cells at all steps agreed exactly with the formula. The phase does not move.
 - When a seed in the real part is put into only 1 cell there, the cells with a value come to have pairs of 2 components (0 and 1, 2 and 3, 4 and 5, 6 and 7).
-- In the 1 run with a seed, the angles of 384 of the 512 cells stopped from step 184–231. The angles that stopped are of 12 kinds, which are 6 pairs 90 degrees apart. The angles of the remaining 128 cells keep moving in a way close to advancing 3 times at every step (degree of agreement 0.798; the agreement with 1 time is also 0.463). The net turns are negative in all 128 cells in the reading that takes $x$ and $-x$ as the same direction, about $-14$ turns on average (about 8 % of the sum of the angles turned, about 172 turns), and positive in all of them in the reading that takes them as different directions, about $+2$ turns on average. The average of $-3.5°$ per step is small compared with the spread of 67.7°, and it cannot be called a rotation in one direction.
+- In 1 of the 4 runs with a seed (set_2 of Section 7.4 with the seed in the real part), the angles of 384 of the 512 cells stopped from step 184–231. The angles that stopped are of 12 kinds, which are 6 pairs 90 degrees apart. The angles of the remaining 128 cells keep moving in a way close to advancing 3 times at every step (degree of agreement 0.798; the agreement with 1 time is also 0.463). The net turns are negative in all 128 cells in the reading that takes $x$ and $-x$ as the same direction, about $-14$ turns on average (about 8 % of the sum of the angles turned, about 172 turns), and positive in all of them in the reading that takes them as different directions, about $+2$ turns on average. The average of $-3.5°$ per step is small compared with the spread of 67.7°, and it cannot be called a rotation in one direction.
+- This claim is about the 12 initial values examined (6 with a tilt, 2 in which the sum collapses to one term, and 4 with a seed put into these). It is not a claim about octonion cells in general.
 
 **Claim 7  Once the sum no longer collapses to one term, the length needed to write the state becomes about 3 times at every step** [Fact confirmed by runs] [Fact confirmed by exact computation] (Section 8)
 
@@ -279,13 +281,15 @@ On December 27, in the middle of the work of extending the engine to octonion ce
 
 **Figure 2**  Difference between the rebuilt engine and the old engine ($N = 8$, 30 runs, 1,001 steps). In Figures 2, 9, 10, 13, 14 and 16, the title inside the figure still carries the number given when the figure was made (Figures A1, A2, A3, A6, A7, A8).
 
-Checks 2 and 3 are an agreement with a computation that follows the same rules down to the position of the rounding. They are not an agreement with the true value without rounding. Also, the program of the checks was written from the same comments as the engine, so if the definition itself has been misread, the misreading enters both in the same way. Check 1 is a comparison between runs.
+Checks 2 and 3 are an agreement with a computation that follows the same rules down to the position of the rounding. They are not an agreement with the true value without rounding. Also, the program of the checks was written from the same comments as the engine, so if the definition itself has been misread, the misreading enters both in the same way. Check 1 is a comparison between runs. The two engines of check 1, v1_0 and v0_8, multiply in the same order (both multiply the first factor and the third factor first; Section 1.2). The difference of Table 1 comes from the different handling of the mantissa and from the difference between 512 and 576 bits. It is not a difference caused by the order of the product.
 
 In 21 of the 30 runs the difference grew, and in 9 runs it did not exceed $2^{-256}$ during the 1,000 steps. The 6 runs with no normalization exceed $2^{-256}$ at steps 162–163 and $2^{-3}$ at step 322. The difference in rounding grows by a factor of about 3 per step, and at a precision of 576 bits it comes to the surface after a little more than 300 steps.
 
+Table 1 gives the step at which the difference first exceeds a threshold. There are runs in which the difference falls again after exceeding it. Without disturbance, for the normalizations "whole" and "per 8×8×8", the 2 runs of the placement c1pi (one of the 3 placements) exceed $2^{-256}$ at step 165 and $2^{-3}$ at step 324, then fall from step 364, and stay at $2^{-350.4}$ from step 368 on (the dotted green line that drops to $-350$ in the left panel of Figure 2). Why it falls has not been examined. The numbers of Table 1 were counted again in v1.1, for each of the 30 runs, from the table behind Figure 2, and all were found to be the same (Appendix E).
+
 ### 2.4 How to read the effect
 
-The numerical difference caused by the error in the order of the product is, if any, only a difference in rounding. This is because these 13 sources have no type for quaternion or octonion cells, and there is not a single experiment in which the engine multiplied cells as quaternions or octonions. However, "only a difference in rounding" does not mean "the result is the same". The effect is divided by the kind of claim.
+The numerical difference caused by the error in the order of the product is, if any, only a difference in rounding. This is because these 13 sources have no type for quaternion or octonion cells, and there is not a single experiment in which the engine multiplied cells as quaternions or octonions. The size of that difference in rounding has not been measured in this paper. The 7 runs in which v1_1 and v1_2, which differ only in the order, were compared on the same initial values (the controls of Section 7.1) had the same values at all steps; but in these 7 runs the mantissa stays at 1 bit and no rounding enters, so it is natural that no difference appears, and they give no measure of the size. Also, "only a difference in rounding" does not mean "the result is the same". The effect is divided by the kind of claim.
 
 | Kind of claim | Effect |
 |---|---|
@@ -300,7 +304,7 @@ For the 38 published papers on Tri, the arrangement of the factors in the formul
 
 | Class | Number | Papers |
 |---|---|---|
-| Multiplied in the order of the formula | 17 | Rapid reports 2–7, Part 3–10, rapid report K, the synthesis (11/30), [Can]. Of these, Part 5, 8, 9 and 10 also have lines that do not write the order of the product (an `einsum` that takes the three together) |
+| Multiplied in the order of the formula | 17 | Rapid reports 2–7, Part 3–10, rapid report K, the synthesis (11/30), [Can]. Of these, Part 5, 8, 9 and 10 also have lines that do not write the order of the product (an `einsum` that takes the three together). This is an `einsum` without `optimize`, which was confirmed to multiply in the order of the formula (the paragraph later in this section). What was counted as an error are the lines with `optimize`, which let numpy choose the order, and the lines that write an order different from the formula |
 | Error: first × third factor first (the C++ engine) | 5 | [Err], [P1], [S], [B], [Har] |
 | Error: second × third factor first | 4 | Rapid reports H, I, J, [Hex] (the line of experiment 6. Experiments 1, 4a and 11 of exact computation and experiment 8 of multiple precision are in the order of the formula; experiments 3 and 7 use the reduced cubic formula. It also names the programs of rapid reports A–G with the order left to numpy) |
 | Error: order left to numpy | 9 | Rapid reports A, B, C, D, E, F, G (rapid report G also has one program of the exact product of plates in the order of the formula), rapid report 1 ([R1]), the full paper ([Full]). The last 2 papers have both programs in the order of the formula and programs with only the order left to numpy (6 programs, 1 program) |
@@ -325,7 +329,7 @@ What has not been checked: whether the version of numpy at the time of publicati
 
 From this section to Section 5, the results are [Result of the old engine; not yet taken again]. What was seen in runs is marked [Result of the old engine]. The integer computations (the eigenvalues of Section 5.4, and Section 5.5) are not affected by the errors of the engine.
 
-Engine v0_7. The normalization has 5 ways: none, whole, per 8×8×8, per cell, per triangle. "Per triangle" divides each term of the sum of formula (1) by the magnitudes of the three factors.
+Engine v0_7. The normalization has 5 ways: none, whole, per 8×8×8, per cell, per triangle. "Per triangle" divides each term of the sum of formula (1) (the triangle $(p, q, r)$) by the product $a_{pq}\, b_{qr}\, c_{rp}$ of the lengths of its three sides before adding it, where $a_{pq} = \sqrt{\sum_i T_{ipq}^2}$, $b_{qr} = \sqrt{\sum_j T_{qjr}^2}$, $c_{rp} = \sqrt{\sum_k T_{rpk}^2}$. A triangle with a side of length exactly 0 is not added. "Per cell" divides each new cell by the square root of the sum of the squares of the terms that were added into it. A cell that is exactly 0 stays 0 (v1.0 wrote "by the magnitudes of the three factors"; what divides is the lengths of the sides, not the magnitudes of the factors themselves).
 
 ### 3.1 Only "per triangle" keeps the 2×2×2 with a seed [Result of the old engine]
 
@@ -337,7 +341,7 @@ The base-point state (sparse) and the packed state were run for 40,000 steps, wi
 | $N = 8$ sparse, with a seed | collapses (opening of magnitudes $7.7 \times 10^4$) | same as left | same as left | breaks at steps 10–20, and all becomes 0 at step 66 | **kept** (opening 1.055) |
 | $N = 8$ packed, with a seed | collapses (opening $3.0 \times 10^7$) | same as left | same as left | collapses | **kept** (opening 1.046) |
 
-As long as no seed is put in, the 2×2×2 shape is kept for 40,000 steps with any normalization. In the 2 states of $N = 8$ with a seed, only "per triangle" kept the shape. In the runs with a seed put into the sparse state of $N = 64$ (5,000 steps), the 2×2×2 shape remained in 3 ways, none, whole and per triangle (opening of magnitudes 1.002); per 8×8×8 became a shape that is not 2×2×2, and per cell collapsed.
+As long as no seed is put in, the 2×2×2 shape is kept for 40,000 steps with any normalization. In the 2 states of $N = 8$ with a seed, only "per triangle" kept the shape. In the runs with a seed put into the sparse state of $N = 64$ (5,000 steps), the 2×2×2 shape remained in 3 ways, none, whole and per triangle (opening of magnitudes 1.002); per 8×8×8 became a shape that is not 2×2×2, and per cell collapsed. The "only" of the heading is the result for the 2 states of $N = 8$. The 5,000 steps of $N = 64$ are shorter than the 40,000 steps of $N = 8$, and whether the shapes of "none" and "whole" remain beyond that has not been looked at.
 
 ![Figure 3  The 5 ways of normalization](unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_five_ways_seeded_20261222_en.png)
 
@@ -365,7 +369,7 @@ On December 25, the same comparison was made with the initial values of the quat
 
 When a small change was added to a set of 4 plates made by attaching the quaternion units to a cycle of length 16 (one block of the body multiplied by $(1 + 2^{-20})$, shift of the plates $d = 4$, 40 steps), only one pair out of the 16 places of each plate remained (December 22). It is a block that goes back and forth between the positions $x$ and $y$ in 2 steps, and the left multiplications by the units 1, i, j and k ride on the 4 plates, one on each. This is called a grain. The values of the cells are real numbers.
 
-The first-order map of one grain was examined with 2 ways of counting. In both, 480 of the 720 directions vanish in 1 step and 240 directions remain. The 480 directions that vanish are all disturbances outside the grain.
+The first-order map of one grain was examined with 2 ways of counting. The array examined is 5 plates (the 4 plates of the grain and 1 empty plate) × 12 × 12, with 720 entries (12 is 3 positions of 4 seats each: the 2 positions of the grain and 1 empty position). It is not the array of the runs of $N = 12$ itself (1,728 entries). Whether reducing the empty plates to 1 changes the result has not been checked. In both ways of counting, 480 of these 720 directions vanish in 1 step and 240 directions remain. The 480 directions that vanish are all disturbances outside the grain.
 
 - Eigenvalues of the 2-step map at the starting state (phase 0) (December 22, double precision): factor 9 in 4 directions (the overall magnitude and the 3 directions of the phase), factor 1 in 236 directions, 0 in 480 directions.
 - Directions carried over at each step in which the grain of phase $\varphi$ moves to the grain of phase $3\varphi$ (December 24, with the axis of the phase fixed to one axis and computed in fractions. The factors are ratios to the grain): factor 3 in 2 directions (the shift of the phase of the grain and the overall magnitude), factor $+1$ in 126 directions, factor $-1$ in 112 directions, 0 in 480 directions. Of the 238 directions of factor $\pm 1$, 134 directions are changes of the basis of the indices and recombinations of the plates, and the shape does not change. The remaining 104 directions are changes of the shape.
@@ -413,7 +417,7 @@ One grain went on rotating in phase, but it has no counterpart. So a state in wh
 
 ### 5.1 Complex version: one rotating level [Result of the old engine]
 
-In the product of levels, the rigid levels (array 1, all ones) are multiplied by a rotating level (plates $\cos\theta \cdot 1 + \sin\theta \cdot J$). The rotating level becomes $\mathrm{Tri} = 2 \times$ (rotation by the angle $3\theta$) [Derived consequence]. The angles are 23/124 turns (returns in 30 steps), 3/16 turns (returns in 4 steps), and $\cos = 3/5$ (does not return).
+In the product of levels, the rigid levels (array 1, all ones) are multiplied by a rotating level (a 2×2×2 level whose 2 plates are both $\cos\theta \cdot 1 + \sin\theta \cdot J$, with $J = [[0, 1], [-1, 0]]$). The rotating level becomes $\mathrm{Tri} = 2 \times$ (rotation by the angle $3\theta$) [Derived consequence]. The angles are 23/124 turns (returns in 30 steps), 3/16 turns (returns in 4 steps), and $\cos = 3/5$ (does not return).
 
 - Without disturbance: for all of $N = 4$–64, the runs agreed with the formula within the range of the rounding (at 1,024 bits the difference is at most $2^{-646}$). 23/124 returns every 30 steps, and the winding number in 240 steps is exactly 240.
 - With disturbance: it keeps its shape and goes on rotating. The angle departs from the formula (the deviation of the angle grows by a factor of 3 per step, and it departs by 1° or more at steps 10–16 in the runs with disturbance c14 put into all cells, and at steps 4–8 in the runs with a disturbance put into only one place). The difference of the angles of the 2 plates does not change for 240 steps. The share outside the product of levels stays at the size of the disturbance put in and does not grow. The same for $N = 8$, 16, 32 and 64 (64 is 30 steps).
@@ -432,7 +436,7 @@ When there are $K$ rotating levels, $2^{K-1}$ parts are formed that rotate with 
 
 ### 5.3 Quaternion version: rotations distributed over 3 directions [Result of the old engine]
 
-The plates of a 4×4×4 level are taken as the left multiplications of the quaternions, and rotations are distributed over the 3 directions. Without disturbance the runs agreed with the formula. When a disturbance is put in, the deviation from the form of left multiplication grows by about 3 bits per step, and the form of left multiplication collapses at steps 13–20. After that, the table of inner products between the plates becomes rank 1, and the 4 plates become real multiples of one and the same matrix (the share of the largest eigenvalue is 0.998 or more. At $N = 16$ of Figure 8, steps 20–40). The same for $N = 8$, 16 and 32. It does not depend on the size of the offset.
+The plates of a 4×4×4 level are taken as the left multiplications of the quaternions, and rotations are distributed over the 3 directions. The plates are the left multiplications by $q_0 = 1$ and $q_a = \cos\theta_a + e_a \sin\theta_a$ ($a = 1, 2, 3$), and the angles $\theta_a$ are taken in 3 ways: all three 23/124 turns; with a small offset, 91/496, 92/496, 93/496 turns; with a large offset, 23/124, 69/124, 83/124 turns. How the deviation from the form of left multiplication is measured follows the definition of the readout in `quat_lib_…_20261225.py` (it is not written out in the text). Without disturbance the runs agreed with the formula. When a disturbance is put in, the deviation from the form of left multiplication grows by about 3 bits per step, and the form of left multiplication collapses at steps 13–20. After that, the table of inner products between the plates becomes rank 1, and the 4 plates become real multiples of one and the same matrix (the share of the largest eigenvalue is 0.998 or more. At $N = 16$ of Figure 8, steps 20–40). The same for $N = 8$, 16 and 32. It does not depend on the size of the offset.
 
 ![Figure 8  Quaternion version](figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures_v5/figure_15_quaternion_version_largest_share_and_left_multiplication_form_20261225_titles_on_two_lines_en.png)
 
@@ -463,7 +467,7 @@ Even without a seed, the difference from the formula that is present at step 0 (
 
 ### 5.5 Directions that remain on the packed background [Fact confirmed by exact computation]
 
-For the packed background of $N = 8$ (array 1 ⊗ all ones ⊗ all ones), the first-order transformation $J$ of 2 steps (a 512×512 integer matrix) satisfies $J(J - \kappa)(J - 9\kappa) = 0$. The factors are only 9, 1 and 0, and their numbers are 1, 43 and 468. Of the 43 directions of factor 1, 26 are changes of basis, and the remaining directions with content are 17. The destination of the second-order flow above them is only a 3-dimensional space, and there are 107 quadratic forms that the flow keeps. Whether the orbits are closed has not been examined.
+For the packed background of $N = 8$ (array 1 ⊗ all ones ⊗ all ones), the first-order transformation $J$ of 2 steps (a 512×512 integer matrix) satisfies $J(J - \kappa)(J - 9\kappa) = 0$. Here $\kappa$ is the number by which the background is multiplied in 2 steps (with the background $T_0$, $\mathrm{Tri}(\mathrm{Tri}(T_0)) = \kappa\, T_0$, $\kappa = 2^{32}$). Since the three roots are all different, $J$ is diagonalizable, and the eigenvalues of $J/\kappa$ (the factors relative to the background) are only 9, 1 and 0. Their numbers are 1, 43 and 468, determined from the traces of $J/\kappa$ and of its square. Of the 43 directions of factor 1, 26 are changes of basis, and the remaining directions with content are 17. The destination of the second-order flow above them is only a 3-dimensional space, and there are 107 quadratic forms that the flow keeps. Whether the orbits are closed has not been examined.
 
 **Summary**: the placements that add rotations were reduced to one by a disturbance, both when commuting rotations were stacked level by level and when rotations of different directions were distributed in the same level. Since 1 step is cubic, the ratio of magnitudes between the parts is cubed per step. If there is even a slight difference, only one remains.
 
@@ -483,10 +487,10 @@ The phase takes 8 values in steps of 45°, and the magnitude is a power of $\sqr
 
 ### 6.2 Enumeration of 2×2×2 [Fact confirmed by exact computation]
 
-For 2×2×2, all the states in which all 8 cells are of this form were counted with integer computation.
+For 2×2×2, the states in which all 8 cells are of this form were counted in full, with integer computation, over the following 2 ranges.
 
 - Stage A: all 8 cells with 8 phases ($a = 0$–3, $n = 0, 1$). $8^8 = 16{,}777{,}216$ states.
-- Stage B: $T_{000} = T_{001} = 1$ is fixed, and the other 6 cells take 20 values each, $a = 0$–3 and $n = -2$–2. $20^6 = 64{,}000{,}000$ states. They include states in which the magnitude differs from cell to cell.
+- Stage B: $T_{000} = T_{001} = 1$ is fixed, and the other 6 cells take 20 values each, $a = 0$–3 and $n = -2$–2. $20^6 = 64{,}000{,}000$ states. They include states in which the magnitude differs from cell to cell. Two cells can be fixed to 1 because under the diagonal change of the first and the third index, $T_{ijk} \to d_i\, e_k\, T_{ijk}$ ($d_i e_i = c$), $\mathrm{Tri}$ is only multiplied by $c^2 d_i e_k$ (checked on 483 examples; no disagreement). States in which $T_{000}$ or $T_{001}$ is 0 are not in stage B.
 
 Each state was advanced up to 40 steps, and it was checked whether all cells again become $i^a(1+i)^n$ or 0 (whether the state can still be written with exponents alone). If even 1 cell can no longer be written so, the state is stopped at that step. States in which the ratio of magnitudes between cells exceeded $2^{30}$ (a difference of 60 in $n$) were also not followed beyond that point. This is because the computation that follows huge exponents did not finish.
 
@@ -503,7 +507,7 @@ Each state was advanced up to 40 steps, and it was checked whether all cells aga
 
 Among the states followed up to 40 steps, there is no state that could no longer be written so at step 5 or later (the states in which the ratio exceeded $2^{30}$ were not followed beyond step 4). The period of the shape (the state divided by the one number that multiplies the whole) of the states that remained for 40 steps is only 1 or 2; there is none of 3 or more. The phase that multiplies the whole makes one turn in at most 8 steps. In the state taken as an example, the exponent advances by the rule $n' = 3n + 3$.
 
-**States in which the ratio of magnitudes exceeded $2^{30}$**. The 8,576 and the 1,692 states could be written with exponents alone up to steps 3–4, and there the ratio of magnitudes between cells exceeded $2^{30}$. The enumeration saw them only this far. Their destination is different from that of the states that remained for 40 steps (period 1 or 2), and they have not entered a repetition of period 1 or 2. The reading of this paper is that for these states "beyond that point too, the ratio of magnitudes only opens in one direction". This is the view that they go in the direction in which only the large cells remain. However, this has not been checked [Unconfirmed inference]. Whether they can still be written with exponents alone beyond that point, whether the ratio goes on opening, and how the relation of the phases moves have not been looked at, none of them. The possibility remains that a state that meets condition for refutation 1 is among them.
+**States in which the ratio of magnitudes exceeded $2^{30}$**. The 8,576 and the 1,692 states could be written with exponents alone up to steps 3–4, and there the ratio of magnitudes between cells exceeded $2^{30}$. The enumeration saw them only this far. Their destination is different from that of the states that remained for 40 steps (period 1 or 2), and they have not entered a repetition of period 1 or 2. The reading of this paper is that for these states "beyond that point too, the ratio of magnitudes only opens in one direction". This is the view that they go in the direction in which only the large cells remain. However, this has not been checked [Unconfirmed inference]. Whether they can still be written with exponents alone beyond that point, whether the ratio goes on opening, and how the relation of the phases moves have not been looked at, none of them. The possibility remains that a state that meets condition for refutation 1 is among them. The review by XSci pointed out that these states could be followed further by holding the exponents as integers, and that this is the most informative computation left. That is right. It has not been done in this paper.
 
 ![Figure 9  Enumeration of 2×2×2](figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures/figure_a2_enumeration_of_2x2x2_states_outcomes_and_period_of_the_shape_en.png)
 
@@ -515,7 +519,7 @@ There are 2 ways of placing an exact state of $N = 8$ from formulas and not by t
 
 **Construction A (product of levels)**. Three closed 2×2×2 states are chosen and multiplied as levels. Since $\mathrm{Tri}(F \otimes G) = \mathrm{Tri}(F) \otimes \mathrm{Tri}(G)$, if each level is closed, the whole is closed too. 5 sets (set_1–set_5) were made.
 
-**Construction B (commuting plates)**. The plates are placed as powers of the shift matrix $C$ (twisted so that $C^8 = i$). Plate $p$ is taken as the $m_p$-th power of $C$, with $m_p = c\,p^2 + b\,p \pmod{32}$. All plates commute. When the 3 conditions for closing under Tri are tabulated for the 1,024 choices of $(c, b)$, 16 choices satisfy all of them, and they are the odd multiples of one placement $(1, 3)$. For these 16 choices, one step takes the form of multiplying all plates by $S = i^a \times 2i \times C^4$, and the pattern shifts by half a turn. Of these, $(1, 3)$ was taken as an initial value. The other run, $(1, 15)$, is not among the 16 choices. Its third condition is 0, and one step only multiplies all plates by the number $S = 2$. It was chosen as a control in which the pattern does not move. This is the only construction in which the phase differs from plate to plate and a tilt is given.
+**Construction B (commuting plates)**. The plates are placed as powers of the shift matrix $C$. $C$ is 8×8: the permutation that shifts by one, with only the entry where it wraps around set to $i$ (the entries are 0, 1 and $i$; $C^8 = i$, $C^{32} = 1$). Plate $p$ is taken as the $m_p$-th power of $C$, with $m_p = c\,p^2 + b\,p \pmod{32}$. All plates commute. When the 3 conditions for closing under Tri (1: the phases $m_p$ of the 8 plates are all different; 2: the factor $S = \sum_p C^{2 m_p}$ that multiplies all plates has the form $i^a (1+i)^n C^s$; 3: $s \neq 0$, that is, $S$ contains a shift) are tabulated for the 1,024 choices of $(c, b)$, 16 choices satisfy all of them, and they are the odd multiples of one placement $(1, 3)$. For these 16 choices, one step takes the form of multiplying all plates by $S = i^a \times 2i \times C^4$, and the pattern shifts by half a turn. Of these, $(1, 3)$ was taken as an initial value. The other run, $(1, 15)$, is not among the 16 choices. Its third condition is 0, and one step only multiplies all plates by the number $S = 2$. It was chosen as a control in which the pattern does not move. This is the only construction in which the phase differs from plate to plate and a tilt is given.
 
 ### 6.4 The 7 runs [Fact confirmed by runs]
 
@@ -547,7 +551,7 @@ In all of the 7 runs × 1,001 steps = 7,007 state files, the mantissa is 1 bit. 
 
 If the phase is only the one circle $S^1$, the steps of the phase are not enough at $N = 8$. If the value of a cell is itself an octonion, there are 7 imaginary directions. The three factors of formula (1) are multiplied as octonions, in the order of the formula. The size $N$ of the array no longer needs to be a multiple of 8.
 
-The engine bitexact_v1_2 holds the value of a cell as 8 real numbers. The product table was verified in Section 2.3. The 7 lines are $(1,2,3)$, $(1,4,5)$, $(1,6,7)$, $(2,4,6)$, $(2,5,7)$, $(3,4,7)$, $(3,5,6)$. The choice of signs of the product table has not been checked one by one against the table of [E9]. That the table is the octonion product (the 64 products, and the order of the three factors) was confirmed with the programs of this paper.
+The engine bitexact_v1_2 holds the value of a cell as 8 real numbers. The product table was verified in Section 2.3. The 7 lines are $(1,2,3)$, $(1,4,5)$, $(1,6,7)$, $(2,4,6)$, $(2,5,7)$, $(3,4,7)$, $(3,5,6)$. The numbering is the one in which $e_i e_j = \pm e_{i \oplus j}$ (for each of the 7 lines the XOR of the 3 numbers is 0). In the direct products of $N = 64$ and 512 the indices are split into digits, as $i = 8 i_1 + i_2$, so the XOR acts digit by digit. The orientation (sign) of the lines is that of the product table of the engine v1_2. The choice of signs of the product table has not been checked one by one against the table of [E9]. That the table is the octonion product (the 64 products, and the order of the three factors) was confirmed with the programs of this paper.
 
 As controls, 1 real run and 6 complex runs were also run with v1_2 from the same initial values. All of them had the same values as the runs of v1_1 at all steps [Fact confirmed by runs].
 
@@ -585,11 +589,13 @@ A placement that does not lengthen the mantissa was looked for. Plate $j$ is pla
 
 $$T_{ijk} = (R_j)_{ik}\, e_j$$
 
-$R_j$ are commuting real matrices with $R_j^2 = \pm 1$ (4 of them $+1$, 4 of them $-1$). Then the sum of the 512 terms of formula (1) collapses to one term, and plate $j$ at step $t$ becomes
+$R_j$ are commuting real matrices with $R_j^2 = \pm 1$ (4 of them $+1$, 4 of them $-1$). $R_j$ is made from a 2×2 matrix $X$ with $X^2 = -1$: to each of the 3 binary digits of the indices $i$ and $k$, $X$ is assigned if that digit of $j$ is 1 and the identity if it is 0, and the three are multiplied together. $R_j^2 = (-1)^{(\text{number of ones of } j)}$, which is $+1$ for $j = 0, 3, 5, 6$ and $-1$ for $j = 1, 2, 4, 7$.
+
+Then, from $(e_p e_j)\, e_p = \sigma(p, j)\, e_j$ ($\sigma = \pm 1$) and $R_p R_j R_p = R_p^2 R_j$, the sum of formula (1) becomes, plate by plate, $\bigl(\sum_p \sigma(p, j)\, R_p^2\bigr) R_j\, e_j = \pm 2\, R_j\, e_j$. More than one term is added, but the result of the sum can be written as one term. In this paper this is what "the sum collapses to one term" means. It does not mean that only one term is non-zero. Plate $j$ at step $t$ becomes
 
 $$M_j(t) = (\pm 1)^t \cdot 2^{(3^t - 1)/2} \cdot R_j\, e_j$$
 
-[Derived consequence]. The 2 runs set_1 (made from $X = [[0,-1],[1,0]]$; values in 64 cells) and set_2 (made from $X = [[1,1],[-2,-1]]$) were run for 1,000 steps, and all cells and all steps were compared with the formula in integers. The 64,064 and the 216,216 values all agreed exactly with the formula. The mantissa stays at 1 bit.
+[Derived consequence]. The 2 runs set_1 (made from $X = [[0,-1],[1,0]]$; values in 64 cells) and set_2 (made from $X = [[1,1],[-2,-1]]$) were run for 1,000 steps, and all cells and all steps were compared with the formula in integers. The 64,064 and the 216,216 values all agreed exactly with the formula. The mantissa stays at 1 bit. The set_1 and set_2 of this section and of Sections 7.5 and 8 are octonion initial values; they are different from the complex set_1–set_5 of Section 6.4.
 
 The phase does not move. Each plate stays in the direction of $e_j$, and only the sign and the magnitude change.
 
@@ -605,7 +611,7 @@ A seed of $2^{-8}$ was put into just 1 cell of plate 1 of the 2 initial values o
 **Figure 13**  The 4 runs with a seed. The components that are not zero, by plate.
 
 - **Rotation**. The angle within the plane made by the pair of 2 components was counted with its sign for all cells ($x$ and $-x$ are taken as the same direction; the net turns $W$ and the sum of the angles turned $T$ are counted in turns). For set_1, the ratio $|W|/T$ is 0.14 at most. For set_2, there is 1 cell whose ratio exceeds 0.9 and 34 cells whose ratio exceeds 0.5. These are cells of plates 2–7 that moved only during the first ten-odd steps and then stopped, and $T$ is only 1–2 turns. A cell that turns in the same direction while it keeps moving was not found.
-- **Angles that stop and angles that keep moving**. In the run of set_2 with the seed in the real part, the angles of the 384 cells of plates 2–7 stop from steps 184–231. The angles that stopped are of 12 kinds, which are 6 pairs 90° apart. The 128 cells of plates 0 and 1 have one common angle, and that angle keeps moving up to step 1,000. The way it moves is close to 3 times at every step (the degree of agreement with 3 times the angle is 0.798). However, the degree of agreement with 1 times (the same angle as the step before) is also 0.463. It does not move by the rule of 3 times alone. The net turns $W$ are negative for all 128 cells, with a mean of $-13.8$ turns for plate 0 and $-14.6$ turns for plate 1. The sum of the angles turned $T$ is about 172 turns, so the net amounts to about 8 %. These are the numbers in the reading in which $x$ and $-x$ are taken as the same direction (angles modulo 180°). When $x$ and $-x$ are counted as different directions (angles modulo 360°), the net turns become positive for all 128 cells, with a mean of $+1.7$ turns (0.7–3.9 turns) for plate 0 and a mean of $+2.0$ turns (0.2–4.1 turns) for plate 1. Both the sign and the size of the net turns change with the reading. The change per step from step 300 on has a mean of $-3.5°$ and a spread of 67.7°. This mean is of the same order as the fluctuation of a mean over about 700 steps (about 2.6°), and it cannot be called a rotation in one direction. However, it cannot be called 0 either.
+- **Angles that stop and angles that keep moving**. In the run of set_2 with the seed in the real part, the angles of the 384 cells of plates 2–7 stop from steps 184–231. The angles that stopped are of 12 kinds, which are 6 pairs 90° apart. The 128 cells of plates 0 and 1 have one common angle, and that angle keeps moving up to step 1,000. The way it moves is close to 3 times at every step (the degree of agreement with 3 times the angle is 0.798). The degree of agreement is $R_k = \bigl|\frac{1}{700}\sum_{t=300}^{999} e^{2i(\alpha(t+1) - k\,\alpha(t))}\bigr|$, where $\alpha(t)$ is the angle at step $t$ (the angle is taken modulo 180°, so it is doubled). It is 1 if $\alpha(t+1) - k\,\alpha(t)$ is the same at every step and close to 0 if it is scattered. However, the degree of agreement with 1 times (the same angle as the step before) is also 0.463. It does not move by the rule of 3 times alone. The net turns $W$ are negative for all 128 cells, with a mean of $-13.8$ turns for plate 0 and $-14.6$ turns for plate 1. The sum of the angles turned $T$ is about 172 turns, so the net amounts to about 8 %. These are the numbers in the reading in which $x$ and $-x$ are taken as the same direction (angles modulo 180°). When $x$ and $-x$ are counted as different directions (angles modulo 360°), the net turns become positive for all 128 cells, with a mean of $+1.7$ turns (0.7–3.9 turns) for plate 0 and a mean of $+2.0$ turns (0.2–4.1 turns) for plate 1. Both the sign and the size of the net turns change with the reading. The change per step from step 300 on has a mean of $-3.5°$ and a spread of 67.7°. This mean is of the same order as the fluctuation of a mean over about 700 steps (about 2.6°), and it cannot be called a rotation in one direction. However, it cannot be called 0 either.
 
 ![Figure 14  Angles that stopped](figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v11/figure_a7_v2_angles_that_stopped_by_plate_as_a_table_first_step_of_the_stop_and_multiplier_of_the_angle_en.png)
 
@@ -613,7 +619,7 @@ A seed of $2^{-8}$ was put into just 1 cell of plate 1 of the 2 initial values o
 
 The angles that stopped and the angle that keeps moving are both values after the mantissa was used up (step 5 and later). Whether this is a property of the system or something decided by the rounding at 576 bits has not been separated, because no runs with a different precision were made.
 
-**Summary**: octonion cells are hard to break. In all 6 runs, values remain in all cells for 1,000 steps. However, a motion that keeps rotating in the same direction did not appear, neither with the initial values given a tilt nor with the initial values with a seed. The initial values in which the sum collapses to one term are exact, but they do not move.
+**Summary**: octonion cells are hard to break. In the 6 runs with a tilt, values remain in all 512 cells for 1,000 steps. However, a motion that keeps rotating in the same direction did not appear, neither with the initial values given a tilt nor with the initial values with a seed. The initial values in which the sum collapses to one term are exact, but they do not move.
 
 ---
 
@@ -758,8 +764,8 @@ This is a reading about the "form of the operation" of the triangle-loop product
 
 The author's reading, "a state that can go on being written with a fixed length only repeats its shape, becomes all 0, or has its ratio of magnitudes open, and a state that changes in any other way needs a length to write it that becomes about 3 times larger at every step", collapses if either of the following is shown.
 
-1. A state is found in which the sum goes on collapsing to one term at every Tri, and yet the shape goes on changing in a way that is neither a repetition of period 1 or 2, nor becoming all 0, nor only the ratio of magnitudes opening to one side. In the enumeration of Section 6.2, the states of 2×2×2 that could be written with exponents alone up to step 4 either remain for 40 steps and have period 1 or 2, or have all cells become 0, or have the ratio exceed $2^{30}$ at steps 3–4. The states whose ratio exceeded $2^{30}$ have not been followed further, so it cannot yet be said that none of them meets this condition. For $N = 8$ and above, no count has been made.
-2. A state is found in which the sum does not collapse to one term, and yet the length needed to write the state does not grow, and moreover the shape goes on changing. No count has been made for other forms of numbers (other algebraic integers; those that can be written with a finite number of basis elements and are closed under product and sum).
+1. A state is found in which the sum goes on collapsing to one term at every Tri, and yet the shape goes on changing in a way that is neither a repetition of period 1 or 2, nor becoming all 0, nor only the ratio of magnitudes opening to one side. In the enumeration of Section 6.2, the states of 2×2×2 that could be written with exponents alone up to step 4 either remain for 40 steps and have period 1 or 2, or have all cells become 0, or have the ratio exceed $2^{30}$ at steps 3–4. The states whose ratio exceeded $2^{30}$ have not been followed further, so it cannot yet be said that none of them meets this condition. For $N = 8$ and above, no count has been made. Note that if the length is fixed and the differences of the exponents between cells are bounded, there are only finitely many shapes, so the shape must repeat at some point. If they are not bounded, the ratio opens without limit. Of the first half of the reading, "repeats, or the ratio opens" nearly follows from this counting. The content lies in the fact that the period was only 1 or 2, and this has been seen only in the 2 ranges of 2×2×2 (pointed out by the review by XSci; Appendix E).
+2. A state is found in which the sum does not collapse to one term, and yet the length needed to write the state does not grow, and moreover the shape goes on changing. No count has been made for other forms of numbers (other algebraic integers; those that can be written with a finite number of basis elements and are closed under product and sum). The length meant here is the length when a real, complex or octonion value is written as (mantissa) × 2^(exponent). If the values of the cells are taken in a finite ring ($\mathbb{Z}/p$ and the like), the length is fixed by construction and does not grow, the sum does not collapse to one term, and long periods are possible. This condition is therefore limited to the way of writing numbers treated in this paper. Tri over a finite ring has not been computed in this paper (pointed out by the review by XSci; Appendix E).
 
 There is also a case in which the reading itself does not collapse but its consequence, "before the relation one wants to read settles, the state can no longer be written with a fixed length", collapses. If it is shown that, even for a state whose length goes on growing, the quantities that can be read from a run cut at a fixed precision (the angles that stopped and the angles that go on moving, Section 7.5) are the same when the precision is changed, then the growth of the length does not hinder the readout. This paper has made no run with a changed precision, so this remains open (item 3 of Section 11.1).
 
@@ -803,6 +809,10 @@ The 18 papers of Section 2.5. In the References they are placed as a separate gr
 | Key | Where cited (range read) | Relation to this paper and difference |
 |---|---|---|
 | [E9] | The product table and the Fano plane | The octonion product. No check against the sign convention of the engine of this paper has been done |
+| [S11b], [S13a] | Cited through [Can] (not read again for this paper) | The canonical tensor model, whose dynamical variable is a rank-three tensor. The relation with Tri is written in [Can]. This paper adds no new relation |
+| [Gur11], [KT17] | The same | Colored tensor models and the tetrahedral interaction. Proposition 1 of [Can] says that the tetrahedral term is a generating function of Tri |
+
+This paper has not been able to place its numerical experiments within the research on tensor models. v1.0 did not list these original papers in the references (pointed out by the review by XSci; Appendix E).
 
 ---
 
@@ -838,6 +848,10 @@ The titles are in the index of papers `PAPERS_en.md` of the repository.
 ### External literature
 
 - [E9] J. C. Baez, "The Octonions", Bull. Amer. Math. Soc. 39(2), 145–205 (2002). DOI 10.1090/S0273-0979-01-00934-X
+- [S11b] N. Sasakura, "Canonical tensor models with local time", Int. J. Mod. Phys. A 27, 1250020 (2012). DOI 10.1142/S0217751X12500200, arXiv:1111.2790
+- [S13a] N. Sasakura, "A canonical rank-three tensor model with a scaling constraint", Int. J. Mod. Phys. A 28, 1350030 (2013). DOI 10.1142/S0217751X13500309, arXiv:1302.1656
+- [Gur11] R. Gurau, "Colored group field theory", Commun. Math. Phys. 304, 69 (2011). DOI 10.1007/s00220-011-1226-9, arXiv:0907.2582
+- [KT17] I. R. Klebanov, G. Tarnopolsky, "Uncolored random tensors, melon diagrams, and the SYK models", Phys. Rev. D 95, 046004 (2017). DOI 10.1103/PhysRevD.95.046004, arXiv:1611.08915
 
 ---
 
@@ -868,7 +882,7 @@ These are all the computations done after the previous paper (December 22–28).
 
 ### A.2 Runs (rebuilt engine, December 26–27)
 
-All are $N = 8$ (check 3 and the product table include 2×2×2), no normalization (5 ways for check 1), 576 bits, 1,000 steps, every step saved, without a seed (except the last row).
+The basic setting is $N = 8$, no normalization, 576 bits, 1,000 steps, every step saved, without a seed. The exceptions are checks 1 and 2 (5 ways of normalization), check 3 (it includes 2×2×2, and sets of 600 steps and of 12,000 steps), the verification of the product table (2×2×2, 1 step), and the last row (with a seed).
 
 | Date | Computation (folder) | Initial value | Engine | Use |
 |---|---|---|---|---|
@@ -917,13 +931,14 @@ All are $N = 8$ (check 3 and the product table include 2×2×2), no normalizatio
 | 12/28 | `../rejudgment_of_the_38_tri_papers_…_v1_20261228` | Re-judgement of the classification of the 38 published papers (4,286 lines picked from the named programs), confirmation of the order of the product of numpy, the origin of the coefficients of the reduced cubic formula, identification of the 8 that were not found from their names | Claim 1 (Section 2.5) |
 | 12/28 | `確認記録_数値実験論文の査読で確かめきれていなかった3点_…_20261228.md` | Line numbers of the order of the product in the 13 sources of the engine, check of the numbers of the search of 12/22 | Claim 1 (Section 2.2), Section 4.1 and Section 4.3 |
 | 12/28 | `count_smallest_angle_between_successive_directions_at_every_step_all_512_cells_6_octonion_runs_without_seed_…_v1_20261228` | The minimum of the angle to the direction one step before, for the 6 runs without a seed (all steps, all cells). A readout of the saved states | Claim 6 (the direction moves at every step) |
+| 12/28 | `check_points_raised_by_the_xsci_ai_reviews_…_v1_20261228` | Added in v1.1. From the table behind Figure 2, for each of the 30 runs: the first step at which the difference exceeds each threshold, the last step at which it is above it, and the largest value. A readout of a saved table. The same folder holds the record of the check of the points raised by the 3 reviews | Claim 1 (confirmation of Table 1) |
 
 ### A.5 Figures
 
 | Date | Folder | Content |
 |---|---|---|
 | 12/28 | `figures_added_for_the_numerical_experiment_paper_from_saved_data_…_v1_20261228` | Figures 2, 9, 10, 13 (`figures/`) and Figure 15 (`figures_v3/`; Figure A5 in `figures/` could not be read because the vertical axis of the right panel did not fit, so it was redrawn from the same table). `figures_v4/` holds the English Figure 2 (Figure A1) and the English Figure 15 drawn again from the same tables, because in the English versions the title of Figure A1 was cut on the left and right and the label of the vertical axis of the right panel of Figure 15 ran into the title; `figures_v5/` holds the English Figures 7 and 8 drawn again from the tables of the figure program of December 25, because in the English versions the titles were cut on the right; the English version of this paper uses these 4 figures |
-| 12/28 | `figures_added_for_the_numerical_experiment_paper_v2_…_20261228` | Figures 1, 14, 16. `figures_v11/` is used. `figures/` and `figures_v3/` are the versions before, which have display defects; `figures_v4/`–`figures_v6/` are the versions before the wording of Figure 1 was corrected after the review; `figures_v7/` is the version in which the second line of the reading in Figure 1 ran out to the right of the frame; `figures_v8/` is the version in which the title of the English Figure 1 ran out of the page on the left and right; `figures_v9/` is the version in which the title of the table of the English Figure A7 ran out of the page on the left; `figures_v10/` is the version in which Claim 6 of Figure 1 was still "the phase moves at every step" |
+| 12/28 | `figures_added_for_the_numerical_experiment_paper_v2_…_20261228` | Figures 1, 14, 16. Figure 1 uses `figures_v12/`, Figures 14 and 16 use `figures_v11/` (`figures_v12/` is the version of v1.1 in which the wording of the box of Claim 6 in Figure 1 was corrected to "the 6 tilted runs" and "1 of the 4 seeded runs"; its Figures 14 and 16 are the same as in `figures_v11/`). `figures/` and `figures_v3/` are the versions before, which have display defects; `figures_v4/`–`figures_v6/` are the versions before the wording of Figure 1 was corrected after the review; `figures_v7/` is the version in which the second line of the reading in Figure 1 ran out to the right of the frame; `figures_v8/` is the version in which the title of the English Figure 1 ran out of the page on the left and right; `figures_v9/` is the version in which the title of the table of the English Figure A7 ran out of the page on the left; `figures_v10/` is the version in which Claim 6 of Figure 1 was still "the phase moves at every step" |
 | 12/28 | `svg_and_png_of_…_20261228` (5 folders) | SVG of the existing figures. The original programs were run again without change, and it was confirmed that the PNG is the same as the original down to the pixel. Two of the `…_v1_…` stopped on the way and were redone as `…_v2_…` |
 
 ---
@@ -958,6 +973,7 @@ All are $N = 8$ (check 3 and the product table include 2×2×2), no normalizatio
 | Array 1 | The stable 2×2×2 sign array of period 2 |
 | Grain | Section 4.1 |
 | Level | A factor of the direct product |
+| The sum collapses to one term | The result of the sum of formula (1) is a number that can be written as one term (with exponents alone). It does not mean that only one term is non-zero (Section 7.4) |
 | Seed | A small value added at one place of the initial value. In this paper it is put in only once, in the initial value |
 | Disturbance | A small value added to all cells or to the cells of a fixed range. It is not a random number; it is fixed by a formula |
 
@@ -1002,3 +1018,60 @@ The predictions that failed in the course of the experiments of this paper, and 
 | 12/28 | In the same draft, the 720 directions of one grain were written only with the way of counting of December 22 (factor 9 in 4 directions) | It was placed side by side with the computation in fractions of December 24 (factor 3 in 2 directions), and the difference in what is counted was written (Section 4.1) |
 | 12/28 | In the same draft, "there are no net turns" and "there is no cell that goes on rotating in the same direction" were written without giving numbers | The numbers were written (Section 7.5) |
 | 12/28 | The draft of the claims of this paper | 8 places were corrected after checking against the original results (`確認記録_数値実験論文の主張の下書きを元の実験結果と照合_…_20261228.md`) |
+
+---
+
+## Appendix E  Corrections in v1.1: the points raised by the 3 AI reviews and the results of checking them
+
+v1.0 received 3 AI reviews on XSci (DOI 10.66977/xsci.2612.001t): xPeerd, AI Review by XSci, and Reviewer3 with 23 comments (2026-12-28). Each point was checked against the text, the named programs and the saved data. The 8 claims and the numbers are unchanged. No run was added. One computation was added: the count from the table behind Figure 2 (Appendix A.4). The record of the check is in the folder `check_points_raised_by_the_xsci_ai_reviews_…_v1_20261228`.
+
+### E.1 Points that were right and were corrected
+
+| Point | Place | What was corrected |
+|---|---|---|
+| Reviewer3, 1 | Summary of Section 7, Figure 1 | "In all 6 runs, values remain in all cells" refers to the 6 runs with a tilt. Section 7 has 12 runs. This is now written (Figure 1 was drawn again) |
+| Reviewer3, 3 | Claim 6 | "The 1 run with a seed" is 1 of the 4 runs with a seed (set_2, seed in the real part). This is now written |
+| Reviewer3, 4 | Appendix A.2 | "All are … 1,000 steps" in the opening sentence did not fit the verification of the product table (1 step) and check 3 (600 steps, 12,000 steps). The sentence was corrected |
+| Reviewer3, 6; XSci | Section 5.5 | $\kappa$ was undefined. $\kappa = 2^{32}$, the reason why $J$ is diagonalizable (the roots are all different) and how the numbers were determined (traces) are now written |
+| Reviewer3, 8 and 12 | Sections 2.3, 2.4 | The two engines of check 1 multiply in the same order, and the difference of Table 1 does not measure the effect of the order. It is now written that the size of the rounding difference caused by the order has not been measured |
+| Reviewer3, 9 | Section 3 | The description of "per triangle" was wrong. What divides is the lengths of the three sides, not the magnitudes of the factors themselves. The formula and the handling of 0 are now written |
+| Reviewer3, 10; XSci | Section 6.2, Claim 5 | The reason for fixing 2 cells in stage B is now written. "All the states were enumerated" now reads "in full over 2 ranges" |
+| Reviewer3, 11 | Sections 5.1, 5.3 | $J$ of the rotating level and the angles of the quaternion version are now written. For the measure of the deviation from the form of left multiplication, only the program is pointed to |
+| Reviewer3, 14 | Section 2.5 | The criterion by which Part 5, 8, 9 and 10 are not counted as errors (`einsum` without `optimize`) is now written in the table |
+| Reviewer3, 16 | Section 6.3 | The matrix $C$ and the 3 conditions are now written |
+| Reviewer3, 17 | Section 4.1 | The 720 directions are the entries of an array of 5 plates × 12 × 12. This is now written |
+| Reviewer3, 18 and 20 | Section 7.4 | How $R_j$ is made, and what "the sum collapses to one term" means, are now written. The reviewer's own computation ($\pm 2 R_j e_j$) is the same as the formula of the text; there is no contradiction in the formula |
+| Reviewer3, 19 | Section 3.1 | It is now written that the "only" of the heading is the result for $N = 8$, and that what lies beyond the 5,000 steps of $N = 64$ has not been looked at |
+| Reviewer3, 22; XSci | Section 7.5 | The formula of the degree of agreement $R_k$ is now written |
+| Reviewer3, 7 | Section 7.1 | The numbering ($e_i e_j = \pm e_{i \oplus j}$) and the splitting into digits in the direct products are now written |
+| XSci | Sections 6.4, 7.4 | set_1 and set_2 name both complex and octonion initial values. It is now written that they are different |
+| XSci | Claim 6 | It is now written that the claim is about the 12 initial values examined |
+| XSci | Section 13.4, References | 4 original papers on tensor models were added. It is now written that the positioning has not been done |
+
+### E.2 Points that concern the author's reading
+
+| Point | What was checked and what was written |
+|---|---|
+| Over a finite ring the length does not grow even if the sum does not collapse to one term (XSci) | That is right. It is now written that condition for refutation 2 is limited to the length of real, complex and octonion values written in binary. Tri over a finite ring has not been computed (Section 12.2) |
+| With a fixed length the states are finite in number and must repeat; the content lies in the bound on the period (XSci) | That is right. For the case in which the differences of the exponents are bounded, this is now written in Section 12.2. That the period is only 1 or 2 has been seen only in the 2 ranges of 2×2×2 |
+| The 10,268 states whose ratio exceeded $2^{30}$ can be followed further by holding the exponents as integers (XSci) | That is right. It has not been done (Section 6.2) |
+| The second half of the reading is elementary for a cubic map; the case in which cancellations stop the growth of the length is not excluded (XSci; Reviewer3, 13 and 21) | Section 8 writes "the product of 3 numbers has about 3 times the bits", and the reading is stated as a hypothesis. That there is no state in which cancellations stop the growth has not been shown. That is condition for refutation 2. The wording was not changed |
+| The reading stands in front of the results that were confirmed (xPeerd) | The reading is marked "the author's reading; a hypothesis that needs verification" in the abstract, the claims, Section 10 and Figure 1. The way this paper is written, saying first what it wants to say, was not changed |
+
+### E.3 Points that were not right
+
+| Point | What was checked |
+|---|---|
+| Table 1 and Figure 2 disagree; one "per cell" run does not exceed $2^{-3}$ (Reviewer3, 2) | The count was made again from the table behind Figure 2. "Without disturbance, per cell" is 198 and 384 steps for all 3 runs, and Table 1 is correct. The curve the reviewer read is that of the 2 runs "whole" and "per 8×8×8". That these 2 runs fall after exceeding the threshold was not written in v1.0, so it is now written in Section 2.3 |
+| The run of set_2 with a seed in $e_1$ stays at 216 cells (within Reviewer3, 1) | In the table behind Figure 13, at step 6 plate 0 and plate 2 both have values in 64 cells. The reviewer's number could not be confirmed |
+| That the number stops at 104 and 6,992 cells is not proved for all steps (Reviewer3, 15) | Claim 8 and Section 9.3 give the range checked (11 steps, 8 steps). Not changed |
+
+### E.4 Points not adopted, and the reasons
+
+- **Remove Claims 2–4 from the claims and the abstract (xPeerd)**. That they are results of the old engine is written in the abstract, the claims, Figure 1 and the headings of the sections. They are not counted as grounds of the reading either. The policy of this paper is not to remove experiments that were done, and to write the retaking as an open task.
+- **Move the audit of the 38 papers and Appendices A and D to the repository (XSci)**. Leaving the errors and the course of the work inside the paper is one of the purposes of this paper.
+- **Shorten the title; drop the physical reading and rewrite as a numerical study; English copy-editing (xPeerd)**. The title and the character of the paper were not changed. The English version is a translation of the Japanese version.
+- **Write out the entries of a grain in the text (Reviewer3, 23)**. The entries of a grain and the definition of the quantity of Figure 5 are in the analysis record of December 22 and in the named programs. They are not written out in the text.
+- **Write the program of the checks independently, from formula (1) alone (XSci)**. As written in Section 2.3, the program of the checks was written from the same comments as the engine. A check against an independent implementation has not been done.
+- **Runs at a different precision; report of the computational cost (XSci)**. Runs at a different precision remain the open task of Section 11.1. The time taken by the runs was not recorded.
+- **No replication by a third party (xPeerd)**. All programs and data are public. Replication is open to the reader.

@@ -141,3 +141,4 @@ XSci（https://xsci.com 、プレプリントの公開と公開査読の場）�
 - ページの中のスクリプトの戻り値にラジオボタンの状態と欄の名前を並べて返したところ、拡張が戻り値を伏せた（「BLOCKED: Cookie/query string data」）。スクリプト自体は実行されている。戻り値を短い文字列にして取り直す。
 - 記録：DOI `10.66977/xsci.2612.001u`、https://xsci.com/manuscript/e3b7b765-b2e6-4857-acb7-ed4e7bef0418 。詳細は `研究の道筋_note記事を新しい順に遡る_20261228/RELEASE_NOTES_thought_experiment_why_gr_and_sm_are_accurate_in_locally_flat_and_not_unified_v1.md` の「XSci で公開し、AI 査読を依頼」の節。
 
+補足（2026-12-28、『三角形ループ積の数値実験』の v2）：AI 査読の報告は、原稿のページの各報告のタブを押してからページの本文を読む（ページの中のスクリプトで本文を返すと、拡張が戻り値を伏せることがある）。v2 の Changes Summary は上限 500 字。版を上げて読み込み直した後、「Order a review of v2」→「AI review of v2」→「Select all AI reviews」→「Add review services」→ 著者のチェック →「Continue to payment」→「Pay $0 with Balance」で、3 種とも 0 ドルで注文できた。記録は `次元の生成構造/RELEASE_NOTES_triangle_loop_numerical_experiments_exactness_and_development_v1.md` の「v1.1」の節。
