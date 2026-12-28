@@ -5,8 +5,8 @@
 - **Zenodo URL**：https://zenodo.org/records/25706848（v1.0）
 - **Concept DOI（全版共通）**：`10.5281/zenodo.25706847`（https://doi.org/10.5281/zenodo.25706847）
 - **Version DOI（v1.0）**：`10.5281/zenodo.25706848`（https://doi.org/10.5281/zenodo.25706848）
-- **XSci**：出していない（今回の公開の指示に含まれていない）
-- **Hexagon**：出さない（数値実験の報告と仮説の論文のため）
+- **XSci**：DOI `10.66977/xsci.2612.001t`（https://xsci.com/manuscript/d831367b-7a69-46a9-96bb-a3df65f7446b ）。2026-12-28 公開（英語版）。AI 査読 3 種を公開で依頼（下の「XSci で公開し、AI 査読を依頼」）
+- **Hexagon**：出さない（数値実験の報告と仮説の論文のため。Hexagon に投稿する性質の論文ではないという木原さんの判断、2026-12-28）
 - **Zenn 記事**：`articles/triangle-loop-numerical-experiments-exactness-and-development.md`
 - **note・Facebook・X**：出していない（今回の公開の指示に含まれていない）
 - **副題**：厳密さと発展は、この演算の形の中で両立しなかった
@@ -81,3 +81,25 @@ zip には、付録 A が挙げるフォルダが全部入っている。付録 
 ## 手順の記録
 
 日本語 md を木原さんが確認し、後任のチャットによる査読（6 回）の指摘を反映した後、木原さんの指示で、DOI の予約、日本語 md への DOI の埋め込み、英訳、tex・PDF の作成、zip の作成、送信と公開、Zenn 記事、リリースノート、論文目録と docs の更新の順に行った。
+
+## XSci で公開し、AI 査読を依頼（2026-12-28）
+
+Zenodo の公開とコミット・プッシュの後、木原さんの指示により XSci に公開し、AI 査読を注文した。正本は Zenodo で、XSci には英語版の PDF だけを出した（zip は付けていない）。
+
+- **XSci の DOI**：`10.66977/xsci.2612.001t`
+- **ページ**：https://xsci.com/manuscript/d831367b-7a69-46a9-96bb-a3df65f7446b
+- **出したファイル**：英語版の PDF（48 ページ、Zenodo のものと同じファイル）
+- **題**：英語版の題と副題（Zenodo と同じ）
+- **要旨**：英語版の要旨の 3 段落（`**` は外した。数式は画面の数式表示に変換され、`$` は残っていない）
+- **Also available on**：Other (DOI) で Zenodo の Concept DOI `10.5281/zenodo.25706847`（「Sync」は押していない）
+- **分野**：Mathematical Physics、Pure Mathematics。Target journals は空欄
+- **キーワード**：triangle-loop product、cubic tensor map、octonion、quaternion、normalization、arbitrary-precision arithmetic、exact computation、order of multiplication、erratum、seed confinement、numerical experiment
+- **GitHub**：https://github.com/WurabeSeiji/ai-chat-logs-open
+- **著者**：Noriaki Kihara（「This is me」）
+- **AI 利用の申告**：「AI was used」。プログラム（作り直した C++/GMP の走行系を含む）・数値実験・厳密な計算・図・日本語と英語の本文は著者の指示のもとで Claude Code が作ったこと、問題・公理・試す初期値の種類・結果の読み・何を計算し何を主張するかは著者が決め、日本語の本文は公開前に著者が読んで確かめたこと、英語版は日本語版の AI 翻訳であること、別の Claude Code のセッションがプログラムと原稿を査読し、その指摘は保存した結果と照合してから採ったこと、を書いた
+- **同意**：Submission Agreement、AI and Data Usage Disclosure、Copyright & Licensing Policy は 2026-12-17 に同意済みと表示され、チェックは「自分は著者である」の 1 つだけだった。注文の確定のときの利用規約と返金規定の確認も出なかった
+- **査読**：AI Review by XSci、Reviewer3、xPeerd の 3 種を、報告を公開する条件で注文した（合計 0 ドル。「Order placed. AI Review by XSci started. … Reviewer3 started. … xPeerd started.」の表示を確認）
+
+**公開後の確認**：原稿のページで、DOI、題、著者、公開日（December 28, 2026）、Also available on の Zenodo の DOI、分野 2 つ、キーワード 11 個、GitHub、v1 の申告を読んで確かめた。
+
+**入力のときに起きたこと**：ブラウザの操作でキーを 1 字ずつ打つ入力は、字が落ちた（題が「Product f a 3D」になった。申告と要旨でも落ちた）。題・キーワード・申告・GitHub・著者名・Zenodo の DOI は、ページの中のスクリプトで欄の値を設定して入力の通知を送る方法に替え、要旨はエディタを空にしてから段落を空行で区切った文を貼り付ける方法に替えた。公開のボタンを押す前に、全ての欄が意図した文と 1 字ずつ等しいこと、要旨が 3 段落（585・1173・1105 字）であることをスクリプトで確かめた。
