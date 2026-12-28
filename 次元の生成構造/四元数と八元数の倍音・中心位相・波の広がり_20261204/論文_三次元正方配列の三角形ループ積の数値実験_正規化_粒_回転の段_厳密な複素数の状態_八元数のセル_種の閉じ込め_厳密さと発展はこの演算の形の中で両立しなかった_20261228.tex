@@ -1,0 +1,2963 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  a4paper]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\ltjsetparameter{jacharrange={-2,-3,-8}}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup[figure]{labelformat=empty,font=small}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\tabcolsep}{3pt}
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{三次元正方配列の三角形ループ積の数値実験：正規化、粒、回転の段、厳密な複素数の状態、八元数のセル、種の閉じ込め}\label{ux4e09ux6b21ux5143ux6b63ux65b9ux914dux5217ux306eux4e09ux89d2ux5f62ux30ebux30fcux30d7ux7a4dux306eux6570ux5024ux5b9fux9a13ux6b63ux898fux5316ux7c92ux56deux8ee2ux306eux6bb5ux53b3ux5bc6ux306aux8907ux7d20ux6570ux306eux72b6ux614bux516bux5143ux6570ux306eux30bbux30ebux7a2eux306eux9589ux3058ux8fbcux3081}
+
+\subsection{― 厳密さと発展は、この演算の形の中で両立しなかった
+―}\label{ux53b3ux5bc6ux3055ux3068ux767aux5c55ux306fux3053ux306eux6f14ux7b97ux306eux5f62ux306eux4e2dux3067ux4e21ux7acbux3057ux306aux304bux3063ux305f}
+
+\textbf{著者}：木原 範昭（株式会社WFシステム）\\
+\textbf{ORCID}：0009-0004-6753-4020\\
+\textbf{日付}：2026年12月28日（v1.0）\\
+\textbf{Version DOI}：10.5281/zenodo.25706848（v1.0）\\
+\textbf{Concept DOI}：10.5281/zenodo.25706847\\
+\textbf{ライセンス}：CC BY 4.0\\
+\textbf{位置づけ}：三角形ループ積 \(\mathrm{Tri}(T)\)
+の系についての数値実験の論文である。前回の論文
+{[}倍音{]}（2026-12-21）の後、12 月 22 日から 28
+日までに行った実験を、うまくいかなかったものも含めて全部並べ、結果を固定する。あわせて、これまでの走行系にあった二つの誤り（仮数部の扱い、三つの因子を掛ける順番）と、公開済みの論文への影響を一覧にする。\\
+\textbf{リポジトリ}：\texttt{https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}WurabeSeiji/\allowbreak{}ai-chat-logs-open}
+の
+\texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}。走行系は
+\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}} の
+\texttt{bigexp\_\allowbreak{}v0\_\allowbreak{}7\_\allowbreak{}normalization\_\allowbreak{}by\_\allowbreak{}parameter/\allowbreak{}}（古い走行系）と
+\texttt{bitexact\_\allowbreak{}v1\_\allowbreak{}0\_\allowbreak{}complex\_\allowbreak{}cells/\allowbreak{}}・\texttt{bitexact\_\allowbreak{}v1\_\allowbreak{}2\_\allowbreak{}from\_\allowbreak{}v1\_\allowbreak{}1\_\allowbreak{}octonion\_\allowbreak{}cells\_\allowbreak{}product\_\allowbreak{}in\_\allowbreak{}the\_\allowbreak{}order\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}formula/\allowbreak{}}（作り直した走行系）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{動機}\label{ux52d5ux6a5f}
+
+この研究は、背景の時空を仮定しないで、状態どうしの関係だけから、時空と粒子と相互作用（観測）を読み出すことを目標にしています。置いている公理（無名性、自己無撞着。{[}H15{]}）と、中心投影の半径
+\(R\) についての読みは、基点の論文 {[}B{]}
+の動機に書いたとおりです。本稿でも同じものを置きます。
+
+\textbf{前回の論文が残したこと}。前回の論文 {[}倍音{]}
+は、種を入れない状態の中に、局在した倍音構造とベース波があること、そこから等間隔の格子が位相差として読めることを報告しました。しかし、その先には進めませんでした。種を入れたときに何が動くのか、局在の中心位相が動くのか、発展方向の位相
+\(t\) を状態のどの量から読むのかは、次の課題として残しました（{[}倍音{]}
+8 節）。1 つの状態の中の対の位相を球面の関係に当てると、24 通りのうち 1
+通りも合わなかったことも、そのまま書きました。
+
+\textbf{探しているもの}。著者が探しているのは、局在していて、形が壊れず、位相が回り続ける存在です。等速で動くかどうかは、当面問いません。安定な
+2×2×2 の配列は 2 歩で元に戻るので、180°
+回っているようにしか見えず、進む向きが読めません。固まって動かない状態からは、何も読めません。壊れてしまう状態からも読めません。その間にある状態を、初期値として置けるかどうかが、本稿の出発点です。
+
+\textbf{本稿の一つ目の問い}。この系は、1 歩ごとに全体の大きさが 3
+乗で育ちます。正規化を入れれば、安定に回り続ける状態は増えるのでしょうか。それとも、正規化は動きそのものを止めてしまうのでしょうか。著者は、正規化をしないことを基本にしています。割り算は、捨ててはいけないものを捨てる恐れがあるからです。それでも、入れた場合に何が起きるかは、確かめておく必要がありました。
+
+\textbf{本稿の二つ目の問い}。位相を読むには、分解能が要ります。干渉は、巻数を区別できません。位相が円周
+\(S^1\) の 1 本だけなら、全体を 1
+周として、区別したい数だけ細かく刻んだ位相差が必要です。\(N = 8\)
+の系では、この刻みが足りません。しかし、ここには思い込みがありました。位相が
+1
+本であると決めていたことです。虚数単位には方向があります。セルの値を複素数ではなく八元数にすれば、位相の向きは
+7 本になり、粗い刻みでも状態は区別できるはずです。そうすると、\(N\) が 8
+の倍数である理由も無くなります。これまでの \(N = 8\) は、1
+本目の添字を暗黙に八元数として読んでいたために出てきた数でした。
+
+\textbf{本稿の三つ目の問い}。種を入れなくても、状態は区別できるのでしょうか。前回までは、等方性を破るために種を使いました。本稿では、初期値そのものに位相の傾斜を付けます。全てのセルが少しずつ違い、近くでは平らに見える状態です。初期値は乱数で置きません（数値近似でなく、有限巡回群の上で厳密に扱うやり方は
+{[}H10{]} から引き継ぎます）。2
+のべき乗だけで厳密に書ける値に限ります。無理数を置くと、置いた時点で桁が落ちるからです。
+
+\textbf{走行系を作り直したこと}。長く走らせても波の形が壊れないことを見るには、計算そのものが信用できなければなりません。本稿の準備の途中で、著者は二つの誤りを見つけました。一つは、走行系の仮数部の扱いに不備があったことです。もう一つは、三つの因子を掛ける順番が、論文に書いた式の順番と違っていたことです。八元数では、掛ける順番とかっこの付け方で結果が変わります。順番は、三角形ループ積の定義の一部です。これまでの走行は実数と複素数だけだったので、違いは丸めの桁にとどまりますが、誤りであることに変わりはありません。本稿は、走行系を作り直し、公開済みの論文への影響を一覧にして示します。
+
+\textbf{本稿で置く読み}。三角形ループ積を選んだ理由は、最初の速報
+{[}R1{]} に書きました。距離は、三角形の視野角として読めます（自分と他の
+2 点が作る三角の視野角が無次元であることは {[}H11{]}）。{[}R1{]} の 8
+節は、座標を置かずに、三角形の 3 辺の比 \(\rho = L_3/L_1\)
+を視野角の指標として測りました。第 2 速報 {[}R2{]} の 2.2 節は、この
+\(\rho\) を実効的な結合定数と呼び、7
+つの離散値になると報告しました。{[}R1{]} と {[}R2{]} は、訂正の総括
+{[}Err{]} が監査した 33
+本に入ります。本稿は考え方だけを引き、数値は引きません。視野角がそのまま相互作用の結合係数になる、というのが、この系列を通じた著者の基本の考えです。本稿では、この考えを次の形で置きます。
+
+\begin{itemize}
+\tightlist
+\item
+  距離は、三角形の視野角として読めます。その視野角が、そのまま相互作用の結合係数になります。
+\item
+  三角形ループ積で二つのセルをつなぐ重みは、三つ目のセルの値です。重みそのものは連続な数です。しかし、どの三つ組がつながるかは、添字を共有するかどうかだけで決まります。共有していなければ、全く結合しません。つながり方が有るか無いかだけなので、視野角として読むには粗すぎます。
+\item
+  セルを八元数にすると、一つの項は長さと向きを持ちます。つながり方は変わりませんが、行き先のセルとの角度が、連続な結合係数として働くはずです。これが、著者が八元数のセルに期待したことです。
+\end{itemize}
+
+\textbf{本稿が言うことと言わないこと}。本稿は数値実験の論文です。前回の論文の後に行った実験を、うまくいかなかったものも含めて全部並べ、結果を固定します。本稿は、\(x, y, z, t\)
+を状態から読む方法が見つかったとは言いません。見つかっていません。本稿は、導出できなかった理由についての著者の読みを、仮説として述べます。三角形ループ積の演算の形の中で、決まった長さで書き続けられる状態は、形が繰り返すか、全部
+0
+になるか、大きさの比が開くだけで、それ以外の変わり方をする状態は、書くのに要る長さが毎歩約
+3
+倍になる、という読みです。短く「厳密さと発展は両立しない」と呼びます。ここで言う厳密さは、計算機の桁数のことではなく、状態を決まった長さの数で書き続けられることです。
+
+この解釈を先に書くのは、書かずに計算結果だけを並べると、物理ではなく数学の性質の話になるからです。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{本稿の性格}\label{ux672cux7a3fux306eux6027ux683c}
+
+本稿の文は、次の 7 種類のどれかである。本文では【　】で示す。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+表示
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+【走行で確かめた事実】 &
+作り直した走行系を走らせ、保存した状態を読んで得た事実。丸めを含む \\
+【古い走行系での結果。取り直し前】（3〜5
+節では【古い走行系での結果】と略す） & 古い走行系 v0\_7
+を走らせて得た結果。この走行系には 2.1 節・2.2
+節の二つの誤りがあり、作り直した走行系では取り直していない \\
+【厳密計算で確かめた事実】 &
+整数・有理数・文字式だけの計算で得た事実。丸めを含まない \\
+【導出済み帰結】 & 式から手で導き、プログラムで確かめたもの \\
+【数値計算】 & 倍精度または多倍長の、走行系でない計算 \\
+【著者の読み】 & 結果の解釈。仮説であり、検証が必要である \\
+【未確認の推論】 & 手計算だけで、プログラムで確かめていないもの \\
+\end{longtable}
+}
+
+走行系には二つの世代がある。12 月 22 日〜25 日の実験（主張
+2〜4）は古い走行系 v0\_7 による。12 月 26 日以降（主張
+1・5〜8）は作り直した走行系と厳密計算による。著者は 12 月 26
+日に、古い走行系による数字は、作り直しが済むまで根拠に使わないと決めた。そこで本稿は、主張を二段に分ける。上の段は、作り直した走行系と厳密計算で確かめたことである。下の段は、古い走行系での結果で、取り直し前のものである。下の段は記録として残すが、著者の読みの根拠には数えない。主張
+4 のうち四元数の積表の固有値は整数の計算なので、上の段に入る。
+
+乱数はどの計算にも使っていない。\(\tau\) は Tri
+を施した回数（歩数）で、時間とは読まない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{要旨}\label{ux8981ux65e8}
+
+三次元正方配列 \(T_{ijk}\) の三角形ループ積
+\(\mathrm{Tri}(T)_{ijk} = \sum_{pqr} (T_{ipq}\, T_{qjr})\, T_{rpk}\)
+を繰り返す系で、「局在し、形が壊れず、位相が回り続ける状態」を初期値として置けるかを、5
+通りの正規化、四元数の単位を付けた粒、回転の段、厳密な複素数の状態、八元数のセルの順に調べた。状態から
+\(x, y, z, t\)
+を読むという仮説は、本稿の実験からは導出できなかった。これは仮説の反証ではない。
+
+主張は 8
+つで、二段に分ける。作り直した走行系と厳密計算で確かめたこと：(1)
+これまでの走行系は三つの因子を掛ける順番が式と違っていた。実数と複素数では違いは丸めだけで、作り直した走行系は、同じ丸めの規則を整数でなぞった計算と
+30 走行 × 1,000 歩の全歩で一致した。(5)
+指数だけで書ける複素数の状態は、与えた形のまま動かない。(6)
+八元数のセルでも、同じ向きへ回り続ける動きは出なかった。(7) 和が 1
+項にまとまらなくなると、状態を書くのに要る長さが毎歩約 3 倍になる。(8)
+八元数の積表に入れた種の成分は、添字の XOR の値
+\(d = i \oplus j \oplus k\)
+が作る部分群から出ない。古い走行系での結果（取り直し前）：(2)
+正規化は探している状態を作らない。(3)
+三つの条件を乱れの中で保ったのは、位置の動かない粒 1 つだけである。(4)
+回転を増やすと乱れで 1 つに減る。
+
+本稿が言いたいことは、導出できなかった理由である。\textbf{三角形ループ積の演算の形の中で、決まった長さで書き続けられる状態は、形が繰り返すか、全部
+0
+になるか、大きさの比が開くだけで、それ以外の変わり方をする状態は、書くのに要る長さが毎歩約
+3 倍になる。}Tri のたびに和が 1
+項にまとまる状態は、指数だけで書け、いつまでも同じ長さで続く。しかし見た範囲では、追えた状態の形は周期
+1 か 2 で繰り返すか、全マスが 0 になるかで、残りは 3〜4
+歩目にマスどうしの大きさの比が \(2^{30}\)
+を超え、そこで追うのをやめた状態である。新しい関係を作るには和が要る。和がまとまらなくなると、そのあとは
+3 つの因子の掛け算が、長さを毎歩約 3 倍にする。576 ビットの走行が 5
+歩目に精度を使い切るのは、その一例である。これは著者の読みであり、仮説として述べる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{主張}\label{ux4e3bux5f35}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 1　本稿の主張}]{figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v11/figure_1_panel_of_the_claims_the_authors_reading_and_claims_1_to_8_ja.png}}
+\caption{図 1　本稿の主張}
+\end{figure}
+
+\textbf{図 1}　本稿の主張のパネル。上の枠が著者の読み、下の 8
+つの枠が主張 1〜8。主張 2〜4 は古い走行系での結果（取り直し前）である。
+
+本稿の実験からは、状態から \(x, y, z, t\)
+を読むという仮説を導出できなかった。これは仮説の反証ではない。試した初期値と読出しの範囲では届かなかった、という報告である。本稿が言いたいことは、導出できなかった理由である。
+
+\textbf{三角形ループ積の演算の形の中で、決まった長さで書き続けられる状態は、形が繰り返すか、全部
+0
+になるか、大きさの比が開くだけで、それ以外の変わり方をする状態は、書くのに要る長さが毎歩約
+3 倍になる。}【著者の読み。仮説であり、検証が必要である】
+
+短く「厳密さと発展は両立しない」と呼ぶ。ここで言う厳密さは、計算機の桁数のことではない。状態を、決まった長さの数で書き続けられることである。
+
+\begin{itemize}
+\tightlist
+\item
+  Tri のたびに和が 1 項にまとまる状態は、指数だけで書ける。指数が毎歩 3
+  倍になるだけで、長さは増えない。しかし見た範囲では、追えた状態の形は周期
+  1 か 2 で繰り返すか、全マスが 0 になるかで、残りは 3〜4
+  歩目にマスどうしの大きさの比が \(2^{30}\)
+  を超え、そこで追うのをやめた状態である（2×2×2 の数え上げと、\(N = 8\)
+  の走行 9
+  本）。繰り返す状態では、セルどうしの関係は初期値に置いたものから変わらない。比が
+  \(2^{30}\)
+  を超えた状態が、その先も比を開き続けるだけかどうかは、見ていない。読みの「大きさの比が開くだけ」は、この点で予想である。\(N = 8\)
+  以上についても予想である。
+\item
+  新しい関係を作るには、和が要る。和が 1 項にまとまらないと、1
+  項で書けない数ができる。
+\item
+  そのあと長さを毎歩約 3 倍にするのは、3
+  つの因子の掛け算である。整数の厳密計算で、いちばん長い値は
+  14、43、130、393 ビットと増え、11 歩で 258 万ビットになる。576
+  ビットの走行が 5 歩目に精度を使い切るのは、その一例である。
+\end{itemize}
+
+本稿の読みの土台は、距離＝三角形の視野角＝結合係数、という考えである
+{[}R1{]}{[}R2{]}。三角形ループ積で二つのセルをつなぐ重みは三つ目のセルの値で、連続な数である。しかし、どの三つ組がつながるかは、添字を共有するかしないかだけで決まり、共有しなければ結合が無い。主張
+8
+の閉じ込めは、八元数の積表という初期値の上で、このつながり方が厳密な選択則として現れたものである。つながり方まで含めて連続な視野角として読める結合は、本稿の範囲では得られなかった。【著者の読み。仮説であり、検証が必要である】
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+著者の読み
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+支える主張
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+和が 1
+項にまとまる状態は同じ長さで続くが、追えた範囲では、形は繰り返すか、全部
+0 になる & 主張 5（指数だけで書ける複素数の状態は与えた形のまま）、主張
+6（和が 1 項にまとまる初期値は位相が動かない） \\
+新しい関係を作るには和が要る & 主張
+6（種を入れると成分の組ができる）、主張 8（値のあるセルが増える） \\
+和がまとまらなくなると、長さが毎歩約 3 倍になる & 主張 7（576 ビットで
+1、17、39、125、367 ビット）、主張 8 の計算（14、43、130、393
+ビット） \\
+作られる関係は限られ、打ち消すセルは厳密にゼロのまま残る & 主張
+8（種の閉じ込め） \\
+計算そのものの信用 & 主張 1（走行系の誤りと影響） \\
+\end{longtable}
+}
+
+古い走行系での結果（主張
+2〜4）は、著者の読みの根拠には数えない。読みと同じ向きの観察として、次の
+3 つを記録する。正規化は指数部を整えるだけで、動きも止めた（主張
+2）。乱れの中で残ったのは、粒 1 つの内部の位相だけだった（主張 3）。1
+歩が 3 次なので、部分どうしの大きさの比が毎歩 3 乗され、1
+つだけが残った（主張 4）。
+
+\subsubsection{分かったこと}\label{ux5206ux304bux3063ux305fux3053ux3068}
+
+\paragraph{上の段：作り直した走行系と厳密計算で確かめたこと}\label{ux4e0aux306eux6bb5ux4f5cux308aux76f4ux3057ux305fux8d70ux884cux7cfbux3068ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux3053ux3068}
+
+\textbf{主張
+1　走行系の誤りと、その影響の範囲}【厳密計算で確かめた事実】【走行で確かめた事実】（2
+節）
+
+\begin{itemize}
+\tightlist
+\item
+  これまでの走行系は、三つの因子を掛ける順番が式と違っていた。実数と複素数では値は同じで、違いは丸めだけである。
+\item
+  作り直した走行系は、同じ切り捨ての規則を定義から Python
+  の整数だけでなぞった計算と、30 走行 × 1,000
+  歩の全歩・全桁で一致した。丸めを含まない真の値と一致した、という意味ではない。
+\item
+  八元数の積の表は、2×2×2 の 1 歩、4 つの初期値で検証し、64
+  組とも一致した。三つの因子は式の順に掛けられている。
+\item
+  丸めの違いが育つかどうかは、初期値と正規化で違う。\(N = 8\) の同じ 30
+  走行で古い走行系と比べると（走行どうしの比較）、1 歩目の差はどれも約
+  \(2^{-512}\) である。その後、30 本のうち 21 本で差が育ち、9 本では
+  1,000 歩のあいだ \(2^{-256}\) を超えなかった。
+\item
+  公開済みの Tri の論文 38
+  本のうち、式と違う順で掛けたもの、または順番をプログラムが決めていないものは
+  18 本である（2.5 節）。
+\end{itemize}
+
+\textbf{主張
+5　指数だけで書ける複素数の状態は、与えた形のまま動かない}【厳密計算で確かめた事実】【走行で確かめた事実】（6
+節）
+
+\begin{itemize}
+\tightlist
+\item
+  2×2×2 で、指数だけで書けるマスの状態を全部数えた（段 A が 16,777,216
+  通り、段 B が 64,000,000 通り）。ほとんどは 1
+  歩目に、和が指数だけでは書けなくなる（段 A で 98.6 \%）。40
+  歩まで追った状態の中では、5 歩目以降に書けなくなった状態は無い。
+\item
+  4 歩目まで指数だけで書けていた状態は 3 つに分かれる。40
+  歩まで指数だけで書けるまま残る（38,656 と 2,908）、全マスが 0
+  になる（43,328 と 2,882）、3〜4 歩目にマスどうしの大きさの比が
+  \(2^{30}\) を超える（8,576 と 1,692。そこで追うのをやめた）。
+\item
+  40 歩残った状態の形の周期は、1 か 2 だけだった（段 A：周期 1 が
+  15,808、周期 2 が 22,848。段 B：1,364 と 1,544）。
+\item
+  比が \(2^{30}\) を超えた状態は、そこまでは指数だけで書けている。周期 1
+  か 2
+  の繰り返しには入っていない。その先を追っていないので、比が開き続けるのか、位相の関係がどうなるのかは、分かっていない。
+\item
+  背景に使える状態は、試行錯誤でなく式から 2 通りの作り方で置ける。
+\item
+  その 7 本を 1,000 歩走らせると、形は 1 種類か 2
+  種類だけで、変わるのは全体に掛かる 1 つの数だけだった。仮数部は 1
+  ビットのままである。
+\end{itemize}
+
+\textbf{主張
+6　八元数のセルでも、回り続ける動きは出なかった}【走行で確かめた事実】（7
+節）
+
+\begin{itemize}
+\tightlist
+\item
+  位相の傾斜を付けた 6 本（45 度ずつ 4 本、大きさ 1 のまま 2
+  本）は、1,000 歩のあいだ 512
+  セル全部に値が残り、発散も消滅もしなかった。向きは毎歩動く。6
+  本とも、1,000 歩 × 512 セルの全部で、1 歩前の向きとの角は 0.087°
+  以上である（\(x\) と \(-x\) は同じ向きとする）。
+\item
+  しかし同じ向きへ回り続ける動きは無い。45 度の置き方（パターン 1）は、8
+  枚の板がそれぞれ決まった向きの近くで 2 歩の周期で振れる。大きさ 1
+  の置き方は、セルごとに限られた範囲の中で向きが変わる。
+\item
+  板 \(j\) を \(e_j\) の向きに置いた初期値では、512 項の和が 1
+  項にまとまり、全セル全歩が式と厳密に一致した。位相は動かない。
+\item
+  そこに実数部の種を 1 セルだけ入れると、値のあるセルが 2 成分の組（0 と
+  1、2 と 3、4 と 5、6 と 7）を持つようになる。
+\item
+  種を入れた 1 本では、512 セル中 384 セルの角が 184〜231
+  歩目から止まった。止まった角は 12 種類で、90 度離れた 6 組である。残る
+  128 セルの角は、毎歩 3 倍に近い進み方（一致の度合い 0.798。1
+  倍との一致も 0.463）で動き続ける。正味の回転は、\(x\) と \(-x\)
+  を同じ向きとする読み方では 128 セル全部が負で、平均 \(-14\)
+  周ほど（動いた合計 約 172 周の約 8
+  \%）、別の向きとする読み方では全部が正で、平均 \(+2\) 周ほどである。1
+  歩の平均 \(-3.5°\) はばらつき 67.7°
+  に比べて小さく、一方向の回転とは言えない。
+\end{itemize}
+
+\textbf{主張 7　和が 1
+項にまとまらなくなると、状態を書くのに要る長さが毎歩約 3
+倍になる}【走行で確かめた事実】【厳密計算で確かめた事実】（8 節）
+
+\begin{itemize}
+\tightlist
+\item
+  和が 1 項にまとまる初期値（種なしの 2 本）は、1,000 歩のあいだ仮数部が
+  1 ビットのままである。
+\item
+  同じ初期値に種を 1 セル入れた 4 本では、いちばん長い仮数部のビット数は
+  1 歩ごとにほぼ 3 倍になり、4 本とも 5 歩目に精度の 576
+  ビットに届く。それ以後の値は丸めを含む。
+\item
+  丸めの無い整数の計算（主張 8 の \(N = 8\)）でも、いちばん長い値は
+  14、43、130、393 ビットと毎歩ほぼ 3 倍になり、11 歩で 2,582,837
+  ビットになる。
+\item
+  1 項で書けない数を最初に作るのは和である。そのあと長さを 3
+  倍にするのは、3 つの因子の掛け算である。
+\end{itemize}
+
+\textbf{主張 8　種の閉じ込め}【厳密計算で確かめた事実】（9 節）
+
+\begin{itemize}
+\tightlist
+\item
+  八元数の積表とその直積（\(N = 8\)・64・512）に種
+  \((0, 1, 0) = 1/10000\) を足した初期値では、成分は
+  \(d = i \oplus j \oplus k\) が 0 か 1 のセルから出ない。出力のセルの
+  \(d\) は 3 つの因子の \(d\) の XOR
+  になり（これはどの初期値でも成り立つ）、積表は全マスが \(d = 0\)
+  だからである。閉じ込めは、この初期値の性質である。
+\item
+  1 歩目の \(d = 1\) のセルは \(3N - 2\) 個（22・190・1,534）。そのあと
+  \(N = 8\) では 2 歩目から 104 個（64 ＋ 40）、\(N = 64\) では 3
+  歩目から 6,992 個（4,096 ＋
+  2,896）で止まり、増えない。残りのセルは、項が届いても和がちょうど 0
+  になる。
+\item
+  確かめた範囲は \(N = 8\) が 11 歩、\(N = 64\) が 8 歩、\(N = 512\) が
+  1 歩である。
+\end{itemize}
+
+\textbf{主張 4 のうち、整数の計算の部分}【厳密計算で確かめた事実】（5.4
+節、5.5 節）
+
+\begin{itemize}
+\tightlist
+\item
+  四元数の積表そのもの（\(N = 4\) の配列）が、64 本の向きのうち 16
+  本で、乱れを毎歩ちょうど 3 倍に育てる。複素数版の土台は 1
+  本だけである。
+\item
+  \(N = 8\) のギチギチの背景の上で、2 歩ぶんの 1 次の変換の倍率は
+  9・1・0 だけで、本数は 1・43・468 である。
+\end{itemize}
+
+\paragraph{下の段：古い走行系での結果。取り直し前}\label{ux4e0bux306eux6bb5ux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679cux53d6ux308aux76f4ux3057ux524d}
+
+次の 3 つは、古い走行系 v0\_7
+での結果である。この走行系には、仮数部の扱いと掛ける順番の二つの誤りがある（主張
+1）。作り直した走行系では取り直していない。記録として残すが、著者の読みの根拠には数えない。
+
+\textbf{主張
+2　正規化は、探している状態を作らない}【古い走行系での結果。取り直し前】（3
+節）
+
+\begin{itemize}
+\tightlist
+\item
+  5 通りの正規化のうち、種を入れた 2×2×2 の形を \(N = 8\) で 4
+  万歩保ったのは「三角形ごと」だけである。
+\item
+  しかし「三角形ごと」は動きも止める。過去の走行 37 本のうち止まった 32
+  本に残る動きは、最大でも 1
+  歩ごとの符号の反転である。薄い乱れの中の粒は 1 歩で壊す。
+\item
+  正規化なしの粒（\(N = 12\)
+  の立方体に置いたもの）は、同じ乱れの中で形を残し、6,000
+  歩まで位相が動き続けた。
+\end{itemize}
+
+\textbf{主張 3　三つの条件を乱れの中で保ったのは、粒 1
+つだけである}【古い走行系での結果。取り直し前】（4 節）
+
+\begin{itemize}
+\tightlist
+\item
+  向かい合う 1
+  組の塊に四元数の単位を付けた粒は、粒の外に乱れ（\(2^{-14}\)、\(2^{-10}\)）を入れても、6,000
+  歩のあいだ形を保ち、内部の位相が動き続けた（\(N = 12\)）。
+\item
+  乱れを粒の中と外の両方に入れると、\(2^{-14}\)・\(2^{-12}\)・\(2^{-11}\)
+  では 6,000 歩まで形が残り、\(2^{-10}\) では 5,631〜5,640
+  歩の間に形を失った。
+\item
+  動くのは内部の位相で、粒の位置は動かない。一定の向きに進む動きは出ていない。
+\end{itemize}
+
+\textbf{主張 4　回転を増やすと、乱れで 1
+つに減る}【古い走行系での結果。取り直し前】（5 節）
+
+\begin{itemize}
+\tightlist
+\item
+  全マスに値があるまま位相が回る状態は、複素数で回転の段が 1
+  つなら厳密な解として置け、乱れを入れても 240 歩、形を保った。
+\item
+  回転の段を 2〜4 つに増やすと 15〜17 歩で、四元数で向きを 3 つに配ると
+  13〜20 歩で形が崩れ、そのあと 1 つに減った。
+\end{itemize}
+
+\subsubsection{分かっていないこと}\label{ux5206ux304bux3063ux3066ux3044ux306aux3044ux3053ux3068}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(x, y, z, t\)
+  の読み方}。状態のどの量が距離や発展方向に当たるかは、決まっていない。
+\item
+  \textbf{仮数部を使い切った後の動きの、どこまでが系の性質か}。5
+  歩目以降の値は丸めを含む。式と一致した走行を除き、切り分けていない。
+\item
+  \textbf{止まった 12
+  種類の角が精度によるかどうか}。精度を変えた走行をしていない。角の値がどこから来るかも分かっていない。
+\item
+  \textbf{八元数のセルで、結合係数が連続な視野角として働くかどうか}。手計算の見通しだけで、確かめていない。
+\item
+  \textbf{厳密な複素数の背景が、乱れを入れても残るかどうか}。7
+  本とも乱れなしである。
+\item
+  \textbf{和が 1 項にまとまり続ける状態の形が、\(N = 8\)
+  以上でも、繰り返すか、全部 0
+  になるか、大きさの比が開くかに限られるかどうか}。数え上げは 2×2×2
+  だけである。
+\item
+  \textbf{2×2×2 で大きさの比が \(2^{30}\) を超えた状態（8,576 と
+  1,692）の、その先}。3〜4 歩目で追うのをやめた。
+\end{enumerate}
+
+\subsubsection{課題}\label{ux8ab2ux984c}
+
+本稿の主張のうち、条件に限りがあるものを明記する。主張から外すのではなく、次に確かめることとして残す（11.2
+節）。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  主張 2〜4
+  は、古い走行系（v0\_7）での結果である。作り直した走行系では取り直していない。取り直すまで、著者の読みの根拠には数えない。
+\item
+  主張 2〜4 の一部は、\(N = 8\)・64・512
+  以外の大きさでの結果である（粒は \(N = 12\)、四元数の積表は
+  \(N = 4\)、回転の段は \(N = 4\)〜64）。
+\item
+  取り直していない計算が 2 つある（粒 1 つの 2 万歩、粒 3
+  つ）。正式な走行系でない計算によるもので、主張に数えない。
+\item
+  作り直した走行系での走行は、\(N = 8\) と 2×2×2 だけである。
+\item
+  主張 4 の歩数は 240 歩まで（\(N = 64\) は 30 歩）である。
+\item
+  主張 8 は、\(N = 8\) の 12 歩目以降、\(N = 64\) の 9
+  歩目以降を厳密には確かめていない。種を 2 つにした場合は未検証である。
+\end{enumerate}
+
+\subsubsection{反証条件}\label{ux53cdux8a3cux6761ux4ef6}
+
+著者の読みは、次のどちらかが示されれば崩れる。
+
+\begin{itemize}
+\tightlist
+\item
+  Tri のたびに和が 1 項にまとまり続けるのに、形が、周期 1 か 2
+  の繰り返しでも、全部 0
+  になるのでも、大きさの比が一方へ開くだけでもない変わり方を続ける状態が見つかること。
+\item
+  和が 1
+  項にまとまらないのに、状態を書くのに要る長さが増えず、しかも形が変わり続ける状態が見つかること。
+\end{itemize}
+
+読みそのものは崩れないが、読みの帰結が崩れる場合もある。長さが増え続ける状態でも、決まった精度で切った走行から読める量（主張
+6
+の止まった角など）が、精度を変えても同じだと示されれば、長さが増えることは読出しの妨げにならない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. 系と走行系}\label{ux7cfbux3068ux8d70ux884cux7cfb}
+
+\subsubsection{1.1 系}\label{ux7cfb}
+
+\(N \times N \times N\) の配列 \(T_{ijk}\) に、三角形ループ積
+
+\[\mathrm{Tri}(T)_{ijk} = \sum_{p,q,r} (T_{ipq}\, T_{qjr})\, T_{rpk} \tag{1}\]
+
+を繰り返し施す。三つの因子は、式の順に左から掛ける。セルの値が実数か複素数なら、掛ける順番を変えても値は同じである。セルの値が八元数なら、順番とかっこの位置で値が変わる。順番は定義の一部である。
+
+2 番目の添字 \(j\) ごとに、セルを \(N \times N\) の板
+\(M_j\)（\((M_j)_{ik} = T_{ijk}\)）と見ると、式 (1) は
+
+\[M_j' = \sum_p (M_p M_j)\, M_p \tag{2}\]
+
+と書ける。板の積は行列の積である。
+
+Tri は 3 次の同次式なので、全体の大きさは 1 歩ごとに 3
+乗で育つ。走行系は、大きさを指数部（整数、桁の制限なし）と仮数部（決まったビット数）に分けて持つ。正規化をしない走行では、割り算は入らない。
+
+\subsubsection{1.2 走行系の版}\label{ux8d70ux884cux7cfbux306eux7248}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+走行系
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+セルの値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掛ける順番
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿での使い方
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+bigexp\_v0\_7（古い走行系） & 実数 & 1 番目 × 3 番目を先（式と違う） &
+12/22〜12/25 の走行（主張 2〜4） \\
+bigexp\_v0\_8 & 実数・複素数 & 同上 & 照合の相手（主張 1） \\
+bitexact\_v1\_0・v1\_1（作り直し） & 実数・複素数 & 同上（値は同じ） &
+照合 1〜3、12/26 の複素数の走行 7 本（主張 1・5） \\
+bitexact\_v1\_2 & 実数・複素数・八元数 & 式の順 & 12/27 の走行（主張
+6・7） \\
+\end{longtable}
+}
+
+作り直した走行系は、仮数部を 2
+進数の整数として持ち、どこで丸めるかを走行系が決める。古い走行系は、仮数部の計算と丸めを多倍長ライブラリ（GMP
+の mpf、切り捨て）に任せていた（2.1 節）。
+
+\subsubsection{1.3
+大きさと用語}\label{ux5927ux304dux3055ux3068ux7528ux8a9e}
+
+本稿の走行の大きさは、\(N = 8\) が中心である。古い走行系の実験には
+\(N = 12\)（粒）、\(N = 4\)〜64（回転の段）が含まれる。2×2×2（\(N = 2\)）は、数え上げと積の表の検証に使った。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6154}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+用語
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+配列 1 & 安定な周期 2 の 2×2×2 の符号配列 \((+,+,+,-,-,-,+,-)\)（{[}B{]}
+1.2 節） \\
+ギチギチ & 全部のマスに値がある状態 \\
+板 & 2 番目の添字 \(j\) を固定した \(N \times N\) の行列 \(M_j\) \\
+段 & 直積 \(F \otimes G\)
+の因子。\(\mathrm{Tri}(F \otimes G) = \mathrm{Tri}(F) \otimes \mathrm{Tri}(G)\)
+が成り立つ（実数・複素数。{[}S{]} 8.2 節） \\
+粒 & 向かい合う 1 組の塊に、四元数の単位 1・i・j・k の左掛けを 4
+枚の板に 1 つずつ付けたもの（4 節） \\
+形 & 状態を全体に掛かる 1 つの数で割ったもの \\
+種 & 初期値の 1 か所に足す小さい値 \\
+乱れ c14 & 全部のマスに足す
+\(2^{-14} \times\)（平均の大きさ）\(\times \cos(\sqrt{2}\, n)\)。\(n\)
+はマスの番号 \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. 主張
+1：走行系の誤りと、その影響の範囲}\label{ux4e3bux5f35-1ux8d70ux884cux7cfbux306eux8aa4ux308aux3068ux305dux306eux5f71ux97ffux306eux7bc4ux56f2}
+
+\subsubsection{2.1
+仮数部の扱いの不備}\label{ux4eeeux6570ux90e8ux306eux6271ux3044ux306eux4e0dux5099}
+
+古い走行系（bigexp\_v0\_1〜v0\_8）は、大きさを整数の指数部に逃がしたうえで、仮数部の計算と丸めを多倍長ライブラリの浮動小数点（GMP
+の
+mpf、切り捨て）に任せていた。和でどれだけ桁が落ちるかを、走行系は管理していなかった。12
+月 26
+日に、この走行系による実験の数字は、作り直しが済むまで根拠に使わない扱いにした。
+
+作り直した走行系（bitexact）は、仕様を変えずに、仮数部を整数で持って丸めの位置を明示する形にした。正規化のしかた、初期値の読み込み、状態の保存は古い走行系と同じである。
+
+\subsubsection{2.2
+掛ける順番の誤り}\label{ux639bux3051ux308bux9806ux756aux306eux8aa4ux308a}
+
+12 月 27 日に、走行系を八元数のセルに広げる作業の途中で、走行系が式 (1)
+の順に掛けていないことが分かった。C++ の走行系は、最初の版から
+bitexact\_v1\_1 までの全部で、1 番目の因子と 3
+番目の因子を先に掛けていた（ソースは 13 個。版の番号では 11 で、v0\_6 は
+2 系統、v1\_1 は査読時点の控えを含む。13
+個の該当行は確認記録に行番号で示した）。実数と複素数では値は同じだが、積のたびに丸めが入るので、丸めの入り方が違う。bitexact\_v1\_2
+で式の順に直した。
+
+\subsubsection{2.3
+作り直した走行系の照合【厳密計算で確かめた事実】【走行で確かめた事実】}\label{ux4f5cux308aux76f4ux3057ux305fux8d70ux884cux7cfbux306eux7167ux5408ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9fux8d70ux884cux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+照合
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+照合 1 & 作り直した走行系 v1\_0 と古い走行系 v0\_8 を、\(N = 8\) の同じ
+30 走行（初期値 2 通り × 正規化 5 通り × 置き方 3 通り）、1,000
+歩で、全歩・全セルを比べる。作り直した走行系は 576
+ビット、相手の古い走行は 512
+ビットの指定である（初期値のファイルの仮数が 513〜576
+ビットあり、古い走行系はそれをそのまま受け取って走っていた）。差には、走行系の違いに加えて、この桁数の違いが含まれる
+& 1 歩目の差はどれも約 \(2^{-512}\)。その後は表 1 \\
+照合 2・3 &
+保存した走行の毎歩を、走行系の定義（切り捨ての規則を含む）に従って
+Python の整数だけで計算し直し、全マス・全桁で比べる & 照合 2：30 走行 ×
+1,000 歩 = 30,000 歩で同じ値。照合 3：開始の状態を 2 倍・4 倍・\(-1\)
+倍にした走行、スレッド数を変えた走行、途中から再開した走行を含め、整数で計算し直した
+3 組（30,000 歩、600 歩、12,000 歩）が全部同じ値 \\
+積の表 & bitexact\_v1\_2 の八元数の積の表を、2×2×2・1 歩・4
+つの初期値で検証 & 64 組とも一致。4 本とも 1 歩後の 64
+成分が、定義の順の答えと全部等しい。古い順 \((T_{ipq} T_{rpk}) T_{qjr}\)
+の答えと等しい成分は、4 本で 43・35・50・0 個にとどまる。括弧だけ違う順
+\(T_{ipq} (T_{qjr} T_{rpk})\) の答えと等しい成分は 64・57・52・8
+個で、初期値 1 はもともと答えが同じなので、括弧は初期値 2〜4
+で見分けている \\
+\end{longtable}
+}
+
+\textbf{表 1}　作り直した走行系と古い走行系の差（最大のセルに対する比の
+\(\log_2\)）が、初めてしきい値を超える歩。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2432}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3243}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2297}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2027}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+正規化
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(2^{-256}\) を超える歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(2^{-3}\) を超える歩
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+乱れなし・乱れ c14 & なし & 162〜163 & 322 \\
+乱れなし & 全体、8×8×8 ごと & 165 & 324〜325 \\
+乱れなし & マスごと & 198 & 384 \\
+乱れなし & 三角形ごと & 379〜380 & 744 \\
+乱れ c14 & 全体、8×8×8 ごと、三角形ごと & 超えない & 超えない \\
+乱れ c14 & マスごと & 41 & 47 \\
+\end{longtable}
+}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 2　走行系の差}]{figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures/figure_a1_difference_between_the_rebuilt_engine_and_the_old_engine_n8_30_runs_ja.png}}
+\caption{図 2　走行系の差}
+\end{figure}
+
+\textbf{図 2}　作り直した走行系と古い走行系の差（\(N = 8\)、30
+走行、1,001 歩）。図 2・9・10・13・14・16
+は、図の中の題が作成時の番号（図 A1、A2、A3、A6、A7、A8）のままである。
+
+照合 2・3
+は、丸めの位置まで同じ規則でなぞった計算との一致である。丸めを含まない真の値との一致ではない。また、照合のプログラムは走行系と同じ注釈から書いたので、定義そのものの読み違いがあれば、両方に同じように入る。照合
+1 は走行どうしの比較である。
+
+30 本のうち 21 本で差が育ち、9 本では 1,000 歩のあいだ \(2^{-256}\)
+を超えなかった。正規化なしの 6 本は、162〜163 歩で \(2^{-256}\)、322
+歩で \(2^{-3}\) を超える。丸めの違いは 1 歩に約 3 倍で育ち、精度 576
+ビットでは 300 歩あまりで表に出る。
+
+\subsubsection{2.4
+影響の読み方}\label{ux5f71ux97ffux306eux8aadux307fux65b9}
+
+掛ける順番の誤りによる数値の違いは、あっても丸めの差だけである。この 13
+個のソースに四元数・八元数のセルの型は無く、走行系で四元数・八元数としてセルを掛けた実験は
+1
+件も無いからである。ただし「丸めの差だけ」は「結果が同じ」を意味しない。主張の種類で分ける。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+主張の種類
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+影響
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+整数・有理数・文字式の厳密計算による主張 & 受けない \\
+丸めが表に出る前の歩数（576 ビットで 160 歩ほど、精度に比例）までの主張
+& 受けない（差は \(2^{-256}\) 以下） \\
+乱れを入れた走行の、形が残るか・何歩で崩れるかの主張 &
+歩数の細部は変わりうる。乱れ（\(2^{-14}\) など）は丸め（\(2^{-512}\)
+以下）よりはるかに大きいので、崩れ方を決めるのは乱れである見込み【未確認の推論】 \\
+乱れなしの長い走行で、丸めから育った向きがどこへ落ちるかの主張 &
+変わりうる。落ちる時期は精度で決まり、落ちる先は丸めの入り方で変わる \\
+\end{longtable}
+}
+
+\subsubsection{2.5
+公開済みの論文への影響の一覧【厳密計算で確かめた事実】}\label{ux516cux958bux6e08ux307fux306eux8ad6ux6587ux3078ux306eux5f71ux97ffux306eux4e00ux89a7ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+公開済みの Tri の論文 38
+本について、本文の式の因子の並びと、論文が名前を挙げているプログラムの掛ける順番を、行番号つきで照合した（12
+月 27 日）。Tri の定義を添字で書いている論文では、式は全部
+\(T_{ipq}\, T_{qjr}\, T_{rpk}\) の並びである（速報 H・I・J
+の本文は板の形で書いていて、Part 5・10・11 の本文には添字の式が無い）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+区分
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+論文
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+式どおりの順で掛けている & 17 & 速報 2〜7、Part 3〜10、速報
+K、総括（11/30）、{[}正準{]}。うち Part 5・8・9・10
+は掛ける順を書かない行（3 つをまとめた \texttt{einsum}）を併せ持つ \\
+誤り：1 番目 × 3 番目を先（C++ の走行系） & 5 &
+{[}Err{]}、{[}P1{]}、{[}S{]}、{[}B{]}、{[}倍音{]} \\
+誤り：2 番目 × 3 番目を先 & 4 & 速報 H・I・J、{[}Hex{]}（実験 6
+の系統。厳密計算の実験 1・4a・11 と多倍長の実験 8 は式どおり、実験 3・7
+は縮約した 3 次式。速報 A〜G の numpy
+任せのプログラムも名指ししている） \\
+誤り：順番を numpy に任せた & 9 & 速報 A・B・C・D・E・F・G（速報 G
+は、ほかに式どおりの順の厳密な板の積のプログラムを 1 本持つ）、速報
+1（{[}R1{]}）、統合完成論文（{[}統合{]}）。あとの 2
+本は、式どおりの順のプログラムと、numpy 任せだけのプログラム（6 本、1
+本）の両方を持つ \\
+式とは別の添字の並びで計算 & 1 & Part
+11（\(\sum T_{apq} T_{bqr} T_{crp}\)。完全反対称な配列に限って
+\(-\mathrm{Tri}\) と同じ値。1 番目 × 2 番目を先に掛ける。ほかに縮約した
+3 次式。この並びで計算する配列は、\(E_8\) の構造定数に、3
+つの添字の入れ替えで変わらない重みを掛けたもので、完全反対称である。プログラムは構造定数の完全反対称性を確かめている。そこで誤りには数えない） \\
+Tri を計算する行が無い & 2 & Part 2、A--F 総括 \\
+\end{longtable}
+}
+
+誤りの 18 本は、どれも実数か複素数の計算である。影響は 2.4
+節の表のとおりで、論文ごとの主旨は変わらない。{[}Hex{]}
+の定理と命題は厳密計算（式どおりの順）によるもので、影響を受けない。{[}S{]}・{[}B{]}・{[}倍音{]}
+の走行による数字は、丸めが表に出る前の歩数の範囲か、厳密計算で裏づけた範囲のものが中心であるが、論文ごとに数字を取り直すことはしていない。18
+本のどれにも、掛ける順番が式と違うという記載は無い。本稿がその記載に当たる。
+
+速報 1 と統合完成論文は、式どおりの順のプログラムと、numpy 任せだけで
+Tri を計算するプログラムの両方を持つ。速報 1 の 6 本は、4 節の
+\(N = 16\) の計算と 7 節の 2
+ブロックの計算（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}sedenion\_\allowbreak{}and\_\allowbreak{}multi\_\allowbreak{}v0.\allowbreak{}py}）、5.1
+節の 1,024
+通りの分類（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}octonion\_\allowbreak{}spectrum\_\allowbreak{}v0.\allowbreak{}py}、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}32cell\_\allowbreak{}analysis\_\allowbreak{}v0.\allowbreak{}py}）、5.2
+節の 8
+マスの追跡と検算（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}octonion\_\allowbreak{}survivor\_\allowbreak{}v0.\allowbreak{}py}、\texttt{tri\_\allowbreak{}loop\_\allowbreak{}8cell\_\allowbreak{}analysis\_\allowbreak{}v0.\allowbreak{}py}）、6
+節の 20,000
+歩の追跡（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}32cell\_\allowbreak{}long\_\allowbreak{}v0.\allowbreak{}py}）に使われている。式どおりの順のプログラムによるのは、4
+節の \(N = 2\)・4・8 の整数の計算と、7 節・8
+節の大きい結晶である。統合完成論文の 1
+本（\texttt{tri\_\allowbreak{}loop\_\allowbreak{}octonion\_\allowbreak{}spectrum\_\allowbreak{}v0.\allowbreak{}py}）は、速報
+1 の結果をまとめた 2 章に使われている。この 7 本の数字には、速報 A〜G
+と同じ理由が当てはまる。{[}Hex{]}
+を、式どおりの厳密計算を持っていても実験 6
+の系統があるので誤りに数えたのと同じ基準で、この 2 本も誤りに数える。
+
+区分は、12 月 28 日に、名指しのプログラム全部から Tri
+を計算する行を拾い直して判定し直した（付録 A.4）。12 月 27
+日の区分から変わったのは 3 本である。Part 11 は「Tri
+を計算するプログラムを名指ししていない」から「式とは別の添字の並びで計算」に、速報
+1 と統合完成論文は「式どおり」から「順番を numpy
+に任せた」に移した。誤りは 16 本から 18 本になった。
+
+numpy に任せた指定（\texttt{optimize} つきの
+\texttt{einsum}）が実際にどの順に掛けるかを、出力が 1
+項だけになる配列で確かめた。著者の計算機の numpy 2.4.4 では、2 番目 × 3
+番目を先に掛けていた。\texttt{optimize} なしの \texttt{einsum}
+と、式どおりの 17 本が使う関数
+\texttt{tri\_\allowbreak{}prod\_\allowbreak{}fast} は、1 番目 × 2
+番目を先に掛けていた【厳密計算で確かめた事実。この版の numpy、1
+組の値に限る。大きさは \(N = 8\) と 64 で、\texttt{optimize} なしの
+\texttt{einsum} は \(N = 8\) だけ】。
+
+縮約した 3 次式の係数の出どころは、3 つともたどった。Part 11
+の係数表は、同じ論文のプログラムが、1 番目 × 2 番目を先に掛けて作り、248
+次元の直接の計算と照合している。{[}Hex{]} の実験 3・7 の 14
+項の式は、記号計算の板の積（式どおりの順、厳密）から導いたものである。速報
+H・I の 2 行の式は、54 次元の直接の計算（2 番目 × 3
+番目を先に掛ける板の積）と 30 歩ぶん照合してあり、差は
+\(1.3 \times 10^{-13}\) である。12 月 27
+日の照合で名前から見つけられなかった 8
+つは、全部実体を特定した（途中を省いて書かれた名前、まとめて書かれた名前、道具のプログラム）。Tri
+を計算するもののうち、{[}正準{]} の 1 本と速報 K の 12
+本は式どおりの順である。{[}Hex{]} の 2
+つは、論文の表が「ここでは引用しない」とした作業用の写しで、元のプログラムは
+numpy 任せと別の添字の並びである（12 月 27 日に分類済み）。8
+つのどれも、区分を変えない。
+
+確かめていないこと：公開時（11 月 28 日〜12 月 1 日）の numpy
+の版が同じ順に掛けたかは確かめていない（速報 1 の付録は NumPy 2.0.2
+と書いている）。公開時の Zenodo の zip
+とリポジトリのファイルが同じかどうかは照合していない。縮約した 3
+次式について、たどれなかった点が 2 つある。速報 H・I の 2 行の式は、4
+つの係数を導いた計算が見つかっていない。あるのは、54
+次元の直接の計算との照合だけである。Part 11 で係数を数字で書き写した 5
+成分の式は、元の係数表と一致することを 1 点（5
+成分が等しい点）でしか確かめていない。Tri 以前の論文は調べていない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. 主張
+2：正規化は、探している状態を作らない}\label{ux4e3bux5f35-2ux6b63ux898fux5316ux306fux63a2ux3057ux3066ux3044ux308bux72b6ux614bux3092ux4f5cux3089ux306aux3044}
+
+この節から 5
+節までは【古い走行系での結果。取り直し前】である。走行で見たことには【古い走行系での結果】と表示する。整数の計算（5.4
+節の固有値、5.5 節）は、走行系の誤りの影響を受けない。
+
+走行系 v0\_7。正規化は、なし・全体・8×8×8 ごと・マスごと・三角形ごとの 5
+通りである。「三角形ごと」は、式 (1) の和の 1 項ごとに、3
+つの因子の大きさで割る。
+
+\subsubsection{3.1 種を入れた 2×2×2
+を保つのは「三角形ごと」だけ【古い走行系での結果】}\label{ux7a2eux3092ux5165ux308cux305f-222-ux3092ux4fddux3064ux306eux306fux4e09ux89d2ux5f62ux3054ux3068ux3060ux3051ux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+基点の状態（スカスカ）とギチギチの状態を、種なしと種ありで、5
+通りの正規化で 4 万歩走らせた（\(N = 8\)。\(N = 64\) の種ありは 5,000
+歩）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1702}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1702}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1596}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1596}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1809}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1596}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+状態
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+なし
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+全体
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+8×8×8 ごと
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+マスごと
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+三角形ごと
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+種なし（3 状態） & 保つ & 保つ & 保つ & 保つ & 保つ \\
+\(N = 8\) スカスカ、種あり & 崩れる（大きさの開き \(7.7 \times 10^4\)）
+& 同左 & 同左 & 10〜20 歩で壊れ、66 歩で全部 0 になる &
+\textbf{保つ}（開き 1.055） \\
+\(N = 8\) ギチギチ、種あり & 崩れる（開き \(3.0 \times 10^7\)） & 同左 &
+同左 & 崩れる & \textbf{保つ}（開き 1.046） \\
+\end{longtable}
+}
+
+種を入れないかぎり、どの正規化でも 2×2×2 の形は 4
+万歩保たれる。種を入れた \(N = 8\) の 2
+つの状態では、「三角形ごと」だけが形を保った。\(N = 64\)
+のスカスカに種を入れた走行（5,000 歩）では、なし・全体・三角形ごとの 3
+通りで 2×2×2 の形が残り（大きさの開き 1.002）、8×8×8 ごとは 2×2×2
+でない形になり、マスごとは崩れた。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 3　5 通りの正規化}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_five_ways_seeded_20261222.png}}
+\caption{図 3　5 通りの正規化}
+\end{figure}
+
+\textbf{図 3}　種を入れた状態の、5 通りの正規化での形の保たれ方。
+
+\subsubsection{3.2
+「三角形ごと」は動きも止める【古い走行系での結果】}\label{ux4e09ux89d2ux5f62ux3054ux3068ux306fux52d5ux304dux3082ux6b62ux3081ux308bux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+過去の走行 37 本（2×2×2
+の配列を見つける前に行った走行から選んだ、\(N = 8\) の 25 本と
+\(N = 64\) の 12
+本）を、同じ初期値・同じ長さで「三角形ごと」で走らせ直した。32
+本が止まった。止まった 32 本に残る動きは、最大でも 1
+歩ごとの符号の反転（周期 2）である。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 4　過去の 37 本}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_37_past_runs_none_against_triangle_20261222.png}}
+\caption{図 4　過去の 37 本}
+\end{figure}
+
+\textbf{図 4}　過去の走行 37 本の、正規化なしと「三角形ごと」の比較。
+
+粒 1 つ（4 節）に薄い乱れを入れた走行では、「三角形ごと」は粒を 1
+歩で壊した。正規化なしでは、同じ乱れの中で粒は形を残し、6,000
+歩まで位相が動き続けた。
+
+12 月 25 日には、四元数の段の初期値（5.4
+節）でも同じ比較をした。「三角形ごと」は、種なしで形が保たれる長さを 325
+歩から 700
+歩ほどに延ばしたが、そのあと別の形に落ちて止まった。種ありでは、どちらも
+10〜20 歩で初期の形を失った。4
+万歩まで続けても、位相が回り続ける状態は得られなかった。
+
+\textbf{まとめ}：正規化は、形を保つ働きと動きを止める働きを同時に持つ。探している「形が壊れず、位相が回り続ける」状態は、正規化では作れなかった。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. 主張 3：三つの条件を乱れの中で保ったのは、粒 1
+つだけである}\label{ux4e3bux5f35-3ux4e09ux3064ux306eux6761ux4ef6ux3092ux4e71ux308cux306eux4e2dux3067ux4fddux3063ux305fux306eux306fux7c92-1-ux3064ux3060ux3051ux3067ux3042ux308b}
+
+\subsubsection{4.1 粒}\label{ux7c92}
+
+長さ 16 の巡回に四元数の単位を付けた 4
+枚の板の組に、小さな変化を加えたとき（本体の塊 1 つを \((1 + 2^{-20})\)
+倍、板のずれ \(d = 4\)、40 歩）、各板 16 か所のうち 1 組だけが残った（12
+月 22 日）。位置 \(x\) と \(y\) の間を 2 歩で往復する塊で、4
+枚の板に単位 1・i・j・k の左掛けが 1
+つずつ乗る。これを粒と呼ぶ。セルの値は実数である。
+
+粒 1 つの 1 次の写像を、2 通りの数え方で調べた。どちらも 720 方向のうち
+480 方向が 1 歩で消え、240 方向が残る。消える 480
+方向は全部、粒の外の乱れである。
+
+\begin{itemize}
+\tightlist
+\item
+  始めの状態（位相 0）での 2 歩の写像の固有値（12 月 22 日、倍精度）：9
+  倍が 4 方向（全体の大きさと、位相の 3 つの向き）、1 倍が 236 方向、0
+  が 480 方向。
+\item
+  位相 \(\varphi\) の粒が \(3\varphi\) の粒へ移る 1
+  歩ごとに受け継がれる向き（12 月 24 日、位相の軸を 1
+  本に固定し、分数のまま計算。倍率は粒に対する比）：3 倍が 2
+  方向（粒の位相のずれと全体の大きさ）、\(+1\) 倍が 126 方向、\(-1\)
+  倍が 112 方向、0 が 480 方向。\(\pm 1\) 倍の 238 方向のうち 134
+  方向は、添字の基底の取り替えと板の組替えで、形は変わらない。残る 104
+  方向が形の変化である。
+\end{itemize}
+
+育つ向きの数が 4 と 2 で違うのは、数えているものが違うからである。前者は
+1
+つの状態での固有値、後者は位相が動いていく道筋に沿って受け継がれる向きである。位相の軸を残りの
+2 本へ傾ける向きは、前者では育つ向きに数えられ、後者では育つ 2
+方向に入らない。それが後者の基底の取り替えの 134
+方向に入っているという対応は、著者の読みであり、直接には確かめていない【数値計算・厳密計算。対応づけは著者の読み】。どちらの数え方でも、粒
+1 つには、位相と全体の大きさのほかに育つ向きが無い。
+
+\subsubsection{4.2 6,000
+歩の走行【古い走行系での結果】}\label{ux6b69ux306eux8d70ux884cux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+走行系 v0\_7、正規化なし、\(N = 12\)、12,288 ビット、6,000 歩。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2174}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3478}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+乱れ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+入れた場所
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(2^{-14}\) & 粒の外 & 6,000 歩まで形が残る。位相は動き続ける（最後の
+100 歩で 0.13°〜179.61°）。粒の外の割合は
+\(3 \times 10^{-7}\)〜\(5 \times 10^{-7}\)。4 枚の板の強さは 0.25000
+のまま \\
+\(2^{-10}\) & 粒の外 & 6,000
+歩まで形が残る。位相は動き続ける。形の崩れは最後の 100 歩で
+\(4.7 \times 10^{-2}\) に達している \\
+\(2^{-14}\)、\(2^{-12}\)、\(2^{-11}\) & 粒の中と外 & 6,000
+歩まで形が残る \\
+\(2^{-10}\) & 粒の中と外 & \textbf{5,631〜5,640
+歩の間に粒の形を失う}。5,650 歩から位相は 87.43° で止まる \\
+\end{longtable}
+}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 5　粒 1 つの 6,000 歩}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_2_one_pair_6000_steps_20261222.png}}
+\caption{図 5　粒 1 つの 6,000 歩}
+\end{figure}
+
+\textbf{図 5}　粒 1 つ、乱れを外に入れた 6,000
+歩。粒の外の割合、形の崩れ、1 歩の伸び。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 6　粒の中と外に乱れ}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_7_one_pair_inside_and_outside_20261224.png}}
+\caption{図 6　粒の中と外に乱れ}
+\end{figure}
+
+\textbf{図 6}　粒 1 つ、乱れを中と外に入れた 6,000 歩。\(2^{-10}\) は
+5,631〜5,640 歩で形を失う。
+
+壊れる前に先に増えたのは、粒の外の値である。外の割合は山を何度か作っては
+\(10^{-4}\) ほどへ戻り、最後の山だけが戻らなかった。1 次の倍率が 1
+倍の向きでも、2 次の効きが長い歩数をかけて残る。弱い乱れでは、2
+次までの式で 6,000 歩を説明できた。式と走行の違いは、\(2^{-14}\) で 0.09
+\% 以内、\(2^{-12}\) で 5.9 \% 以内である（\(2^{-12}\) は、前後 25
+歩で平均した大きさだけを比べれば 1.9 \% 以内）。\(2^{-11}\) では後半に
+10 \% を超える【数値計算】。\(2^{-10}\)
+の壊れ方は、通る位相の並びで変わる。
+
+\subsubsection{4.3
+動くのは内部の位相だけである}\label{ux52d5ux304fux306eux306fux5185ux90e8ux306eux4f4dux76f8ux3060ux3051ux3067ux3042ux308b}
+
+位相は、毎歩 3
+倍になる規則で動く。一定の回転ではなく、わずかな違いが広がる不規則な動きである。粒の位置は動かない。一定の向きに進む動きは出ていない。
+
+粒を増やした場合は次のとおりである（12 月 22 日〜24 日）。
+
+\begin{itemize}
+\tightlist
+\item
+  同じ 2 つの位置で板だけを分けた粒 2 つは、乱れが無ければ 6,000 歩まで
+  2 つとも位相が動き続けた。2 つの間の角は 14.25°
+  のまま変わらない【古い走行系での結果】。
+\item
+  軸が違う粒 2 つ（i と j）は、式どおりに 6,000
+  歩進み、ほぼ一直線の並びと休みを繰り返した。ただし乱れに強いとは言えない。粒の形で書けない成分は、丸めの
+  \(2^{-12288}\) から 6,000 歩で \(2^{-7930}\)
+  まで育った【古い走行系での結果】。
+\item
+  粒 2 つで外の値が育つ速さは、2 つの粒の位相の差 \(\Delta\) で決まり、1
+  歩に \(1/\cos\Delta\) 倍である【数値計算】。
+\end{itemize}
+
+\textbf{主張に数えない計算}。12 月 22 日の最初の探索では、粒 1 つが
+\(2^{-14}\) 以下の乱れの中で 2 万歩、形を保つこと、粒を 3 つ置いても 3
+体の関係だけが保たれる状態は乱れに耐える形では見つからないこと、粒 2
+つ・3 つの 405 本が全部 15
+歩以内に始めの形から外れること、を得た。これらは正式な走行系でない計算（倍精度と
+200
+桁）によるもので、正式な走行系では取り直していない。本稿では経緯として記録し、主張には数えない（付録
+A.4）。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. 主張 4：回転を増やすと、乱れで 1
+つに減る}\label{ux4e3bux5f35-4ux56deux8ee2ux3092ux5897ux3084ux3059ux3068ux4e71ux308cux3067-1-ux3064ux306bux6e1bux308b}
+
+粒 1
+つは位相が回り続けたが、相手がいない。そこで、全部のマスに値がある状態のまま、全体が回り続ける状態を手で置き、乱れを入れても保たれるかを調べた（12
+月 25 日、走行系 v0\_7、正規化なし）。
+
+\subsubsection{5.1 複素数版：回転の段 1
+つ【古い走行系での結果】}\label{ux8907ux7d20ux6570ux7248ux56deux8ee2ux306eux6bb5-1-ux3064ux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+段の掛け算で、固い段（配列 1、全部 1）に回転の段（板が
+\(\cos\theta \cdot 1 + \sin\theta \cdot J\)）を掛ける。回転の段は
+\(\mathrm{Tri} = 2 \times\)（角 \(3\theta\)
+の回転）になる【導出済み帰結】。角は 23/124 周（30 歩で戻る）、3/16
+周（4 歩で戻る）、\(\cos = 3/5\)（戻らない）。
+
+\begin{itemize}
+\tightlist
+\item
+  乱れなし：\(N = 4\)〜64 の全部で、式と丸めの範囲で一致した（1,024
+  ビットで差は最大 \(2^{-646}\)）。23/124 は 30 歩ごとに戻り、240
+  歩で巻き数はちょうど 240。
+\item
+  乱れあり：形を保って回り続ける。角は式から離れる（角のずれは 1 歩に 3
+  倍で育ち、全部のマスに乱れ c14 を入れた走行では 10〜16 歩目に、1
+  か所だけに乱れを入れた走行では 4〜8 歩目に、1° 以上離れる）。板 2
+  枚の角の差は 240
+  歩変わらない。段の掛け算の外の割合は、入れた乱れの大きさのまま育たない。\(N = 8\)・16・32・64（64
+  は 30 歩）で同じ。
+\end{itemize}
+
+保たれるのは、形と、回り続けることと、板の角の差である。角そのものは保たれない。
+
+\subsubsection{5.2 複素数版：回転の段 2〜4
+つ【古い走行系での結果】}\label{ux8907ux7d20ux6570ux7248ux56deux8ee2ux306eux6bb5-24-ux3064ux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+\(N = 32\)。段の掛け算の外の割合は、6 歩目あたりから 1 歩に 3.17
+ビットずつ育ち、15〜17 歩で頭打ちになる。頭打ちの値は、回転の段 2 つで
+0.500、3 つで 0.750、4 つで 0.887 で、240 歩まで変わらない（保存した値は
+\(\log_2\) で \(-0.17309543\)、つまり 0.88694。29 歩目から 240
+歩目まで同じ）。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 7　複素数版}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_14_complex_version_share_outside_the_product_of_levels_20261225.png}}
+\caption{図 7　複素数版}
+\end{figure}
+
+\textbf{図 7}　複素数版。段の掛け算の外の割合。
+
+回転の段が \(K\) 個あると、角の和や差で回る部分が \(2^{K-1}\)
+個できる。1 歩は 3 次なので、部分どうしの大きさの比は 1 歩に 3 乗され、1
+つだけが残る。1 つだけ残れば、外の割合は
+\(1 - 2^{-(K-1)}\)（0.5、0.75、0.875）で、走行の値（0.500、0.750、0.887）とほぼ合う。4
+つの場合は 0.012 だけ違う【未確認の推論】。
+
+\subsubsection{5.3 四元数版：向きを 3
+つに配る【古い走行系での結果】}\label{ux56dbux5143ux6570ux7248ux5411ux304dux3092-3-ux3064ux306bux914dux308bux53e4ux3044ux8d70ux884cux7cfbux3067ux306eux7d50ux679c}
+
+4×4×4 の段の板を四元数の左掛けに取り、3
+つの向きに回転を配る。乱れなしでは式と一致した。乱れを入れると、左掛けの形からのずれが
+1 歩に約 3 ビット育ち、13〜20
+歩で左掛けの形が崩れる。そのあと、板どうしの内積の表が階数 1 になり、板
+4 枚が同じ 1 枚の行列の実数倍になる（最大の固有値の割合が 0.998 以上。図
+8 の \(N = 16\) では 20〜40 歩）。\(N = 8\)・16・32
+で同じ。ずらしの大きさによらない。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 8　四元数版}]{unified_engine_v2/bigexp_v0_7_normalization_by_parameter/figures/figure_15_quaternion_version_largest_share_and_left_multiplication_form_20261225.png}}
+\caption{図 8　四元数版}
+\end{figure}
+
+\textbf{図 8}　四元数版（\(N = 16\)
+の走行）。最大の固有値の割合と、左掛けの形からのずれ。
+
+\subsubsection{5.4
+四元数の段の別の置き方と、積表そのものの性質【厳密計算で確かめた事実】}\label{ux56dbux5143ux6570ux306eux6bb5ux306eux5225ux306eux7f6eux304dux65b9ux3068ux7a4dux8868ux305dux306eux3082ux306eux306eux6027ux8ceaux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+板を「左から積表の単位 \(e_j\)、右から位相 \(u_j\)
+を掛ける行列」に取ると、形は Tri で閉じ、板 4
+枚は直交したまま残る【導出済み帰結】。位相の向きも 3
+つのまま残る。しかし位相の角は 0 と 1/4
+周に落ち着き、そのあと動かない。落ち着くのは、3 通りの角の配り方のうち 2
+つで 11〜12 歩、残る 1 つで 165 歩である。5.3 節の置き方は「回るが向きが
+1
+つに減る」、この置き方は「向きは残るが回らない」。どちらも狙いの片方だけである。
+
+原因は置き方より手前にあった。自分の定数倍に戻る状態について、1
+次の変換の固有値を整数で計算した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+状態 & 毎歩 3 倍で育つ向き & 1 倍の向き \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+四元数の積表（\(N = 4\)、64 成分） & 16 本 & 48 本 \\
+複素数版の土台（配列 1 ⊗ 全部 1） & 1 本（自分の大きさ） & --- \\
+\end{longtable}
+}
+
+四元数の積表は、回転や向きを載せる前の時点で、64 本の向きのうち 16
+本で乱れを毎歩ちょうど 3 倍に育てる。
+
+この初期値（十字型に落ち着く状態）を、\(N = 8\) と \(N = 64\) で 1,000
+歩走らせた【古い走行系での結果】。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種なし
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+種 \(2^{-14}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(N = 8\)、正規化なし & 325 歩で十字型を離れ、328 歩で段の板が 1
+枚の行列の倍数になり、止まる & 10 歩で離れ、14
+歩で同じ形に落ちて止まる \\
+\(N = 64\)、正規化なし & 325 歩で離れ、328〜329
+歩で同じ形に落ちて止まる（1 歩前との差は \(2^{-1040}\)） & 13〜16
+歩で、3 つの段が順に同じ形に落ちて止まる \\
+\(N = 8\)、三角形ごと（4 万歩） & 700 歩ほど保たれ、745〜756
+歩で別の形（階数 2）に移り、止まる & 10〜20 歩で形を失う。22,800〜22,900
+歩でもう一度形が変わり、止まる \\
+\end{longtable}
+}
+
+種が無くても、0 歩目にある式との差（\(2^{-576}\)。512
+ビットの指定の走行）が毎歩ちょうど 3 倍で育ち、325
+歩で表に出る。行き先は、段が 3 つのベクトルの掛け算 \(x_i c_j z_k\)
+になった状態で、この形は Tri
+で向きを変えない。成長は起きるが、その先に向きの分布も回り続ける位相も残らなかった。\(N = 64\)
+の種なしの行は、保存済みの読出しの表から本稿で読んだ（12 月 25
+日の分析記録には入っていない）。
+
+\subsubsection{5.5
+ギチギチの背景の上で残る向き【厳密計算で確かめた事実】}\label{ux30aeux30c1ux30aeux30c1ux306eux80ccux666fux306eux4e0aux3067ux6b8bux308bux5411ux304dux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+\(N = 8\) のギチギチの背景（配列 1 ⊗ 全部 1 ⊗ 全部 1）について、2
+歩ぶんの 1 次の変換 \(J\)（512×512 の整数の行列）は
+\(J(J - \kappa)(J - 9\kappa) = 0\) を満たす。倍率は 9・1・0
+だけで、本数は 1・43・468 である。倍率 1 の 43 本のうち 26
+本は基底の取り替えで、中身のある残る向きは 17 本である。その上の 2
+次の流れが向かう先は 3 次元の空間だけで、流れが保つ 2 次式は 107
+個ある。閉じた軌道になるかどうかは調べていない。
+
+\textbf{まとめ}：回転を増やす置き方は、交換する回転を段ごとに重ねても、向きの違う回転を同じ段に配っても、乱れで
+1 つに減った。1 歩が 3 次なので、部分どうしの大きさの比が 1 歩に 3
+乗される。少しでも差があると、1 つだけが残る。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. 主張
+5：指数だけで書ける複素数の状態は、与えた形のまま動かない}\label{ux4e3bux5f35-5ux6307ux6570ux3060ux3051ux3067ux66f8ux3051ux308bux8907ux7d20ux6570ux306eux72b6ux614bux306fux4e0eux3048ux305fux5f62ux306eux307eux307eux52d5ux304bux306aux3044}
+
+ここからは、作り直した走行系による結果である。
+
+\subsubsection{6.1 なぜ複素数で、なぜ 2
+のべき乗か}\label{ux306aux305cux8907ux7d20ux6570ux3067ux306aux305c-2-ux306eux3079ux304dux4e57ux304b}
+
+Tri は 1 歩ごとに大きさを 3
+乗する。大きさは指数部が吸収するので、問題は仮数部である。和が 1
+項にまとまらないと、1
+項で書けない数ができ、そのあとは掛け算のたびに仮数部が長くなる（8
+節）。初期値に無理数（たとえば角 23/124 周の \(\cos\) と
+\(\sin\)）を置くと、置いた時点で丸めが入り、その丸めが 1 歩に約 3
+倍で育つ（2.3 節）。そこで、セルの値を
+
+\[T = i^a (1 + i)^n \qquad (a \in \{0,1,2,3\},\ n \text{ は整数})\]
+
+の形に限った。位相は 45° 刻みの 8 通りで、大きさは \(\sqrt{2}\)
+のべき乗である。この形の数どうしの積は同じ形に入る。和は、同じ形に入るとは限らない。Tri
+のたびに全部のマスで和がこの形に収まる状態だけが、指数だけで書けるまま進む。それがどれだけあるかを数えた。
+
+\subsubsection{6.2 2×2×2
+の数え上げ【厳密計算で確かめた事実】}\label{ux306eux6570ux3048ux4e0aux3052ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+2×2×2 で、8 マスが全部この形である状態を、整数の計算で全部数えた。
+
+\begin{itemize}
+\tightlist
+\item
+  段 A：8 マスとも、位相 8
+  通り（\(a = 0\)〜3、\(n = 0, 1\)）。\(8^8 = 16{,}777{,}216\) 通り。
+\item
+  段 B：\(T_{000} = T_{001} = 1\) に固定し、残り 6 マスを
+  \(a = 0\)〜3、\(n = -2\)〜2 の 20 通りずつ。\(20^6 = 64{,}000{,}000\)
+  通り。マスごとに大きさが違う状態を含む。
+\end{itemize}
+
+各状態を 40 歩まで進め、全マスがまた \(i^a(1+i)^n\) か 0
+になるか（指数だけで書けるままか）を見た。1
+マスでも書けなくなったら、その歩でやめる。マスどうしの大きさの比が
+\(2^{30}\)（\(n\) の差が
+60）を超えた状態も、そこで追うのをやめた。巨大な指数を追う計算が終わらなかったためである。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4138}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2931}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2931}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+段 A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+段 B
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+全数 & 16,777,216 & 64,000,000 \\
+1 歩目で指数だけでは書けなくなる & 16,549,184 & 63,984,834 \\
+2〜4 歩目で書けなくなる & 137,472 & 7,684 \\
+指数だけで書けているが、3〜4 歩目に大きさの比が \(2^{30}\)
+を超えた（そこで追うのをやめた） & 8,576 & 1,692 \\
+全マス 0 になる & 43,328 & 2,882 \\
+40 歩まで指数だけで書けるまま残った状態 & 38,656 & 2,908 \\
+うち形の周期 1 & 15,808 & 1,364 \\
+うち形の周期 2 & 22,848 & 1,544 \\
+\end{longtable}
+}
+
+40 歩まで追った状態の中では、5 歩目以降に書けなくなった状態は無い（比が
+\(2^{30}\) を超えた状態は、4 歩目より先を追っていない）。40
+歩残った状態の形（状態を全体に掛かる 1 つの数で割ったもの）の周期は 1 か
+2 だけで、3 以上は無い。全体に掛かる位相は、最長 8 歩で 1
+周する。例に取った状態では、指数は \(n' = 3n + 3\) の規則で進む。
+
+\textbf{大きさの比が \(2^{30}\) を超えた状態}。8,576 個と 1,692
+個は、3〜4 歩目まで指数だけで書けていて、そこでマスどうしの大きさの比が
+\(2^{30}\) を超えた。数え上げが見たのは、ここまでである。40
+歩残った状態（周期 1 か 2）とは別の行き先で、周期 1 か 2
+の繰り返しには入っていない。本稿の読みは、これらが「その先も、大きさの比が一方へ開いていくだけ」だと見ている。大きいマスだけが残る向きに進む、という見方である。しかしこれは確かめていない【未確認の推論】。その先も指数だけで書けるままか、比が開き続けるか、位相の関係がどう動くかは、どれも見ていない。反証条件
+1 に当たる状態がこの中にある可能性は、残っている。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 9　2×2×2 の数え上げ}]{figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures/figure_a2_enumeration_of_2x2x2_states_outcomes_and_period_of_the_shape_ja.png}}
+\caption{図 9　2×2×2 の数え上げ}
+\end{figure}
+
+\textbf{図 9}　2×2×2 の数え上げ。行き先の内訳と、形の周期。
+
+\subsubsection{6.3 背景の作り方 2
+通り【導出済み帰結】【厳密計算で確かめた事実】}\label{ux80ccux666fux306eux4f5cux308aux65b9-2-ux901aux308aux5c0eux51faux6e08ux307fux5e30ux7d50ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+\(N = 8\) の厳密な状態を、試行錯誤でなく式から置く作り方が 2
+通りある。作り方 A は全マスに値がある。作り方 B の 2 本は、512
+マスのうち 64 マスに値がある。
+
+\textbf{作り方 A（段の掛け算）}。閉じた 2×2×2 の状態を 3
+つ選び、段として掛ける。\(\mathrm{Tri}(F \otimes G) = \mathrm{Tri}(F) \otimes \mathrm{Tri}(G)\)
+なので、各段が閉じていれば全体も閉じる。5 組（set\_1〜set\_5）を作った。
+
+\textbf{作り方 B（交換する板）}。ずらしの行列 \(C\)（\(C^8 = i\)
+になるようにひねったもの）のべき乗で板を置く。板 \(p\) を \(C\) の
+\(m_p\) 乗に取り、\(m_p = c\,p^2 + b\,p \pmod{32}\)
+とする。板は全部交換する。\((c, b)\) の 1,024 通りについて、Tri で閉じる
+3 つの条件を表にすると、全部を満たすのは 16 通りで、1 つの置き方
+\((1, 3)\) の奇数倍に当たる。この 16 通りでは、1 歩が全部の板に
+\(S = i^a \times 2i \times C^4\)
+を掛ける形になり、模様が半周ずれる。そのうち \((1, 3)\)
+を初期値にした。もう 1 本の \((1, 15)\) は、16 通りには入らない。3
+つ目の条件が 0 で、1 歩は全部の板に数 \(S = 2\)
+を掛けるだけになる。模様が動かない対照として選んだ。板ごとに位相が違い、傾斜が付いているのは、この作り方だけである。
+
+\subsubsection{6.4 7
+本の走行【走行で確かめた事実】}\label{ux672cux306eux8d70ux884cux8d70ux884cux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+走行系 bitexact\_v1\_1、正規化なし、576 ビット、1,000
+歩、全歩の状態を保存した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+作り方
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+値のあるマス
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+形の種類
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+形の周期
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+全体の位相の周期
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+指数の規則
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+set\_1（実数の対照、配列 1） & A & 512 & 2 & 2 & 1 & \(n' = 3n + 12\) \\
+set\_2 & A & 512 & 1 & 1 & 1 &
+\(n' = 3n + 0\)（大きさも変わらない固定点） \\
+set\_3 & A & 512 & 2 & 2 & 8 & \(n' = 3n + 9\) \\
+set\_4（大きさの違うマス） & A & 512 & 1 & 1 & 2 & \(n' = 3n - 6\) \\
+set\_5 & A & 512 → 64（1 歩目から） & 1 歩目から 1 & 1 & 2 &
+\(n' = 3n + 6\) \\
+\((1, 3)\) & B & 64 & 2 & 2 & 4 & \(n' = 3n + 2\)。奇数歩では模様が 4
+つずれる \\
+\((1, 15)\)（動かない対照） & B & 64 & 1 & 1 & 1 & \(n' = 3n + 2\) \\
+\end{longtable}
+}
+
+7 本 × 1,001 歩 = 7,007 個の状態ファイルは、全部、仮数部が 1
+ビットである。丸めは 1 回も入っていない。形は 1 種類か 2
+種類だけで、変わるのは全体に掛かる 1 つの数だけだった。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 10　厳密な複素数の 7 本}]{figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures/figure_a3_the_7_exact_complex_runs_shape_class_and_phase_of_the_whole_steps_0_to_24_ja.png}}
+\caption{図 10　厳密な複素数の 7 本}
+\end{figure}
+
+\textbf{図 10}　厳密な複素数の 7 本。形の種類と全体の位相（0〜24 歩）。
+
+\textbf{まとめ}：指数だけで書ける状態は、厳密に、いつまでも続く。しかし与えた形のまま動かない。セルどうしの関係は、初期値に置いたものから変わらない。背景としては使えるが、背景だけでは何も読めない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. 主張
+6：八元数のセルでも、回り続ける動きは出なかった}\label{ux4e3bux5f35-6ux516bux5143ux6570ux306eux30bbux30ebux3067ux3082ux56deux308aux7d9aux3051ux308bux52d5ux304dux306fux51faux306aux304bux3063ux305f}
+
+\subsubsection{7.1
+セルを八元数にする}\label{ux30bbux30ebux3092ux516bux5143ux6570ux306bux3059ux308b}
+
+位相が円周 \(S^1\) の 1 本だけなら、\(N = 8\)
+では刻みが足りない。セルの値そのものを八元数にすれば、虚数の向きは 7
+本になる。式 (1)
+の三つの因子を、式の順に、八元数として掛ける。配列の大きさ \(N\) は、8
+の倍数である必要が無くなる。
+
+走行系 bitexact\_v1\_2 は、セルの値を実数 8 個で持つ。積の表は 2.3
+節で検証した。7 本の線は
+\((1,2,3)\)、\((1,4,5)\)、\((1,6,7)\)、\((2,4,6)\)、\((2,5,7)\)、\((3,4,7)\)、\((3,5,6)\)
+である。積の表の符号の取り方を {[}E9{]} の表と 1
+つずつ照合することはしていない。表が八元数の積であること（64
+組の積と、三つの因子の順番）は、本稿のプログラムで確かめた。
+
+対照として、実数の走行 1 本と複素数の走行 6 本を、同じ初期値で v1\_2
+でも走らせた。どれも v1\_1
+の走行と全歩で同じ値だった【走行で確かめた事実】。
+
+\subsubsection{7.2 45 度ずつ傾けた初期値（4
+本）【走行で確かめた事実】}\label{ux5ea6ux305aux3064ux50beux3051ux305fux521dux671fux50244-ux672cux8d70ux884cux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+隣のセルへ進むたびに \((1 + e_u)\) を掛ける。\(u\) は 7
+本の虚数単位を順に回る。\(i\)・\(j\)・\(k\)
+のどの向きに進んでも、隣どうしの角はちょうど 45° である（内側の隣どうし
+448 組を、3 つの向きそれぞれで確かめた）。成分は 0 か ±1、大きさは
+1・\(\sqrt{2}\)・2・\(2\sqrt{2}\) である。\(u\)
+の回し方と掛ける側を変えて 4
+パターンを作った。この掛け方の道筋は、基本の場合 56
+歩で元の向きに戻る【厳密計算で確かめた事実】。
+
+正規化なし、576 ビット、1,000 歩。4 本とも、1,000 歩のあいだ 512
+セル全部に値が残った。発散も消滅もしない。向きは毎歩動く。1
+歩前の向きとの角（\(x\) と \(-x\) は同じ向きとする）を、1〜1,000
+歩の全部と 512 セルの全部で数えると、最も小さいものでも、4 本の順に
+0.32°、0.35°、0.087°、0.87° である。\(10^{-3}\) 度より小さいものは 1
+つも無い。ただし、動く角は一定ではなく、1°
+より小さい歩とセルの組が、512,000 個のうち 883 個、843 個、3,712 個、64
+個ある【走行で確かめた事実】。
+
+セルの向きを、1 歩前の向きに近い側の符号を選んで読むと（八元数 \(x\) と
+\(-x\) は、全体の符号が毎歩変わりうるので区別しない）、セル \((0,0,0)\)
+では、1 歩に動く角の平均は 4 本で 37〜65°、ばらつきは 16〜20°
+で、動いた角を足し上げると 1,000 歩で 104〜180
+周ぶんになる。セルによって違い、選んだ 5
+セルの中には、ほとんど向きが変わらないセルもある（平均
+4.5°、5.7°）。複素数の set\_3 を同じ読み方で読むと、毎歩ちょうど 45° で
+125 周になる。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 11　八元数のセルの向き}]{analysis_of_the_6_octonion_and_6_complex_runs_n8_direction_read_with_the_sign_chosen_to_follow_the_step_before_and_the_sum_of_the_angles_turned_5_picked_cells_9_graphs_v1_20261227/figures/octonion_deg45_pattern_1_left_strides_1_1_1_steps_0_to_40.png}}
+\caption{図 11　八元数のセルの向き}
+\end{figure}
+
+\textbf{図 11}　45 度の置き方（パターン 1）。選んだ 5
+セルの、向きの成分と動いた角の和（0〜40 歩）。図 11 と図 12 は、12 月 27
+日の分析で作った図をそのまま使っていて、図の中の文字は英語である。
+
+しかし、動いた角の和が伸びることは、同じ向きへ回り続けることを意味しない。\(n\)
+歩前の向きとの角 \(C_n\) を、512 セル全部について 300〜1,000
+歩で数えた。
+
+\begin{itemize}
+\tightlist
+\item
+  パターン 1 では、どの板でも \(C_2\) は \(C_1\) の半分より小さい。2
+  歩前の向きの近くに戻っている。動きは 2 歩の周期の振れである。
+\item
+  振れの大きさは板で決まる。板 \(j = 7\) は約 9°、板 \(j = 0\) と 4 は
+  30〜40°、ほかは 50〜71° である。同じ板の 64 セルは、\(C_1\) と \(C_2\)
+  が小数 9 桁ほどまで同じ値になる。
+\item
+  関係のない 2 つの向きの角の目安は 72.6° である。
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 12　n 歩前との角}]{count_angle_to_the_direction_n_steps_before_rotation_or_back_and_forth_all_512_cells_octonion_45_degree_pattern_1_with_complex_set_3_as_a_check_v1_20261227/figures/lag_angle_by_j_octonion_deg45_pattern_1_left_strides_1_1_1.png}}
+\caption{図 12　n 歩前との角}
+\end{figure}
+
+\textbf{図 12}　45 度の置き方（パターン 1）。\(n\)
+歩前の向きとの角を板ごとに。
+
+\subsubsection{7.3 大きさ 1 のまま傾けた初期値（2
+本）【走行で確かめた事実】}\label{ux5927ux304dux3055-1-ux306eux307eux307eux50beux3051ux305fux521dux671fux50242-ux672cux8d70ux884cux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+掛ける数を、成分が 2 のべき乗の分数で大きさがちょうど 1
+の八元数にした。パターン 1 は 60° で閉じる（\(g^6 = 1\)。違う値は 54
+個）。パターン 2 は閉じない（\(\cos = 15/16\)、約 20.36°。512
+セルが全部違う値。分子は 66 ビットまで）。
+
+2 本とも 1,000 歩のあいだ 512 セル全部に値が残った。1
+歩前の向きとの角は、全部の歩とセルで、閉じるパターンが 1.3°
+以上、閉じないパターンが 0.38° 以上で、向きは毎歩動く。\(C_n\)
+の全セルの平均は、\(n = 1\)〜8 のどれでも 46〜53° で（8
+つの値は実行の記録にある。分析記録の表に載せたのは
+\(n = 1\)・2・3・4・8）、回転でも 2
+歩の振れでもない（セルごとの値は、閉じるパターンで
+44〜50°、閉じないパターンで
+45〜68°）。板でそろうこともない。セルごとに、限られた範囲の中で向きが変わる。
+
+\subsubsection{7.4 和が 1 項にまとまる初期値（2
+本）【厳密計算で確かめた事実】}\label{ux548cux304c-1-ux9805ux306bux307eux3068ux307eux308bux521dux671fux50242-ux672cux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+仮数部を広げない置き方を探した。板 \(j\) を \(e_j\) の向きに置く。
+
+\[T_{ijk} = (R_j)_{ik}\, e_j\]
+
+\(R_j\) は、交換する実数の行列で、\(R_j^2 = \pm 1\) である（4 枚が
+\(+1\)、4 枚が \(-1\)）。このとき式 (1) の 512 項の和は 1
+項にまとまり、\(t\) 歩目の板 \(j\) は
+
+\[M_j(t) = (\pm 1)^t \cdot 2^{(3^t - 1)/2} \cdot R_j\, e_j\]
+
+になる【導出済み帰結】。set\_1（\(X = [[0,-1],[1,0]]\) から作る。64
+セルに値）と set\_2（\(X = [[1,1],[-2,-1]]\) から作る）の 2 本を 1,000
+歩走らせ、全セル・全歩を式と整数で比べた。64,064 個と 216,216
+個の値が、全部、式と厳密に一致した。仮数部は 1 ビットのままである。
+
+位相は動かない。各板は \(e_j\) の向きのまま、符号と大きさだけが変わる。
+
+\subsubsection{7.5 種を入れた走行（4
+本）【走行で確かめた事実】}\label{ux7a2eux3092ux5165ux308cux305fux8d70ux884c4-ux672cux8d70ux884cux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+7.4 節の 2 つの初期値に、板 1 の 1 セルだけ、\(2^{-8}\)
+の種を入れた。種は実数部に入れる場合と、\(e_1\) の向きに入れる場合の 2
+通りで、4 本である。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{値のあるセル}。set\_2
+  に実数部の種を入れた走行では、値のあるセルは
+  216、265、434、448、448、448、512 と増え、6 歩目に 512
+  セル全部に値が入る。
+\item
+  \textbf{成分の組}。実数部に種を入れると、値のあるセルが 2
+  成分の組を持つようになる（set\_1 は値のある 64 セル、set\_2 は 512
+  セル。1,000 歩目の状態で確かめた）。組は、板 0・1 が \(\{0, 1\}\)、板
+  2・3 が \(\{2, 3\}\)、板 4・5 が \(\{4, 5\}\)、板 6・7 が \(\{6, 7\}\)
+  である。\(e_1\) の向きに種を入れた走行では、板 \(j\) のセルは成分
+  \(j\) だけのままである。
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 13　板ごとの成分}]{figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures/figure_a6_parts_not_zero_by_plate_at_picked_steps_4_runs_with_a_seed_ja.png}}
+\caption{図 13　板ごとの成分}
+\end{figure}
+
+\textbf{図 13}　種を入れた 4 本。板ごとの、ゼロでない成分。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{回転}。2
+  成分の組が作る平面の中の角を、符号つきで全セルについて数えた（\(x\) と
+  \(-x\) を同じ向きとする。正味の回転 \(W\) と、動いた角の合計 \(T\)
+  を、回転数で数える）。set\_1 では、比 \(|W|/T\) は最大でも 0.14
+  である。set\_2 では、比が 0.9 を超えるセルが 1 つ、0.5 を超えるセルが
+  34 ある。これらは板 2〜7
+  の、最初の十数歩だけ動いて止まったセルで、\(T\) は 1〜2
+  周しか無い。動き続けながら同じ向きへ回るセルは、見つからなかった。
+\item
+  \textbf{止まる角と動き続ける角}。set\_2
+  に実数部の種を入れた走行では、板 2〜7 の 384 セルの角が、184〜231
+  歩目から止まる。止まった角は 12 種類で、90° 離れた 6 組である。板 0・1
+  の 128 セルは、1 つの共通の角を持ち、その角は 1,000
+  歩まで動き続ける。動き方は、毎歩 3 倍に近い（角の 3
+  倍との一致の度合いは 0.798）。ただし、1
+  倍（前の歩と同じ角）との一致の度合いも 0.463 ある。3
+  倍の規則だけで動いているのではない。正味の回転 \(W\) は 128
+  セル全部が負で、板 0 が平均 \(-13.8\) 周、板 1 が \(-14.6\)
+  周である。動いた合計 \(T\) は約 172 周なので、正味は約 8 \%
+  に当たる。これは \(x\) と \(-x\) を同じ向きとする読み方（180°
+  を法にした角）での数である。\(x\) と \(-x\)
+  を別の向きとして数えると（360° を法にした角）、正味の回転は 128
+  セル全部が正になり、板 0 が平均 \(+1.7\) 周（0.7〜3.9 周）、板 1
+  が平均 \(+2.0\) 周（0.2〜4.1
+  周）である。正味の回転は、符号も大きさも読み方で変わる。300 歩目以降の
+  1 歩の変化は、平均 \(-3.5°\)、ばらつき 67.7° である。この平均は、約
+  700 歩ぶんの平均のふらつき（約
+  2.6°）と同じ程度で、一方向の回転とは言えない。ただし、0 とも言えない。
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 14　止まった角}]{figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v11/figure_a7_v2_angles_that_stopped_by_plate_as_a_table_first_step_of_the_stop_and_multiplier_of_the_angle_ja.png}}
+\caption{図 14　止まった角}
+\end{figure}
+
+\textbf{図
+14}　種を入れた走行（set\_2、実数部の種）。板ごとの止まった角、止まった歩、角の進み方。
+
+止まった角と動き続ける角は、どちらも、仮数部を使い切った後（5
+歩目以降）の値である。これが系の性質か、576
+ビットの丸めが決めたものかは、精度を変えた走行をしていないので、切り分けていない。
+
+\textbf{まとめ}：八元数のセルは壊れにくい。6 本とも 1,000
+歩、全セルに値が残る。しかし、同じ向きへ回り続ける動きは、傾斜を付けた初期値でも、種を入れた初期値でも出なかった。和が
+1 項にまとまる初期値は厳密だが、動かない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. 主張 7：和が 1
+項にまとまらなくなると、状態を書くのに要る長さが毎歩約 3
+倍になる}\label{ux4e3bux5f35-7ux548cux304c-1-ux9805ux306bux307eux3068ux307eux3089ux306aux304fux306aux308bux3068ux72b6ux614bux3092ux66f8ux304fux306eux306bux8981ux308bux9577ux3055ux304cux6bceux6b69ux7d04-3-ux500dux306bux306aux308b}
+
+種を入れた 4
+本について、全歩・全セルの仮数部のビット数を読んだ【走行で確かめた事実】。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+走行
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0 歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3 歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4 歩
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+5 歩
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+set\_1、実数部の種 & 1 & 17 & 39 & 125 & 367 & 576 \\
+set\_1、\(e_1\) の種 & 8 & 17 & 44 & 125 & 368 & 576 \\
+set\_2、実数部の種 & 1 & 17 & 32 & 101 & 287 & 576 \\
+set\_2、\(e_1\) の種 & 9 & 17 & 39 & 107 & 309 & 576 \\
+\end{longtable}
+}
+
+いちばん長い仮数部のビット数は、1 歩ごとにほぼ 3 倍になる。4 本とも、5
+歩目に精度の 576 ビットに届く。5 歩目以降の値は、丸めを含む。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 15　仮数部のビット数}]{figures_added_for_the_numerical_experiment_paper_from_saved_data_engine_difference_enumeration_7_complex_runs_mantissa_bits_parts_by_plate_stopped_angles_v1_20261228/figures_v3/figure_15_mantissa_bits_per_step_and_gap_between_the_largest_and_the_smallest_cell_full_range_ja.png}}
+\caption{図 15　仮数部のビット数}
+\end{figure}
+
+\textbf{図 15}　左：仮数部のビット数（0〜12
+歩）。右：最大のセルと最小のセルの大きさの開き。縦軸はビット数の常用対数である。
+
+右の枠で読めるのは、set\_1
+に実数部の種を入れた走行だけである。この走行の開きは、100 歩目に約
+\(4.5 \times 10^{27}\) ビット、1,000 歩目には 299
+桁の数のビットになる。小さいセルは、大きいセルに比べて、事実上 0
+である。ほかの 3 本の開きは小さく、図では下端に重なる。set\_1 に \(e_1\)
+の種を入れた走行は 100 歩目に 10,815 ビット、1,000 歩目に 1,116,106
+ビット、set\_2 の 2 本は、100 歩目も 1,000 歩目も 1,150 ビットと 573
+ビットで、変わらない。
+
+種なしの 2 本（7.4 節）は、1,000 歩のあいだ 1
+ビットのままである。同じ走行系、同じ精度、同じ掛け算である。違いは、512
+項の和が 1 項にまとまるかどうかだけである。和がまとまらないと、1
+項で書けない数ができる。そのあと長さを増やすのは掛け算である。\(b\)
+ビットの数 3 つの積は、約 \(3b\) ビットになる。
+
+精度を \(p\) ビットにしても、丸めずに進める歩数は \(\log_3 p\)
+ほどにしか伸びない。576 ビットで 4 歩、精度を 3 倍にして 1 歩である。576
+ビットの 4
+歩という数そのものは、精度の選び方で決まる数で、系の性質ではない。系の性質は、長さが毎歩約
+3 倍になることのほうである。
+
+9 節の整数の計算は、丸めずに 11
+歩まで進めた。そこでも同じことが見える。\(N = 8\)
+の種を入れた積表では、いちばん長い値のビット数は
+14、43、130、393、1,180、3,542、10,628、31,886、95,660、286,981、860,945、2,582,837
+と、毎歩ほぼ 3 倍になる。11 歩で 258 万ビットである。
+
+\textbf{まとめ}：和が 1
+項にまとまらなくなった状態は、決まった長さの数では書き続けられない。丸めずに追えば、長さが毎歩約
+3
+倍になる。決まった精度で追えば、\(\log_3\)（精度）歩ほどで丸めが入る。正規化はこの問題を解かない。正規化が直すのは指数部で、仮数部の長さは変わらないからである。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. 主張
+8：種の閉じ込め}\label{ux4e3bux5f35-8ux7a2eux306eux9589ux3058ux8fbcux3081}
+
+\subsubsection{9.1 経緯}\label{ux7d4cux7def}
+
+12 月 8 日に、八元数の積表を初期値にして種を 1
+つ入れた走行（古い走行系、\(N = 8\)・64）で、値のあるマスが \(2N^2\)
+個で止まり、それ以上増えないことを見つけた。添字の XOR の値
+\(d = i \oplus j \oplus k\)
+で説明がつく。この結果はリポジトリの記録にあるだけで、公開の論文には入れていなかった。本稿で、整数の厳密計算で確かめ直した。走行系は使っていない。
+
+\subsubsection{9.2
+なぜ閉じ込められるか【導出済み帰結】}\label{ux306aux305cux9589ux3058ux8fbcux3081ux3089ux308cux308bux304bux5c0eux51faux6e08ux307fux5e30ux7d50}
+
+八元数の積表（実数の配列 \(T_{ijk}\)。\(e_i e_j = \pm e_k\) のとき
+\(T_{ijk} = \pm 1\)）とその直積は、\(k = i \oplus j\)
+のマスにだけ値がある。つまり全部のマスで \(d = 0\) である。
+
+式 (1) の 1 項 \(T_{ipq}\, T_{qjr}\, T_{rpk}\) で、三つの因子の \(d\) を
+\(d_1 = i \oplus p \oplus q\)、\(d_2 = q \oplus j \oplus r\)、\(d_3 = r \oplus p \oplus k\)
+とすると、
+
+\[d_1 \oplus d_2 \oplus d_3 = i \oplus j \oplus k\]
+
+である。\(p\)、\(q\)、\(r\) は 2 回ずつ現れて消える。出力のマスの \(d\)
+は、三つの因子の \(d\) の XOR である。種のマスの \(d\) を \(d_s\)
+とすると、何歩進んでも、値を持てるのは \(d \in \{0, d_s\}\)
+のマスだけである。種 \((0, 1, 0)\) では \(d_s = 1\) である。
+
+\subsubsection{9.3
+厳密計算【厳密計算で確かめた事実】}\label{ux53b3ux5bc6ux8a08ux7b97ux53b3ux5bc6ux8a08ux7b97ux3067ux78baux304bux3081ux305fux4e8bux5b9f}
+
+初期値は \(10000 \times\)（積表）\(+\)（マス \((0,1,0)\) に
+1）である。種の大きさは積表の 1/10000
+に当たる。\(N = 8\)（八元数の積表）、\(N = 64\)（その 2
+つの直積）、\(N = 512\)（3 つの直積）で、式 (1) を Python
+の整数で式の順に計算した。確かめた項目は 89
+個で、計算の前に文書に固定した。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3117}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6883}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+確認
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+結果
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+初期の積表は、\((i, j)\) ごとに \(k = i \oplus j\) の 1 マスだけに ±1
+を持つ & \(N = 8\)（64 マス）・64（4,096）・512（262,144）で成立 \\
+\(d \geq 2\) のマスの値 & 全歩で 0（\(N = 8\) は 0〜11 歩、\(N = 64\) は
+0〜8 歩、\(N = 512\) は 0〜1 歩） \\
+1 歩目の \(d = 1\) のマス &
+\(\{(0, j, j \oplus 1)\} \cup \{(i, 1, i)\} \cup \{(i, i \oplus 1, 0)\}\)
+の \(3N - 2\) 個。22・190・1,534 個で成立 \\
+\(N = 8\)、2〜11 歩 & \(d = 0\) が 64 個、\(d = 1\) が 40 個。\(d = 1\)
+のマスは「\(I = 0\) または \(J = 0\) または \(I = J\)」（\(I\)、\(J\)
+は添字を 2 で割った商）の規則と一致。項が届くのに和が 0 のマスが 24
+個 \\
+\(N = 64\)、3〜8 歩 & \(d = 0\) が 4,096 個、\(d = 1\) が 2,896
+個。\(d = 1\) のマスは、計算の前に固定した \(N = 64\)
+の規則と一致。添字を
+\(i = 8 i_1 + i_2\)、\(I_2 = \lfloor i_2/2 \rfloor\)
+と書くと、「\(I_2 = 0\) または \(J_2 = 0\) または
+\(I_2 = J_2\)」のマス全部と、それ以外のうち「\(i_1 = 0\) かつ
+\(j_1 \neq 0\)、または \(i_1 = j_1 \neq 0\)」のマスである。\(N = 8\)
+の規則を内側の添字に当てただけでは、この数にならない。項が届くのに和が 0
+のマスが 1,200 個 \\
+\(N = 64\)、2 歩目 & \(d = 1\) は 2,560 個で、上の規則より 336
+個少ない（項が届くのに和が 0 のマスが 1,536 個）。3
+歩目に規則の数になる \\
+\end{longtable}
+}
+
+89 項目のうち、予想と同じが 87、違うが 2 である。違う 2 つは、どちらも
+\(N = 64\) の 2 歩目で、「2
+歩目から規則の数になる」という置き方が外れた。\(N = 64\) では 3
+歩目からである。12 月 8 日の記録は、2 歩目の本物のマスが 2,560
+個で、外側の添字で決まる 336 個は 3〜10
+歩のどこかで加わる、と述べていた（3〜9
+歩の状態を保存していなかった）。記録は正しく、今回の計算で、加わるのが 3
+歩目だと分かった。外れたのは、計算の前に本稿の定義文書に置いた予想のほうである。
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={図 16　種の閉じ込め}]{figures_added_for_the_numerical_experiment_paper_v2_figure_a7_labels_fixed_figure_a8_seed_confinement_and_figure_1_panel_of_the_claims_from_saved_tables_20261228/figures_v11/figure_a8_seed_confinement_cells_with_d_1_n8_step_2_n64_step_3_and_number_of_cells_at_every_step_ja.png}}
+\caption{図 16　種の閉じ込め}
+\end{figure}
+
+\textbf{図 16}　種の閉じ込め。\(d = 1\) のマスの位置（\(N = 8\) の 2
+歩目、\(N = 64\) の 3 歩目）と、歩ごとのマスの数。
+
+古い走行系が数えた「値のあるマス \(2N^2\) 個」（128 個、8,192
+個）は、\(d \in \{0, 1\}\) のマス全部である。そのうち \(N = 8\) で 24
+個、\(N = 64\) で 1,200 個は、厳密には 0
+で、走行系では丸めの残りが値として数えられていた。
+
+\subsubsection{9.4
+読み【著者の読み】}\label{ux8aadux307fux8457ux8005ux306eux8aadux307f}
+
+\textbf{何の性質か}。出力のマスの \(d\) が三つの因子の \(d\) の XOR
+になることは、三角形ループ積の添字のつながり方から出る等式で、どの初期値でも成り立つ。閉じ込めが起きるのは、初期値の積表が全マス
+\(d = 0\) だからである。\(d\)
+がいろいろな値のマスに初めから値がある初期値では、閉じ込めは起きない。
+
+\textbf{選択則としての読み}。12 月 8
+日の記録では、この結果を前向きに読んだ。\(d\)
+は三角形ループ積で保たれる量で、種の \(d\)
+が、成分の届く範囲を決める選択則になる。外から与えていた状態を、内部の種が、決まった範囲のマスの組として生む。値を持てるマスは、種
+1 つで \(N^2\) 個から \(2N^2\) 個に広がり、そこで止まる（そのうち厳密に
+0 でないのは 104 個、6,992
+個である）。本稿の厳密計算は、この読みの土台になる事実を確かめたことになる。
+
+\textbf{視野角としての読み}。同じ結果は、つながり方が粗いことも示している。三角形ループ積で二つのマスをつなぐ重みは三つ目のマスの値で、連続な数である。しかし、どの三つ組がつながるかは、添字を共有するかどうかだけで決まる。つながらなければ、結合は厳密に
+0 で、何歩進んでも 0
+のままである。つながっているマスの中にも、項が打ち消し合って厳密に 0
+のまま残るものがある。つながり方が有るか無いかだけなので、つながり方まで含めて連続な視野角として読むには、粗すぎる。
+
+確かめていないこと：\(N = 8\) の 12 歩目以降、\(N = 64\) の 9
+歩目以降、\(N = 512\) の 2 歩目以降。2
+進数で丸めた種での厳密計算。\(d = 2\) のマスに 2 つ目の種を入れると
+\(4N^2\) 個になるという予想。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. 著者の読み：決まった長さで書ける状態は繰り返すか、0
+になるか、比が開くだけで、それ以外の変わり方をする状態は長さが毎歩 3
+倍になる}\label{ux8457ux8005ux306eux8aadux307fux6c7aux307eux3063ux305fux9577ux3055ux3067ux66f8ux3051ux308bux72b6ux614bux306fux7e70ux308aux8fd4ux3059ux304b0-ux306bux306aux308bux304bux6bd4ux304cux958bux304fux3060ux3051ux3067ux305dux308cux4ee5ux5916ux306eux5909ux308fux308aux65b9ux3092ux3059ux308bux72b6ux614bux306fux9577ux3055ux304cux6bceux6b69-3-ux500dux306bux306aux308b}
+
+この節は【著者の読み】である。仮説であり、検証が必要である。
+
+短く「厳密さと発展は両立しない」と呼ぶ。ここで言う厳密さは、計算機の桁数のことではない。状態を、決まった長さの数で書き続けられることである。
+
+\textbf{和が 1 項にまとまる状態}。三角形ループ積の和が、Tri
+のたびに全部のセルで 1 項にまとまるなら、状態は指数だけで書ける。指数は
+1 歩に 3 倍になり、長さは増えず、いつまでも同じ形で書ける。主張 5 の 7
+本と、主張 6 の和が 1 項にまとまる 2
+本が、これに当たる。しかしこのとき、セルどうしの関係は、初期値に置いたものから変わらない。追えた状態の形は周期
+1 か 2 で繰り返すか、全マスが 0 になるかで（残りは、3〜4
+歩目に大きさの比が \(2^{30}\)
+を超えた所で追うのをやめた）、繰り返す状態では、位相は動かないか、全体が一斉に回るだけである。これは
+2×2×2 の数え上げ（指数だけで書けるまま 40 歩残った状態の形の周期は 1 か
+2 だけ）と、\(N = 8\) の走行 9 本で見たことである。\(N = 8\)
+以上の全部の状態について成り立つかどうかは、確かめていない。予想である。
+
+\textbf{和がまとまらない状態}。関係を新しく作るには、和が 1
+項にまとまらないことが要る。種を 1
+つ入れると、和がまとまらなくなり、成分の組ができ（主張
+6）、値のあるセルが増える（主張 6、主張 8）。このとき、1
+項で書けない数ができる。そのあとは、3
+つの因子の掛け算が、状態を書くのに要る長さを毎歩約 3 倍にする（主張
+7）。丸めずに追った整数の計算では、11 歩で 258
+万ビットになった。決まった精度で追えば、\(\log_3\)（精度）歩ほどで丸めが入る。576
+ビットでは 4
+歩である。新しい関係ができることと、書くのに要る長さが増え続けることは、同じ一つの出来事の、二つの面である。
+
+\textbf{作られる関係は限られている}。和が作る関係も、自由ではない。種の成分は、添字の
+XOR が作る部分群から出ない。届いた先でも、打ち消し合って厳密に 0
+のまま残るマスがある（主張 8）。八元数のセルでも、種を入れてできるのは 2
+成分の組 4 つで、7 本の向きが自由に混ざるわけではない（主張 6）。
+
+\textbf{正規化では解けない}。正規化は指数部を整えるだけで、仮数部の長さは変えない。古い走行系での結果では、正規化は動きも止めた（主張
+2）。1 歩が 3 次なので、部分どうしの大きさの比は毎歩 3 乗され、1
+つだけが残った（主張 4）。この 2
+つは取り直し前の観察で、読みの根拠には数えない。
+
+\textbf{視野角として読めるか}。著者は、距離を三角形の視野角として読み、それが結合係数になると考えてきた
+{[}R1{]}{[}R2{]}。三角形ループ積で二つのセルをつなぐ重みは連続な数であるが、どの三つ組がつながるかは、添字を共有するかしないかだけで決まる。八元数のセルにすれば、項が向きを持ち、行き先との角が連続な結合係数として働くと期待した。本稿の走行では、そうは読めなかった。位相は動いたが、板ごとに決まった向きの近くで振れるか、止まるかであった。ただし、八元数のセルで試した初期値は
+12
+本で、読み方も向きと角だけである。結合係数を直接読む量は、まだ定義していない。
+
+\textbf{距離や時間は 1
+歩では読めない}。本稿の結果から著者が受け取ったのは、三角形ループ積を使うかぎり、関係は
+1
+歩では出来ず、自己無撞着になるまで走らせないと読めない、ということである。そして、関係が出来はじめた状態は、走らせるほど、書くのに要る長さが
+3
+倍ずつ増える。読みたい関係が落ち着く前に、状態は決まった長さでは書けなくなる。これが、本稿で
+\(x, y, z, t\) を導出できなかった理由についての、著者の読みである。
+
+\textbf{11 月 20
+日の条件との関係}。著者は、三角形ループ積を始める前の論文 {[}YM{]} の 17
+節で、背景を置かない更新が満たすべき条件を表にした。その 1
+行目は「状態どうしの積だけで作る。和をとって正規化しない」である。同じ節は、「和と正規化を使わず、二つの公理を満たす更新の具体的な形は、まだ書けていない」と書いている。三角形ループ積は、積を和でつなぐ形である。本稿の結果は、その和が入る所で、書くのに要る長さが増え始めることを示した。本稿の読みは、新しい制限を見つけたというより、{[}YM{]}
+で自分が置いた条件に、数値実験の側から戻ったものである。
+
+これは三角形ループ積の「演算の形」についての読みである。作用が状態自身から出てくる、という系列の核心についての読みではない。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11.
+分かっていないことと課題}\label{ux5206ux304bux3063ux3066ux3044ux306aux3044ux3053ux3068ux3068ux8ab2ux984c}
+
+\subsubsection{11.1
+分かっていないこと}\label{ux5206ux304bux3063ux3066ux3044ux306aux3044ux3053ux3068-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(x, y, z, t\)
+  の読み方}。状態のどの量が距離や発展方向に当たるかは、決まっていない。{[}倍音{]}
+  が残した課題（種を入れたときに何が動くか、中心位相が動くか、\(t\)
+  をどの量から読むか）は、本稿でも残る。
+\item
+  \textbf{仮数部を使い切った後の動きの、どこまでが系の性質か}。5
+  歩目以降の値は丸めを含む。式と厳密に一致した走行（6.4 節、7.4
+  節）を除き、切り分けていない。
+\item
+  \textbf{止まった 12 種類の角}（7.5
+  節）が精度によるかどうか。角の値がどこから来るか。
+\item
+  \textbf{八元数のセルで、結合係数が連続な視野角として働くかどうか}。
+\item
+  \textbf{厳密な複素数の背景}（6 節）が、乱れを入れても残るかどうか。7
+  本とも乱れなしである。
+\item
+  \textbf{和が 1 項にまとまり続ける状態の形が、\(N = 8\)
+  以上でも、繰り返すか、全部 0
+  になるか、大きさの比が開くかに限られるかどうか}。数え上げは 2×2×2
+  だけである（6.2 節）。著者の読みの前半は、この点では予想である。
+\item
+  \textbf{2×2×2 で大きさの比が \(2^{30}\) を超えた状態（8,576 個と 1,692
+  個）の、その先}。3〜4
+  歩目で追うのをやめた。比が開き続けるか、位相の関係がどう動くかは、見ていない。
+\end{enumerate}
+
+\subsubsection{11.2 課題}\label{ux8ab2ux984c-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{古い走行系での結果の取り直し}。主張 2〜4 は走行系 v0\_7
+  による。v0\_7 には 2.1 節・2.2
+  節の二つの誤りがある。乱れを入れた走行では、乱れが丸めよりはるかに大きいので、結論は変わらない見込みであるが、取り直していない。種なしの長い走行（5.4
+  節の 325 歩）の歩数は、丸めの入り方で変わりうる。
+\item
+  \textbf{大きさ}。粒は \(N = 12\)、四元数の積表の固有値は
+  \(N = 4\)、回転の段は \(N = 4\)〜64 での結果である。\(N = 8\)・64・512
+  にそろえていない。
+\item
+  \textbf{正式な走行系で取り直していない計算}。粒 1 つの 2 万歩、粒 3
+  つ、粒 2〜3 つの 405 本（12 月 22 日の探索）。
+\item
+  \textbf{作り直した走行系での大きい系}。作り直した走行系での走行は、\(N = 8\)
+  と 2×2×2 だけである。
+\item
+  \textbf{歩数}。主張 4 は 240 歩まで（\(N = 64\) は 30 歩）。
+\item
+  \textbf{種の閉じ込めの先}。より長い歩数、種 2 つの場合。
+\item
+  \textbf{粒の数を増やす実験}（1〜6
+  個）。計画を立て、計算時間の見積もりだけ行って、保留にした。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12.
+限界と反証条件}\label{ux9650ux754cux3068ux53cdux8a3cux6761ux4ef6}
+
+\subsubsection{12.1 限界}\label{ux9650ux754c}
+
+\begin{itemize}
+\tightlist
+\item
+  本稿の走行は、著者が選んだ初期値の範囲である。八元数のセルの初期値は
+  12 本、厳密な複素数の初期値は 7 本である。
+\item
+  読出しは、形・位相・向き・角・ビット数である。距離や結合係数を直接読む量は定義していない。
+\item
+  作り直した走行系の照合は \(N = 8\) と 2×2×2 で行った。\(N = 64\)・512
+  の照合はしていない。
+\item
+  八元数の積の表は、{[}E9{]}
+  の符号の取り方と照合していない。八元数の積であることは確かめた。
+\item
+  2.5
+  節の一覧は、論文が名前を挙げたプログラムの照合である。論文ごとの数字の取り直しではない。
+\item
+  5.2 節の「1 つだけが残る」説明と、2.4
+  節の「乱れが丸めより大きいので結論は変わらない」は、確かめていない推論である。
+\end{itemize}
+
+\subsubsection{12.2 反証条件}\label{ux53cdux8a3cux6761ux4ef6-1}
+
+著者の読み「決まった長さで書き続けられる状態は、形が繰り返すか、全部 0
+になるか、大きさの比が開くだけで、それ以外の変わり方をする状態は、書くのに要る長さが毎歩約
+3 倍になる」は、次のどちらかが示されれば崩れる。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tri のたびに和が 1 項にまとまり続けるのに、形が、周期 1 か 2
+  の繰り返しでも、全部 0
+  になるのでも、大きさの比が一方へ開くだけでもない変わり方を続ける状態が見つかること。6.2
+  節の数え上げでは、2×2×2 で 4 歩目まで指数だけで書けていた状態は、40
+  歩残って周期 1 か 2 になるか、全マスが 0 になるか、3〜4 歩目に比が
+  \(2^{30}\) を超えるかである。比が \(2^{30}\)
+  を超えた状態はその先を追っていないので、その中にこの条件に当たるものが無いとは、まだ言えない。\(N = 8\)
+  以上では数えていない。
+\item
+  和が 1
+  項にまとまらないのに、状態を書くのに要る長さが増えず、しかも形が変わり続ける状態が見つかること。別の数の形（別の代数的整数。有限個の基底で書けて、積と和で閉じるもの）では数えていない。
+\end{enumerate}
+
+読みそのものは崩れないが、読みの帰結「読みたい関係が落ち着く前に、状態は決まった長さでは書けなくなる」が崩れる場合もある。長さが増え続ける状態でも、決まった精度で切った走行から読める量（7.5
+節の止まった角、動き続ける角）が、精度を変えても同じだと示されれば、長さが増えることは読出しの妨げにならない。本稿は精度を変えた走行をしていないので、これは開いたままである（11.1
+節の 3）。
+
+個々の主張は、付録 B
+の手順でプログラムを走らせ直し、保存した表と違う値が出れば崩れる。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13.
+引用文献と本稿の関係}\label{ux5f15ux7528ux6587ux732eux3068ux672cux7a3fux306eux95a2ux4fc2}
+
+\subsubsection{13.1
+定義と道具を引き継ぐ自分の論文}\label{ux5b9aux7fa9ux3068ux9053ux5177ux3092ux5f15ux304dux7d99ux3050ux81eaux5206ux306eux8ad6ux6587}
+
+本稿は、次の論文を根拠としては使わない。定義と用語を引き継ぎ、本稿の範囲で確かめ直したものだけを使う。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2459}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3607}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3934}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿が使う内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}倍音{]} & 8 節 & 前回の論文が残した課題。本稿の出発点 \\
+{[}B{]} & 1.2 節、1.3 節、3.2 節 & 安定な周期 2 の 2×2×2 の配列（配列
+1）、直積の式 \\
+{[}S{]} & 1.1 節 式 (1)、8.2 節 & Tri の定義、段の掛け算 \\
+{[}Err{]} & 要旨、2 節 &
+走行系の系譜（毎歩の正規化をやめ、指数を無制限にした走行系の出どころ） \\
+{[}正準{]} & 2.3 節 命題 1 & 四面体型の項が Tri
+の母関数になること。前回以降に出した唯一の論文 \\
+\end{longtable}
+}
+
+\subsubsection{13.2
+動機・経緯として引く自分の論文}\label{ux52d5ux6a5fux7d4cux7defux3068ux3057ux3066ux5f15ux304fux81eaux5206ux306eux8ad6ux6587}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2759}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原文が言っていること
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+言っていないこと（本稿で足すこと）
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}R1{]} & 8 節 & 三角形の 3 辺の比 \(\rho = L_3/L_1\)
+を視野角の指標とし、座標を置かずに測る & 結合係数という言葉 \\
+{[}R2{]} & 2.2 節 & \(\rho\) を内部の実効的な結合定数と呼び、7
+つの離散値になると報告 & 実数の Tri
+では結合が粗すぎるという本稿の読み \\
+{[}H11{]} & 2.3 節、4.4 節 & 自分と他の 2
+点が作る三角の視野角は無次元で、四元数でも書ける & 結合係数、Tri \\
+{[}H10{]} & 要旨 &
+状態と関係を、数値近似でなく、有限巡回群の上で厳密に導く & 2
+のべき乗だけの初期値、三角形ループ積 \\
+{[}H15{]} & 1 節、2 節 & 無名性、自己無撞着 & -- \\
+{[}YM{]} & 17 節（条件の表の 1 行目と、その前の段落） &
+背景を置かない更新は、状態どうしの積だけで作る。和をとって正規化しない。そういう更新の具体的な形は、まだ書けていない
+& 三角形ループ積、和が入ると長さが増えること \\
+\end{longtable}
+}
+
+{[}R1{]} と {[}R2{]} は、{[}Err{]} が監査した 33
+本に入る。考え方の出どころとしてだけ引き、数値は引かない。
+
+\subsubsection{13.3
+掛ける順番の誤りの一覧に載せる自分の論文}\label{ux639bux3051ux308bux9806ux756aux306eux8aa4ux308aux306eux4e00ux89a7ux306bux8f09ux305bux308bux81eaux5206ux306eux8ad6ux6587}
+
+2.5 節の 18 本。参考文献には別の区分として載せる。
+
+\subsubsection{13.4 外部の文献}\label{ux5916ux90e8ux306eux6587ux732e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2459}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3607}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3934}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+引く箇所（読んだ範囲）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本稿との関係と違い
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}E9{]} & 積表とファノ平面 &
+八元数の積。本稿の走行系の符号の取り方との照合はしていない \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+\subsubsection{自分の論文（定義・経緯）}\label{ux81eaux5206ux306eux8ad6ux6587ux5b9aux7fa9ux7d4cux7def}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}倍音{]}
+  木原範昭「三次元正方配列の三角形ループ積の種なしの状態にある局在した倍音構造とベース波」v1.2（2026-12-21）。DOI
+  10.5281/zenodo.25467179（Concept DOI 10.5281/zenodo.25454507）
+\item
+  {[}B{]}
+  木原範昭「三次元正方配列の三角形ループ積で、基点として使える初期値」v1.3（2026-12-21）。DOI
+  10.5281/zenodo.25467177（Concept DOI 10.5281/zenodo.25323242）
+\item
+  {[}S{]}
+  木原範昭「三次元正方配列の三角形ループ積で、全ての状態に毎歩シードを入れ続ける数値実験」v1.3（2026-12-21）。DOI
+  10.5281/zenodo.25467178（Concept DOI 10.5281/zenodo.25260553）
+\item
+  {[}Hex{]}
+  木原範昭「引き込みが要求する対称性：三角形ループのテンソル写像の鞍型特異点と、リー代数・黄金数体・八元数の必然的な接続」v1.5（2026-12-21）。DOI
+  10.5281/zenodo.25466554（Concept DOI
+  10.5281/zenodo.24734461）。Hexagon 2612.00191
+\item
+  {[}正準{]} 木原範昭「三角形ループ積 Tri
+  の反復とテンソル模型」v1.3（2026-12-22）。DOI
+  10.5281/zenodo.25508874（Concept DOI 10.5281/zenodo.25495029）
+\item
+  {[}Err{]}
+  木原範昭「三次元正方配列の三角形ループ積における毎歩ノルム正規化廃止・無制限指数多倍長エンジンによる再検証と既存
+  33 論文の訂正総括」v1.0（2026-12-06）。DOI 10.5281/zenodo.24886184
+\item
+  {[}R1{]}
+  木原範昭「三次元正方配列の三角形ループ積による四元数・八元数結晶の選択、カスケード融解、および視野角スペクトルの二極分裂（速報）」v1.0（2026-11-28）。DOI
+  10.5281/zenodo.24614041
+\item
+  {[}R2{]}
+  木原範昭「三次元正方配列の三角形ループ積における過冷却時間結晶背景、プローブ選別、および
+  4 段階・倍々エンタングルメント相転移（第 2 速報）」（2026-11-28）。DOI
+  10.5281/zenodo.24618400
+\item
+  {[}YM{]} 木原範昭「八元数の積からヤンミルズとディラックを読み出す ―
+  方向を逆にした思考実験：作用・距離・結合係数が一つの数であるという仮説
+  ―」v1.0（2026-11-20）。DOI 10.5281/zenodo.24387754
+\item
+  {[}H10{]} 木原範昭「時間発展を頂点化した有限完全関係閉系 ―― \(U^K=I\)
+  による \(N=1, K=4\)
+  最小厳密閉系と偶奇倍音の完全ネットワーク解析」v1.2（2026-09-15）。DOI
+  10.5281/zenodo.22763330
+\item
+  {[}H11{]} 木原範昭「複素数の集合から時空 (1＋3) への写像 ―
+  四元数による読み出しと部分投射 ―」v1.1（2026-10-18）。DOI
+  10.5281/zenodo.23452319
+\item
+  {[}H15{]}
+  木原範昭「木原理論の公理系」「木原理論の到達点」（2026-11-27、DOI
+  なし）。リポジトリの
+  \texttt{関連研究/\allowbreak{}Chandrasekaran\_\allowbreak{}Venkatesa/\allowbreak{}木原理論との比較/\allowbreak{}}
+\end{itemize}
+
+\subsubsection{自分の論文（掛ける順番の誤りの一覧。2.5
+節）}\label{ux81eaux5206ux306eux8ad6ux6587ux639bux3051ux308bux9806ux756aux306eux8aa4ux308aux306eux4e00ux89a72.5-ux7bc0}
+
+{[}Err{]}・{[}S{]}・{[}B{]}・{[}倍音{]}・{[}Hex{]}・{[}R1{]}（速報
+1）は上に挙げた。残りの 12 本は次のとおり。
+
+\begin{itemize}
+\item
+  {[}統合{]}
+  木原範昭「三次元正方配列の三角形ループ積からの量子・ゲージ・重力・フェルミオン構造の自発創発」（統合完成論文、2026-11-28）。DOI
+  10.5281/zenodo.24622201（Concept DOI 10.5281/zenodo.24622200）
+\item
+  {[}P1{]} 木原範昭「三角形ループ積 N = 64 の安定背景に外から状態を 1
+  つ追加する観察」v1.0（2026-12-07）。DOI 10.5281/zenodo.24932091
+\item
+  速報 A〜G。DOI
+  10.5281/zenodo.24672928（A）、24672930（B）、24675250（C）、24688106（D）、24704978（E）、24704980（F）、24714533（G、v1.1）
+\item
+  速報 H〜J。DOI
+  10.5281/zenodo.24749427（H）、24753058（I）、24766802（J）
+\end{itemize}
+
+題名は、リポジトリの論文目録
+\texttt{PAPERS\_\allowbreak{}ja.\allowbreak{}md} にある。
+
+\subsubsection{外部の文献}\label{ux5916ux90e8ux306eux6587ux732e-1}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}E9{]} J. C. Baez, ``The Octonions'', Bull. Amer. Math. Soc. 39(2),
+  145--205 (2002). DOI 10.1090/S0273-0979-01-00934-X
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+A　全計算の一覧}\label{ux4ed8ux9332-a-ux5168ux8a08ux7b97ux306eux4e00ux89a7}
+
+前回の論文の後（12 月 22 日〜28
+日）に行った計算の全部である。「採否」は、本稿の主張に使ったかどうかを示す。フォルダ名は、リポジトリの本稿のフォルダからの相対の場所である。\texttt{V7}
+は
+\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bigexp\_\allowbreak{}v0\_\allowbreak{}7\_\allowbreak{}normalization\_\allowbreak{}by\_\allowbreak{}parameter}、\texttt{V10}
+は
+\texttt{unified\_\allowbreak{}engine\_\allowbreak{}v2/\allowbreak{}bitexact\_\allowbreak{}v1\_\allowbreak{}0\_\allowbreak{}complex\_\allowbreak{}cells}
+を指す。
+
+\subsubsection{A.1 走行（古い走行系 v0\_7、12 月 22 日〜25
+日）}\label{a.1-ux8d70ux884cux53e4ux3044ux8d70ux884cux7cfb-v0_712-ux6708-22-ux65e525-ux65e5}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2316}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2211}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1789}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+計算（\texttt{V7/\allowbreak{}runs/\allowbreak{}} のフォルダ）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/22 & \texttt{five\_\allowbreak{}ways\_\allowbreak{}20261222} &
+基点の状態、ギチギチ。種なし・種あり。\(N = 8\)・64 & 正規化 5 通り。4
+万歩（\(N = 64\) 種ありは 5,000 歩） & 主張 2 \\
+12/22 &
+\texttt{past\_\allowbreak{}37\_\allowbreak{}runs\_\allowbreak{}triangle\_\allowbreak{}20261222}
+& 過去の走行 37 本と同じ初期値 & 三角形ごと。元と同じ長さ & 主張 2 \\
+12/22 &
+\texttt{one\_\allowbreak{}pair\_\allowbreak{}6\_\allowbreak{}runs\_\allowbreak{}20261222}
+& 粒 1 つ、\(N = 12\)。乱れなし・\(2^{-14}\)・\(2^{-10}\) を外に &
+なし・三角形ごと。4,096 ビット、2,000 歩。6 本 & 主張 2 \\
+12/22 &
+\texttt{one\_\allowbreak{}pair\_\allowbreak{}none\_\allowbreak{}6000\_\allowbreak{}steps\_\allowbreak{}20261222}
+& 粒 1 つ、\(N = 12\)。乱れ \(2^{-14}\)・\(2^{-10}\) を外に &
+正規化なし。12,288 ビット、6,000 歩 & 主張 3 \\
+12/23 &
+\texttt{one\_\allowbreak{}pair\_\allowbreak{}3\_\allowbreak{}controls\_\allowbreak{}6000\_\allowbreak{}steps\_\allowbreak{}20261223}
+& 粒 1 つの対照 3 本 & 同上 & 主張 3 の裏づけ \\
+12/23 &
+\texttt{sparse\_\allowbreak{}n8\_\allowbreak{}2x2x2\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}20261223}
+& 種を入れた 2×2×2、\(N = 8\) & 全歩保存 & 経緯（種ありのずれの規則） \\
+12/24 &
+\texttt{one\_\allowbreak{}pair\_\allowbreak{}inside\_\allowbreak{}and\_\allowbreak{}outside\_\allowbreak{}6000\_\allowbreak{}steps\_\allowbreak{}20261224}、\texttt{…\_\allowbreak{}2p12\_\allowbreak{}2p11\_\allowbreak{}…}
+& 粒 1
+つ、乱れを中と外に。\(2^{-14}\)・\(2^{-12}\)・\(2^{-11}\)・\(2^{-10}\) &
+正規化なし、6,000 歩 & 主張 3 \\
+12/24 &
+\texttt{one\_\allowbreak{}pair\_\allowbreak{}four\_\allowbreak{}strengths\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}20261224}
+& 同上、4 つの強さ & 全歩保存 & 主張 3（2 次の式との比較） \\
+12/24 &
+\texttt{two\_\allowbreak{}pairs\_\allowbreak{}perpendicular\_\allowbreak{}axes\_\allowbreak{}6000\_\allowbreak{}steps\_\allowbreak{}20261224}、\texttt{…\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}…}
+& 軸が違う粒 2 つ & 正規化なし、6,000 歩 & 4.3 節。主張には数えない \\
+12/25 &
+\texttt{packed\_\allowbreak{}rotating\_\allowbreak{}levels\_\allowbreak{}20261225}
+& 回転の段 1〜4 つ、\(N = 4\)〜64。角
+23/124・3/16・\(\cos = 3/5\)。乱れなし・c14・1 か所 & 正規化なし。1,024
+ビット 240 歩（\(N = 64\) は 512 ビット 30 歩）。61 本 & 主張 4 \\
+12/25 & \texttt{quaternion\_\allowbreak{}level\_\allowbreak{}20261225} &
+四元数の段に 3 つの向きの回転。\(N = 4\)〜32（乱れありは
+\(N = 8\)・16・32） & 同上。24 本 & 主張 4 \\
+12/25 &
+\texttt{left\_\allowbreak{}frame\_\allowbreak{}right\_\allowbreak{}phase\_\allowbreak{}20261225}
+& 左に積表の枠、右に板ごとの位相 & 同上。整数の固有値の計算を含む & 主張
+4 \\
+12/25 &
+\texttt{cross\_\allowbreak{}n8\_\allowbreak{}same\_\allowbreak{}conditions\_\allowbreak{}as\_\allowbreak{}n64\_\allowbreak{}20261225}
+& 十字型に落ち着く初期値、\(N = 8\)。種なし・種 \(2^{-14}\) &
+正規化なし、512 ビット、1,000 歩 & 5.4 節 \\
+12/25 &
+\texttt{cross\_\allowbreak{}n64\_\allowbreak{}long\_\allowbreak{}run\_\allowbreak{}20261225}
+& 同じ、\(N = 64\) & 同上 & 5.4 節 \\
+12/25 &
+\texttt{cross\_\allowbreak{}n8\_\allowbreak{}triangle\_\allowbreak{}normalization\_\allowbreak{}20261225}
+& 同じ、\(N = 8\) & 三角形ごと。4 万歩まで継続 & 5.4 節、主張 2 \\
+12/25 &
+\texttt{pairs\_\allowbreak{}1\_\allowbreak{}to\_\allowbreak{}6\_\allowbreak{}20261225}
+& 粒 1〜6 個 & 計算時間の見積もりだけ & 保留。走行していない \\
+\end{longtable}
+}
+
+\subsubsection{A.2 走行（作り直した走行系、12 月 26 日〜27
+日）}\label{a.2-ux8d70ux884cux4f5cux308aux76f4ux3057ux305fux8d70ux884cux7cfb12-ux6708-26-ux65e527-ux65e5}
+
+どれも \(N = 8\)（照合 3 と積の表は 2×2×2 を含む）、正規化なし（照合 1
+は 5 通り）、576 ビット、1,000 歩、全歩保存、種なし（最後の行を除く）。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2842}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2211}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1789}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+計算（フォルダ）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+初期値
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+走行系
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/26 &
+\texttt{V10/\allowbreak{}runs/\allowbreak{}check\_\allowbreak{}1\_\allowbreak{}n8\_\allowbreak{}same\_\allowbreak{}30\_\allowbreak{}runs\_\allowbreak{}as\_\allowbreak{}v0\_\allowbreak{}8\_\allowbreak{}20261226}
+& 古い走行系 v0\_8 と同じ 30 走行 & v1\_0 & 主張 1 \\
+12/26 &
+\texttt{V10/\allowbreak{}runs/\allowbreak{}check\_\allowbreak{}2\_\allowbreak{}answer\_\allowbreak{}check\_\allowbreak{}20261226}、\texttt{check\_\allowbreak{}3\_\allowbreak{}n8\_\allowbreak{}and\_\allowbreak{}2x2x2\_\allowbreak{}20261226}
+& 同上と 2×2×2 & v1\_0 & 主張 1 \\
+12/26 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}complex\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}sets\_\allowbreak{}5\_\allowbreak{}sets\_\allowbreak{}…\_\allowbreak{}20261226}
+& 厳密な複素数、作り方 A の 5 組 & v1\_1 & 主張 5 \\
+12/26 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}chirp\_\allowbreak{}phase\_\allowbreak{}plates\_\allowbreak{}2\_\allowbreak{}files\_\allowbreak{}…\_\allowbreak{}20261226}
+& 作り方 B の \((1,3)\)・\((1,15)\) & v1\_1 & 主張 5 \\
+12/27 &
+\texttt{check\_\allowbreak{}octonion\_\allowbreak{}product\_\allowbreak{}table\_\allowbreak{}of\_\allowbreak{}bitexact\_\allowbreak{}v1\_\allowbreak{}2\_\allowbreak{}n2\_\allowbreak{}one\_\allowbreak{}step\_\allowbreak{}4\_\allowbreak{}initial\_\allowbreak{}values\_\allowbreak{}…\_\allowbreak{}20261227}
+& 2×2×2、1 歩、4 つの初期値 & v1\_2 & 主張 1 \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}control\_\allowbreak{}1\_\allowbreak{}real\_\allowbreak{}…\_\allowbreak{}20261227}
+& 実数の set\_1 & v1\_2 & 対照（v1\_1 と同じ値） \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}control\_\allowbreak{}2\_\allowbreak{}complex\_\allowbreak{}…\_\allowbreak{}6\_\allowbreak{}files\_\allowbreak{}…\_\allowbreak{}20261227}
+& 複素数 6 本 & v1\_2 & 対照（v1\_1 と同じ値） \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}octonion\_\allowbreak{}45\_\allowbreak{}degree\_\allowbreak{}steps\_\allowbreak{}4\_\allowbreak{}patterns\_\allowbreak{}…\_\allowbreak{}20261227}
+& 八元数、45 度ずつ、4 パターン & v1\_2 & 主張 6 \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}octonion\_\allowbreak{}unit\_\allowbreak{}size\_\allowbreak{}steps\_\allowbreak{}2\_\allowbreak{}patterns\_\allowbreak{}…\_\allowbreak{}20261227}
+& 八元数、大きさ 1、2 パターン & v1\_2 & 主張 6 \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}octonion\_\allowbreak{}plate\_\allowbreak{}j\_\allowbreak{}along\_\allowbreak{}e\_\allowbreak{}j\_\allowbreak{}commuting\_\allowbreak{}real\_\allowbreak{}tables\_\allowbreak{}2\_\allowbreak{}sets\_\allowbreak{}…\_\allowbreak{}20261227}
+& 八元数、板 \(j\) を \(e_j\) に、2 組 & v1\_2 & 主張 6・7 \\
+12/27 &
+\texttt{run\_\allowbreak{}n8\_\allowbreak{}octonion\_\allowbreak{}plate\_\allowbreak{}j\_\allowbreak{}along\_\allowbreak{}e\_\allowbreak{}j\_\allowbreak{}with\_\allowbreak{}a\_\allowbreak{}seed\_\allowbreak{}…\_\allowbreak{}4\_\allowbreak{}files\_\allowbreak{}…\_\allowbreak{}20261227}
+& 同上に種 \(2^{-8}\) を 1 セル（初期値に 1 回） & v1\_2 & 主張 6・7 \\
+\end{longtable}
+}
+
+\subsubsection{A.3
+厳密計算・数え上げ・初期値の生成}\label{a.3-ux53b3ux5bc6ux8a08ux7b97ux6570ux3048ux4e0aux3052ux521dux671fux5024ux306eux751fux6210}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3368}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2842}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2211}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+計算（フォルダ）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/23〜24 &
+\texttt{V7/\allowbreak{}runs/\allowbreak{}check\_\allowbreak{}exact\_\allowbreak{}rule\_\allowbreak{}2x2x2\_\allowbreak{}20261223}、\texttt{check\_\allowbreak{}exact\_\allowbreak{}rule\_\allowbreak{}pairs\_\allowbreak{}20261223}、\texttt{exact\_\allowbreak{}one\_\allowbreak{}pair\_\allowbreak{}20261224}、\texttt{analysis\_\allowbreak{}*}
+& 種ありのずれの規則、粒の 1 歩の式、1 次の 720 方向、2 次・3 次の式 &
+主張 3 の裏づけ \\
+12/25 &
+\texttt{V7/\allowbreak{}runs/\allowbreak{}left\_\allowbreak{}frame\_\allowbreak{}right\_\allowbreak{}phase\_\allowbreak{}20261225/\allowbreak{}exact\_\allowbreak{}spectrum}
+& 四元数の積表の固有値（整数） & 主張 4 \\
+12/25 &
+\texttt{V7/\allowbreak{}runs/\allowbreak{}neutral\_\allowbreak{}directions\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}n8\_\allowbreak{}packed\_\allowbreak{}background\_\allowbreak{}20261225}
+& ギチギチの背景の残る向き（整数） & 5.5 節 \\
+12/26 &
+\texttt{exact\_\allowbreak{}cells\_\allowbreak{}8\_\allowbreak{}phases\_\allowbreak{}times\_\allowbreak{}power\_\allowbreak{}of\_\allowbreak{}2\_\allowbreak{}enumeration\_\allowbreak{}of\_\allowbreak{}2x2x2\_\allowbreak{}states\_\allowbreak{}closed\_\allowbreak{}under\_\allowbreak{}tri\_\allowbreak{}20261226}
+& 2×2×2 の数え上げ & 主張 5 \\
+12/26 &
+\texttt{complex\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}sets\_\allowbreak{}n8\_\allowbreak{}exact\_\allowbreak{}cells\_\allowbreak{}5\_\allowbreak{}sets\_\allowbreak{}initial\_\allowbreak{}values\_\allowbreak{}only\_\allowbreak{}20261226}、\texttt{review\_\allowbreak{}of\_\allowbreak{}complex\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}sets\_\allowbreak{}…}
+& 作り方 A の初期値と査読 & 主張 5 \\
+12/26 &
+\texttt{chirp\_\allowbreak{}phase\_\allowbreak{}plates\_\allowbreak{}n8\_\allowbreak{}twisted\_\allowbreak{}shift\_\allowbreak{}c8\_\allowbreak{}equals\_\allowbreak{}i\_\allowbreak{}…\_\allowbreak{}20261226}、\texttt{review\_\allowbreak{}of\_\allowbreak{}chirp\_\allowbreak{}phase\_\allowbreak{}plates\_\allowbreak{}…}
+& 作り方 B の表（1,024 通り）、初期値、査読 & 主張 5 \\
+12/27 &
+\texttt{count\_\allowbreak{}path\_\allowbreak{}of\_\allowbreak{}45\_\allowbreak{}degree\_\allowbreak{}steps\_\allowbreak{}…\_\allowbreak{}20261227}
+& 45 度の道筋の数え上げ（56 歩で戻る） & 7.2 節 \\
+12/27 &
+\texttt{octonion\_\allowbreak{}initial\_\allowbreak{}value\_\allowbreak{}sets\_\allowbreak{}n8\_\allowbreak{}…\_\allowbreak{}20261227}（4
+フォルダ） & 八元数の初期値 4 種類 & 主張 6 \\
+12/27 &
+\texttt{review\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}2\_\allowbreak{}octonion\_\allowbreak{}runs\_\allowbreak{}…\_\allowbreak{}compared\_\allowbreak{}exactly\_\allowbreak{}with\_\allowbreak{}the\_\allowbreak{}value\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}formula\_\allowbreak{}v1\_\allowbreak{}20261227}
+& 全セル全歩を式と比べる & 主張 6 \\
+12/27 &
+\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}audit\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}38\_\allowbreak{}tri\_\allowbreak{}papers\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261227}
+& 38 本の論文の掛ける順番の照合 & 主張 1 \\
+12/27 &
+\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}inventory\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}early\_\allowbreak{}python\_\allowbreak{}tri\_\allowbreak{}papers\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261227}
+& 初期の Python の論文の一覧（再現テストの準備） &
+使わない。再現テストは行わなかった \\
+12/28 &
+\texttt{exact\_\allowbreak{}integer\_\allowbreak{}check\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}seed\_\allowbreak{}confinement\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261228}
+& 種の閉じ込めの厳密計算 & 主張 8 \\
+\end{longtable}
+}
+
+\subsubsection{A.4
+読出しと分析}\label{a.4-ux8aadux51faux3057ux3068ux5206ux6790}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2737}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3368}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2316}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+計算（フォルダ）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+採否
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/22 & \texttt{V7} の 23
+本のプログラム（\texttt{分析記録\_\allowbreak{}局在して形が壊れず…\_\allowbreak{}20261222.\allowbreak{}md}
+に一覧） & 局在して回り続ける状態の探索。32 の巡回、四元数の組、675
+本の調べ、粒の発見、粒 1 つの 2 万歩、粒 2〜3 つ &
+経緯。正式な走行系でない計算で、主張に数えない \\
+12/23 &
+\texttt{V7/\allowbreak{}runs/\allowbreak{}readout\_\allowbreak{}*\_\allowbreak{}20261223}
+& 外の値の育ち方、ゼロのマス & 主張 3 の裏づけ \\
+12/26 &
+\texttt{analysis\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}7\_\allowbreak{}runs\_\allowbreak{}n8\_\allowbreak{}exact\_\allowbreak{}complex\_\allowbreak{}states\_\allowbreak{}readout\_\allowbreak{}defined\_\allowbreak{}first\_\allowbreak{}program\_\allowbreak{}v1\_\allowbreak{}20261226}
+& 7 本の読出し（定義を先に固定） & 主張 5 \\
+12/26 &
+\texttt{withdrawn\_\allowbreak{}first\_\allowbreak{}attempt\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}analysis\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}7\_\allowbreak{}runs\_\allowbreak{}…\_\allowbreak{}20261226}
+& 7 本の最初の分析 & 取り下げ。プログラムを途中で 3
+回書き換えたため使わない \\
+12/27 &
+\texttt{analysis\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261227}（8
+フォルダ） & 振幅と位相、向き、動いた角の和 & 主張 6 \\
+12/27 &
+\texttt{count\_\allowbreak{}angle\_\allowbreak{}to\_\allowbreak{}the\_\allowbreak{}direction\_\allowbreak{}n\_\allowbreak{}steps\_\allowbreak{}before\_\allowbreak{}…}（2
+フォルダ） & \(n\) 歩前との角 & 主張 6 \\
+12/27 &
+\texttt{review\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}4\_\allowbreak{}octonion\_\allowbreak{}runs\_\allowbreak{}…\_\allowbreak{}cells\_\allowbreak{}not\_\allowbreak{}zero\_\allowbreak{}parts\_\allowbreak{}not\_\allowbreak{}zero\_\allowbreak{}and\_\allowbreak{}mantissa\_\allowbreak{}bits\_\allowbreak{}…}
+& 値のあるセル、成分、ビット数 & 主張 6・7 \\
+12/27 &
+\texttt{count\_\allowbreak{}signed\_\allowbreak{}angle\_\allowbreak{}…}、\texttt{count\_\allowbreak{}whether\_\allowbreak{}the\_\allowbreak{}angle\_\allowbreak{}is\_\allowbreak{}multiplied\_\allowbreak{}by\_\allowbreak{}3\_\allowbreak{}…}
+& 符号つきの角、3 倍の規則、止まった角 & 主張 6 \\
+12/27 & \texttt{trial\_\allowbreak{}figures\_\allowbreak{}…}（4
+フォルダ） & 試しの図（全 512 セルなど） & 使わない \\
+12/28 &
+\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}rejudgment\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}38\_\allowbreak{}tri\_\allowbreak{}papers\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261228}
+& 公開論文 38 本の区分の判定のし直し（名指しのプログラムから拾った 4,286
+行）、numpy の掛ける順の確認、縮約した 3
+次式の係数の出どころ、名前から見つからなかった 8 つの特定 & 主張 1（2.5
+節） \\
+12/28 &
+\texttt{確認記録\_\allowbreak{}数値実験論文の査読で確かめきれていなかった3点\_\allowbreak{}…\_\allowbreak{}20261228.\allowbreak{}md}
+& 走行系のソース 13 個の掛ける順の行番号、12/22 の探索の数字の照合 &
+主張 1（2.2 節）、4.1 節・4.3 節 \\
+12/28 &
+\texttt{count\_\allowbreak{}smallest\_\allowbreak{}angle\_\allowbreak{}between\_\allowbreak{}successive\_\allowbreak{}directions\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}step\_\allowbreak{}all\_\allowbreak{}512\_\allowbreak{}cells\_\allowbreak{}6\_\allowbreak{}octonion\_\allowbreak{}runs\_\allowbreak{}without\_\allowbreak{}seed\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261228}
+& 種なしの 6 本の、1
+歩前の向きとの角の最小値（全歩・全セル）。保存済みの状態の読出し & 主張
+6（向きは毎歩動く） \\
+\end{longtable}
+}
+
+\subsubsection{A.5 図}\label{a.5-ux56f3}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2632}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5789}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+フォルダ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/28 &
+\texttt{figures\_\allowbreak{}added\_\allowbreak{}for\_\allowbreak{}the\_\allowbreak{}numerical\_\allowbreak{}experiment\_\allowbreak{}paper\_\allowbreak{}from\_\allowbreak{}saved\_\allowbreak{}data\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261228}
+& 図 2・9・10・13（\texttt{figures/\allowbreak{}}）と図
+15（\texttt{figures\_\allowbreak{}v3/\allowbreak{}}。\texttt{figures/\allowbreak{}}
+の図 A5
+は右の枠の縦軸が合わず読めなかったので、同じ表から描き直した）。\texttt{figures\_\allowbreak{}v4/\allowbreak{}}
+は、英語の図 2（図 A1）と英語の図 15
+を同じ表から描き直したものである。英語版で、図 A1 の題が左右で切れ、図
+15
+の右の枠の縦軸の文字が題に重なっていたためである。\texttt{figures\_\allowbreak{}v5/\allowbreak{}}
+は、英語の図 7・8 を 12 月 25
+日の図のプログラムが書いた表から描き直したものである。英語版で題が右で切れていたためで、本稿の英語版はこの
+4 枚を使う \\
+12/28 &
+\texttt{figures\_\allowbreak{}added\_\allowbreak{}for\_\allowbreak{}the\_\allowbreak{}numerical\_\allowbreak{}experiment\_\allowbreak{}paper\_\allowbreak{}v2\_\allowbreak{}…\_\allowbreak{}20261228}
+& 図 1・14・16。\texttt{figures\_\allowbreak{}v11/\allowbreak{}}
+を使う。\texttt{figures/\allowbreak{}}・\texttt{figures\_\allowbreak{}v3/\allowbreak{}}
+は表示の不具合がある前の版、\texttt{figures\_\allowbreak{}v4/\allowbreak{}}〜\texttt{figures\_\allowbreak{}v6/\allowbreak{}}
+は査読を受けて図 1
+の文面を直す前の版、\texttt{figures\_\allowbreak{}v7/\allowbreak{}} は図
+1 の読みの 2
+行目が枠の右にはみ出した版、\texttt{figures\_\allowbreak{}v8/\allowbreak{}}
+は英語の図 1
+の題が紙面の左右にはみ出した版、\texttt{figures\_\allowbreak{}v9/\allowbreak{}}
+は英語の図 A7
+の表の題が紙面の左にはみ出した版、\texttt{figures\_\allowbreak{}v10/\allowbreak{}}
+は図 1 の主張 6 が「位相は毎歩動く」のままの版 \\
+12/28 &
+\texttt{svg\_\allowbreak{}and\_\allowbreak{}png\_\allowbreak{}of\_\allowbreak{}…\_\allowbreak{}20261228}（5
+フォルダ） & 既存の図の SVG。元のプログラムを変えずに走らせ直し、PNG
+が元と画素まで同じことを確かめた。\texttt{…\_\allowbreak{}v1\_\allowbreak{}…}
+のうち 2 つは途中で止まり、\texttt{…\_\allowbreak{}v2\_\allowbreak{}…}
+でやり直した \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+B　再現手順}\label{ux4ed8ux9332-b-ux518dux73feux624bux9806}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  リポジトリを取得する。本稿のフォルダは
+  \texttt{次元の生成構造/\allowbreak{}四元数と八元数の倍音・中心位相・波の広がり\_\allowbreak{}20261204/\allowbreak{}}
+  である。
+\item
+  走行系は、各版のフォルダの \texttt{Makefile}
+  で作る。実行ファイルと、走行の毎歩の状態ファイル（\texttt{states/\allowbreak{}}）は、リポジトリに入れていない。状態ファイルの
+  SHA-256 の一覧を、各走行のフォルダに置いている。
+\item
+  初期値は、初期値のフォルダのプログラムで作る。乱数は使っていないので、同じファイルが出来る。
+\item
+  走行の条件は、各走行のフォルダの記録にある。作り直した走行系の走行は
+  \texttt{--normalize none --prec 576}、1,000 歩、全歩保存である。
+\item
+  読出し・数え上げ・図のプログラムは、各フォルダにあり、定義の文書、結果の表（tsv）、実行の記録、SHA-256
+  の一覧と組になっている。
+\item
+  主張 8
+  は、走行系を使わない。\texttt{exact\_\allowbreak{}integer\_\allowbreak{}check\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}seed\_\allowbreak{}confinement\_\allowbreak{}…\_\allowbreak{}v1\_\allowbreak{}20261228}
+  のプログラム 1 本で、Python の整数だけで計算する。\(N = 8\) の 11
+  歩目に約 4 分半、\(N = 64\) の 8 歩目に約 14 分かかった。
+\item
+  12 月 22 日の探索（付録 A.4 の 1
+  行目）は、その場で書いた計算である。プログラムは残してあるが、正式な走行系による取り直しはしていない。
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+C　記号と用語}\label{ux4ed8ux9332-c-ux8a18ux53f7ux3068ux7528ux8a9e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+記号・用語
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+意味
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(T_{ijk}\) & \(N \times N \times N\)
+の配列。セル（マス）の値は実数、複素数、または八元数 \\
+\(\mathrm{Tri}\) & 三角形ループ積。式 (1) \\
+\(M_j\) & 板。2 番目の添字 \(j\) を固定した \(N \times N\) の行列 \\
+\(\tau\)、歩 & Tri を施した回数。時間とは読まない \\
+\(e_0, \dots, e_7\) & 八元数の単位。\(e_0 = 1\) \\
+\(d\) & \(i \oplus j \oplus k\)。添字の XOR の値 \\
+\(C_n\) & \(n\) 歩前の向きとの角 \\
+指数部・仮数部 & 値を（仮数部）×
+2\^{}（指数部）と書いたときの二つの部分 \\
+精度 & 仮数部のビット数の上限 \\
+正規化 & 毎歩、決まった範囲の大きさで割ること。本稿の基本は「しない」 \\
+スカスカ・ギチギチ &
+値のあるマスが少ない状態・全部のマスに値がある状態 \\
+配列 1 & 安定な周期 2 の 2×2×2 の符号配列 \\
+粒 & 4.1 節 \\
+段 & 直積の因子 \\
+種 & 初期値の 1 か所に足す小さい値。本稿では初期値に 1 回だけ入れる \\
+乱れ &
+全部のマス、または決まった範囲のマスに足す小さい値。乱数ではなく、式で決める \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{付録
+D　外れた予想と、途中の誤りの一覧}\label{ux4ed8ux9332-d-ux5916ux308cux305fux4e88ux60f3ux3068ux9014ux4e2dux306eux8aa4ux308aux306eux4e00ux89a7}
+
+本稿の実験の途中で外れた予想と、著者の側の誤りを、そのまま並べる。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3810}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+日付
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+予想・誤り
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+実際
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12/22 & 正規化を入れれば、安定に回り続ける状態が増える &
+「三角形ごと」は形を保つが、動きも止めた（3 節） \\
+12/22 & 粒を 2 つ、3 つと増やせば、相手のいる関係が読める &
+乱れに耐える形では見つからなかった（4.3 節。正式な走行系では未確認） \\
+12/25 & 回転の段を増やせば、位相の自由度が 3 つになる & 乱れで 1
+つに減った（5.2 節、5.3 節） \\
+12/25 & 向きを配った初期値は、落ち着いた先で向きの分布を持つ & 3
+つのベクトルの掛け算に落ちて止まった（5.4 節） \\
+12/25 & 実験の大きさに \(N = 4\)・16・32 を使った & 系列の大きさは
+\(N = 8\)・64・512 である。5 節の一部はこの大きさのまま残っている（11.2
+節） \\
+12/26 & 古い走行系が、仮数部の丸めをライブラリに任せていた（誤り） &
+走行系を作り直した（2.1 節） \\
+12/26 & 角 23/124 周を \(\cos\) と \(\sin\) で置いた &
+無理数なので置いた時点で丸めが入る。2 のべき乗だけの初期値に変えた（6.1
+節） \\
+12/26 & 7 本の最初の分析で、プログラムを途中で書き換えた &
+取り下げて、定義を先に固定してやり直した（付録 A.4） \\
+12/27 & 走行系の掛ける順番は、式の順である & ソース 13 個（11
+版）の全部で違っていた。走行系を使った公開論文は 5
+本。式と違う順、または順番を決めていないプログラムを持つ公開論文は、合わせて
+18 本（2.2 節、2.5 節） \\
+12/27 & 八元数のセルで 45 度ずつ傾ければ、位相が回り続ける & 2
+歩の周期の振れだった（7.2 節） \\
+12/27 & 動いた角の和が伸びているので、回転している & \(n\)
+歩前との角を数えると、回転ではなかった（7.2 節） \\
+12/27 & 種を入れれば、自発的に構造ができて回るかもしれない &
+成分の組はできたが、角は止まるか、一方向の回転とは言えない動き方をするかだった（正味の回転は動いた合計の約
+8 \% で、0 とも言えない。7.5 節） \\
+12/28 & 種の閉じ込めで、\(N = 64\) も 2 歩目から規則の数になる & 3
+歩目からだった（9.3 節） \\
+12/28 & 本稿の最初の原稿で、中心の読みを「厳密なのは 4
+歩目まで」と書いた & 4 歩は 576
+ビットという精度で決まる数で、系の性質ではない。9
+節では同じ種類の系を整数で 11
+歩、丸めずに計算している。精度によらない言い方（書くのに要る長さが毎歩約
+3 倍になる）に直した \\
+12/28 & 同じ原稿で「桁を増やしているのは掛け算ではなく和」と書いた &
+和は 1 項で書けない数を最初に作るだけで、そのあと長さを 3
+倍にするのは掛け算である（8 節） \\
+12/28 & 同じ原稿で「実数の Tri では結合係数が有るか無いかだけ」と書いた
+&
+有るか無いかなのは、どの三つ組がつながるかである。重みは三つ目のセルの値で、連続な数である（9.4
+節） \\
+12/28 & 同じ原稿で、古い走行系での結果（主張
+2〜4）を、ほかの主張と同じ段に並べた &
+二段に分け、著者の読みの根拠から外した \\
+12/28 & 同じ原稿で、2×2×2 の数え上げを「残った状態の形の周期は 1 か 2
+だけ」とだけ書いた & 指数だけで書けるまま、3〜4 歩目に大きさの比が
+\(2^{30}\) を超えた状態が 8,576 個と 1,692
+個ある（その先は追っていない）。全マスが 0 になる状態も 43,328 個と
+2,882 個ある。本文と読みに入れた（6.2 節） \\
+12/28 & 同じ原稿で、Part 11 を「Tri
+を計算するプログラムを名指ししていない」に入れ、走行系を「13
+版」と書いた & Part 11 は別の添字の並びで Tri
+を計算している。走行系はソース 13 個で、版の番号では 11 である（2.2
+節、2.5 節） \\
+12/28 & 同じ原稿で、速報 1 と統合完成論文を「式どおり」に数え、誤りを 16
+本と書いた & 2 本は numpy 任せだけのプログラム（6 本、1
+本）を本文の結果に使っている。{[}Hex{]} と同じ基準で誤りに数え、18
+本に直した（2.5 節） \\
+12/28 & 同じ原稿で、\(N = 64\) の閉じ込めを「\(N = 8\)
+と同じ規則」と書いた & \(N = 64\)
+の規則は、外側の添字の条件が加わる（9.3 節） \\
+12/28 & 図 15 の右の枠が、縦軸の範囲が合わず読めなかった &
+同じ表から描き直した \\
+12/28 & 同じ原稿で、四元数版の「形が崩れる」（13〜20 歩）と「1
+枚の行列の実数倍になる」（そのあと）を 1 つにまとめた &
+分けて書いた（5.3 節） \\
+12/28 & 同じ原稿で、スカスカの「マスごと」の正規化を「60
+歩で止める」と書いた & 10〜20 歩で壊れ、66 歩で全部 0 になる（3.1
+節） \\
+12/28 & 同じ原稿の直しで、回転の段 4 つの頭打ちを「0.8876。保存した値は
+0.88759\ldots」と書いた & 別の列（板の角）の値を読み違えた。保存した値は
+0.88694 で、図の注記の 0.887 が正しい（5.2 節） \\
+12/28 & 同じ原稿で、\((1, 15)\) を条件を全部満たす 16 通りの 1
+つと書いた & \((1, 15)\) は 16 通りに入らない、動かない対照である（6.3
+節） \\
+12/28 & 同じ原稿で、「12 月 8 日の記録は 10
+歩目以降の数しか述べていない」と書いた & 記録は、336 個が 3〜10
+歩のどこかで加わると述べていた（9.3 節） \\
+12/28 & 同じ原稿で、2 次の式の一致を「2 \% 以内」と書いた &
+予備の計算の値だった。正式な計算では 0.09 \% と 5.9 \% である（4.2
+節） \\
+12/28 & 同じ原稿で、数の範囲を元データより広く、または狭く書いた所が 11
+か所あった & セル 1 つの数を全体の数のように書いた所、最後の 100
+歩の範囲を全区間のように書いた所などを、元の表のとおりに直した（3.1・4.2・5.1・5.4・6.3・7.2・7.3・7.5
+節、付録 A.1） \\
+12/28 & 同じ原稿で、八元数の 6 本を「位相は毎歩動く」と、数えずに書いた
+& 1
+歩前の向きとの角を全歩・全セルで数え、「向きは毎歩動く」に直して数を書いた（7.2
+節、7.3 節） \\
+12/28 & 同じ原稿で、粒 1 つの 720 方向を、12 月 22 日の数え方（9 倍が 4
+方向）だけで書いた & 12 月 24 日の分数の計算（3 倍が 2
+方向）と並べ、数えているものの違いを書いた（4.1 節） \\
+12/28 &
+同じ原稿で、「正味の回転は無い」「同じ向きへ回り続けるセルは無い」と数を出さずに書いた
+& 数を書いた（7.5 節） \\
+12/28 & 本稿の主張の下書き & 元の結果と照合して 8
+か所を直した（\texttt{確認記録\_\allowbreak{}数値実験論文の主張の下書きを元の実験結果と照合\_\allowbreak{}…\_\allowbreak{}20261228.\allowbreak{}md}） \\
+\end{longtable}
+}
+
+\end{document}
