@@ -3,8 +3,8 @@
 
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
-**Date**: December 28, 2026 (v1.1)
-**Version DOI**: 10.5281/zenodo.25714735 (v1.1; v1.0 is 10.5281/zenodo.25710208)
+**Date**: December 28, 2026 (v1.2)
+**Version DOI**: 10.5281/zenodo.25716193 (v1.2; v1.1 is 10.5281/zenodo.25714735, v1.0 is 10.5281/zenodo.25710208)
 **Concept DOI**: 10.5281/zenodo.25710207
 **License**: CC BY 4.0
 **Type**: A hypothesis and discussion paper. It is not a paper of proofs, and not a paper of numerical experiments. It also serves as a summary of the research since April 2026, and it reconsiders the direction from here. No new runs were made.
@@ -618,7 +618,7 @@ Among the external references, the ones read as far as the relevant passages of 
 - Draft 5 (2026-12-28): revised after the points of the fourth review by another conversation of Claude Code. In the paragraph on curvature in Section 8.2, the statement that between "uniform" and "does not stop" there are rungs where the series stops at a finite order was added. In Section 8.1, it was stated explicitly that the phase equal to the enclosed area is a difference of products of exponents. The XSci number was added to [NumExp].
 - v1.0 (2026-12-28): draft 5 was made the public version. The DOI was entered, and the English version and the English figures were made. The content of the main text is the same as draft 5.
 - v1.1 (2026-12-28): the file name of the Japanese version (md, tex, pdf) was shortened. The name of v1.0 was 283 bytes long and exceeded the limit of 255 bytes for one file name on Linux, so the repository could not be checked out on GitHub. Apart from the lines of date, version and Version DOI and this entry, the text is the same as v1.0.
-- Draft of v1.2 (2026-12-28; not yet published; the lines of date, version and Version DOI are still those of v1.1): the points raised by the 3 AI reviews of XSci (xPeerd, AI Review by XSci, Reviewer3) were checked against the text and against [NumExp], and the errors and the places where the explanation was not enough were corrected. The claims have not been weakened.
+- v1.2 (2026-12-28): the points raised by the 3 AI reviews of XSci (xPeerd, AI Review by XSci, Reviewer3) were checked against the text and against [NumExp], and the errors and the places where the explanation was not enough were corrected. The claims have not been weakened.
   - Section 3.2: the explanation of the identity was corrected. What is squared on the right side is $|z|^2$, and the identity holds whether or not $\sum z_n^2 = 0$.
   - Section 3.3: $a^2 + (ib)^2$ was written in row 1 of the table. In row 3, the quantity before squaring and the formula of the interference term were written, and that it is the square taken with the conjugate was written below the table. The condition for the interference term to vanish was made exact. That $\sum z_n = 0$ is needed to move to row 2 was written.
   - Section 3.4: it was stated that $\sum z_n = 0$ does not follow from the definition of self-consistency of Section 3.1 (the example $z = (1, i)$), and that it is the author's hypothesis.

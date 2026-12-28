@@ -13,9 +13,9 @@ published: true
 ## 論文（Zenodo・日英 PDF・記録と図のプログラム一式）
 
 - **Concept DOI（常に最新版を指します）**: https://doi.org/10.5281/zenodo.25710207
-- **Version DOI（v1.1）**: https://doi.org/10.5281/zenodo.25714735（v1.0 は https://doi.org/10.5281/zenodo.25710208 。v1.1 は日本語版のファイル名を短くしただけで、本文は同じ）
-- **日本語 PDF**: https://zenodo.org/records/25714735/files/%E8%AB%96%E6%96%87_%E6%80%9D%E8%80%83%E5%AE%9F%E9%A8%93_%E4%B8%80%E8%88%AC%E7%9B%B8%E5%AF%BE%E6%80%A7%E7%90%86%E8%AB%96%E3%81%A8%E6%A8%99%E6%BA%96%E7%90%86%E8%AB%96%E3%81%AF%E3%81%AA%E3%81%9C%E8%BF%91%E5%82%8D%E5%B9%B3%E5%9D%A6%E3%81%A7%E9%AB%98%E7%B2%BE%E5%BA%A6%E3%81%A7%E3%81%AA%E3%81%9C%E7%B5%B1%E5%90%88%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B_20261228.pdf
-- **English PDF**: https://zenodo.org/records/25714735/files/paper_thought_experiment_why_general_relativity_and_the_standard_theory_are_highly_accurate_in_the_locally_flat_regime_and_not_unified_sums_are_right_on_self_consistent_states_where_cross_terms_cancel_20261228_en.pdf
+- **Version DOI（v1.2）**: https://doi.org/10.5281/zenodo.25716193（v1.1 は https://doi.org/10.5281/zenodo.25714735 、v1.0 は https://doi.org/10.5281/zenodo.25710208 。v1.2 は XSci の AI 査読を受けて本文を直した版）
+- **日本語 PDF**: https://zenodo.org/records/25716193/files/%E8%AB%96%E6%96%87_%E6%80%9D%E8%80%83%E5%AE%9F%E9%A8%93_%E4%B8%80%E8%88%AC%E7%9B%B8%E5%AF%BE%E6%80%A7%E7%90%86%E8%AB%96%E3%81%A8%E6%A8%99%E6%BA%96%E7%90%86%E8%AB%96%E3%81%AF%E3%81%AA%E3%81%9C%E8%BF%91%E5%82%8D%E5%B9%B3%E5%9D%A6%E3%81%A7%E9%AB%98%E7%B2%BE%E5%BA%A6%E3%81%A7%E3%81%AA%E3%81%9C%E7%B5%B1%E5%90%88%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B_20261228.pdf
+- **English PDF**: https://zenodo.org/records/25716193/files/paper_thought_experiment_why_general_relativity_and_the_standard_theory_are_highly_accurate_in_the_locally_flat_regime_and_not_unified_sums_are_right_on_self_consistent_states_where_cross_terms_cancel_20261228_en.pdf
 - **関連リポジトリ**: https://github.com/WurabeSeiji/ai-chat-logs-open/tree/main/%E7%A0%94%E7%A9%B6%E3%81%AE%E9%81%93%E7%AD%8B_note%E8%A8%98%E4%BA%8B%E3%82%92%E6%96%B0%E3%81%97%E3%81%84%E9%A0%86%E3%81%AB%E9%81%A1%E3%82%8B_20261228
 
 ## 問い
