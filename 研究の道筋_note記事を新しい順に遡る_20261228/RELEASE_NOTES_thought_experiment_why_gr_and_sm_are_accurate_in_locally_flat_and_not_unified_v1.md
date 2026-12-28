@@ -167,3 +167,11 @@ Facebook の公開の後、木原さんの指示により X の文面を作っ�
 - **公開後の確認**：公開 API で、版が v1.2 であること、7 ファイルの MD5 が手元と全部一致することを確かめた（スクリプトの verify の段）。
 - **目録と Zenn**：`tools/gen_paper_index.py --add-id 25716193` で PAPERS と docs を v1.2 に切り替えた。Zenn の記事の Version DOI と pdf の直リンクを v1.2 に直した。
 - **直していないもの**：note（日本語・英語）と Facebook のコメントにある pdf の直リンクは Zenodo v1.0 を指したままである。DOI のリンクは Concept DOI なので v1.2 に届く。
+
+## XSci に v2 を上げ、AI 査読を依頼し直した（2026-12-28）
+
+- **XSci の v1 の査読**：3 本（xPeerd 17:33、AI Review by XSci 17:41、Reviewer3 17:45 着）を原稿のページで全文読んだ。公開条件で注文したので、2026-12-30 の 17:32〜17:45（日本時間）に自動で公開される。指摘ごとの判断は `確認記録_XSciのAI査読3本の指摘を本文に照らして確かめた_思考実験論文v1.1_20261228.md` にある。
+- **XSci の v2**：Zenodo v1.2 の英語版の pdf（31 ページ）を「Upload New Version」で上げた。XSci の DOI は同じ（10.66977/xsci.2612.001u）。Changes Summary に Zenodo v1.2 の DOI と直した節を書き（493 字）、AI の使用の申告は v1 の文に、この版で査読を読んで直した分を足した。zip は付けていない。題と要旨は変えていない（要旨は v1.2 でも同じ）。
+- **v2 の AI 査読**：3 種（AI Review by XSci、Reviewer3、xPeerd）を公開条件、合計 0 ドルで注文した。同意は 12 月 17 日の分が有効で、チェックは「自分は著者」の 1 つだけだった。「Order placed. AI Review by XSci started. Reviewer3 started. xPeerd started.」の表示を確かめた。報告は 48 時間後に自動で公開される。
+- **順番**：Zenodo v1.2 の公開と 2 回目のコミットまでを切り離したプロセスで行い（上の節）、そのあとに XSci をブラウザで操作した。XSci は画面の操作でしか行えない。
+
