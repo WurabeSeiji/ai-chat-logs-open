@@ -3,8 +3,8 @@
 
 **Author**: Noriaki Kihara (WF System Co., Ltd.)
 **ORCID**: 0009-0004-6753-4020
-**Date**: December 28, 2026 (v1.0)
-**Version DOI**: 10.5281/zenodo.25710208 (v1.0)
+**Date**: December 28, 2026 (v1.1)
+**Version DOI**: 10.5281/zenodo.25714735 (v1.1; v1.0 is 10.5281/zenodo.25710208)
 **Concept DOI**: 10.5281/zenodo.25710207
 **License**: CC BY 4.0
 **Type**: A hypothesis and discussion paper. It is not a paper of proofs, and not a paper of numerical experiments. It also serves as a summary of the research since April 2026, and it reconsiders the direction from here. No new runs were made.
@@ -615,6 +615,7 @@ Among the external references, the ones read as far as the relevant passages of 
 - Draft 4 (2026-12-28): revised after the points of the third review by another conversation of Claude Code. That the units of the octonions form not a group but a loop (Section 8.3). To the reason why the mantissa stayed at 1 bit, the placement by which the sum collapses was added (Section 8.3). The state whose sum of squares is 0 is no longer read as the strongest form of "nothing happens", and is written as a difference between the relational-wave system and the triangle-loop product (Section 6.2). That what grows in development is the deviation from the exact state (Section 5.1). The period of the overall phase (Section 8.2). The 2 misprints listed in Gemini's third review were not in the manuscript, so nothing was corrected for them. From the points of Gemini's third review, the statement that when the commutator commutes with all elements the curvature is limited to being uniform was added to Section 8.2.
 - Draft 5 (2026-12-28): revised after the points of the fourth review by another conversation of Claude Code. In the paragraph on curvature in Section 8.2, the statement that between "uniform" and "does not stop" there are rungs where the series stops at a finite order was added. In Section 8.1, it was stated explicitly that the phase equal to the enclosed area is a difference of products of exponents. The XSci number was added to [NumExp].
 - v1.0 (2026-12-28): draft 5 was made the public version. The DOI was entered, and the English version and the English figures were made. The content of the main text is the same as draft 5.
+- v1.1 (2026-12-28): the file name of the Japanese version (md, tex, pdf) was shortened. The name of v1.0 was 283 bytes long and exceeded the limit of 255 bytes for one file name on Linux, so the repository could not be checked out on GitHub. Apart from the lines of date, version and Version DOI and this entry, the text is the same as v1.0.
 
 ## Record of AI involvement
 
