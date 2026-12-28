@@ -8,7 +8,9 @@
 - **XSci**：DOI `10.66977/xsci.2612.001t`（https://xsci.com/manuscript/d831367b-7a69-46a9-96bb-a3df65f7446b ）。2026-12-28 公開（英語版）。AI 査読 3 種を公開で依頼（下の「XSci で公開し、AI 査読を依頼」）
 - **Hexagon**：出さない（数値実験の報告と仮説の論文のため。Hexagon に投稿する性質の論文ではないという木原さんの判断、2026-12-28）
 - **Zenn 記事**：`articles/triangle-loop-numerical-experiments-exactness-and-development.md`
-- **note・Facebook・X**：出していない（今回の公開の指示に含まれていない）
+- **note**（2026-12-28 公開）：日本語版 https://note.com/kiharanoriaki/n/n72ac14293fac 、英語版 https://note.com/kiharanoriaki/n/n1510a780636d
+- **Facebook**（2026-12-28 公開）：日本語版 https://www.facebook.com/kihara.noriaki/posts/pfbid03L7b1nBtKdGVLaCvCeJgzxz5E41LyPZN26g2uZ9PHTi7Sm6MiSMsREzEZyBTEB5dl 、英語版 https://www.facebook.com/kihara.noriaki/posts/pfbid0ioAA2w5AnYbZ6CPfiTxXUcxVtZuWEtQZCbDcJXKop9vtMybx7sVWeHrVRoeDCSrCl
+- **X**（2026-12-28 公開）：日本語版 https://x.com/NoriakiKihara/status/2137467638435725442 、英語版 https://x.com/NoriakiKihara/status/2137467872914104763
 - **副題**：厳密さと発展は、この演算の形の中で両立しなかった
 - **英語題**：Numerical Experiments on the Triangle-Loop Product of a 3D Cubic Array: Normalization, Grains, Rotating Levels, Exact Complex States, Octonion Cells, Seed Confinement — Exactness and Development Did Not Go Together Within the Form of This Operation
 - **関連する先行論文**：
@@ -103,3 +105,11 @@ Zenodo の公開とコミット・プッシュの後、木原さんの指示に�
 **公開後の確認**：原稿のページで、DOI、題、著者、公開日（December 28, 2026）、Also available on の Zenodo の DOI、分野 2 つ、キーワード 11 個、GitHub、v1 の申告を読んで確かめた。
 
 **入力のときに起きたこと**：ブラウザの操作でキーを 1 字ずつ打つ入力は、字が落ちた（題が「Product f a 3D」になった。申告と要旨でも落ちた）。題・キーワード・申告・GitHub・著者名・Zenodo の DOI は、ページの中のスクリプトで欄の値を設定して入力の通知を送る方法に替え、要旨はエディタを空にしてから段落を空行で区切った文を貼り付ける方法に替えた。公開のボタンを押す前に、全ての欄が意図した文と 1 字ずつ等しいこと、要旨が 3 段落（585・1173・1105 字）であることをスクリプトで確かめた。
+
+## note・Facebook・X（2026-12-28）
+
+論文の公開の後、木原さんの指示で一般向けの記事を作り、木原さんが投稿した。原稿は論文と同じフォルダ（`次元の生成構造/四元数と八元数の倍音・中心位相・波の広がり_20261204/`）にある。
+
+- **note**：`note_numerical_experiments_exactness_and_development_ja_v1.md`、`note_numerical_experiments_exactness_and_development_en_v1.md`。題は「きちんと書ける状態は、なぜ変わってくれないのか？」。前回の記事（12/21）の続きとして、今回の論文と、12/22 のテンソル模型の論文を紹介した。三角形ループ積の形のままの実験をいったん止めて形を考え直すことを、11 節に書いた。図は論文の図 4 枚（日本語版は日本語の図、英語版は英語の図）。PDF の直リンクは、日本語版に日本語 PDF、英語版に英語 PDF だけを置いた。
+- **Facebook**：`fb_message_numerical_experiments_exactness_and_development_ja.md`、`fb_message_numerical_experiments_exactness_and_development_en.md`。
+- **X**：`x_message_numerical_experiments_exactness_and_development_ja.md`、`x_message_numerical_experiments_exactness_and_development_en.md`。日本語版の最初の原稿は X の数え方（全角 2、半角 1、URL 23、上限 280）で 283 あり、3 超えていた。265 に縮めた版を投稿した。英語版は 270。
