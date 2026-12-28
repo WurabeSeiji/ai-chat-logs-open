@@ -27,7 +27,11 @@ import zenodo_publish_paper_seed_every_step_20261216 as Z
 
 TAG = "the_thought_experiment_paper_why_gr_and_sm_are_accurate_in_locally_flat_and_not_unified_20261228"
 Z.BASE = BASE
-Z.JA_STEM = "論文_思考実験_一般相対性理論と標準理論はなぜ近傍平坦では極めて高精度でなぜ統合できないのか_和は交差項が打ち消し合う自己無撞着な状態では正しいという仮説と三角形ループ積の中断後の方針_20261228"
+# 2026-12-28: The Japanese files were renamed in the repository because the old name was
+# 283 bytes and Linux allows 255 bytes for one file name (GitHub Pages checkout failed).
+# The files of Zenodo v1.0 (10.5281/zenodo.25710208) keep the old name:
+# "論文_思考実験_一般相対性理論と標準理論はなぜ近傍平坦では極めて高精度でなぜ統合できないのか_和は交差項が打ち消し合う自己無撞着な状態では正しいという仮説と三角形ループ積の中断後の方針_20261228"
+Z.JA_STEM = "論文_思考実験_一般相対性理論と標準理論はなぜ近傍平坦で高精度でなぜ統合できないのか_20261228"
 Z.EN_STEM = "paper_thought_experiment_why_general_relativity_and_the_standard_theory_are_highly_accurate_in_the_locally_flat_regime_and_not_unified_sums_are_right_on_self_consistent_states_where_cross_terms_cancel_20261228_en"
 Z.DEPOSIT_JSON = BASE / f"zenodo_deposit_{TAG}.json"
 Z.META_JSON = BASE / f"zenodo_metadata_{TAG}.json"

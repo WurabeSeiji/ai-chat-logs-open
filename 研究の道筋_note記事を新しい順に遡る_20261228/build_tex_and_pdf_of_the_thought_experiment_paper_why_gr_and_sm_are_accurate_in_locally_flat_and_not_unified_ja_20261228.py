@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parent / "次元の生成構造" / "四元数と八�
 import build_tex_and_pdf_of_paper_seed_every_step_20261216 as B
 
 B.HERE = HERE
-B.SOURCES = {"ja": "論文_思考実験_一般相対性理論と標準理論はなぜ近傍平坦では極めて高精度でなぜ統合できないのか_和は交差項が打ち消し合う自己無撞着な状態では正しいという仮説と三角形ループ積の中断後の方針_20261228.md",
+B.SOURCES = {"ja": "論文_思考実験_一般相対性理論と標準理論はなぜ近傍平坦で高精度でなぜ統合できないのか_20261228.md",
              "en": "paper_thought_experiment_why_general_relativity_and_the_standard_theory_are_highly_accurate_in_the_locally_flat_regime_and_not_unified_sums_are_right_on_self_consistent_states_where_cross_terms_cancel_20261228_en.md"}
 
 if __name__ == "__main__":
