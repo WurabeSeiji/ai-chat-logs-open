@@ -8,7 +8,9 @@
 - **XSci**：DOI `10.66977/xsci.2612.001u`（https://xsci.com/manuscript/e3b7b765-b2e6-4857-acb7-ed4e7bef0418 ）。2026-12-28 公開（英語版）。AI 査読 3 種を公開で依頼（下の「XSci で公開し、AI 査読を依頼」）
 - **Hexagon**：出さない（仮説・検討論文で、数学的に厳密な証明の論文ではないため）
 - **Zenn 記事**：`articles/thought-experiment-gr-sm-locally-flat-cross-terms.md`
-- **note・Facebook・X**：出していない（今回の公開の指示に含まれていない）
+- **note**（2026-12-28 公開）：日本語版 https://note.com/kiharanoriaki/n/na7e3fda99f67 、英語版 https://note.com/kiharanoriaki/n/n5096d6f62dff
+- **Facebook**（2026-12-28 公開）：日本語版 https://www.facebook.com/kihara.noriaki/posts/pfbid02wtw4AuWBrvKkLvppkJU15pgyYVtGTvNRuL134xTmxD8td9UeT4x1gcP3iqvCq8DEl 、英語版 https://www.facebook.com/kihara.noriaki/posts/pfbid0MHekFrjc25wGwM628M51bsZQxHHnyE5SKzJieo1UphbDhCCjNmTXBNvgTbekhd6Cl
+- **X**（2026-12-28 公開）：日本語版 https://x.com/NoriakiKihara/status/2137493950336471079 、英語版 https://x.com/NoriakiKihara/status/2137494239718375808
 - **副題**：和は、交差項が打ち消し合っている自己無撞着な状態では正しい、という仮説と、三角形ループ積の中断後の方針
 - **英語題**：Thought Experiment: Why Are General Relativity and the Standard Theory Extremely Accurate in the Locally Flat Regime, and Why Can They Not Be Unified? — The Hypothesis That a Sum Is Right on Self-Consistent States Where the Cross Terms Cancel, and the Direction After the Suspension of the Triangle-Loop Product
 - **関連する先行論文**：三角形ループ積の数値実験の論文 [数値実験]（本稿はその続き）：`10.5281/zenodo.25706848`
@@ -89,3 +91,37 @@ Zenodo の公開とコミット・プッシュの後、木原さんの指示に�
 **公開前の確認**：公開のボタンを押す前に、Zenodo の DOI・題・キーワード・GitHub・著者名・申告の各欄が意図した文と 1 字ずつ等しいこと、要旨の 8 段落がそれぞれ意図した文と等しいこと（数式の要素は `$…$` に戻して比べた）を、ページの中のスクリプトで確かめた。
 
 **公開後の確認**：原稿のページで、DOI、題、著者、公開日（December 28, 2026）、Also available on の Zenodo の DOI、分野 2 つ、キーワード 15 個、GitHub、v1 の申告を読んで確かめた。査読報告は届いていない（確認した時点で 3 種とも進行中）。
+
+## note（2026-12-28）
+
+XSci の公開の後、木原さんの指示により note の記事の原稿を作った。投稿は木原さんの手作業である。
+
+- **日本語版**：`note_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_ja_v1.md`。https://note.com/kiharanoriaki/n/na7e3fda99f67
+- **英語版**：`note_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_en_v1.md`。https://note.com/kiharanoriaki/n/n5096d6f62dff
+- **題**：「二つの理論は、なぜこれほど正確で、なぜ一つにならないのか？」（英語版は "Why are the two theories so accurate, and why do they not become one?"）
+- **位置づけ**：数値実験の論文の記事（12/28、https://note.com/kiharanoriaki/n/n72ac14293fac ）の結び「形のほうを考え直す。次の記事で書く」の続きとして書いた。
+- **構成**：導入、PDF の直リンク、Zenodo の Concept DOI、前回の記事、図 1 の後に、1 問い、2 17 の目標のどこまで来たか、3 1 年間同じ壁に近づいていた、4 気づき、5〜7 仮説 1〜3、8 これからの方針、9 まだ分かっていないこと、10 何が起きたら改めるか、11 この論文の作り方、末尾に論文情報・XSci・前回の論文と記事・ハッシュタグ。
+- **図**：論文の図 5 枚（日本語版は日本語の図、英語版は英語の図）。記事の中の図番号は出てくる順に振り直した（論文の図 5 が記事の図 2、図 2 が図 3、図 3 が図 4、図 4 が図 5）。
+- **PDF の直リンク**：日本語版に日本語 PDF、英語版に英語 PDF だけを置いた。
+- **載せなかったもの**：論文の表 4 つは箇条書きにするか図に任せた（6.2 節の 200・408・416 の数は載せていない）。自著の札と外部文献の一覧は省き、数論の定理 [ESS] だけ著者名と年を本文に書いた。
+- **確かめたこと**：表 0、`$` 0、「」入りの太字 0、約物で終わる太字 0。図のパスは全部実在し、PDF のファイル名は手元の pdf と一致。英語版は日本語版と見出し 19 対 19、箇条は「This article in Japanese」の 1 行を除いて一致、日本語の残りは 0。英語版の独立の読み比べはしていない。
+
+## Facebook（2026-12-28）
+
+note の公開の後、木原さんの指示により Facebook の文面を作った。投稿は木原さんの手作業である。
+
+- **日本語版**：`fb_message_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_ja.md`。https://www.facebook.com/kihara.noriaki/posts/pfbid02wtw4AuWBrvKkLvppkJU15pgyYVtGTvNRuL134xTmxD8td9UeT4x1gcP3iqvCq8DEl
+- **英語版**：`fb_message_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_en.md`。https://www.facebook.com/kihara.noriaki/posts/pfbid0MHekFrjc25wGwM628M51bsZQxHHnyE5SKzJieo1UphbDhCCjNmTXBNvgTbekhd6Cl
+- **形**：数値実験の論文の文面にならった。1 行目が題、2 行目が「詳細はコメント参照」、本文は番号なし・空行なしの 10 行、ハッシュタグ、`---` の後に【コメント欄用】。本文にリンクは入れていない。
+- **本文の中身**：論文の種別、立場、気づき、仮説 1〜3、積和を例外にしていたという振り返り、方針、既知の候補と一様な曲率の限界、検証が必要であることと XSci。
+- **コメント欄用**：note の日英、Zenodo の Concept DOI（今回と、前回の数値実験の論文）、XSci、GitHub のフォルダ。
+
+## X（2026-12-28）
+
+Facebook の公開の後、木原さんの指示により X の文面を作った。投稿は木原さんの手作業である。
+
+- **日本語版**：`x_message_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_ja.md`。https://x.com/NoriakiKihara/status/2137493950336471079
+- **英語版**：`x_message_thought_experiment_why_gr_and_sm_are_accurate_and_not_unified_en.md`。https://x.com/NoriakiKihara/status/2137494239718375808
+- **形**：数値実験の論文の文面にならった。題（note の題）、主張、note の記事の URL（日本語版は日本語の記事、英語版は英語の記事）、ハッシュタグ。
+- **字数**：X の数え方（全角 2、半角 1、URL 23、上限 280）で、日本語版は 272、英語版は 272（最初の案は 290 で超えていたので、最後の文を縮めた）。日本語版の最初の案は 293 で超えていたので、「1 年の研究を振り返った仮説の論文」を「仮説の論文」に縮めた。
+
