@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LC連鎖振動回路 ― 離散位相の進行波シミュレータ</title>
+<style>
+  :root {
+    --bg: #090e1a;
+    --panel: #111827;
+    --panel-elev: #151e30;
+    --border: #1e293b;
+    --border-bright: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.16);
+    --coral: #fb7185;
+    --coral-soft: rgba(251, 113, 133, 0.16);
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --violet: #a78bfa;
+    --radius: 10px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* Header */
+  header.topbar {
+    background: linear-gradient(180deg, #131c2e 0%, #0f1626 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .topbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.28), rgba(17,24,39,0.9));
+    border: 1px solid rgba(56,189,248,0.45);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: #172033;
+    border: 1px solid var(--border-bright);
+    border-radius: 7px;
+    padding: 6px 11px;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.08s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  button:hover {
+    background: #1f2b44;
+    border-color: #475569;
+  }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #bae6fd;
+  }
+  button.primary:hover { background: rgba(56, 189, 248, 0.26); }
+  button.pulse-btn {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+  }
+  button.pulse-btn:hover { background: rgba(251, 191, 36, 0.24); }
+  button.active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--cyan);
+    color: #e0f2fe;
+  }
+  button.small {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .presets-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .presets-bar .label {
+    font-size: 11px;
+    color: var(--dim);
+    align-self: center;
+    margin-right: 4px;
+    font-weight: 600;
+  }
+
+  /* Readout Strip */
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .readout-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .readout-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .readout-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .readout-val.cyan { color: var(--cyan); }
+  .readout-val.emerald { color: var(--emerald); }
+  .readout-val.amber { color: var(--amber); }
+  .readout-val.coral { color: var(--coral); }
+
+  /* Main Layout */
+  .workspace {
+    display: grid;
+    grid-template-columns: 286px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+  }
+  .control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .group-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .segmented.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .segmented button {
+    justify-content: center;
+    padding: 5px 4px;
+    font-size: 10.8px;
+  }
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .slider-row.hidden { display: none; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11.5px;
+  }
+  .slider-head span.name { color: #cbd5e1; }
+  .slider-head span.val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .slider-head span.val.amber { color: var(--amber); }
+  .slider-head span.val.coral { color: var(--coral); }
+  .slider-head span.val.emerald { color: var(--emerald); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background: #1e293b;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #0b1120;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  input[type="range"].amber::-webkit-slider-thumb {
+    background: var(--amber);
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+  }
+  input[type="range"].coral::-webkit-slider-thumb {
+    background: var(--coral);
+    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.25);
+  }
+  .quick-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .hint {
+    font-size: 10.5px;
+    color: var(--dim);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .hint strong { color: #cbd5e1; font-weight: 600; }
+
+  /* Visualization Grid */
+  .viz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .panel.span-2 {
+    grid-column: 1 / -1;
+  }
+  .panel-head {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(21, 30, 48, 0.55);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+  }
+  .checkbox-pill input {
+    accent-color: var(--amber);
+    margin: 0;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #0a101d;
+  }
+  .canvas-wrap.topo { height: 268px; }
+  .canvas-wrap.scope { height: 318px; }
+  .canvas-wrap.spacetime { height: 318px; }
+  .canvas-wrap.analysis { height: 248px; }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .legend-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* Footer Guide */
+  footer.notes {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .note-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+  .note-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: var(--amber);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 1120px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .viz-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .app { padding: 8px; gap: 8px; }
+    .canvas-wrap.topo { height: 240px; }
+    .canvas-wrap.scope { height: 280px; }
+    .canvas-wrap.spacetime { height: 260px; }
+    .canvas-wrap.analysis { height: 230px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M2 12h3c0-3.5 3-3.5 3 0s3 3.5 3 0 3-3.5 3 0 3 3.5 3 0h3" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div>
+          <h1>LC連鎖振動回路 ― 離散位相の進行波シミュレータ</h1>
+          <p>相互作用の連鎖（集中定数ラダー）から立ち上がる離散位相・分散・光円錐・非線形倍音</p>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="btnPlay" class="primary">⏸ 一時停止</button>
+        <button id="btnStep">⏭ 1ステップ</button>
+        <button id="btnReset">↺ リセット</button>
+        <button id="btnPulse" class="pulse-btn">⚡ パルスを打つ (Node 0)</button>
+      </div>
+    </div>
+
+    <div class="presets-bar">
+      <span class="label">モード:</span>
+      <button class="preset-btn active" data-preset="drive">連続正弦波駆動</button>
+      <button class="preset-btn" data-preset="pulse">パルス励起・光円錐</button>
+      <button class="preset-btn" data-preset="collide">2波衝突・線形透過</button>
+      <button class="preset-btn" data-preset="ring_wave">S¹ 周期輪・進行波</button>
+      <button class="preset-btn" data-preset="inhom">非一様LC・屈折/遅延</button>
+      <button class="preset-btn" data-preset="evanescent">遮断と減衰 (ω &gt; ωc)</button>
+    </div>
+  </header>
+
+  <!-- Live Readouts -->
+  <section class="readouts" aria-label="ライブ数値">
+    <div class="readout-card">
+      <div class="readout-label"><span>遮断角周波数 ωc = 2/√(L₀C₀)</span></div>
+      <div class="readout-val cyan" id="roWc">2.000 rad/s</div>
+    </div>
+    <div class="readout-card">
+      <div class="readout-label"><span>長波長波速 v₀ = 1/√(L₀C₀)</span></div>
+      <div class="readout-val" id="roV0">1.000 node/s</div>
+    </div>
+    <div class="readout-card">
+      <div class="readout-label"><span>理論位相差 Δφ = 2 arcsin(ω/ωc)</span></div>
+      <div class="readout-val amber" id="roDphi">53.5°</div>
+    </div>
+    <div class="readout-card">
+      <div class="readout-label"><span>全エネルギー E (EC + EL)</span><span id="roDrift" style="color:var(--dim);font-family:var(--font-mono);"></span></div>
+      <div class="readout-val emerald" id="roEnergy">0.0000</div>
+    </div>
+    <div class="readout-card">
+      <div class="readout-label"><span>経過時間 t</span><span id="roModeTag" style="color:var(--cyan);">整合終端</span></div>
+      <div class="readout-val" id="roTime">0.00 s</div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Controls Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>パラメータ設定</h2>
+        <span style="font-size:10.5px;color:var(--emerald);font-family:var(--font-mono);">Leapfrog</span>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">境界条件</div>
+        <div class="segmented" id="boundarySeg">
+          <button data-boundary="ring">閉じた輪 (S¹)</button>
+          <button data-boundary="open">開放端</button>
+          <button data-boundary="matched" class="active">整合終端</button>
+        </div>
+        <p class="hint" id="boundaryNote">整合終端: 低周波でほぼ無反射吸収。遮断周波数付近は一部反射します。</p>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">ネットワーク・励起</div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">ノード数 N</span><span class="val" id="valN">24</span></div>
+          <input type="range" id="slN" min="8" max="40" step="1" value="24">
+        </div>
+
+        <div class="slider-row" id="rowRatio">
+          <div class="slider-head"><span class="name">駆動周波数比 ω / ωc</span><span class="val amber" id="valRatio">0.45</span></div>
+          <input type="range" id="slRatio" class="amber" min="0.05" max="1.60" step="0.01" value="0.45">
+          <div class="quick-jumps">
+            <button class="small" data-ratio="0.25">0.25 連続近似</button>
+            <button class="small" data-ratio="0.70">0.70 分散</button>
+            <button class="small" data-ratio="1.00">1.00 180°遮断</button>
+            <button class="small" data-ratio="1.25">1.25 減衰</button>
+          </div>
+        </div>
+
+        <div class="slider-row hidden" id="rowWinding">
+          <div class="slider-head"><span class="name">巻き数 m (S¹)</span><span class="val amber" id="valWinding">3</span></div>
+          <input type="range" id="slWinding" class="amber" min="1" max="12" step="1" value="3">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">LC定数・非線形性</div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">インダクタンス L₀</span><span class="val" id="valL">1.00</span></div>
+          <input type="range" id="slL" min="0.50" max="4.00" step="0.05" value="1.00">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">キャパシタンス C₀</span><span class="val" id="valC">1.00</span></div>
+          <input type="range" id="slC" min="0.50" max="4.00" step="0.05" value="1.00">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">非線形係数 β (状態依存 C)</span><span class="val coral" id="valBeta">0.00</span></div>
+          <input type="range" id="slBeta" class="coral" min="0.00" max="0.80" step="0.01" value="0.00">
+          <p class="hint"><strong>β &gt; 0 で 3倍音・非線形結合が発生</strong><br>V = (q/C)(1 + β(q/C)²)</p>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">非一様LC・再生制御</div>
+        <div class="slider-row" id="rowInhom">
+          <div class="slider-head"><span class="name">重み区間倍率 (中央30%)</span><span class="val amber" id="valInhom">1.0×</span></div>
+          <input type="range" id="slInhom" class="amber" min="1.0" max="5.0" step="0.1" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">再生速度</span><span class="val emerald" id="valSpeed">1.0×</span></div>
+          <input type="range" id="slSpeed" min="0.2" max="3.0" step="0.1" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span class="name">減衰率 (0.00 = 無損失)</span><span class="val" id="valDamp">0.000</span></div>
+          <input type="range" id="slDamp" min="0.000" max="0.050" step="0.001" value="0.000">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Visualization Grid -->
+    <main class="viz-grid">
+      <!-- Panel 1: Spatial Topology View -->
+      <section class="panel span-2">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>① LC連鎖の空間ビュー（回路トポロジー ＋ 振幅バー）</span>
+            <span class="legend-inline">
+              <span><i class="dot" style="background:var(--cyan);"></i>+V</span>
+              <span><i class="dot" style="background:var(--coral);"></i>−V</span>
+              <span><i class="dot" style="background:var(--emerald);"></i>電流 I</span>
+            </span>
+          </div>
+          <div class="panel-tools">
+            <div class="segmented two" id="viewSeg" style="width:184px;">
+              <button data-view="linear" class="active">直線表示</button>
+              <button data-view="ring">円環 (S¹) 表示</button>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-wrap topo">
+          <canvas id="cvTopo"></canvas>
+        </div>
+      </section>
+
+      <!-- Panel 2: Multi-trace Oscilloscope -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">② ノードごとの波形（マルチトレース）</div>
+          <div class="panel-tools">
+            <div class="segmented two" id="traceSeg" style="width:205px;">
+              <button data-trace="first" class="active">先頭8ノード</button>
+              <button data-trace="spread">全体等間隔</button>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-wrap scope">
+          <canvas id="cvScope"></canvas>
+        </div>
+      </section>
+
+      <!-- Panel 3: Space-Time Heatmap -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>③ 時空図（ノード × 時間）</span>
+            <span class="panel-sub">時間 t ↓ 最新</span>
+          </div>
+          <div class="panel-tools">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="chkLightCone" checked>
+              光円錐ガイド (±v₀)
+            </label>
+          </div>
+        </div>
+        <div class="canvas-wrap spacetime">
+          <canvas id="cvSpaceTime"></canvas>
+        </div>
+      </section>
+
+      <!-- Panel 4a: Discrete Phase Map -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">④ 離散位相マップ（フェーザ図）</div>
+          <div class="panel-sub">(Vₙ, Z₀·Iₙ)</div>
+        </div>
+        <div class="canvas-wrap analysis">
+          <canvas id="cvPhase"></canvas>
+        </div>
+      </section>
+
+      <!-- Panel 4b: Dispersion / FFT -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">⑤ 分散関係 / 周波数スペクトル</div>
+          <div class="panel-tools">
+            <div class="segmented two" id="analysisSeg" style="width:176px;">
+              <button data-analysis="disp" class="active">分散関係</button>
+              <button data-analysis="fft">FFT (倍音)</button>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-wrap analysis">
+          <canvas id="cvAnalysis"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Concise Footer Observation Guide -->
+  <footer class="notes">
+    <div class="note-item">
+      <div class="note-num">1</div>
+      <div><strong>180°遮断と減衰を見る：</strong>連続駆動モードで <code style="color:var(--amber);">ω/ωc</code> を <code style="color:var(--amber);">0.25 → 0.95 → 1.25</code> に上げると、隣接位相差が 180° に張り付いた先で波が伝わらなくなり、遠くのノードが減衰して切り離されます。</div>
+    </div>
+    <div class="note-item">
+      <div class="note-num">2</div>
+      <div><strong>非線形結合と 3倍音を見る：</strong>非線形係数 <code style="color:var(--coral);">β</code> を <code style="color:var(--coral);">0.40</code> 付近まで上げて「FFT (倍音)」タブを開くと、基本波 f₁ に加えて <strong>3倍音 (3f₁)</strong> が立ち上がる様子が確認できます。</div>
+    </div>
+    <div class="note-item">
+      <div class="note-num">3</div>
+      <div><strong>離散的な光円錐と透過を見る：</strong>「パルス励起」や「2波衝突」モードで時空図を見ると、連鎖が伝える最大の傾き（±v₀）と分散の後続波、β=0 での線形透過・β&gt;0 での歪みが一目で分かります。</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // -----------------------------
+  // Configuration & State
+  // -----------------------------
+  const state = {
+    N: 24,
+    L0: 1.0,
+    C0: 1.0,
+    beta: 0.0,
+    damping: 0.0,
+    speed: 1.0,
+    boundary: 'matched', // 'ring' | 'open' | 'matched'
+    preset: 'drive',     // 'drive' | 'pulse' | 'collide' | 'ring_wave' | 'inhom' | 'evanescent'
+    driveRatio: 0.45,    // r = omega / omega_c
+    driveAmp: 1.0,
+    winding: 3,          // integer m for S^1 ring_wave
+    inhomFactor: 1.0,    // >1.0 scales L, C in central 30%
+    viewMode: 'linear',  // 'linear' | 'ring'
+    traceMode: 'first',  // 'first' | 'spread'
+    showLightCone: true,
+    analysisTab: 'disp', // 'disp' | 'fft'
+    running: true,
+    time: 0,
+    energy: 0,
+    energyRef: null,
+    // Arrays
+    q: new Float64Array(40),
+    V: new Float64Array(40),
+    I: new Float64Array(40),
+    L: new Float64Array(40),
+    C: new Float64Array(40),
+    // Histories
+    historyLen: 260,     // scope & FFT buffer length
+    histHead: 0,
+    histCount: 0,
+    histTime: new Float64Array(260),
+    histV: Array.from({ length: 40 }, () => new Float64Array(260)),
+    // Space-time scrolling buffer
+    stRows: 180,
+    stHead: 0,
+    stCount: 0,
+    stData: Array.from({ length: 180 }, () => new Float32Array(40)),
+    // Light cone event markers: { n0, t0 }
+    coneEvents: [],
+    // Visual particles for ring current
+    ringPhaseAcc: 0,
+    // Hover readout on scope
+    scopeHover: null,
+    // Accumulator for clean history sampling
+    sampleAcc: 0,
+    sampleInterval: 0.08
+  };
+
+  // -----------------------------
+  // DOM References
+  // -----------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    btnPlay: $('btnPlay'),
+    btnStep: $('btnStep'),
+    btnReset: $('btnReset'),
+    btnPulse: $('btnPulse'),
+    roWc: $('roWc'),
+    roV0: $('roV0'),
+    roDphi: $('roDphi'),
+    roEnergy: $('roEnergy'),
+    roDrift: $('roDrift'),
+    roTime: $('roTime'),
+    roModeTag: $('roModeTag'),
+    boundaryNote: $('boundaryNote'),
+    slN: $('slN'), valN: $('valN'),
+    slRatio: $('slRatio'), valRatio: $('valRatio'), rowRatio: $('rowRatio'),
+    slWinding: $('slWinding'), valWinding: $('valWinding'), rowWinding: $('rowWinding'),
+    slL: $('slL'), valL: $('valL'),
+    slC: $('slC'), valC: $('valC'),
+    slBeta: $('slBeta'), valBeta: $('valBeta'),
+    slInhom: $('slInhom'), valInhom: $('valInhom'),
+    slSpeed: $('slSpeed'), valSpeed: $('valSpeed'),
+    slDamp: $('slDamp'), valDamp: $('valDamp'),
+    chkLightCone: $('chkLightCone'),
+    cvTopo: $('cvTopo'),
+    cvScope: $('cvScope'),
+    cvSpaceTime: $('cvSpaceTime'),
+    cvPhase: $('cvPhase'),
+    cvAnalysis: $('cvAnalysis'),
+  };
+
+  // -----------------------------
+  // Physics Helpers
+  // -----------------------------
+  function getWc() { return 2.0 / Math.sqrt(state.L0 * state.C0); }
+  function getV0() { return 1.0 / Math.sqrt(state.L0 * state.C0); }
+  function getZ0() { return Math.sqrt(state.L0 / state.C0); }
+
+  function voltageFromCharge(q, C, beta) {
+    const u = q / C;
+    return u * (1.0 + beta * u * u);
+  }
+
+  // Solve q from target V for u*(1 + beta*u^2) = V using Newton's method
+  function chargeFromVoltage(V, C, beta) {
+    if (beta <= 1e-12) return V * C;
+    let u = V / (1.0 + Math.min(10, beta * V * V) * 0.35);
+    for (let k = 0; k < 8; k++) {
+      const f = u + beta * u * u * u - V;
+      const df = 1.0 + 3.0 * beta * u * u;
+      u -= f / df;
+    }
+    return u * C;
+  }
+
+  function rebuildLC() {
+    const N = state.N;
+    const isInhom = state.inhomFactor > 1.001;
+    const midStart = Math.floor(N * 0.35);
+    const midEnd = Math.ceil(N * 0.65);
+    for (let n = 0; n < N; n++) {
+      const heavy = isInhom && n >= midStart && n < midEnd;
+      const f = heavy ? state.inhomFactor : 1.0;
+      state.L[n] = state.L0 * f;
+      state.C[n] = state.C0 * f;
+    }
+  }
+
+  function isHeavyNode(n) {
+    if (state.inhomFactor <= 1.001) return false;
+    const midStart = Math.floor(state.N * 0.35);
+    const midEnd = Math.ceil(state.N * 0.65);
+    return n >= midStart && n < midEnd;
+  }
+
+  function computeEnergy() {
+    const N = state.N;
+    const isRing = state.boundary === 'ring';
+    const beta = state.beta;
+    let EC = 0;
+    let EL = 0;
+    for (let n = 0; n < N; n++) {
+      const C = state.C[n];
+      const q = state.q[n];
+      EC += (q * q) / (2.0 * C);
+      if (beta > 0) {
+        EC += beta * (q * q * q * q) / (4.0 * C * C * C);
+      }
+    }
+    const links = isRing ? N : N - 1;
+    for (let n = 0; n < links; n++) {
+      EL += 0.5 * state.L[n] * state.I[n] * state.I[n];
+    }
+    return EC + EL;
+  }
+
+  function isDrivenMode() {
+    return state.preset === 'drive' || state.preset === 'evanescent';
+  }
+
+  function clearHistories() {
+    state.histHead = 0;
+    state.histCount = 0;
+    state.stHead = 0;
+    state.stCount = 0;
+    state.sampleAcc = 0;
+    state.histTime.fill(0);
+    for (let n = 0; n < 40; n++) state.histV[n].fill(0);
+    for (let r = 0; r < state.stRows; r++) state.stData[r].fill(0);
+  }
+
+  function recordSnapshot() {
+    const N = state.N;
+    const h = state.histHead;
+    state.histTime[h] = state.time;
+    for (let n = 0; n < N; n++) {
+      state.histV[n][h] = state.V[n];
+    }
+    state.histHead = (h + 1) % state.historyLen;
+    if (state.histCount < state.historyLen) state.histCount++;
+
+    const sr = state.stHead;
+    const row = state.stData[sr];
+    for (let n = 0; n < N; n++) {
+      row[n] = state.V[n];
+    }
+    state.stHead = (sr + 1) % state.stRows;
+    if (state.stCount < state.stRows) state.stCount++;
+  }
+
+  // Advance physics by macro interval frameDt (symplectic staggered leapfrog)
+  function stepPhysics(frameDt) {
+    const N = state.N;
+    const isRing = state.boundary === 'ring';
+    const isMatched = state.boundary === 'matched';
+    const driven = isDrivenMode();
+    const R0 = getZ0();
+    const beta = state.beta;
+    const damp = state.damping;
+    const omega = state.driveRatio * getWc();
+
+    // Determine safe substep size
+    let minLC = Infinity;
+    let maxU2 = 0;
+    for (let n = 0; n < N; n++) {
+      const lc = Math.sqrt(state.L[n] * state.C[n]);
+      if (lc < minLC) minLC = lc;
+      const u = state.q[n] / state.C[n];
+      const u2 = u * u;
+      if (u2 > maxU2) maxU2 = u2;
+    }
+    const stiffFactor = Math.sqrt(1.0 + 3.0 * beta * maxU2);
+    const maxSafeDt = (0.024 * minLC) / Math.max(1.0, stiffFactor);
+    let substeps = Math.max(12, Math.ceil(frameDt / maxSafeDt));
+    if (substeps > 96) substeps = 96;
+    const dt = frameDt / substeps;
+    const dampFactor = damp > 0 ? Math.exp(-damp * dt) : 1.0;
+    const links = isRing ? N : N - 1;
+
+    for (let s = 0; s < substeps; s++) {
+      // 1) Update inductor currents (half/full staggered leapfrog)
+      for (let n = 0; n < links; n++) {
+        const next = isRing ? (n + 1) % N : n + 1;
+        state.I[n] += (dt / state.L[n]) * (state.V[n] - state.V[next]);
+        if (damp > 0) state.I[n] *= dampFactor;
+      }
+      if (!isRing) state.I[N - 1] = 0;
+
+      // 2) Advance time to end of step for node voltages
+      state.time += dt;
+
+      // 3) Update node charges & voltages
+      for (let n = 0; n < N; n++) {
+        if (driven && n === 0) {
+          const vt = state.driveAmp * Math.sin(omega * state.time);
+          state.V[0] = vt;
+          state.q[0] = chargeFromVoltage(vt, state.C[0], beta);
+          continue;
+        }
+        const I_in = (n === 0) ? (isRing ? state.I[N - 1] : 0) : state.I[n - 1];
+        let I_out;
+        if (n === N - 1) {
+          I_out = isRing ? state.I[N - 1] : (isMatched ? state.V[N - 1] / R0 : 0);
+        } else {
+          I_out = state.I[n];
+        }
+        state.q[n] += dt * (I_in - I_out);
+        if (damp > 0) state.q[n] *= dampFactor;
+        state.V[n] = voltageFromCharge(state.q[n], state.C[n], beta);
+      }
+    }
+
+    state.energy = computeEnergy();
+    state.sampleAcc += frameDt;
+    if (state.sampleAcc >= state.sampleInterval) {
+      state.sampleAcc -= state.sampleInterval;
+      recordSnapshot();
+    }
+    state.ringPhaseAcc += frameDt;
+  }
+
+  function injectPulse(centerNode, amp = 1.25, width = 1.15) {
+    const N = state.N;
+    for (let n = 0; n < N; n++) {
+      const dx = n - centerNode;
+      const g = amp * Math.exp(-(dx * dx) / (2 * width * width));
+      state.V[n] += g;
+      state.q[n] = chargeFromVoltage(state.V[n], state.C[n], state.beta);
+    }
+    state.coneEvents.push({ n0: centerNode, t0: state.time });
+    if (state.coneEvents.length > 6) state.coneEvents.shift();
+    state.energy = computeEnergy();
+    if (!isDrivenMode() && state.damping === 0 && state.boundary !== 'matched') {
+      state.energyRef = state.energy;
+    }
+  }
+
+  function initPreset(presetName, warmStart = true) {
+    state.preset = presetName;
+    state.time = 0;
+    state.q.fill(0);
+    state.V.fill(0);
+    state.I.fill(0);
+    state.coneEvents = [];
+    state.energyRef = null;
+    clearHistories();
+
+    // Sync default parameters for each preset
+    if (presetName === 'drive') {
+      state.boundary = 'matched';
+      state.driveRatio = 0.45;
+      state.inhomFactor = 1.0;
+      state.viewMode = 'linear';
+      state.traceMode = 'first';
+    } else if (presetName === 'pulse') {
+      state.boundary = 'open';
+      state.inhomFactor = 1.0;
+      state.viewMode = 'linear';
+      state.traceMode = 'spread';
+    } else if (presetName === 'collide') {
+      state.boundary = 'open';
+      state.inhomFactor = 1.0;
+      state.viewMode = 'linear';
+      state.traceMode = 'spread';
+    } else if (presetName === 'ring_wave') {
+      state.boundary = 'ring';
+      state.inhomFactor = 1.0;
+      state.viewMode = 'ring';
+      state.traceMode = 'first';
+      const maxM = Math.max(1, Math.floor(state.N / 2));
+      if (state.winding > maxM) state.winding = maxM;
+    } else if (presetName === 'inhom') {
+      state.boundary = 'matched';
+      state.inhomFactor = 3.5;
+      state.viewMode = 'linear';
+      state.traceMode = 'spread';
+    } else if (presetName === 'evanescent') {
+      state.boundary = 'matched';
+      state.driveRatio = 1.25;
+      state.inhomFactor = 1.0;
+      state.viewMode = 'linear';
+      state.traceMode = 'first';
+    }
+
+    rebuildLC();
+    syncUIFromState();
+
+    // Initial conditions
+    const N = state.N;
+    const Z0 = getZ0();
+    const wc = getWc();
+
+    if (presetName === 'pulse') {
+      const c = Math.floor(N / 2);
+      injectPulse(c, 1.4, 1.05);
+      recordSnapshot();
+    } else if (presetName === 'collide') {
+      // Launch two right/left moving Gaussian pulses using linear impedance Z0
+      const c1 = Math.max(2, Math.floor(N * 0.16));
+      const c2 = Math.min(N - 3, Math.floor(N * 0.84));
+      const w = 1.15;
+      const amp = 1.25;
+      for (let n = 0; n < N; n++) {
+        const g1 = amp * Math.exp(-((n - c1) * (n - c1)) / (2 * w * w));
+        const g2 = amp * Math.exp(-((n - c2) * (n - c2)) / (2 * w * w));
+        state.V[n] = g1 + g2;
+        state.q[n] = chargeFromVoltage(state.V[n], state.C[n], state.beta);
+      }
+      // Link currents biased so g1 moves right (+I) and g2 moves left (-I)
+      for (let n = 0; n < N - 1; n++) {
+        const m = n + 0.5;
+        const g1 = amp * Math.exp(-((m - c1) * (m - c1)) / (2 * w * w));
+        const g2 = amp * Math.exp(-((m - c2) * (m - c2)) / (2 * w * w));
+        state.I[n] = (g1 - g2) / Z0;
+      }
+      state.coneEvents.push({ n0: c1, t0: 0 }, { n0: c2, t0: 0 });
+      state.energy = computeEnergy();
+      state.energyRef = state.energy;
+      recordSnapshot();
+    } else if (presetName === 'ring_wave') {
+      const m = state.winding;
+      const k = (2 * Math.PI * m) / N;
+      const omega = wc * Math.sin(k / 2);
+      const amp = 1.0;
+      const dtHalf = 0.005 * Math.sqrt(state.L0 * state.C0);
+      for (let n = 0; n < N; n++) {
+        state.V[n] = amp * Math.cos(k * n);
+        state.q[n] = chargeFromVoltage(state.V[n], state.C[n], state.beta);
+      }
+      for (let n = 0; n < N; n++) {
+        state.I[n] = amp * Math.sqrt(state.C0 / state.L0) * Math.cos(k * (n + 0.5) + omega * dtHalf);
+      }
+      state.energy = computeEnergy();
+      state.energyRef = state.energy;
+      recordSnapshot();
+    } else if (presetName === 'inhom') {
+      injectPulse(2, 1.35, 1.0);
+      recordSnapshot();
+    } else if (presetName === 'drive' || presetName === 'evanescent') {
+      // Pre-run briefly so screen immediately looks alive with wavefronts!
+      if (warmStart) {
+        const steps = presetName === 'drive' ? 160 : 120;
+        const fd = 0.08;
+        for (let i = 0; i < steps; i++) {
+          stepPhysics(fd);
+        }
+      } else {
+        recordSnapshot();
+      }
+    }
+    state.energy = computeEnergy();
+    updateReadouts();
+  }
+
+  // -----------------------------
+  // UI Sync & Events
+  // -----------------------------
+  function syncUIFromState() {
+    el.slN.value = state.N; el.valN.textContent = state.N;
+    el.slRatio.value = state.driveRatio.toFixed(2); el.valRatio.textContent = state.driveRatio.toFixed(2);
+    const maxM = Math.max(1, Math.floor(state.N / 2));
+    el.slWinding.max = maxM;
+    if (state.winding > maxM) state.winding = maxM;
+    el.slWinding.value = state.winding; el.valWinding.textContent = state.winding;
+    el.slL.value = state.L0.toFixed(2); el.valL.textContent = state.L0.toFixed(2);
+    el.slC.value = state.C0.toFixed(2); el.valC.textContent = state.C0.toFixed(2);
+    el.slBeta.value = state.beta.toFixed(2); el.valBeta.textContent = state.beta.toFixed(2);
+    el.slInhom.value = state.inhomFactor.toFixed(1); el.valInhom.textContent = state.inhomFactor.toFixed(1) + '×';
+    el.slSpeed.value = state.speed.toFixed(1); el.valSpeed.textContent = state.speed.toFixed(1) + '×';
+    el.slDamp.value = state.damping.toFixed(3); el.valDamp.textContent = state.damping.toFixed(3);
+    el.chkLightCone.checked = state.showLightCone;
+
+    el.rowRatio.classList.toggle('hidden', !isDrivenMode());
+    el.rowWinding.classList.toggle('hidden', state.preset !== 'ring_wave');
+
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.preset === state.preset);
+    });
+    document.querySelectorAll('#boundarySeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.boundary === state.boundary);
+    });
+    document.querySelectorAll('#viewSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === state.viewMode);
+    });
+    document.querySelectorAll('#traceSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.trace === state.traceMode);
+    });
+    document.querySelectorAll('#analysisSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.analysis === state.analysisTab);
+    });
+
+    const bMap = {
+      ring: '閉じた輪 (S¹)',
+      open: '開放端 (反射)',
+      matched: '整合終端'
+    };
+    el.roModeTag.textContent = bMap[state.boundary];
+    el.boundaryNote.textContent = state.boundary === 'matched'
+      ? '整合終端: 低周波でほぼ無反射吸収。遮断周波数付近は一部反射します。'
+      : state.boundary === 'open'
+        ? '開放端: 両端で電流がゼロになり、波が同位相で完全反射します。'
+        : '閉じた輪 (S¹): 終端と先頭がインダクタで繋がり、周期境界条件になります。';
+  }
+
+  function updateReadouts() {
+    const wc = getWc();
+    const v0 = getV0();
+    el.roWc.textContent = wc.toFixed(3) + ' rad/s';
+    el.roV0.textContent = v0.toFixed(3) + ' node/s';
+
+    if (state.preset === 'ring_wave') {
+      const dphi = (360 * state.winding) / state.N;
+      el.roDphi.textContent = dphi.toFixed(1) + '° (m=' + state.winding + ')';
+      el.roDphi.className = 'readout-val amber';
+    } else if (isDrivenMode()) {
+      if (state.driveRatio <= 1.0) {
+        const dphi = 2 * Math.asin(Math.min(1, state.driveRatio)) * (180 / Math.PI);
+        el.roDphi.textContent = dphi.toFixed(1) + '°';
+        el.roDphi.className = state.driveRatio > 0.9 ? 'readout-val coral' : 'readout-val amber';
+      } else {
+        el.roDphi.textContent = '遮断 (180°超・減衰)';
+        el.roDphi.className = 'readout-val coral';
+      }
+    } else {
+      el.roDphi.textContent = '広帯域パルス';
+      el.roDphi.className = 'readout-val';
+    }
+
+    el.roEnergy.textContent = state.energy.toFixed(4);
+    if (state.energyRef && state.energyRef > 1e-6 && state.damping === 0 && state.boundary !== 'matched') {
+      const rel = ((state.energy - state.energyRef) / state.energyRef) * 100;
+      el.roDrift.textContent = `Δ ${rel >= 0 ? '+' : ''}${rel.toFixed(3)}%`;
+    } else {
+      el.roDrift.textContent = '';
+    }
+    el.roTime.textContent = state.time.toFixed(2) + ' s';
+  }
+
+  // Bind UI controls
+  el.btnPlay.addEventListener('click', () => {
+    state.running = !state.running;
+    el.btnPlay.textContent = state.running ? '⏸ 一時停止' : '▶ 再生';
+  });
+  el.btnStep.addEventListener('click', () => {
+    state.running = false;
+    el.btnPlay.textContent = '▶ 再生';
+    stepPhysics(0.08 * state.speed);
+    updateReadouts();
+    renderAll();
+  });
+  el.btnReset.addEventListener('click', () => {
+    initPreset(state.preset, true);
+    renderAll();
+  });
+  el.btnPulse.addEventListener('click', () => {
+    injectPulse(isDrivenMode() ? 2 : 0, 1.35, 1.0);
+    updateReadouts();
+    renderAll();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      initPreset(btn.dataset.preset, true);
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('#boundarySeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.boundary = btn.dataset.boundary;
+      state.energyRef = (!isDrivenMode() && state.damping === 0 && state.boundary !== 'matched') ? computeEnergy() : null;
+      syncUIFromState();
+      updateReadouts();
+    });
+  });
+
+  document.querySelectorAll('#viewSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.viewMode = btn.dataset.view;
+      syncUIFromState();
+    });
+  });
+
+  document.querySelectorAll('#traceSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.traceMode = btn.dataset.trace;
+      syncUIFromState();
+    });
+  });
+
+  document.querySelectorAll('#analysisSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.analysisTab = btn.dataset.analysis;
+      syncUIFromState();
+    });
+  });
+
+  document.querySelectorAll('.quick-jumps button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.driveRatio = parseFloat(btn.dataset.ratio);
+      if (state.driveRatio > 1.0 && state.preset === 'drive') state.preset = 'evanescent';
+      if (state.driveRatio <= 1.0 && state.preset === 'evanescent') state.preset = 'drive';
+      syncUIFromState();
+      updateReadouts();
+    });
+  });
+
+  el.slN.addEventListener('input', () => {
+    state.N = parseInt(el.slN.value, 10);
+    initPreset(state.preset, isDrivenMode());
+  });
+  el.slRatio.addEventListener('input', () => {
+    state.driveRatio = parseFloat(el.slRatio.value);
+    el.valRatio.textContent = state.driveRatio.toFixed(2);
+    updateReadouts();
+  });
+  el.slWinding.addEventListener('input', () => {
+    state.winding = parseInt(el.slWinding.value, 10);
+    el.valWinding.textContent = state.winding;
+    if (state.preset === 'ring_wave') initPreset('ring_wave', false);
+  });
+  el.slL.addEventListener('input', () => {
+    state.L0 = parseFloat(el.slL.value);
+    el.valL.textContent = state.L0.toFixed(2);
+    rebuildLC();
+    updateReadouts();
+  });
+  el.slC.addEventListener('input', () => {
+    state.C0 = parseFloat(el.slC.value);
+    el.valC.textContent = state.C0.toFixed(2);
+    rebuildLC();
+    updateReadouts();
+  });
+  el.slBeta.addEventListener('input', () => {
+    state.beta = parseFloat(el.slBeta.value);
+    el.valBeta.textContent = state.beta.toFixed(2);
+    for (let n = 0; n < state.N; n++) {
+      state.V[n] = voltageFromCharge(state.q[n], state.C[n], state.beta);
+    }
+    state.energy = computeEnergy();
+    if (!isDrivenMode() && state.damping === 0 && state.boundary !== 'matched') {
+      state.energyRef = state.energy;
+    }
+    updateReadouts();
+  });
+  el.slInhom.addEventListener('input', () => {
+    state.inhomFactor = parseFloat(el.slInhom.value);
+    el.valInhom.textContent = state.inhomFactor.toFixed(1) + '×';
+    rebuildLC();
+  });
+  el.slSpeed.addEventListener('input', () => {
+    state.speed = parseFloat(el.slSpeed.value);
+    el.valSpeed.textContent = state.speed.toFixed(1) + '×';
+  });
+  el.slDamp.addEventListener('input', () => {
+    state.damping = parseFloat(el.slDamp.value);
+    el.valDamp.textContent = state.damping.toFixed(3);
+  });
+  el.chkLightCone.addEventListener('change', () => {
+    state.showLightCone = el.chkLightCone.checked;
+  });
+
+  // Scope hover tracking
+  el.cvScope.addEventListener('mousemove', (e) => {
+    const rect = el.cvScope.getBoundingClientRect();
+    state.scopeHover = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  });
+  el.cvScope.addEventListener('mouseleave', () => { state.scopeHover = null; });
+
+  // -----------------------------
+  // DPR Canvas Utility
+  // -----------------------------
+  const canvases = [el.cvTopo, el.cvScope, el.cvSpaceTime, el.cvPhase, el.cvAnalysis];
+  function fitCanvas(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    if (w === 0 || h === 0) return null;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // -----------------------------
+  // Color Helpers
+  // -----------------------------
+  function voltageColor(v, alpha = 1) {
+    const t = Math.max(-1, Math.min(1, v / 1.25));
+    if (t >= 0) {
+      const r = Math.round(14 + (56 - 14) * t);
+      const g = Math.round(28 + (189 - 28) * t);
+      const b = Math.round(52 + (248 - 52) * t);
+      return `rgba(${r},${g},${b},${alpha})`;
+    } else {
+      const s = -t;
+      const r = Math.round(14 + (251 - 14) * s);
+      const g = Math.round(28 + (113 - 28) * s);
+      const b = Math.round(52 + (133 - 52) * s);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+  }
+
+  function nodeGradColor(frac) {
+    // amber (#fbbf24) -> cyan (#38bdf8) -> violet (#a78bfa)
+    if (frac < 0.5) {
+      const t = frac * 2;
+      const r = Math.round(251 + (56 - 251) * t);
+      const g = Math.round(191 + (189 - 191) * t);
+      const b = Math.round(36 + (248 - 36) * t);
+      return `rgb(${r},${g},${b})`;
+    } else {
+      const t = (frac - 0.5) * 2;
+      const r = Math.round(56 + (167 - 56) * t);
+      const g = Math.round(189 + (139 - 189) * t);
+      const b = Math.round(248 + (250 - 248) * t);
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 1: Topology View
+  // -----------------------------
+  function renderTopo() {
+    const info = fitCanvas(el.cvTopo);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.viewMode === 'ring') {
+      renderTopoRing(ctx, w, h);
+    } else {
+      renderTopoLinear(ctx, w, h);
+    }
+  }
+
+  function drawCoil(ctx, x1, y1, x2, y2, loops = 3, amp = 5) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+    const ux = dx / len, uy = dy / len;
+    const nx = -uy, ny = ux;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    const pad = len * 0.16;
+    const body = len - 2 * pad;
+    ctx.lineTo(x1 + ux * pad, y1 + uy * pad);
+    const steps = loops * 10;
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      const px = x1 + ux * (pad + body * f);
+      const py = y1 + uy * (pad + body * f);
+      const off = Math.sin(f * loops * Math.PI * 2) * amp;
+      ctx.lineTo(px + nx * off, py + ny * off);
+    }
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function renderTopoLinear(ctx, w, h) {
+    const N = state.N;
+    const padX = 36;
+    const span = w - padX * 2;
+    const baseY = h * 0.56;
+    const maxAmpH = h * 0.36;
+    const stepX = N > 1 ? span / (N - 1) : 0;
+
+    // Heavy (inhomogeneous) zone background highlight
+    if (state.inhomFactor > 1.001) {
+      const midStart = Math.floor(N * 0.35);
+      const midEnd = Math.ceil(N * 0.65);
+      const xA = padX + midStart * stepX - stepX * 0.4;
+      const xB = padX + (midEnd - 1) * stepX + stepX * 0.4;
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
+      ctx.fillRect(xA, 12, xB - xA, h - 24);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.3)';
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(xA, 12, xB - xA, h - 24);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 10.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`重み区間 L,C ×${state.inhomFactor.toFixed(1)}`, (xA + xB) / 2, 26);
+    }
+
+    // Subtle ground bus
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX - 16, baseY + 46);
+    ctx.lineTo(w - padX + 16, baseY + 46);
+    ctx.stroke();
+
+    // Baseline (V=0)
+    ctx.strokeStyle = '#334155';
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padX - 12, baseY);
+    ctx.lineTo(w - padX + 12, baseY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Inductor links & glowing current flow indicators
+    const Z0 = getZ0();
+    const isRing = state.boundary === 'ring';
+    for (let n = 0; n < N - 1; n++) {
+      const x1 = padX + n * stepX;
+      const x2 = padX + (n + 1) * stepX;
+      const heavy = isHeavyNode(n);
+      ctx.strokeStyle = heavy ? 'rgba(251, 191, 36, 0.45)' : 'rgba(71, 85, 105, 0.55)';
+      ctx.lineWidth = 1.4;
+      drawCoil(ctx, x1, baseY, x2, baseY, 3, Math.min(5, stepX * 0.14));
+
+      // Current arrow indicator on link
+      const curNorm = Math.max(-1, Math.min(1, (state.I[n] * Z0) / 1.1));
+      if (Math.abs(curNorm) > 0.04) {
+        const midX = (x1 + x2) / 2;
+        const dir = curNorm > 0 ? 1 : -1;
+        const len = Math.max(6, Math.abs(curNorm) * stepX * 0.34);
+        ctx.strokeStyle = `rgba(52, 211, 153, ${0.25 + Math.abs(curNorm) * 0.75})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(midX - dir * len * 0.5, baseY + 14);
+        ctx.lineTo(midX + dir * len * 0.5, baseY + 14);
+        ctx.lineTo(midX + dir * (len * 0.5 - 4), baseY + 11);
+        ctx.moveTo(midX + dir * len * 0.5, baseY + 14);
+        ctx.lineTo(midX + dir * (len * 0.5 - 4), baseY + 17);
+        ctx.stroke();
+      }
+    }
+
+    // Ring wrap indicator if in linear view with ring boundary
+    if (isRing) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padX, baseY + 56);
+      ctx.lineTo(padX, baseY + 64);
+      ctx.lineTo(w - padX, baseY + 64);
+      ctx.lineTo(w - padX, baseY + 56);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('周期境界 S¹ (L_{N-1} で先頭へ帰還)', w / 2, baseY + 76);
+    } else if (state.boundary === 'matched') {
+      // Termination resistor symbol at node N-1
+      const xn = padX + (N - 1) * stepX;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(xn + 4, baseY + 6);
+      ctx.lineTo(xn + 14, baseY + 6);
+      ctx.lineTo(xn + 14, baseY + 46);
+      ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('R₀', xn + 14, baseY - 2);
+    }
+
+    // Smooth wave envelope connecting node voltages
+    ctx.beginPath();
+    for (let n = 0; n < N; n++) {
+      const x = padX + n * stepX;
+      const y = baseY - Math.max(-1.45, Math.min(1.45, state.V[n])) * maxAmpH * 0.78;
+      if (n === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // Capacitor schematics & Voltage bars + nodes
+    for (let n = 0; n < N; n++) {
+      const x = padX + n * stepX;
+      const v = state.V[n];
+      const y = baseY - Math.max(-1.45, Math.min(1.45, v)) * maxAmpH * 0.78;
+
+      // Subtle capacitor plates down to ground
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, baseY + 22);
+      ctx.lineTo(x, baseY + 31);
+      ctx.moveTo(x - 6, baseY + 31);
+      ctx.lineTo(x + 6, baseY + 31);
+      ctx.moveTo(x - 6, baseY + 36);
+      ctx.lineTo(x + 6, baseY + 36);
+      ctx.moveTo(x, baseY + 36);
+      ctx.lineTo(x, baseY + 46);
+      ctx.stroke();
+
+      // Stem bar
+      const col = v >= 0 ? '#38bdf8' : '#fb7185';
+      const barW = Math.max(3, Math.min(10, stepX * 0.28));
+      ctx.fillStyle = v >= 0 ? 'rgba(56, 189, 248, 0.25)' : 'rgba(251, 113, 133, 0.25)';
+      const top = Math.min(baseY, y);
+      const bh = Math.abs(baseY - y);
+      ctx.fillRect(x - barW / 2, top, barW, bh);
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, baseY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      // Node dot
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(x, y, (n === 0 && isDrivenMode()) ? 5.2 : 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      if (n === 0 && isDrivenMode()) {
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+
+      // Node index labels
+      if (N <= 28 || n % 2 === 0 || n === N - 1) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(n), x, baseY + 57);
+      }
+    }
+  }
+
+  function renderTopoRing(ctx, w, h) {
+    const N = state.N;
+    const cx = w / 2;
+    const cy = h / 2 + 2;
+    const R = Math.min(w, h) * 0.34;
+    const ampScale = Math.min(w, h) * 0.12;
+    const Z0 = getZ0();
+
+    // Baseline S^1 circle
+    ctx.strokeStyle = '#243248';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw displaced closed wave ring
+    ctx.beginPath();
+    for (let n = 0; n <= N; n++) {
+      const idx = n % N;
+      const ang = (idx / N) * Math.PI * 2 - Math.PI / 2;
+      const r = R + Math.max(-1.4, Math.min(1.4, state.V[idx])) * ampScale;
+      const x = cx + r * Math.cos(ang);
+      const y = cy + r * Math.sin(ang);
+      if (n === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Links (arcs/coils) and flowing current particles
+    const links = state.boundary === 'ring' ? N : N - 1;
+    for (let n = 0; n < links; n++) {
+      const a1 = (n / N) * Math.PI * 2 - Math.PI / 2;
+      const a2 = (((n + 1) % N) / N) * Math.PI * 2 - Math.PI / 2;
+      const x1 = cx + R * Math.cos(a1);
+      const y1 = cy + R * Math.sin(a1);
+      const x2 = cx + R * Math.cos(a2);
+      const y2 = cy + R * Math.sin(a2);
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // Current particle along the ring
+      const cur = Math.max(-1, Math.min(1, (state.I[n] * Z0) / 1.1));
+      if (Math.abs(cur) > 0.06) {
+        const am = (a1 + (n === N - 1 ? a1 + (Math.PI * 2) / N : a2)) / 2;
+        const px = cx + R * Math.cos(am);
+        const py = cy + R * Math.sin(am);
+        ctx.fillStyle = `rgba(52, 211, 153, ${0.25 + Math.abs(cur) * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 2 + Math.abs(cur) * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Nodes & radial stems
+    for (let n = 0; n < N; n++) {
+      const ang = (n / N) * Math.PI * 2 - Math.PI / 2;
+      const v = state.V[n];
+      const bx = cx + R * Math.cos(ang);
+      const by = cy + R * Math.sin(ang);
+      const r = R + Math.max(-1.4, Math.min(1.4, v)) * ampScale;
+      const x = cx + r * Math.cos(ang);
+      const y = cy + r * Math.sin(ang);
+      const col = v >= 0 ? '#38bdf8' : '#fb7185';
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(x, y, 4.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (N <= 24 || n % 2 === 0) {
+        const lx = cx + (R - 18) * Math.cos(ang);
+        const ly = cy + (R - 18) * Math.sin(ang);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '9.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(n), lx, ly);
+      }
+    }
+
+    // Center summary badge
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 12px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`S¹ (N=${N})`, cx, cy - 8);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10.5px ui-monospace, monospace';
+    const label = state.preset === 'ring_wave'
+      ? `巻き数 m = ${state.winding}`
+      : (state.boundary === 'ring' ? '周期境界' : '開放/終端');
+    ctx.fillText(label, cx, cy + 10);
+  }
+
+  // -----------------------------
+  // Render Panel 2: Multi-trace Oscilloscope
+  // -----------------------------
+  function getTraceIndices() {
+    const N = state.N;
+    if (N <= 8) return Array.from({ length: N }, (_, i) => i);
+    if (state.traceMode === 'first') return [0, 1, 2, 3, 4, 5, 6, 7];
+    const out = [];
+    for (let i = 0; i < 8; i++) {
+      out.push(Math.round((i / 7) * (N - 1)));
+    }
+    return out;
+  }
+
+  function renderScope() {
+    const info = fitCanvas(el.cvScope);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const traces = getTraceIndices();
+    const M = traces.length;
+    const padL = 44, padR = 14, padT = 14, padB = 22;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const rowH = plotH / M;
+
+    // Vertical time grid lines
+    ctx.strokeStyle = 'rgba(30, 41, 59, 0.85)';
+    ctx.lineWidth = 1;
+    const vDivs = 6;
+    for (let i = 0; i <= vDivs; i++) {
+      const x = padL + (i / vDivs) * plotW;
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, h - padB);
+      ctx.stroke();
+    }
+
+    const cnt = state.histCount;
+    const hLen = state.historyLen;
+
+    for (let i = 0; i < M; i++) {
+      const nIdx = traces[i];
+      const cy = padT + (i + 0.5) * rowH;
+      const amp = rowH * 0.42;
+
+      // Baseline
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, cy);
+      ctx.lineTo(padL + plotW, cy);
+      ctx.stroke();
+
+      // Label
+      ctx.fillStyle = (nIdx === 0 && isDrivenMode()) ? '#fbbf24' : '#94a3b8';
+      ctx.font = '600 10.5px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`n=${nIdx}`, padL - 8, cy);
+
+      if (cnt < 2) continue;
+
+      const buf = state.histV[nIdx];
+      const col = nodeGradColor(M > 1 ? i / (M - 1) : 0.5);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let k = 0; k < cnt; k++) {
+        const idx = (state.histHead - cnt + k + hLen) % hLen;
+        const x = padL + (k / (hLen - 1)) * plotW;
+        const y = cy - Math.max(-1.4, Math.min(1.4, buf[idx])) * amp * 0.85;
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Hover crosshair & delta readout
+    if (state.scopeHover && cnt > 2) {
+      const hx = Math.max(padL, Math.min(padL + plotW, state.scopeHover.x));
+      const frac = (hx - padL) / plotW;
+      const k = Math.max(0, Math.min(cnt - 1, Math.round(frac * (hLen - 1))));
+      if (k < cnt) {
+        const idx = (state.histHead - cnt + k + hLen) % hLen;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, h - padB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const v0 = state.histV[traces[0]][idx];
+        const v1 = traces.length > 1 ? state.histV[traces[1]][idx] : 0;
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
+        ctx.fillRect(padL + 6, 4, 240, 18);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '10.5px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`t=${state.histTime[idx].toFixed(2)}s  V[${traces[0]}]=${v0.toFixed(2)}  ΔV=${(v1-v0).toFixed(2)}`, padL + 10, 13);
+      }
+    }
+
+    // Bottom axis label
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('← 過去　時間 t (最新 →)', w - padR, h - 6);
+  }
+
+  // -----------------------------
+  // Render Panel 3: Space-Time Heatmap
+  // -----------------------------
+  function renderSpaceTime() {
+    const info = fitCanvas(el.cvSpaceTime);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 34, padR = 12, padT = 12, padB = 22;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const N = state.N;
+    const rows = state.stRows;
+    const cnt = state.stCount;
+    const cellW = plotW / N;
+    const cellH = plotH / rows;
+
+    // Background
+    ctx.fillStyle = '#0c1628';
+    ctx.fillRect(padL, padT, plotW, plotH);
+
+    // Draw rows from oldest (top) to newest (bottom)
+    for (let r = 0; r < cnt; r++) {
+      const idx = (state.stHead - cnt + r + rows) % rows;
+      const row = state.stData[idx];
+      const y = padT + (rows - cnt + r) * cellH;
+      for (let n = 0; n < N; n++) {
+        ctx.fillStyle = voltageColor(row[n], 1);
+        ctx.fillRect(padL + n * cellW, y, Math.ceil(cellW), Math.ceil(cellH));
+      }
+    }
+
+    // Subtle heavy zone guide lines
+    if (state.inhomFactor > 1.001) {
+      const midStart = Math.floor(N * 0.35);
+      const midEnd = Math.ceil(N * 0.65);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL + midStart * cellW, padT);
+      ctx.lineTo(padL + midStart * cellW, padT + plotH);
+      ctx.moveTo(padL + midEnd * cellW, padT);
+      ctx.lineTo(padL + midEnd * cellW, padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Optional Light-Cone Guides (±v0)
+    if (state.showLightCone && state.coneEvents.length > 0) {
+      const v0 = getV0();
+      const totalWindowT = rows * state.sampleInterval;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, padT, plotW, plotH);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+      ctx.lineWidth = 1.3;
+      ctx.setLineDash([5, 4]);
+      for (const ev of state.coneEvents) {
+        const dtNow = state.time - ev.t0;
+        if (dtNow < 0 || dtNow > totalWindowT * 1.4) continue;
+        const yOrigin = padT + plotH - (dtNow / totalWindowT) * plotH;
+        const xOrigin = padL + (ev.n0 + 0.5) * cellW;
+        const dxEnd = v0 * dtNow * cellW;
+        ctx.beginPath();
+        ctx.moveTo(xOrigin, yOrigin);
+        ctx.lineTo(xOrigin + dxEnd, padT + plotH);
+        ctx.moveTo(xOrigin, yOrigin);
+        ctx.lineTo(xOrigin - dxEnd, padT + plotH);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Frame & Axis labels
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padL, padT, plotW, plotH);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    const stride = N <= 16 ? 2 : 4;
+    for (let n = 0; n < N; n += stride) {
+      ctx.fillText(String(n), padL + (n + 0.5) * cellW, h - 7);
+    }
+    ctx.save();
+    ctx.translate(12, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.fillText('時間 t', 0, 0);
+    ctx.restore();
+  }
+
+  // -----------------------------
+  // Render Panel 4a: Discrete Phase Map (V_n, Z0*I_n)
+  // -----------------------------
+  function renderPhase() {
+    const info = fitCanvas(el.cvPhase);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const R = Math.min(w, h) * 0.37;
+    const Z0 = getZ0();
+    const N = state.N;
+
+    // Crosshairs & unit circle
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy);
+    ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Axis captions
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('Vₙ →', w - 12, cy - 6);
+    ctx.textAlign = 'left';
+    ctx.fillText('↑ Z₀·Iₙ', cx + 6, 18);
+
+    // Connect points in node order
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let n = 0; n < N; n++) {
+      const px = cx + Math.max(-1.45, Math.min(1.45, state.V[n])) * R * 0.72;
+      const py = cy - Math.max(-1.45, Math.min(1.45, state.I[n] * Z0)) * R * 0.72;
+      if (n === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    if (state.boundary === 'ring') ctx.closePath();
+    ctx.stroke();
+
+    // Dots colored by node gradient
+    for (let n = 0; n < N; n++) {
+      const px = cx + Math.max(-1.45, Math.min(1.45, state.V[n])) * R * 0.72;
+      const py = cy - Math.max(-1.45, Math.min(1.45, state.I[n] * Z0)) * R * 0.72;
+      const col = nodeGradColor(N > 1 ? n / (N - 1) : 0);
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(px, py, n === 0 ? 5.0 : 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 4b: Dispersion / Live FFT
+  // -----------------------------
+  function renderAnalysis() {
+    const info = fitCanvas(el.cvAnalysis);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.analysisTab === 'fft') {
+      renderFFT(ctx, w, h);
+    } else {
+      renderDispersion(ctx, w, h);
+    }
+  }
+
+  function renderDispersion(ctx, w, h) {
+    const padL = 44, padR = 16, padT = 16, padB = 30;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const maxR = 1.6;
+
+    const toX = (deg) => padL + (deg / 180) * plotW;
+    const toY = (r) => padT + plotH - (r / maxR) * plotH;
+
+    // Shaded forbidden / evanescent band (r > 1)
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.11)';
+    ctx.fillRect(padL, padT, plotW, toY(1.0) - padT);
+    ctx.fillStyle = '#fb7185';
+    ctx.font = '600 10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('遮断・減衰領域 (ω > ωc)', padL + 8, padT + 14);
+
+    // Grid
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    for (let deg = 0; deg <= 180; deg += 45) {
+      ctx.beginPath();
+      ctx.moveTo(toX(deg), padT); ctx.lineTo(toX(deg), padT + plotH);
+      ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(deg + '°', toX(deg), h - 10);
+    }
+    for (const r of [0, 0.5, 1.0, 1.5]) {
+      ctx.beginPath();
+      ctx.moveTo(padL, toY(r)); ctx.lineTo(padL + plotW, toY(r));
+      ctx.stroke();
+      ctx.fillStyle = r === 1.0 ? '#fbbf24' : '#64748b';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(r.toFixed(1), padL - 6, toY(r));
+    }
+
+    // Linear continuum approximation (r = dphi/2)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(0));
+    ctx.lineTo(toX(180), toY(Math.PI / 2));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Exact discrete dispersion curve r = sin(dphi/2)
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let deg = 0; deg <= 180; deg += 2) {
+      const r = Math.sin((deg * Math.PI) / 360);
+      if (deg === 0) ctx.moveTo(toX(deg), toY(r));
+      else ctx.lineTo(toX(deg), toY(r));
+    }
+    ctx.stroke();
+
+    // Live operating point
+    let opR = state.driveRatio;
+    let opDeg = 180;
+    if (state.preset === 'ring_wave') {
+      opDeg = (360 * state.winding) / state.N;
+      opR = Math.sin((opDeg * Math.PI) / 360);
+    } else if (isDrivenMode()) {
+      opDeg = opR <= 1.0 ? 2 * Math.asin(opR) * (180 / Math.PI) : 180;
+    } else {
+      // Show band hint for pulse modes
+      opR = 0.0; opDeg = 0.0;
+    }
+
+    if (isDrivenMode() || state.preset === 'ring_wave') {
+      const px = toX(Math.min(180, opDeg));
+      const py = toY(Math.min(maxR, opR));
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+      ctx.beginPath();
+      ctx.arc(px, py, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('位相差 Δφ (実測 / 理論)', padL + plotW / 2, h - 1);
+  }
+
+  function renderFFT(ctx, w, h) {
+    const padL = 36, padR = 14, padT = 18, padB = 26;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const M = Math.min(state.histCount, 180);
+
+    if (M < 32) {
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('スペクトル収集中…', w / 2, h / 2);
+      return;
+    }
+
+    const nodeIdx = Math.min(3, state.N - 1);
+    const buf = state.histV[nodeIdx];
+    const hLen = state.historyLen;
+
+    // Simple Hann-windowed DFT up to Nyquist
+    const bins = Math.floor(M / 2);
+    const mag = new Float32Array(bins);
+    let maxMag = 1e-4;
+    for (let k = 1; k < bins; k++) {
+      let re = 0, im = 0;
+      for (let i = 0; i < M; i++) {
+        const idx = (state.histHead - M + i + hLen) % hLen;
+        const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (M - 1)));
+        const val = buf[idx] * win;
+        const ang = (2 * Math.PI * k * i) / M;
+        re += val * Math.cos(ang);
+        im -= val * Math.sin(ang);
+      }
+      const m = Math.hypot(re, im);
+      mag[k] = m;
+      if (m > maxMag) maxMag = m;
+    }
+
+    // Axes
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+    ctx.lineTo(padL + plotW, padT + plotH);
+    ctx.stroke();
+
+    // Bars
+    const bw = plotW / bins;
+    for (let k = 1; k < bins; k++) {
+      const bh = (mag[k] / maxMag) * (plotH - 6);
+      const x = padL + k * bw;
+      const y = padT + plotH - bh;
+      const freq = k / (M * state.sampleInterval);
+      const wcHz = getWc() / (2 * Math.PI);
+      const ratio = freq / wcHz;
+      ctx.fillStyle = ratio > 1.0 ? 'rgba(251, 113, 133, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+      ctx.fillRect(x, y, Math.max(1.5, bw - 1), bh);
+    }
+
+    // Fundamental & 3rd harmonic markers in drive mode
+    if (isDrivenMode()) {
+      const f1 = (state.driveRatio * getWc()) / (2 * Math.PI);
+      const fs = 1 / state.sampleInterval;
+      for (const mult of [1, 3]) {
+        const f = f1 * mult;
+        const bin = (f * M) / fs;
+        if (bin > 0 && bin < bins) {
+          const x = padL + bin * bw;
+          ctx.strokeStyle = mult === 1 ? 'rgba(251,191,36,0.75)' : 'rgba(251,113,133,0.9)';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = mult === 1 ? '#fbbf24' : '#fb7185';
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(mult === 1 ? 'f₁' : '3f₁', x, padT - 4);
+        }
+      }
+    }
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Node ${nodeIdx} 周波数スペクトル (赤: ω > ωc / 3倍音)`, padL + plotW / 2, h - 8);
+  }
+
+  function renderAll() {
+    renderTopo();
+    renderScope();
+    renderSpaceTime();
+    renderPhase();
+    renderAnalysis();
+  }
+
+  // -----------------------------
+  // Main Loop & Resize Handling
+  // -----------------------------
+  let lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const rawDt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (state.running) {
+      stepPhysics(rawDt * 2.1 * state.speed);
+      updateReadouts();
+    }
+    renderAll();
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', renderAll);
+  initPreset('drive', true);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

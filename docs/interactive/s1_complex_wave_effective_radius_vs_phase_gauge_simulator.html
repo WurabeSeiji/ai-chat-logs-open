@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S¹ 大円上の複素波シミュレータ ― 実効半径 R_eff vs 位相ゲージ 𝒜</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #0e1525;
+    --card-elev: #121c30;
+    --border: #1e2a40;
+    --border-hi: #2f4263;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --cyan: #22d3ee;
+    --amber: #f59e0b;
+    --violet: #a78bfa;
+    --re: #38bdf8;
+    --im: #e879f9;
+    --orange: #fb923c;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 8px 10px 10px;
+    gap: 8px;
+  }
+
+  /* Top Header */
+  header.topbar {
+    background: linear-gradient(180deg, #10192b 0%, #0b111e 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 30% 30%, rgba(34,211,238,0.28), rgba(14,21,37,0.95));
+    border: 1px solid rgba(34,211,238,0.45);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--cyan);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: #080d18;
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .mode-pills button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .mode-pills button:hover { color: var(--text); background: #141f35; }
+  .mode-pills button.active[data-mode="compare"] {
+    background: linear-gradient(90deg, rgba(34,211,238,0.2), rgba(245,158,11,0.2));
+    border-color: rgba(148,163,184,0.45);
+    color: #f8fafc;
+  }
+  .mode-pills button.active[data-mode="metric"] {
+    background: rgba(34,211,238,0.18);
+    border-color: rgba(34,211,238,0.65);
+    color: #cffafe;
+  }
+  .mode-pills button.active[data-mode="gauge"] {
+    background: rgba(245,158,11,0.18);
+    border-color: rgba(245,158,11,0.65);
+    color: #fef3c7;
+  }
+  .mode-pills button.active[data-mode="pair"] {
+    background: rgba(167,139,250,0.2);
+    border-color: rgba(167,139,250,0.65);
+    color: #ede9fe;
+  }
+
+  /* Main Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 274px minmax(0, 1fr);
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Left Sidebar */
+  aside.sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .ctrl-btn-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr;
+    gap: 5px;
+  }
+  button.btn {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: #141e33;
+    border: 1px solid var(--border-hi);
+    border-radius: 7px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    white-space: nowrap;
+  }
+  button.btn:hover { background: #1c2944; }
+  button.btn.primary {
+    background: rgba(34,211,238,0.16);
+    border-color: rgba(34,211,238,0.55);
+    color: #cffafe;
+  }
+  button.btn.primary:hover { background: rgba(34,211,238,0.25); }
+
+  .sec {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+  }
+  .sec-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .preset-grid button {
+    font-family: inherit;
+    font-size: 10.8px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #0a101d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 5px;
+    cursor: pointer;
+    transition: all 0.12s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preset-grid button:hover { color: var(--text); border-color: var(--border-hi); }
+  .preset-grid button.active {
+    background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.65);
+    color: #e0f2fe;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+  }
+  .slider-head .lbl { color: #cbd5e1; }
+  .slider-head .val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .slider-head .val.amber { color: var(--amber); }
+  .slider-head .val.violet { color: var(--violet); }
+  .slider-head .val.emerald { color: var(--emerald); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #1e293b;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #070b14;
+    box-shadow: 0 0 0 1px rgba(34,211,238,0.35);
+  }
+  input[type="range"].amber::-webkit-slider-thumb {
+    background: var(--amber);
+    box-shadow: 0 0 0 1px rgba(245,158,11,0.35);
+  }
+  input[type="range"].emerald::-webkit-slider-thumb {
+    background: var(--emerald);
+    box-shadow: 0 0 0 1px rgba(52,211,153,0.35);
+  }
+
+  .toggle-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .seg-mini {
+    display: inline-flex;
+    background: #080d18;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-mini button {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+  .seg-mini button.active {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .seg-mini button.active.amber {
+    background: rgba(245,158,11,0.22);
+    color: #fde68a;
+  }
+
+  /* Telemetry Grid */
+  .telemetry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .tel-card {
+    background: #080d18;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 7px;
+    min-width: 0;
+  }
+  .tel-card.full { grid-column: 1 / -1; }
+  .tel-k {
+    font-size: 9.8px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tel-v {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tel-v.cyan { color: var(--cyan); }
+  .tel-v.amber { color: var(--amber); }
+  .tel-v.emerald { color: var(--emerald); }
+
+  .takeaway {
+    background: rgba(15,23,42,0.75);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 10.6px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    margin-top: auto;
+  }
+  .takeaway strong { color: #f8fafc; }
+
+  /* Right 2x2 Canvas Grid */
+  .viz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: minmax(295px, 1.15fr) minmax(245px, 1fr);
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+  }
+  .panel-head {
+    padding: 6px 10px;
+    background: var(--card-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 3px;
+    vertical-align: middle;
+  }
+
+  .tabs {
+    display: inline-flex;
+    background: #080d18;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .tabs button {
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tabs button:hover { color: var(--text); }
+  .tabs button.active {
+    background: rgba(34,211,238,0.18);
+    color: #cffafe;
+  }
+
+  .canvas-box {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 210px;
+    background: #080d18;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 1120px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+    .viz-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .canvas-box {
+      min-height: 270px;
+    }
+  }
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 13px; white-space: normal; }
+    .brand p { white-space: normal; }
+    .canvas-box { min-height: 250px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">S¹</div>
+      <div>
+        <h1>S¹ 大円上の複素波シミュレータ ― 実効半径 R_eff vs 位相ゲージ 𝒜</h1>
+        <p>S³ 球面拘束 |z₁|² + |ψ|² = R² の同じ振幅比 ε = A/R から生まれる計量変化と接続変化の並列比較</p>
+      </div>
+    </div>
+
+    <div class="mode-pills" id="modePills">
+      <button data-mode="compare" class="active">並列比較 (① vs ②)</button>
+      <button data-mode="metric">① 実効半径 R_eff</button>
+      <button data-mode="gauge">② 位相ゲージ 𝒜</button>
+      <button data-mode="pair">③ S³ 拘束ペア (両方)</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="main-grid">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="ctrl-btn-row">
+        <button id="btnPlay" class="btn primary">⏸ 一時停止</button>
+        <button id="btnStep" class="btn">⏭ 1ステップ</button>
+        <button id="btnReset" class="btn">↺ リセット</button>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title"><span>初期波プリセット（倍音は入れない）</span><span id="timeBadge" style="font-family:var(--mono);color:var(--cyan);">t=0.00</span></div>
+        <div class="preset-grid" id="presetGrid">
+          <button data-preset="standing" class="active">定常波 cos(nθ)</button>
+          <button data-preset="pulse">局在パルス (静止)</button>
+          <button data-preset="right">右回り e^(+inθ)</button>
+          <button data-preset="left">左回り e^(-inθ)</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title"><span>パラメータ</span><span style="font-family:var(--mono);color:var(--dim);">N=128 / R=1</span></div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span class="lbl">振幅比 ε = A/R (=2πA/L)</span><span class="val" id="valEps">0.42</span></div>
+          <input type="range" id="slEps" min="0.00" max="0.62" step="0.01" value="0.42">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span class="lbl">基本波数 n</span><span class="val" id="valN">2</span></div>
+          <input type="range" id="slN" min="1" max="5" step="1" value="2">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span class="lbl">半径結合 κ_R (①・③)</span><span class="val" id="valKr">1.00</span></div>
+          <input type="range" id="slKr" min="0.00" max="2.00" step="0.05" value="1.00">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span class="lbl">ゲージ結合 κ_A (②・③)</span><span class="val amber" id="valKa">1.00</span></div>
+          <input type="range" id="slKa" class="amber" min="0.00" max="2.00" step="0.05" value="1.00">
+        </div>
+
+        <div class="toggle-line">
+          <span>Hopf 基底 𝒜₀</span>
+          <div class="seg-mini" id="a0Toggle">
+            <button data-a0="0" class="active">0</button>
+            <button data-a0="0.5">0.5</button>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span class="lbl">再生速度</span><span class="val emerald" id="valSpeed">1.00×</span></div>
+          <input type="range" id="slSpeed" class="emerald" min="0.25" max="2.00" step="0.25" value="1.00">
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title"><span>ライブ数値テレメトリ</span></div>
+        <div class="telemetry">
+          <div class="tel-card">
+            <div class="tel-k">非対称度 Δ_asym</div>
+            <div class="tel-v cyan" id="telAsym">0.0%</div>
+          </div>
+          <div class="tel-card">
+            <div class="tel-k">3倍音比 |c₃ₙ|/|cₙ|</div>
+            <div class="tel-v amber" id="telHarm">-∞ dB</div>
+          </div>
+          <div class="tel-card">
+            <div class="tel-k">最小 R_eff / R (①)</div>
+            <div class="tel-v cyan" id="telReff">1.000</div>
+          </div>
+          <div class="tel-card">
+            <div class="tel-k">位相ずれ Δ𝒜 / max|F|</div>
+            <div class="tel-v amber" id="telGauge">0.00 / 0.00</div>
+          </div>
+          <div class="tel-card full">
+            <div class="tel-k">エネルギー保存誤差 |ΔE / E₀|</div>
+            <div class="tel-v emerald" id="telEnergy">0.00e+0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway" id="takeawayBox">
+        <strong>並列比較 (定常波):</strong> ① 実効半径は ±m が厳密に対称なまま 3n, 5n の倍音が立ち上がります。② 位相ゲージは時間変動する電場様 F_tθ を介して ±m の鏡像対称性を破り、回転流 ⟨J_θ⟩ を生みます。
+      </div>
+    </aside>
+
+    <!-- Right 2x2 Visualization Grid -->
+    <main class="viz-grid">
+      <!-- Top-Left: S1 Hero Ring -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>① S¹ 大円ビュー（実効半径 R_eff ・ ゲージ接続 𝒜）</span>
+          </div>
+          <span class="legend">
+            <span><i class="dot" style="background:var(--re);"></i>Re(ψ)</span>
+            <span><i class="dot" style="background:var(--im);"></i>Im(ψ)</span>
+            <span><i class="dot" style="background:var(--cyan);"></i>R_eff</span>
+            <span><i class="dot" style="background:var(--amber);"></i>𝒜_θ</span>
+          </span>
+        </div>
+        <div class="canvas-box"><canvas id="cvRing"></canvas></div>
+      </section>
+
+      <!-- Top-Right: Signed Harmonic FFT -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>② 空間高調波スペクトル |cₘ| (m = −16 .. +16)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="legend">
+              <span><i class="dot" style="background:var(--cyan);"></i>+m</span>
+              <span><i class="dot" style="background:var(--orange);"></i>−m</span>
+            </span>
+            <div class="seg-mini" id="fftScaleToggle">
+              <button data-scale="db" class="active">dB</button>
+              <button data-scale="lin">線形</button>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="cvFFT"></canvas></div>
+      </section>
+
+      <!-- Bottom-Left: Spatial Wave & Back-Reaction -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>③ 空間波形 ψ(θ) と反作用場 (R_eff / 𝒜_θ / F_tθ)</span>
+          </div>
+          <span class="legend">
+            <span><i class="dot" style="background:var(--re);"></i>Re</span>
+            <span><i class="dot" style="background:var(--im);"></i>Im</span>
+            <span><i class="dot" style="background:#f8fafc;"></i>±|ψ|</span>
+          </span>
+        </div>
+        <div class="canvas-box"><canvas id="cvProfile"></canvas></div>
+      </section>
+
+      <!-- Bottom-Right: Switchable Analysis Panel -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>④ 時間解析パネル</span>
+          </div>
+          <div class="tabs" id="analysisTabs">
+            <button data-tab="disp" class="active">分散 ω(m)</button>
+            <button data-tab="st">時空図 (θ, t)</button>
+            <button data-tab="hist">時間推移</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="cvAnalysis"></canvas></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // -----------------------------
+  // Constants & Global State
+  // -----------------------------
+  const N = 128;              // Periodic spatial nodes (power of 2)
+  const R = 1.0;              // Base circle radius
+  const L = 2 * Math.PI * R;  // Circumference
+  const C_SPEED = 1.0;        // Base wave speed c
+  const DTHETA = (2 * Math.PI) / N;
+  const BASE_DT = 0.008;      // Velocity Verlet base step
+  const T_FFT_LEN = 256;      // Temporal FFT window length
+  const DT_SAMPLE = 0.12;     // Sampling interval for temporal FFT & history
+  const ST_ROWS = 160;        // Space-time scrolling rows
+  const M_DISP_MAX = 8;       // Dispersion plot m in [-8..+8]
+  const M_DISP_CNT = M_DISP_MAX * 2 + 1;
+  const M_FFT_MAX = 16;       // Spatial FFT display m in [-16..+16]
+  const OMEGA_PLOT_MAX = 12.0;
+
+  const ui = {
+    mode: 'compare',   // 'compare' | 'metric' | 'gauge' | 'pair'
+    preset: 'standing',// 'standing' | 'pulse' | 'right' | 'left'
+    eps: 0.42,
+    nMode: 2,
+    kappaR: 1.0,
+    kappaA: 1.0,
+    A0: 0.0,           // 0 or 0.5
+    speed: 1.0,
+    fftScale: 'db',    // 'db' | 'lin'
+    tab: 'disp',       // 'disp' | 'st' | 'hist'
+    running: true
+  };
+
+  // Precomputed cosine/sine for spatial angles theta_j = 2*pi*j/N
+  const THETA = new Float64Array(N);
+  for (let j = 0; j < N; j++) THETA[j] = j * DTHETA;
+
+  // -----------------------------
+  // Iterative Radix-2 Cooley-Tukey Complex FFT
+  // -----------------------------
+  function fftComplex(re, im, inverse) {
+    const n = re.length;
+    // Bit-reversal permutation
+    let j = 0;
+    for (let i = 1; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+        tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+      }
+    }
+    const sign = inverse ? 1 : -1;
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = (sign * 2 * Math.PI) / len;
+      const wlenRe = Math.cos(ang);
+      const wlenIm = Math.sin(ang);
+      const half = len >> 1;
+      for (let i = 0; i < n; i += len) {
+        let wRe = 1, wIm = 0;
+        for (let k = 0; k < half; k++) {
+          const uRe = re[i + k];
+          const uIm = im[i + k];
+          const vRe = re[i + k + half] * wRe - im[i + k + half] * wIm;
+          const vIm = re[i + k + half] * wIm + im[i + k + half] * wRe;
+          re[i + k] = uRe + vRe;
+          im[i + k] = uIm + vIm;
+          re[i + k + half] = uRe - vRe;
+          im[i + k + half] = uIm - vIm;
+          const nextWRe = wRe * wlenRe - wIm * wlenIm;
+          wIm = wRe * wlenIm + wIm * wlenRe;
+          wRe = nextWRe;
+        }
+      }
+    }
+    if (inverse) {
+      for (let i = 0; i < n; i++) {
+        re[i] /= n;
+        im[i] /= n;
+      }
+    }
+  }
+
+  // Precomputed Hann window for temporal FFT
+  const HANN = new Float64Array(T_FFT_LEN);
+  let HANN_SUM = 0;
+  for (let i = 0; i < T_FFT_LEN; i++) {
+    const w = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (T_FFT_LEN - 1)));
+    HANN[i] = w;
+    HANN_SUM += w;
+  }
+
+  // Reusable scratch buffers
+  const spRe = new Float64Array(N);
+  const spIm = new Float64Array(N);
+  const tmRe = new Float64Array(T_FFT_LEN);
+  const tmIm = new Float64Array(T_FFT_LEN);
+
+  // -----------------------------
+  // Smooth C^inf cap helper for u_e * kappa_R
+  // -----------------------------
+  function metricFactor(u_e, kappaR) {
+    if (kappaR <= 0) return { g: 1.0, gp: 0.0, uEff: 0.0 };
+    const x = kappaR * u_e;
+    let uEff, duEff;
+    if (x <= 0.55) {
+      uEff = x;
+      duEff = 1.0;
+    } else {
+      const t = Math.tanh((x - 0.55) / 0.23);
+      uEff = 0.55 + 0.23 * t;
+      duEff = 1.0 - t * t;
+    }
+    const denom = 1.0 - uEff;
+    return {
+      g: 1.0 / denom,
+      gp: (kappaR * duEff) / (denom * denom),
+      uEff
+    };
+  }
+
+  // -----------------------------
+  // Simulation Instance Factory
+  // -----------------------------
+  function createSim(label, color) {
+    return {
+      label,
+      color,
+      kR: 0,
+      kA: 0,
+      A0: 0,
+      t: 0,
+      re: new Float64Array(N),
+      im: new Float64Array(N),
+      vre: new Float64Array(N),
+      vim: new Float64Array(N),
+      are: new Float64Array(N),
+      aim: new Float64Array(N),
+      // Derived node fields for display
+      u: new Float64Array(N),
+      rEff: new Float64Array(N),
+      Afield: new Float64Array(N),
+      FtTheta: new Float64Array(N),
+      // Scalar live metrics
+      E0: 1,
+      E: 1,
+      asym: 0,
+      harm3Ratio: 0,
+      minReff: 1,
+      maxFt: 0,
+      meanU: 0,
+      meanA: 0,
+      avgJ: 0,
+      deltaA: 0,
+      // Spatial FFT (signed m = -N/2 .. N/2-1 mapped)
+      cmMag: new Float64Array(N),
+      cmRe: new Float64Array(N),
+      cmIm: new Float64Array(N),
+      // Temporal FFT ring buffer for m = -8..+8
+      tBufRe: Array.from({ length: M_DISP_CNT }, () => new Float32Array(T_FFT_LEN)),
+      tBufIm: Array.from({ length: M_DISP_CNT }, () => new Float32Array(T_FFT_LEN)),
+      tHead: 0,
+      tCount: 0,
+      // Rolling space-time Re(psi) buffer
+      stBuf: Array.from({ length: ST_ROWS }, () => new Float32Array(N)),
+      stHead: 0,
+      stCount: 0,
+      // Rolling time-series history for "時間推移" tab
+      hLen: 180,
+      hHead: 0,
+      hCount: 0,
+      hCpN: new Float32Array(180),
+      hCmN: new Float32Array(180),
+      hCp3N: new Float32Array(180),
+      hCm3N: new Float32Array(180),
+      hAsym: new Float32Array(180),
+      // Dispersion cache
+      dispMap: new Float32Array(M_DISP_CNT * 64),
+      dispDirty: true,
+      sampleAcc: 0,
+      // Running averages for theoretical curve overlay
+      sumU: 0,
+      sumA: 0,
+      sumCnt: 0
+    };
+  }
+
+  const simA = createSim('① 実効半径 R_eff (計量)', '#22d3ee');
+  const simB = createSim('② 位相ゲージ 𝒜 (接続)', '#f59e0b');
+  const simSingle = createSim('③ S³ 拘束ペア (両方)', '#a78bfa');
+
+  function activeSims() {
+    if (ui.mode === 'compare') return [simA, simB];
+    return [simSingle];
+  }
+
+  function computeAccelerationAndPotential(sim) {
+    const { re, im, are, aim, u, rEff, Afield } = sim;
+    const kR = sim.kR;
+    const kA = sim.kA;
+    const A0 = sim.A0;
+
+    are.fill(0);
+    aim.fill(0);
+
+    for (let j = 0; j < N; j++) {
+      u[j] = (re[j] * re[j] + im[j] * im[j]) / (R * R);
+    }
+
+    const c2 = C_SPEED * C_SPEED;
+    const R2 = R * R;
+    const R4 = R2 * R2;
+    const invDt = 1.0 / DTHETA;
+    const prefDir = c2 / (R2 * DTHETA);
+    const prefG = -c2 / (2 * R4);
+    const prefA = c2 / R4;
+
+    let V = 0;
+    let maxG = 1.0;
+    let sumJ = 0;
+    let minReff = 1.0;
+    let sumU = 0;
+    let sumA = 0;
+    let minA = Infinity;
+    let maxA = -Infinity;
+
+    for (let j = 0; j < N; j++) {
+      const jp = (j + 1) & (N - 1);
+      const ue = 0.5 * (u[j] + u[jp]);
+      const mf = metricFactor(ue, kR);
+      const ge = mf.g;
+      const gp = mf.gp;
+      if (ge > maxG) maxG = ge;
+
+      const reff = Math.sqrt(Math.max(0.01, 1.0 - mf.uEff));
+      rEff[j] = reff;
+      if (reff < minReff) minReff = reff;
+
+      const Ae = A0 - kA * ue;
+      const Ap = -kA;
+      Afield[j] = Ae;
+      if (Ae < minA) minA = Ae;
+      if (Ae > maxA) maxA = Ae;
+
+      sumU += ue;
+      sumA += Ae;
+
+      const ang = -Ae * DTHETA;
+      const uRe = Math.cos(ang);
+      const uIm = Math.sin(ang);
+
+      // U_e * psi_{j+1}
+      const pRe = uRe * re[jp] - uIm * im[jp];
+      const pIm = uRe * im[jp] + uIm * re[jp];
+
+      // d_e = (U_e * psi_{j+1} - psi_j) / dtheta
+      const dRe = (pRe - re[j]) * invDt;
+      const dIm = (pIm - im[j]) * invDt;
+      const d2 = dRe * dRe + dIm * dIm;
+
+      V += ge * d2;
+
+      // J_e = Im(conj(psi_j) * U_e * psi_{j+1}) / dtheta
+      const Je = (re[j] * pIm - im[j] * pRe) * invDt;
+      sumJ += Je;
+
+      // Direct term
+      const s = prefDir * ge;
+      are[j] += s * dRe;
+      aim[j] += s * dIm;
+
+      // -s * conj(U_e) * d_e
+      const cUdRe = uRe * dRe + uIm * dIm;
+      const cUdIm = uRe * dIm - uIm * dRe;
+      are[jp] -= s * cUdRe;
+      aim[jp] -= s * cUdIm;
+
+      // g_e back-reaction + A_e back-reaction
+      const coefG = kR > 0 ? prefG * gp * d2 : 0;
+      const coefA = kA > 0 ? prefA * ge * Ap * Je : 0;
+      const coef = coefG + coefA;
+      if (coef !== 0) {
+        are[j] += coef * re[j];
+        aim[j] += coef * im[j];
+        are[jp] += coef * re[jp];
+        aim[jp] += coef * im[jp];
+      }
+    }
+
+    sim.avgJ = sumJ / N;
+    sim.minReff = minReff;
+    sim.meanU = sumU / N;
+    sim.meanA = sumA / N;
+    sim.deltaA = maxA - minA;
+    return {
+      V: (c2 / (2 * R2)) * V * DTHETA,
+      maxG
+    };
+  }
+
+  function computeEnergyAndFt(sim, Vpot) {
+    let K = 0;
+    let maxFt = 0;
+    const scaleFt = -(2.0 * sim.kA) / (R * R);
+    for (let j = 0; j < N; j++) {
+      K += sim.vre[j] * sim.vre[j] + sim.vim[j] * sim.vim[j];
+      const ft = scaleFt * (sim.re[j] * sim.vre[j] + sim.im[j] * sim.vim[j]);
+      sim.FtTheta[j] = ft;
+      const aft = Math.abs(ft);
+      if (aft > maxFt) maxFt = aft;
+    }
+    sim.maxFt = maxFt;
+    sim.E = 0.5 * K * DTHETA + Vpot;
+  }
+
+  function computeSpatialFFT(sim) {
+    for (let j = 0; j < N; j++) {
+      spRe[j] = sim.re[j];
+      spIm[j] = sim.im[j];
+    }
+    fftComplex(spRe, spIm, false);
+    const invN = 1.0 / N;
+    for (let k = 0; k < N; k++) {
+      const cr = spRe[k] * invN;
+      const ci = spIm[k] * invN;
+      sim.cmRe[k] = cr;
+      sim.cmIm[k] = ci;
+      sim.cmMag[k] = Math.hypot(cr, ci);
+    }
+
+    // Asymmetry metric Delta_asym = sum_{m>0} ||c_+m|^2 - |c_-m|^2| / sum_{m!=0} |c_m|^2
+    let num = 0;
+    let den = 0;
+    const maxM = N / 2 - 1;
+    for (let m = 1; m <= maxM; m++) {
+      const pIdx = m;
+      const mIdx = N - m;
+      const p2 = sim.cmMag[pIdx] * sim.cmMag[pIdx];
+      const m2 = sim.cmMag[mIdx] * sim.cmMag[mIdx];
+      num += Math.abs(p2 - m2);
+      den += p2 + m2;
+    }
+    sim.asym = den > 1e-12 ? (num / den) * 100 : 0;
+
+    // 3rd harmonic ratio |c_3n| / |c_n|
+    const n = ui.nMode;
+    const n3 = 3 * n;
+    const cn = Math.hypot(sim.cmMag[n], sim.cmMag[N - n]);
+    const c3n = n3 < N / 2 ? Math.hypot(sim.cmMag[n3], sim.cmMag[N - n3]) : 0;
+    sim.harm3Ratio = cn > 1e-8 ? c3n / cn : 0;
+  }
+
+  function recordSample(sim) {
+    computeSpatialFFT(sim);
+
+    // Temporal FFT buffer for m = -8..+8
+    const th = sim.tHead;
+    for (let mi = 0; mi < M_DISP_CNT; mi++) {
+      const m = mi - M_DISP_MAX;
+      const idx = (m + N) & (N - 1);
+      sim.tBufRe[mi][th] = sim.cmRe[idx];
+      sim.tBufIm[mi][th] = sim.cmIm[idx];
+    }
+    sim.tHead = (th + 1) % T_FFT_LEN;
+    if (sim.tCount < T_FFT_LEN) sim.tCount++;
+    sim.dispDirty = true;
+
+    // Space-time scrolling buffer Re(psi)
+    const sh = sim.stHead;
+    const row = sim.stBuf[sh];
+    for (let j = 0; j < N; j++) row[j] = sim.re[j];
+    sim.stHead = (sh + 1) % ST_ROWS;
+    if (sim.stCount < ST_ROWS) sim.stCount++;
+
+    // History curves
+    const hh = sim.hHead;
+    const n = ui.nMode;
+    const n3 = 3 * n;
+    sim.hCpN[hh] = sim.cmMag[n];
+    sim.hCmN[hh] = sim.cmMag[N - n];
+    sim.hCp3N[hh] = n3 < N / 2 ? sim.cmMag[n3] : 0;
+    sim.hCm3N[hh] = n3 < N / 2 ? sim.cmMag[N - n3] : 0;
+    sim.hAsym[hh] = sim.asym;
+    sim.hHead = (hh + 1) % sim.hLen;
+    if (sim.hCount < sim.hLen) sim.hCount++;
+
+    // Running averages for theoretical dispersion curves
+    sim.sumU += sim.meanU;
+    sim.sumA += sim.meanA;
+    sim.sumCnt++;
+  }
+
+  function stepSim(sim, macroDt) {
+    // Adaptive substeps for strict CFL stability when max(g_e) > 2.0
+    const estMaxG = Math.max(1.0, 1.0 / Math.max(0.08, 1.0 - Math.min(0.78, sim.kR * ui.eps * ui.eps * 1.4)));
+    const safeDt = BASE_DT / Math.sqrt(Math.max(1.0, estMaxG / 1.8));
+    let substeps = Math.max(1, Math.ceil(macroDt / safeDt));
+    if (substeps > 36) substeps = 36;
+    const dt = macroDt / substeps;
+    const half = 0.5 * dt;
+
+    let lastV = 0;
+    for (let s = 0; s < substeps; s++) {
+      // Half-kick
+      for (let j = 0; j < N; j++) {
+        sim.vre[j] += half * sim.are[j];
+        sim.vim[j] += half * sim.aim[j];
+      }
+      // Drift
+      for (let j = 0; j < N; j++) {
+        sim.re[j] += dt * sim.vre[j];
+        sim.im[j] += dt * sim.vim[j];
+      }
+      // Force update
+      const res = computeAccelerationAndPotential(sim);
+      lastV = res.V;
+      // Second half-kick
+      for (let j = 0; j < N; j++) {
+        sim.vre[j] += half * sim.are[j];
+        sim.vim[j] += half * sim.aim[j];
+      }
+      sim.t += dt;
+    }
+
+    computeEnergyAndFt(sim, lastV);
+    sim.sampleAcc += macroDt;
+    while (sim.sampleAcc >= DT_SAMPLE) {
+      sim.sampleAcc -= DT_SAMPLE;
+      recordSample(sim);
+    }
+  }
+
+  function initSimState(sim, kR, kA, A0) {
+    sim.kR = kR;
+    sim.kA = kA;
+    sim.A0 = A0;
+    sim.t = 0;
+    sim.tHead = 0; sim.tCount = 0;
+    sim.stHead = 0; sim.stCount = 0;
+    sim.hHead = 0; sim.hCount = 0;
+    sim.sampleAcc = 0;
+    sim.sumU = 0; sim.sumA = 0; sim.sumCnt = 0;
+    sim.dispDirty = true;
+
+    const eps = ui.eps;
+    const n = ui.nMode;
+    const A = eps * R;
+
+    if (ui.preset === 'standing') {
+      for (let j = 0; j < N; j++) {
+        sim.re[j] = A * Math.cos(n * THETA[j]);
+        sim.im[j] = 0;
+        sim.vre[j] = 0;
+        sim.vim[j] = 0;
+      }
+    } else if (ui.preset === 'pulse') {
+      const sigma = 0.42;
+      for (let j = 0; j < N; j++) {
+        const dp = Math.atan2(Math.sin(THETA[j] - Math.PI), Math.cos(THETA[j] - Math.PI));
+        sim.re[j] = A * Math.exp(-(dp * dp) / (2 * sigma * sigma));
+        sim.im[j] = 0;
+        sim.vre[j] = 0;
+        sim.vim[j] = 0;
+      }
+    } else {
+      // Exact nonlinear traveling wave e^(±i n theta), v = -i * omega_nl * psi
+      const dir = ui.preset === 'right' ? 1 : -1;
+      const m = dir * n;
+      const u = eps * eps;
+      const mf = metricFactor(u, kR);
+      const Ae = A0 - kA * u;
+      const Ap = -kA;
+      const sHalf = Math.sin(((m - Ae) * DTHETA) * 0.5);
+      const w02 = (4 * C_SPEED * C_SPEED / (R * R * DTHETA * DTHETA)) * sHalf * sHalf;
+      const Jmode = (u * R * R / DTHETA) * Math.sin((m - Ae) * DTHETA);
+      const w2 = (mf.g + u * mf.gp) * w02 - (2 * C_SPEED * C_SPEED / (R * R * R * R)) * mf.g * Ap * Jmode;
+      const wNl = Math.sqrt(Math.max(0.01, Math.abs(w2)));
+
+      for (let j = 0; j < N; j++) {
+        const ang = m * THETA[j];
+        const cr = A * Math.cos(ang);
+        const ci = A * Math.sin(ang);
+        sim.re[j] = cr;
+        sim.im[j] = ci;
+        // v = -i * wNl * (cr + i ci) = wNl * (ci - i cr)
+        sim.vre[j] = wNl * ci;
+        sim.vim[j] = -wNl * cr;
+      }
+    }
+
+    const res = computeAccelerationAndPotential(sim);
+    computeEnergyAndFt(sim, res.V);
+    sim.E0 = Math.max(1e-12, sim.E);
+    recordSample(sim);
+  }
+
+  function resetAll() {
+    if (ui.mode === 'compare') {
+      initSimState(simA, ui.kappaR, 0, 0);
+      initSimState(simB, 0, ui.kappaA, ui.A0);
+      if (ui.preset !== 'pulse') {
+        prewarmSim(simA, 180);
+        prewarmSim(simB, 180);
+      }
+    } else if (ui.mode === 'metric') {
+      simSingle.label = '① 実効半径 R_eff (計量)';
+      simSingle.color = '#22d3ee';
+      initSimState(simSingle, ui.kappaR, 0, 0);
+      if (ui.preset !== 'pulse') prewarmSim(simSingle, 180);
+    } else if (ui.mode === 'gauge') {
+      simSingle.label = '② 位相ゲージ 𝒜 (接続)';
+      simSingle.color = '#f59e0b';
+      initSimState(simSingle, 0, ui.kappaA, ui.A0);
+      if (ui.preset !== 'pulse') prewarmSim(simSingle, 180);
+    } else {
+      simSingle.label = '③ S³ 拘束ペア (両方)';
+      simSingle.color = '#a78bfa';
+      initSimState(simSingle, ui.kappaR, ui.kappaA, ui.A0);
+      if (ui.preset !== 'pulse') prewarmSim(simSingle, 180);
+    }
+    updateTakeaway();
+    updateTelemetry();
+    renderAll();
+  }
+
+  function prewarmSim(sim, samples) {
+    const dt = 0.04;
+    const total = samples * DT_SAMPLE;
+    const steps = Math.round(total / dt);
+    for (let i = 0; i < steps; i++) stepSim(sim, dt);
+  }
+
+  // -----------------------------
+  // Temporal FFT Dispersion Map Builder
+  // -----------------------------
+  function computeDispersionMap(sim) {
+    if (!sim.dispDirty) return;
+    sim.dispDirty = false;
+    const cnt = sim.tCount;
+    const dOmega = (2 * Math.PI) / (T_FFT_LEN * DT_SAMPLE); // ~0.2045
+    const bins = 64; // covers omega = 0 .. ~13.1
+    const out = sim.dispMap;
+    out.fill(0);
+
+    if (cnt < 8) return;
+
+    let maxVal = 1e-6;
+    for (let mi = 0; mi < M_DISP_CNT; mi++) {
+      const br = sim.tBufRe[mi];
+      const bi = sim.tBufIm[mi];
+      tmRe.fill(0);
+      tmIm.fill(0);
+      // Align oldest sample at index 0 with Hann window
+      for (let i = 0; i < cnt; i++) {
+        const src = (sim.tHead - cnt + i + T_FFT_LEN) % T_FFT_LEN;
+        const w = HANN[Math.floor((i * (T_FFT_LEN - 1)) / Math.max(1, cnt - 1))];
+        tmRe[i] = br[src] * w;
+        tmIm[i] = bi[src] * w;
+      }
+      // Inverse FFT sign (e^{+i omega t}) so right-moving wave e^{i(m theta - omega t)} peaks at (+m, +omega)
+      fftComplex(tmRe, tmIm, true);
+      const base = mi * bins;
+      for (let b = 0; b < bins; b++) {
+        const wVal = b * dOmega;
+        if (wVal > OMEGA_PLOT_MAX + 0.5) break;
+        const mag = Math.hypot(tmRe[b], tmIm[b]);
+        out[base + b] = mag;
+        if (mag > maxVal) maxVal = mag;
+      }
+    }
+    // Normalize with slight gamma compression for vivid contrast
+    const invMax = 1.0 / maxVal;
+    for (let i = 0; i < out.length; i++) {
+      out[i] = Math.pow(Math.min(1, out[i] * invMax), 0.48);
+    }
+  }
+
+  // -----------------------------
+  // DOM References & Bindings
+  // -----------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    btnPlay: $('btnPlay'),
+    btnStep: $('btnStep'),
+    btnReset: $('btnReset'),
+    timeBadge: $('timeBadge'),
+    slEps: $('slEps'), valEps: $('valEps'),
+    slN: $('slN'), valN: $('valN'),
+    slKr: $('slKr'), valKr: $('valKr'),
+    slKa: $('slKa'), valKa: $('valKa'),
+    slSpeed: $('slSpeed'), valSpeed: $('valSpeed'),
+    telAsym: $('telAsym'),
+    telHarm: $('telHarm'),
+    telReff: $('telReff'),
+    telGauge: $('telGauge'),
+    telEnergy: $('telEnergy'),
+    takeawayBox: $('takeawayBox'),
+    cvRing: $('cvRing'),
+    cvFFT: $('cvFFT'),
+    cvProfile: $('cvProfile'),
+    cvAnalysis: $('cvAnalysis')
+  };
+
+  function updateTakeaway() {
+    let txt = '';
+    if (ui.mode === 'compare') {
+      if (ui.preset === 'standing') {
+        txt = '<strong>並列比較 (定常波):</strong> ① 実効半径は ±m が厳密に対称なまま 3n, 5n の倍音が立ち上がります。② 位相ゲージは時間変動する F_tθ を介して ±m の鏡像対称性を破り、回転流 ⟨J_θ⟩ を生みます。';
+      } else if (ui.preset === 'pulse') {
+        txt = '<strong>並列比較 (局在パルス):</strong> ① は左右対称に分裂して同じ速さで広がります。② は位相ゲージの傾きにより左右で速度差が生まれ、非対称に分裂・ドリフトします。';
+      } else {
+        txt = '<strong>並列比較 (進行波):</strong> 一様な |ψ|² のため倍音は出ません。分散 ω(m) 上で、① は左右対称に周波数が持ち上がり、② は ±m で逆向きにシフトしてカイラル非対称性が現れます。';
+      }
+    } else if (ui.mode === 'metric') {
+      txt = '<strong>① 実効半径 R_eff:</strong> 振幅の大きい場所で内円 R_eff(θ) が縮み、局所波速 c_eff = c/√(1−u_eff) が上がります。±m 対称性を厳密に保ったまま奇数倍音 (3n, 5n) を生成します。';
+    } else if (ui.mode === 'gauge') {
+      txt = '<strong>② 位相ゲージ 𝒜:</strong> 振幅 |ψ|² に比例して接続 𝒜_θ がずれ、時間変化するときは消せない電場様 F_tθ が発生してサイドバンドと左右非対称性 (±m) を生みます。';
+    } else {
+      txt = '<strong>③ S³ 拘束ペア:</strong> |z₁|²+|ψ|²=R² に由来する実効半径 R_eff の収縮と Hopf 接続 𝒜 のずれが同時に働き、対称な周波数上昇とカイラルな非対称性の両方が重畳します。';
+    }
+    el.takeawayBox.innerHTML = txt;
+    el.takeawayBox.style.borderLeftColor =
+      ui.mode === 'gauge' ? '#f59e0b' : ui.mode === 'pair' ? '#a78bfa' : '#22d3ee';
+  }
+
+  function updateTelemetry() {
+    const refSim = ui.mode === 'compare' ? simB : simSingle;
+    const metSim = ui.mode === 'compare' ? simA : simSingle;
+    el.timeBadge.textContent = `t=${metSim.t.toFixed(2)}`;
+
+    if (ui.mode === 'compare') {
+      el.telAsym.textContent = `${simA.asym.toFixed(1)}% / ${simB.asym.toFixed(1)}%`;
+    } else {
+      el.telAsym.textContent = `${refSim.asym.toFixed(2)}%`;
+    }
+
+    const r3 = refSim.harm3Ratio;
+    const db = r3 > 1e-6 ? 20 * Math.log10(r3) : -99.9;
+    el.telHarm.textContent = ui.fftScale === 'db'
+      ? (db <= -99 ? '-∞ dB' : `${db.toFixed(1)} dB`)
+      : `${(r3 * 100).toFixed(1)}%`;
+
+    el.telReff.textContent = metSim.minReff.toFixed(3);
+    el.telGauge.textContent = `${refSim.deltaA.toFixed(2)} / ${refSim.maxFt.toFixed(2)}`;
+
+    const errA = Math.abs(metSim.E - metSim.E0) / Math.max(1e-12, metSim.E0);
+    el.telEnergy.textContent = errA.toExponential(2);
+  }
+
+  el.btnPlay.addEventListener('click', () => {
+    ui.running = !ui.running;
+    el.btnPlay.textContent = ui.running ? '⏸ 一時停止' : '▶ 再生';
+  });
+  el.btnStep.addEventListener('click', () => {
+    ui.running = false;
+    el.btnPlay.textContent = '▶ 再生';
+    for (const s of activeSims()) stepSim(s, DT_SAMPLE * 0.5);
+    updateTelemetry();
+    renderAll();
+  });
+  el.btnReset.addEventListener('click', resetAll);
+
+  document.querySelectorAll('#modePills button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#modePills button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ui.mode = btn.dataset.mode;
+      resetAll();
+    });
+  });
+
+  document.querySelectorAll('#presetGrid button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#presetGrid button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ui.preset = btn.dataset.preset;
+      resetAll();
+    });
+  });
+
+  document.querySelectorAll('#a0Toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#a0Toggle button').forEach(b => b.classList.remove('active', 'amber'));
+      btn.classList.add('active');
+      if (btn.dataset.a0 === '0.5') btn.classList.add('amber');
+      ui.A0 = parseFloat(btn.dataset.a0);
+      resetAll();
+    });
+  });
+
+  document.querySelectorAll('#fftScaleToggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#fftScaleToggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ui.fftScale = btn.dataset.scale;
+      updateTelemetry();
+    });
+  });
+
+  document.querySelectorAll('#analysisTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#analysisTabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ui.tab = btn.dataset.tab;
+      renderAnalysis();
+    });
+  });
+
+  el.slEps.addEventListener('input', () => {
+    ui.eps = parseFloat(el.slEps.value);
+    el.valEps.textContent = ui.eps.toFixed(2);
+    resetAll();
+  });
+  el.slN.addEventListener('input', () => {
+    ui.nMode = parseInt(el.slN.value, 10);
+    el.valN.textContent = String(ui.nMode);
+    resetAll();
+  });
+  el.slKr.addEventListener('input', () => {
+    ui.kappaR = parseFloat(el.slKr.value);
+    el.valKr.textContent = ui.kappaR.toFixed(2);
+    if (ui.mode === 'compare') simA.kR = ui.kappaR;
+    else if (ui.mode === 'metric' || ui.mode === 'pair') simSingle.kR = ui.kappaR;
+  });
+  el.slKa.addEventListener('input', () => {
+    ui.kappaA = parseFloat(el.slKa.value);
+    el.valKa.textContent = ui.kappaA.toFixed(2);
+    if (ui.mode === 'compare') simB.kA = ui.kappaA;
+    else if (ui.mode === 'gauge' || ui.mode === 'pair') simSingle.kA = ui.kappaA;
+  });
+  el.slSpeed.addEventListener('input', () => {
+    ui.speed = parseFloat(el.slSpeed.value);
+    el.valSpeed.textContent = ui.speed.toFixed(2) + '×';
+  });
+
+  // -----------------------------
+  // HiDPI Canvas Helper
+  // -----------------------------
+  function fitCanvas(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    if (w === 0 || h === 0) return null;
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (cv.width !== pw || cv.height !== ph) {
+      cv.width = pw;
+      cv.height = ph;
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function hslPhaseColor(ang, alpha = 1) {
+    const deg = ((ang * 180) / Math.PI + 360) % 360;
+    return `hsla(${deg.toFixed(1)}, 90%, 66%, ${alpha})`;
+  }
+
+  function heatColor(val) {
+    // Vivid inferno/cyan-amber ramp for dispersion heatmap [0..1]
+    const v = Math.max(0, Math.min(1, val));
+    if (v < 0.25) {
+      const t = v / 0.25;
+      return `rgb(${Math.round(8 + t * 20)},${Math.round(13 + t * 28)},${Math.round(28 + t * 68)})`;
+    } else if (v < 0.55) {
+      const t = (v - 0.25) / 0.3;
+      return `rgb(${Math.round(28 + t * 24)},${Math.round(41 + t * 148)},${Math.round(96 + t * 140)})`;
+    } else if (v < 0.82) {
+      const t = (v - 0.55) / 0.27;
+      return `rgb(${Math.round(52 + t * 195)},${Math.round(189 + t * 22)},${Math.round(236 - t * 180)})`;
+    } else {
+      const t = (v - 0.82) / 0.18;
+      return `rgb(${Math.round(247 + t * 8)},${Math.round(211 + t * 44)},${Math.round(56 + t * 180)})`;
+    }
+  }
+
+  function divergingColor(v) {
+    // Cyan (negative) -> dark navy (0) -> magenta (positive)
+    const t = Math.max(-1, Math.min(1, v / Math.max(0.25, ui.eps * 1.15)));
+    if (t >= 0) {
+      return `rgb(${Math.round(10 + t * 222)},${Math.round(16 + t * 105)},${Math.round(34 + t * 215)})`;
+    } else {
+      const s = -t;
+      return `rgb(${Math.round(10 + s * 24)},${Math.round(16 + s * 195)},${Math.round(34 + s * 204)})`;
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 1: S1 Great Circle Ring
+  // -----------------------------
+  function drawOneRing(ctx, sim, cx, cy, rad) {
+    const waveScale = rad * 0.42;
+
+    // Subtle label badge
+    ctx.fillStyle = sim.color;
+    ctx.font = '700 11.5px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(sim.label, cx, cy - rad - 30);
+
+    // Reference base circle S^1 (R=1)
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Model ①/③: Deformed inner effective radius ring R_eff(theta)
+    if (sim.kR > 0) {
+      ctx.beginPath();
+      for (let j = 0; j <= N; j++) {
+        const idx = j & (N - 1);
+        const th = THETA[idx] - Math.PI / 2;
+        const r = rad * sim.rEff[idx];
+        const x = cx + r * Math.cos(th);
+        const y = cy + r * Math.sin(th);
+        if (j === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(34,211,238,0.06)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(34,211,238,0.85)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Filled translucent Re(psi) radial lobe
+    ctx.beginPath();
+    for (let j = 0; j <= N; j++) {
+      const idx = j & (N - 1);
+      const th = THETA[idx] - Math.PI / 2;
+      const r = rad + sim.re[idx] * waveScale;
+      const x = cx + r * Math.cos(th);
+      const y = cy + r * Math.sin(th);
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(56,189,248,0.12)';
+    ctx.fill();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Im(psi) dashed ring curve
+    ctx.beginPath();
+    for (let j = 0; j <= N; j++) {
+      const idx = j & (N - 1);
+      const th = THETA[idx] - Math.PI / 2;
+      const r = rad + sim.im[idx] * waveScale;
+      const x = cx + r * Math.cos(th);
+      const y = cy + r * Math.sin(th);
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(232,121,249,0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Complex phase dots every 4th node
+    for (let j = 0; j < N; j += 4) {
+      const th = THETA[j] - Math.PI / 2;
+      const amp = Math.hypot(sim.re[j], sim.im[j]);
+      if (amp < 0.02) continue;
+      const r = rad + sim.re[j] * waveScale;
+      const x = cx + r * Math.cos(th);
+      const y = cy + r * Math.sin(th);
+      const phase = Math.atan2(sim.im[j], sim.re[j]);
+      ctx.fillStyle = hslPhaseColor(phase, 0.92);
+      ctx.beginPath();
+      ctx.arc(x, y, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Model ②/③: Tangential gauge connection chevrons + F_tθ glow
+    if (sim.kA > 0 || Math.abs(sim.A0) > 1e-4) {
+      for (let j = 0; j < N; j += 8) {
+        const th = THETA[j] - Math.PI / 2;
+        const Ae = sim.Afield[j];
+        const ftAbs = Math.abs(sim.FtTheta[j]);
+        const r = rad * 0.80;
+        const px = cx + r * Math.cos(th);
+        const py = cy + r * Math.sin(th);
+        const tx = -Math.sin(th);
+        const ty = Math.cos(th);
+        const dir = Ae >= 0 ? 1 : -1;
+        const len = 4 + Math.min(14, Math.abs(Ae) * 20);
+        const glow = Math.min(1, 0.4 + ftAbs * 1.4);
+        ctx.strokeStyle = ftAbs > 0.25
+          ? `rgba(251,113,133,${glow})`
+          : `rgba(245,158,11,${glow})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(px - tx * dir * len * 0.4, py - ty * dir * len * 0.4);
+        ctx.lineTo(px + tx * dir * len * 0.6, py + ty * dir * len * 0.6);
+        const nx = Math.cos(th), ny = Math.sin(th);
+        ctx.lineTo(px + tx * dir * (len * 0.6 - 4) + nx * 3, py + ty * dir * (len * 0.6 - 4) + ny * 3);
+        ctx.stroke();
+      }
+    }
+
+    // Center chiral current indicator <J_theta>
+    const jNorm = Math.max(-1, Math.min(1, sim.avgJ * 1.6));
+    const innerR = rad * 0.30;
+    ctx.strokeStyle = 'rgba(51,65,85,0.6)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    if (Math.abs(jNorm) > 0.015) {
+      const sweep = jNorm * Math.PI * 1.2;
+      const start = -Math.PI / 2;
+      ctx.strokeStyle = jNorm > 0 ? '#22d3ee' : '#fb923c';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, start, start + sweep, sweep < 0);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 10.5px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`⟨J⟩=${sim.avgJ.toFixed(2)}`, cx, cy + 3);
+  }
+
+  function renderRing() {
+    const info = fitCanvas(el.cvRing);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (ui.mode === 'compare') {
+      const rad = Math.min(w * 0.165, h * 0.32);
+      drawOneRing(ctx, simA, w * 0.27, h * 0.54, rad);
+      // Divider
+      ctx.strokeStyle = '#1e2a40';
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 16);
+      ctx.lineTo(w / 2, h - 16);
+      ctx.stroke();
+      drawOneRing(ctx, simB, w * 0.73, h * 0.54, rad);
+    } else {
+      const rad = Math.min(w, h) * 0.34;
+      drawOneRing(ctx, simSingle, w / 2, h * 0.54, rad);
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 2: Signed Spatial Harmonic FFT
+  // -----------------------------
+  function drawOneFFT(ctx, sim, x0, y0, w, h) {
+    const padL = 36, padR = 12, padT = 20, padB = 20;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const bars = M_FFT_MAX * 2 + 1;
+    const bw = pw / bars;
+
+    // Header label + asymmetry badge
+    ctx.fillStyle = sim.color;
+    ctx.font = '700 10.5px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(sim.label, x0 + padL, y0 + 13);
+
+    ctx.fillStyle = sim.asym > 2.0 ? '#fb923c' : '#94a3b8';
+    ctx.font = '700 10px ui-monospace, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`Δ_asym=${sim.asym.toFixed(1)}%`, x0 + w - padR, y0 + 13);
+
+    // Background plot area & horizontal grid
+    ctx.fillStyle = 'rgba(14,21,37,0.45)';
+    ctx.fillRect(x0 + padL, y0 + padT, pw, ph);
+    ctx.strokeStyle = 'rgba(30,42,64,0.8)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 3; i++) {
+      const gy = y0 + padT + (i / 3) * ph;
+      ctx.beginPath();
+      ctx.moveTo(x0 + padL, gy);
+      ctx.lineTo(x0 + padL + pw, gy);
+      ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      const lbl = ui.fftScale === 'db' ? `${-i * 20}` : `${((1 - i / 3) * Math.max(0.2, ui.eps)).toFixed(2)}`;
+      ctx.fillText(lbl, x0 + padL - 5, gy + 3);
+    }
+
+    // Center m=0 guide
+    const cx = x0 + padL + (M_FFT_MAX + 0.5) * bw;
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(cx, y0 + padT);
+    ctx.lineTo(cx, y0 + padT + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Reference ticks for ±n, ±3n, ±5n
+    const n = ui.nMode;
+    const refs = [n, 3 * n, 5 * n];
+    for (const mAbs of refs) {
+      if (mAbs > M_FFT_MAX) continue;
+      for (const sgn of [-1, 1]) {
+        const m = sgn * mAbs;
+        const bx = x0 + padL + (m + M_FFT_MAX + 0.5) * bw;
+        ctx.fillStyle = 'rgba(245,158,11,0.75)';
+        ctx.font = '600 8.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(mAbs === n ? (sgn > 0 ? '+n' : '−n') : (sgn > 0 ? `+${mAbs / n}n` : `−${mAbs / n}n`), bx, y0 + padT + ph + 11);
+      }
+    }
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 9px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('0', cx, y0 + padT + ph + 11);
+
+    // Bars
+    const maxLin = Math.max(0.2, ui.eps * 1.15);
+    for (let m = -M_FFT_MAX; m <= M_FFT_MAX; m++) {
+      const idx = (m + N) & (N - 1);
+      const mag = sim.cmMag[idx];
+      let frac = 0;
+      if (ui.fftScale === 'db') {
+        const db = mag > 1e-6 ? 20 * Math.log10(mag / maxLin) : -60;
+        frac = Math.max(0, Math.min(1, (db + 60) / 60));
+      } else {
+        frac = Math.max(0, Math.min(1, mag / maxLin));
+      }
+      const bh = frac * ph;
+      const bx = x0 + padL + (m + M_FFT_MAX) * bw + 1;
+      const by = y0 + padT + ph - bh;
+      ctx.fillStyle = m > 0 ? '#22d3ee' : (m < 0 ? '#fb923c' : '#94a3b8');
+      ctx.fillRect(bx, by, Math.max(1.5, bw - 2), bh);
+    }
+  }
+
+  function renderFFT() {
+    const info = fitCanvas(el.cvFFT);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (ui.mode === 'compare') {
+      drawOneFFT(ctx, simA, 0, 0, w, h / 2);
+      ctx.strokeStyle = '#1e2a40';
+      ctx.beginPath();
+      ctx.moveTo(8, h / 2);
+      ctx.lineTo(w - 8, h / 2);
+      ctx.stroke();
+      drawOneFFT(ctx, simB, 0, h / 2, w, h / 2);
+    } else {
+      drawOneFFT(ctx, simSingle, 0, 0, w, h);
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 3: Spatial Wave & Back-Reaction Profiles
+  // -----------------------------
+  function renderProfile() {
+    const info = fitCanvas(el.cvProfile);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 38, padR = 12, padT = 10, padB = 20;
+    const pw = w - padL - padR;
+    const gap = 16;
+    const topH = (h - padT - padB - gap) * 0.58;
+    const botY = padT + topH + gap;
+    const botH = (h - padT - padB - gap) * 0.42;
+
+    const prim = ui.mode === 'compare' ? simA : simSingle;
+    const sec = ui.mode === 'compare' ? simB : simSingle;
+
+    // Top band: Wave psi(theta)
+    const midTop = padT + topH / 2;
+    const yScale = (topH * 0.42) / Math.max(0.25, ui.eps * 1.15);
+
+    ctx.strokeStyle = '#1e2a40';
+    ctx.beginPath();
+    ctx.moveTo(padL, midTop);
+    ctx.lineTo(padL + pw, midTop);
+    ctx.stroke();
+
+    // ±|psi| envelope
+    ctx.strokeStyle = 'rgba(248,250,252,0.35)';
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    for (const sgn of [-1, 1]) {
+      ctx.beginPath();
+      for (let j = 0; j < N; j++) {
+        const x = padL + (j / (N - 1)) * pw;
+        const amp = Math.hypot(prim.re[j], prim.im[j]);
+        const y = midTop - sgn * amp * yScale;
+        if (j === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Re(psi)
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let j = 0; j < N; j++) {
+      const x = padL + (j / (N - 1)) * pw;
+      const y = midTop - prim.re[j] * yScale;
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Im(psi)
+    ctx.strokeStyle = '#e879f9';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    for (let j = 0; j < N; j++) {
+      const x = padL + (j / (N - 1)) * pw;
+      const y = midTop - prim.im[j] * yScale;
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(ui.mode === 'compare' ? '波形 ① (Re/Im/±|ψ|)' : '波形 ψ(θ)', padL + 4, padT + 11);
+
+    // Bottom band: Back-reaction fields
+    ctx.fillStyle = 'rgba(14,21,37,0.5)';
+    ctx.fillRect(padL, botY, pw, botH);
+    ctx.strokeStyle = '#1e2a40';
+    ctx.strokeRect(padL, botY, pw, botH);
+
+    // R_eff(theta)/R (cyan)
+    if (prim.kR > 0) {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let j = 0; j < N; j++) {
+        const x = padL + (j / (N - 1)) * pw;
+        const frac = Math.max(0, Math.min(1, (prim.rEff[j] - 0.45) / 0.58));
+        const y = botY + botH - frac * botH * 0.9 - 2;
+        if (j === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // A_theta(theta) (amber) + F_tθ fill (rose)
+    if (sec.kA > 0 || Math.abs(sec.A0) > 1e-4) {
+      const midBot = botY + botH / 2;
+      ctx.fillStyle = 'rgba(251,113,133,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(padL, midBot);
+      for (let j = 0; j < N; j++) {
+        const x = padL + (j / (N - 1)) * pw;
+        const y = midBot - Math.max(-1, Math.min(1, sec.FtTheta[j] * 0.8)) * (botH * 0.42);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(padL + pw, midBot);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let j = 0; j < N; j++) {
+        const x = padL + (j / (N - 1)) * pw;
+        const aVal = sec.Afield[j] - sec.A0;
+        const y = midBot - Math.max(-1, Math.min(1, aVal * 1.4)) * (botH * 0.42);
+        if (j === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('反作用場: R_eff/R (シアン) ・ 𝒜_θ (琥珀) ・ F_tθ (赤面)', padL + 4, botY + 11);
+
+    // X-axis labels
+    const ticks = [['0', 0], ['π/2', 0.25], ['π', 0.5], ['3π/2', 0.75], ['2π', 1]];
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    for (const [lbl, frac] of ticks) {
+      ctx.fillText(lbl, padL + frac * pw, h - 5);
+    }
+  }
+
+  // -----------------------------
+  // Render Panel 4: Analysis (Dispersion / Space-Time / History)
+  // -----------------------------
+  function drawOneDispersion(ctx, sim, x0, y0, w, h) {
+    computeDispersionMap(sim);
+    const padL = 32, padR = 10, padT = 18, padB = 20;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const bins = 64;
+    const dOmega = (2 * Math.PI) / (T_FFT_LEN * DT_SAMPLE);
+
+    ctx.fillStyle = sim.color;
+    ctx.font = '700 10.5px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(sim.label, x0 + padL, y0 + 12);
+
+    const cw = pw / M_DISP_CNT;
+    for (let mi = 0; mi < M_DISP_CNT; mi++) {
+      const base = mi * bins;
+      for (let b = 0; b < bins; b++) {
+        const wVal = b * dOmega;
+        if (wVal > OMEGA_PLOT_MAX) break;
+        const v = sim.dispMap[base + b];
+        if (v < 0.03) continue;
+        const by = y0 + padT + ph - ((wVal + dOmega) / OMEGA_PLOT_MAX) * ph;
+        const bh = Math.max(1.5, (dOmega / OMEGA_PLOT_MAX) * ph + 0.5);
+        ctx.fillStyle = heatColor(v);
+        ctx.fillRect(x0 + padL + mi * cw, by, Math.ceil(cw), bh);
+      }
+    }
+
+    const toX = (m) => x0 + padL + ((m + M_DISP_MAX + 0.5) / M_DISP_CNT) * pw;
+    const toY = (om) => y0 + padT + ph - (om / OMEGA_PLOT_MAX) * ph;
+
+    // Linear reference omega = |m|
+    ctx.strokeStyle = 'rgba(248,250,252,0.45)';
+    ctx.setLineDash([2, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let m = -M_DISP_MAX; m <= M_DISP_MAX; m += 0.25) {
+      const x = toX(m);
+      const y = toY(Math.abs(m));
+      if (m === -M_DISP_MAX) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Theoretical curve overlay
+    const uBar = sim.sumCnt > 0 ? sim.sumU / sim.sumCnt : ui.eps * ui.eps * 0.5;
+    const ABar = sim.sumCnt > 0 ? sim.sumA / sim.sumCnt : sim.A0;
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.6;
+    if (sim.kR > 0 && sim.kA === 0) {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.beginPath();
+      for (let m = -M_DISP_MAX; m <= M_DISP_MAX; m += 0.2) {
+        const om = Math.abs(m) / Math.max(0.2, 1 - sim.kR * uBar);
+        if (m === -M_DISP_MAX) ctx.moveTo(toX(m), toY(om));
+        else ctx.lineTo(toX(m), toY(om));
+      }
+      ctx.stroke();
+    } else if (sim.kA > 0) {
+      ctx.strokeStyle = '#f59e0b';
+      ctx.beginPath();
+      for (let m = -M_DISP_MAX; m <= M_DISP_MAX; m += 0.2) {
+        const val = (m - ABar) * (m - ABar + 2 * sim.kA * uBar);
+        const om = Math.sqrt(Math.max(0, val));
+        if (m === -M_DISP_MAX) ctx.moveTo(toX(m), toY(om));
+        else ctx.lineTo(toX(m), toY(om));
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Axes & Ticks
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0 + padL, y0 + padT, pw, ph);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '9px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    for (const m of [-8, -4, 0, 4, 8]) {
+      ctx.fillText(String(m), toX(m), y0 + h - 6);
+    }
+    ctx.textAlign = 'right';
+    for (const om of [0, 4, 8, 12]) {
+      ctx.fillText(String(om), x0 + padL - 4, toY(om) + 3);
+    }
+  }
+
+  function renderSpaceTime(ctx, w, h) {
+    const padL = 28, padR = 10, padT = 18, padB = 18;
+    if (ui.mode === 'compare') {
+      const halfW = (w - 8) / 2;
+      drawOneST(ctx, simA, 0, 0, halfW, h, padL, padR, padT, padB);
+      drawOneST(ctx, simB, halfW + 8, 0, halfW, h, padL, padR, padT, padB);
+    } else {
+      drawOneST(ctx, simSingle, 0, 0, w, h, padL, padR, padT, padB);
+    }
+  }
+
+  function drawOneST(ctx, sim, x0, y0, w, h, padL, padR, padT, padB) {
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    ctx.fillStyle = sim.color;
+    ctx.font = '700 10.5px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${sim.label} — Re(ψ)`, x0 + padL, y0 + 12);
+
+    const cnt = sim.stCount;
+    const cw = pw / N;
+    const ch = ph / ST_ROWS;
+    for (let r = 0; r < cnt; r++) {
+      const idx = (sim.stHead - cnt + r + ST_ROWS) % ST_ROWS;
+      const row = sim.stBuf[idx];
+      const y = y0 + padT + (ST_ROWS - cnt + r) * ch;
+      for (let j = 0; j < N; j += 2) {
+        ctx.fillStyle = divergingColor(row[j]);
+        ctx.fillRect(x0 + padL + j * cw, y, Math.ceil(cw * 2), Math.ceil(ch));
+      }
+    }
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(x0 + padL, y0 + padT, pw, ph);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '9px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('θ = 0 .. 2π', x0 + padL + pw / 2, y0 + h - 5);
+  }
+
+  function renderHistory(ctx, w, h) {
+    const sim = ui.mode === 'compare' ? simB : simSingle;
+    const padL = 36, padR = 14, padT = 18, padB = 20;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const cnt = sim.hCount;
+    const maxV = Math.max(0.25, ui.eps * 1.1);
+
+    ctx.fillStyle = sim.color;
+    ctx.font = '700 10.5px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${sim.label} — |c±n|, |c±3n|`, padL, 12);
+
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(padL, padT, pw, ph);
+    if (cnt < 2) return;
+
+    const plotLine = (arr, color, dash = []) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (let i = 0; i < cnt; i++) {
+        const idx = (sim.hHead - cnt + i + sim.hLen) % sim.hLen;
+        const x = padL + (i / (sim.hLen - 1)) * pw;
+        const y = padT + ph - Math.min(1, arr[idx] / maxV) * ph;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+
+    plotLine(sim.hCpN, '#22d3ee');
+    plotLine(sim.hCmN, '#fb923c');
+    plotLine(sim.hCp3N, '#a78bfa', [3, 2]);
+    plotLine(sim.hCm3N, '#fb7185', [3, 2]);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '9.5px ui-monospace, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('シアン:+n 橙:−n 紫:+3n 赤:−3n', w - padR, h - 5);
+  }
+
+  function renderAnalysis() {
+    const info = fitCanvas(el.cvAnalysis);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (ui.tab === 'disp') {
+      if (ui.mode === 'compare') {
+        const halfW = w / 2;
+        drawOneDispersion(ctx, simA, 0, 0, halfW, h);
+        drawOneDispersion(ctx, simB, halfW, 0, halfW, h);
+      } else {
+        drawOneDispersion(ctx, simSingle, 0, 0, w, h);
+      }
+    } else if (ui.tab === 'st') {
+      renderSpaceTime(ctx, w, h);
+    } else {
+      renderHistory(ctx, w, h);
+    }
+  }
+
+  function renderAll() {
+    renderRing();
+    renderFFT();
+    renderProfile();
+    renderAnalysis();
+  }
+
+  // -----------------------------
+  // ResizeObserver & Animation Loop
+  // -----------------------------
+  const ro = new ResizeObserver(() => renderAll());
+  [el.cvRing, el.cvFFT, el.cvProfile, el.cvAnalysis].forEach(c => ro.observe(c));
+
+  let lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const rawDt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (ui.running) {
+      const macroDt = rawDt * 1.9 * ui.speed;
+      for (const s of activeSims()) stepSim(s, macroDt);
+      updateTelemetry();
+    }
+    renderAll();
+    requestAnimationFrame(tick);
+  }
+
+  resetAll();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

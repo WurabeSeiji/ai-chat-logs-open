@@ -31,6 +31,11 @@ LC = "LC連鎖振動回路_離散位相の進行波シミュレータ_Gemini作�
 S1 = "S1大円上の複素波シミュレータ_実効半径Reffと位相ゲージの比較_Gemini作成_20261230.html"
 PREV_NOTE = "https://note.com/kiharanoriaki/n/ne0492f2ce460"
 REPO = "https://github.com/WurabeSeiji/ai-chat-logs-open/blob/main/"
+# シミュレータは GitHub Pages（docs フォルダ）に複製を置いてあり、リンクを開くとそのまま動く。
+# blob の URL では HTML のソースが表示されるだけなので、記事にはこちらを載せる。
+PAGES = "https://wurabeseiji.github.io/ai-chat-logs-open/interactive/"
+PAGES_LC = "lc_chain_discrete_phase_travelling_wave_simulator.html"
+PAGES_S1 = "s1_complex_wave_effective_radius_vs_phase_gauge_simulator.html"
 
 spec = importlib.util.spec_from_file_location("base", BASE)
 base = importlib.util.module_from_spec(spec)
@@ -73,7 +78,7 @@ def pre(lines):
             continue
         m = re.match(r"^- シミュレータ本体：\[(.+?)\]\((.+?)\)（.*）$", l)
         if m:
-            out.append("（シミュレータの本体は、記事の末尾のリンクから手に入ります）")
+            out.append("（シミュレータは、記事の末尾のリンクを開くとそのまま動きます）")
             continue
         m = re.match(r"^- \*\*前の記録\*\*：\[(.+?)\]\((.+?)\)(.*)$", l)
         if m:
@@ -192,7 +197,7 @@ def main():
     text = re.sub(r"\| (d?[zm])", r"|\1", text)
     text = text.replace("√ε₀μ₀", "√(ε₀μ₀)")
     frame = FRAME.read_text(encoding="utf-8")
-    for key, val in (("<<<URL_MD>>>", url(SRC.name)), ("<<<URL_LC>>>", url(LC)), ("<<<URL_S1>>>", url(S1))):
+    for key, val in (("<<<URL_MD>>>", url(SRC.name)), ("<<<URL_LC>>>", PAGES + PAGES_LC), ("<<<URL_S1>>>", PAGES + PAGES_S1)):
         assert frame.count(key) == 1, key
         frame = frame.replace(key, val)
     assert frame.count("<<<BODY>>>") == 1
