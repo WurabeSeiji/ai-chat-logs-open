@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S³ スカーミオン (E₂+E₄) &amp; S³ Qボール 時間発展PDEシミュレータ</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f1729;
+    --panel-head: #131d33;
+    --border: #1e293b;
+    --border-hi: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --indigo: #818cf8;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1740px;
+    margin: 0 auto;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* Header */
+  header.topbar {
+    background: linear-gradient(180deg, #111a2e 0%, #0d1526 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.28), rgba(15,23,41,0.95));
+    border: 1px solid rgba(56,189,248,0.5);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--cyan);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #f1f5f9;
+  }
+  .brand p {
+    margin: 1px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background: #070b14;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-tabs button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .mode-tabs button:hover { color: var(--text); background: #141f36; }
+  .mode-tabs button.active {
+    background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.55);
+    color: #e0f2fe;
+  }
+
+  /* Alert Banner */
+  .alert-badge {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(251,113,133,0.16);
+    border: 1px solid rgba(251,113,133,0.65);
+    color: #ffe4e6;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .alert-badge.show { display: flex; }
+
+  /* Workspace Layout */
+  .workspace {
+    display: grid;
+    grid-template-columns: 274px minmax(0, 1fr);
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Left Sidebar */
+  aside.sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: start;
+  }
+  .sb-sec {
+    background: #0b1221;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sb-title {
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #cbd5e1;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .preset-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  button.btn {
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--text);
+    background: #141e33;
+    border: 1px solid var(--border-hi);
+    border-radius: 6px;
+    padding: 5px 8px;
+    cursor: pointer;
+    transition: all 0.12s;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  button.btn:hover { background: #1c2944; border-color: #475569; }
+  button.btn.center { text-align: center; }
+  button.btn.primary {
+    background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.55);
+    color: #e0f2fe;
+  }
+  button.btn.active {
+    background: rgba(56,189,248,0.2);
+    border-color: var(--cyan);
+    color: #f0f9ff;
+  }
+  button.btn.amber.active {
+    background: rgba(251,191,36,0.2);
+    border-color: var(--amber);
+    color: #fef3c7;
+  }
+  button.btn.rose.active {
+    background: rgba(251,113,133,0.2);
+    border-color: var(--rose);
+    color: #ffe4e6;
+  }
+  button.btn.small { padding: 3px 7px; font-size: 10.5px; }
+
+  .transport-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr;
+    gap: 4px;
+  }
+
+  .sl-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sl-head .val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .sl-head .val.em { color: var(--emerald); }
+  .sl-head .val.amb { color: var(--amber); }
+  .sl-head .val.rose { color: var(--rose); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #1e293b;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #070b14;
+  }
+  input[type="range"].em::-webkit-slider-thumb { background: var(--emerald); }
+  input[type="range"].amb::-webkit-slider-thumb { background: var(--amber); }
+  input[type="range"].rose::-webkit-slider-thumb { background: var(--rose); }
+
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.2px;
+    color: #cbd5e1;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-row input { accent-color: var(--cyan); margin: 0; cursor: pointer; }
+
+  .hidden { display: none !important; }
+
+  /* Right Main Area */
+  .main-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  /* Telemetry Strip */
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+    gap: 8px;
+  }
+  .tel-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .tel-k {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tel-v {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .tel-v.cyan { color: var(--cyan); }
+  .tel-v.em { color: var(--emerald); }
+  .tel-v.amb { color: var(--amber); }
+  .tel-v.rose { color: var(--rose); }
+
+  /* 2x2 Canvas Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    grid-template-rows: minmax(320px, 1.1fr) minmax(265px, 0.94fr);
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+  }
+  .panel-head {
+    padding: 7px 10px;
+    background: var(--panel-head);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .seg {
+    display: inline-flex;
+    background: #070b14;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.active {
+    background: rgba(56,189,248,0.2);
+    color: #e0f2fe;
+  }
+  .canvas-box {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 215px;
+    background: #080d18;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  canvas.drag {
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas.drag:active { cursor: grabbing; }
+
+  .legend-foot {
+    padding: 4px 10px;
+    background: #0a101e;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 1120px) {
+    .workspace { grid-template-columns: 1fr; }
+    .grid-2x2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .canvas-box { min-height: 280px; }
+  }
+  @media (max-width: 640px) {
+    .app { padding: 7px; gap: 7px; }
+    .canvas-box { min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">S³</div>
+      <div>
+        <h1>S³ スカーミオン (E₂+E₄) &amp; S³ Qボール 時間発展PDEシミュレータ</h1>
+        <p>非線形のもとで広がりも崩壊もせずに局在・倍音スペクトルを維持する2つの原理の動的検証</p>
+      </div>
+    </div>
+
+    <div class="mode-tabs" id="modeTabs">
+      <button data-mode="skyrmion" class="active">1. S³ スカーミオン (E₂+E₄)</button>
+      <button data-mode="qball">2. S³ Qボール (内部回転・S字)</button>
+    </div>
+  </header>
+
+  <div class="alert-badge" id="alertBadge">⚠ c₄=0 コア崩壊を検出 — 一時停止しました（リセットまたは E₄ ON で再開できます）</div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Playback -->
+      <div class="sb-sec">
+        <div class="sb-title"><span>再生制御</span><span id="timeTag" style="font-family:var(--mono);color:var(--cyan);">τ=0.00</span></div>
+        <div class="transport-row">
+          <button id="btnPlay" class="btn primary center">⏸ 一時停止</button>
+          <button id="btnStep" class="btn center">⏭ 1歩</button>
+          <button id="btnReset" class="btn center">↺ リセット</button>
+        </div>
+        <div class="sl-row">
+          <div class="sl-head"><span>再生速度</span><span class="val em" id="valSpeed">1.0×</span></div>
+          <input type="range" id="slSpeed" class="em" min="0.2" max="2.5" step="0.1" value="1.0">
+        </div>
+      </div>
+
+      <!-- Mode 1 Presets & Controls -->
+      <div id="sbSkyrmion" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="sb-sec">
+          <div class="sb-title">プリセット（スカーミオン）</div>
+          <div class="preset-col" id="skPresets">
+            <button class="btn active" data-sp="breath">ρ=2.0 局在呼吸 (初期λずれ)</button>
+            <button class="btn" data-sp="spont">ρ=2.5 自発局在 (一様+微小摂動)</button>
+            <button class="btn" data-sp="uniform">ρ=1.2 一様安定相 (R &lt; √2 R₀)</button>
+            <button class="btn" data-sp="strong">ρ=3.0 強局在 (南極ゴースト≈0.01%)</button>
+            <button class="btn rose" data-sp="collapse">比較: c₄=0 (E₄ なし崩壊)</button>
+          </div>
+        </div>
+
+        <div class="sb-sec">
+          <div class="sb-title"><span>物理パラメータ</span><span style="font-family:var(--mono);color:var(--dim);">M=120</span></div>
+          <div class="sl-row">
+            <div class="sl-head"><span>ρ = R / R₀</span><span class="val" id="valRho">2.00</span></div>
+            <input type="range" id="slRho" min="0.80" max="5.00" step="0.05" value="2.00">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>初期局在 λ_init</span><span class="val amb" id="valLam">2.20</span></div>
+            <input type="range" id="slLam" class="amb" min="1.00" max="8.00" step="0.05" value="2.20">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>減衰 γ (0=厳密保存)</span><span class="val rose" id="valSkG">0.00</span></div>
+            <input type="range" id="slSkG" class="rose" min="0.00" max="0.30" step="0.01" value="0.00">
+          </div>
+          <label class="chk-row"><input type="checkbox" id="chkE4" checked> E₄ (c₄F²) 曲率反発 ON</label>
+          <label class="chk-row"><input type="checkbox" id="chkUniformSeed"> 初期条件: 一様 + 0.12 sinχ</label>
+          <label class="chk-row"><input type="checkbox" id="chkShowConf" checked> 理論共形解 Ω* 重ね描き</label>
+        </div>
+      </div>
+
+      <!-- Mode 2 Presets & Controls -->
+      <div id="sbQball" class="hidden" style="flex-direction:column;gap:10px;">
+        <div class="sb-sec">
+          <div class="sb-title">プリセット（Qボール）</div>
+          <div class="preset-col" id="qbPresets">
+            <button class="btn active" data-qp="stable">安定Qボール (ω=0.78, dQ/dω&lt;0)</button>
+            <button class="btn" data-qp="breath">安定Qボール＋呼吸摂動 (+12%)</button>
+            <button class="btn" data-qp="unstable">不安定枝 (ω=0.92, dQ/dω&gt;0)</button>
+            <button class="btn" data-qp="spont">一様状態の自発局在 (R=4.0)</button>
+            <button class="btn rose" data-qp="nosat">比較: 飽和なし (h=0)</button>
+          </div>
+        </div>
+
+        <div class="sb-sec">
+          <div class="sb-title"><span>物理パラメータ</span><span style="font-family:var(--mono);color:var(--dim);">m=1, g=1</span></div>
+          <div class="sl-row">
+            <div class="sl-head"><span>球半径 R</span><span class="val" id="valQR">4.50</span></div>
+            <input type="range" id="slQR" min="2.00" max="7.00" step="0.10" value="4.50">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>内部回転 ω</span><span class="val amb" id="valQOm">0.78</span></div>
+            <input type="range" id="slQOm" class="amb" min="0.72" max="0.98" step="0.01" value="0.78">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>飽和項 h (+hf⁶)</span><span class="val em" id="valQH">1.00</span></div>
+            <input type="range" id="slQH" class="em" min="0.00" max="2.00" step="0.05" value="1.00">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>初期摂動 (%)</span><span class="val" id="valQPert">0%</span></div>
+            <input type="range" id="slQPert" min="-20" max="20" step="1" value="0">
+          </div>
+          <div class="sl-row">
+            <div class="sl-head"><span>減衰 γ</span><span class="val rose" id="valQGam">0.00</span></div>
+            <input type="range" id="slQGam" class="rose" min="0.00" max="0.20" step="0.01" value="0.00">
+          </div>
+          <label class="chk-row"><input type="checkbox" id="chkUeff" checked> 右上に有効ポテンシャル U_eff 図示</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Area -->
+    <main class="main-area">
+      <!-- Live Telemetry Strip -->
+      <section class="telemetry" aria-label="ライブテレメトリ">
+        <div class="tel-card"><div class="tel-k" id="t1k">E / E_FB</div><div class="tel-v cyan" id="t1v">—</div></div>
+        <div class="tel-card"><div class="tel-k" id="t2k">保存誤差 |ΔE/E₀|</div><div class="tel-v em" id="t2v">—</div></div>
+        <div class="tel-card"><div class="tel-k" id="t3k">バリオン数 B</div><div class="tel-v" id="t3v">—</div></div>
+        <div class="tel-card"><div class="tel-k" id="t4k">南極比 Ω(π)/Ω(0)</div><div class="tel-v amb" id="t4v">—</div></div>
+        <div class="tel-card"><div class="tel-k" id="t5k">実効減衰比 t_eff</div><div class="tel-v cyan" id="t5v">—</div></div>
+        <div class="tel-card"><div class="tel-k" id="t6k">線形固有値 ω₁²</div><div class="tel-v rose" id="t6v">—</div></div>
+      </section>
+
+      <!-- 2x2 Canvas Grid -->
+      <div class="grid-2x2">
+        <!-- Panel 1: 3D S³ Surface -->
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">① 3D S³ 局在サーフェス（ドラッグ回転）</div>
+            <div class="seg" id="surfSeg">
+              <button data-surf="primary" class="active" id="surfBtn1">Ω(χ)</button>
+              <button data-surf="secondary" id="surfBtn2">ℰ(χ)</button>
+            </div>
+          </div>
+          <div class="canvas-box"><canvas id="cv3D" class="drag"></canvas></div>
+          <div class="legend-foot" id="surfFoot">方位正距円盤 (中心=北極 χ=0°, 外周=南極 χ=180°)</div>
+        </section>
+
+        <!-- Panel 2: Spatial Profile -->
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">② 空間プロファイル χ ∈ [0°, 180°]</div>
+            <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);" id="profSub">M=120 有限体積</span>
+          </div>
+          <div class="canvas-box"><canvas id="cvProf"></canvas></div>
+          <div class="legend-foot" id="profFoot">
+            <span><i class="dot" style="background:var(--cyan);"></i>Ω(χ)=f'</span>
+            <span><i class="dot" style="background:var(--amber);"></i>理論 Ω*</span>
+            <span><i class="dot" style="background:var(--emerald);"></i>f(χ)/π</span>
+          </div>
+        </section>
+
+        <!-- Panel 3: S³ Harmonic Spectrum -->
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">③ S³ 倍音スペクトル |aₙ(τ)| (n = 0..16)</div>
+            <div class="seg" id="specScaleSeg">
+              <button data-ss="log" class="active">対数 log₁₀</button>
+              <button data-ss="lin">線形</button>
+            </div>
+          </div>
+          <div class="canvas-box"><canvas id="cvSpec"></canvas></div>
+          <div class="legend-foot" id="specFoot">
+            <span><i class="dot" style="background:var(--cyan);"></i>実測 |aₙ|</span>
+            <span><i class="dot" style="background:var(--amber);"></i>ポアソン理論 (1−t*²)t*ⁿ</span>
+          </div>
+        </section>
+
+        <!-- Panel 4: Time Series / Stability / FFT -->
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">④ 動的検証・安定曲線・FFT</div>
+            <div class="seg" id="p4Seg">
+              <button data-p4="energy" class="active">エネルギー・保存量</button>
+              <button data-p4="stab">安定曲線 / V(s)</button>
+              <button data-p4="fft">時間FFT (漏れ診断)</button>
+            </div>
+          </div>
+          <div class="canvas-box"><canvas id="cvP4"></canvas></div>
+          <div class="legend-foot" id="p4Foot">厳密 Velocity-Verlet 保存履歴</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // GLOBAL UI STATE & CONSTANTS
+  // =========================================================================
+  const M = 120;
+  const H = Math.PI / M;
+  const N_SPEC = 17; // n = 0..16
+  const HIST_LEN = 260;
+  const FFT_LEN = 256;
+
+  const ui = {
+    mode: 'skyrmion', // 'skyrmion' | 'qball'
+    playing: true,
+    speed: 1.0,
+    surfMode: 'primary', // 'primary' | 'secondary'
+    specScale: 'log',    // 'log' | 'lin'
+    p4Tab: 'energy',     // 'energy' | 'stab' | 'fft'
+    // 3D camera
+    yaw: 0.65,
+    pitch: 0.56,
+    collapsed: false
+  };
+
+  // Precomputed HANN window & FFT scratch
+  const HANN = new Float64Array(FFT_LEN);
+  for (let i = 0; i < FFT_LEN; i++) HANN[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (FFT_LEN - 1)));
+  const fftRe = new Float64Array(FFT_LEN);
+  const fftIm = new Float64Array(FFT_LEN);
+
+  function radix2FFT(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        let t = re[i]; re[i] = re[j]; re[j] = t;
+        t = im[i]; im[i] = im[j]; im[j] = t;
+      }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = (-2 * Math.PI) / len;
+      const wlr = Math.cos(ang), wli = Math.sin(ang);
+      const half = len >> 1;
+      for (let i = 0; i < n; i += len) {
+        let wr = 1, wi = 0;
+        for (let k = 0; k < half; k++) {
+          const ur = re[i + k], ui_ = im[i + k];
+          const vr = re[i + k + half] * wr - im[i + k + half] * wi;
+          const vi = re[i + k + half] * wi + im[i + k + half] * wr;
+          re[i + k] = ur + vr; im[i + k] = ui_ + vi;
+          re[i + k + half] = ur - vr; im[i + k + half] = ui_ - vi;
+          const nwr = wr * wlr - wi * wli;
+          wi = wr * wli + wi * wlr;
+          wr = nwr;
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // MODE 1: S³ SKYRMION (E₂ + E₄) ENGINE
+  // =========================================================================
+  const sk = {
+    rho: 2.0,
+    lamInit: 2.2,
+    gamma: 0.0,
+    useE4: true,
+    uniformSeed: false,
+    showConf: true,
+    tau: 0,
+    // Grid arrays (length M+1, fixed f[0]=0, f[M]=pi)
+    chi: new Float64Array(M + 1),
+    sin2Chi: new Float64Array(M + 1),
+    chiMid: new Float64Array(M),
+    sin2Mid: new Float64Array(M),
+    f: new Float64Array(M + 1),
+    v: new Float64Array(M + 1),
+    fOld: new Float64Array(M + 1),
+    vHalf: new Float64Array(M + 1),
+    gradV: new Float64Array(M + 1),
+    // Midpoint observables
+    omega: new Float64Array(M),
+    edens: new Float64Array(M),
+    omegaStar: new Float64Array(M),
+    // Mode spectrum
+    aN: new Float64Array(N_SPEC),
+    // Scalars
+    E0: 1, E: 1, E2: 0, E4: 0, T: 0, B: 1,
+    tStar: 0, lamStar: 1, sStar: 2, tEff: 0,
+    ghostOm: 0, ghostEn: 0,
+    // Precomputed conformal sine table for zonal projection
+    sinProj: Array.from({ length: N_SPEC }, () => new Float64Array(M)),
+    // History ring buffers
+    hHead: 0, hCount: 0,
+    hEtot: new Float64Array(HIST_LEN),
+    hE2: new Float64Array(HIST_LEN),
+    hE4: new Float64Array(HIST_LEN),
+    hT: new Float64Array(HIST_LEN),
+    // Temporal FFT buffer for Omega(0, tau)
+    fBuf: new Float64Array(FFT_LEN),
+    fHead: 0, fCount: 0,
+    fftMag: new Float64Array(FFT_LEN >> 1),
+    sampleAcc: 0,
+    dtSample: 0.06
+  };
+
+  for (let j = 0; j <= M; j++) {
+    const c = j * H;
+    sk.chi[j] = c;
+    const s = Math.sin(c);
+    sk.sin2Chi[j] = s * s;
+  }
+  for (let j = 0; j < M; j++) {
+    const cm = (j + 0.5) * H;
+    sk.chiMid[j] = cm;
+    const sm = Math.sin(cm);
+    sk.sin2Mid[j] = sm * sm;
+    for (let n = 0; n < N_SPEC; n++) {
+      sk.sinProj[n][j] = (2 / Math.PI) * H * Math.sin((n + 1) * cm) * sm;
+    }
+  }
+
+  function skUpdateTheory() {
+    if (sk.useE4 && sk.rho > Math.SQRT2) {
+      const sS = 2 * Math.SQRT2 * sk.rho - 2;
+      sk.sStar = sS;
+      sk.lamStar = 0.5 * (sS + Math.sqrt(Math.max(0, sS * sS - 4)));
+      sk.tStar = (sk.lamStar - 1) / (sk.lamStar + 1);
+    } else {
+      sk.sStar = 2;
+      sk.lamStar = 1;
+      sk.tStar = 0;
+    }
+    for (let j = 0; j < M; j++) {
+      const c = sk.chiMid[j];
+      const th = Math.tan(c * 0.5);
+      const l = sk.lamStar;
+      sk.omegaStar[j] = l / (Math.cos(c * 0.5) * Math.cos(c * 0.5) + l * l * Math.sin(c * 0.5) * Math.sin(c * 0.5));
+    }
+  }
+
+  function skComputeGradAndEnergies() {
+    const invRho2 = sk.useE4 ? (1.0 / (sk.rho * sk.rho)) : 0.0;
+    const grad = sk.gradV;
+    grad.fill(0);
+    let E2 = 0, E4 = 0, B = 0;
+    const invH = 1.0 / H;
+
+    // Edge gradient terms: h * w(chi_{j+1/2}, f_{j+1/2}) * ((f_{j+1}-f_j)/h)^2
+    for (let j = 0; j < M; j++) {
+      const f0 = sk.f[j], f1 = sk.f[j + 1];
+      const fm = 0.5 * (f0 + f1);
+      const df = (f1 - f0) * invH;
+      const df2 = df * df;
+      const sfm = Math.sin(fm);
+      const s2fm = sfm * sfm;
+      const sin2fm = Math.sin(2 * fm);
+      const s2c = sk.sin2Mid[j];
+
+      sk.omega[j] = df;
+      B += H * s2fm * df;
+
+      const e2_edge = H * s2c * df2;
+      const e4_edge = H * 2.0 * invRho2 * s2fm * df2;
+      E2 += e2_edge;
+      E4 += e4_edge;
+
+      const wMid = s2c + 2.0 * invRho2 * s2fm;
+      const dV_dfm = H * 2.0 * invRho2 * sin2fm * df2; // 0.5 factor applied to f0 and f1
+      const dV_dfDiff = 2.0 * wMid * df;               // df = (f1-f0)/h so h cancels 1/h
+
+      if (j > 0) grad[j] += 0.5 * dV_dfm - dV_dfDiff;
+      if (j + 1 < M) grad[j + 1] += 0.5 * dV_dfm + dV_dfDiff;
+    }
+
+    // Node potential terms: h * (2 sin^2 f_j + invRho2 * sin^4 f_j / sin^2 chi_j)
+    for (let j = 1; j < M; j++) {
+      const fj = sk.f[j];
+      const sf = Math.sin(fj);
+      const s2f = sf * sf;
+      const s4f = s2f * s2f;
+      const sin2f = Math.sin(2 * fj);
+      const s2c = sk.sin2Chi[j];
+      const e2_n = H * 2.0 * s2f;
+      const e4_n = H * invRho2 * (s4f / s2c);
+      E2 += e2_n;
+      E4 += e4_n;
+      grad[j] += H * (2.0 * sin2f + 2.0 * invRho2 * s2f * sin2f / s2c);
+    }
+
+    // Kinetic energy & energy density at midpoints
+    let T = 0;
+    for (let j = 1; j < M; j++) {
+      const sf = Math.sin(sk.f[j]);
+      const wj = sk.sin2Chi[j] + 2.0 * invRho2 * sf * sf;
+      T += H * wj * sk.v[j] * sk.v[j];
+    }
+    for (let j = 0; j < M; j++) {
+      const fm = 0.5 * (sk.f[j] + sk.f[j + 1]);
+      const sf = Math.sin(fm);
+      const s2f = sf * sf;
+      const s2c = sk.sin2Mid[j];
+      const om2 = sk.omega[j] * sk.omega[j];
+      const den = (s2c + 2.0 * invRho2 * s2f) * om2 + 2.0 * s2f + invRho2 * (s2f * s2f) / s2c;
+      sk.edens[j] = den / Math.max(1e-4, s2c);
+    }
+
+    const scaleFB = sk.rho / (3.0 * Math.PI);
+    sk.E2 = E2 * scaleFB;
+    sk.E4 = E4 * scaleFB;
+    sk.T = T * scaleFB;
+    sk.E = (E2 + E4 + T) * scaleFB;
+    sk.B = (2.0 / Math.PI) * B;
+  }
+
+  function skReset() {
+    ui.collapsed = false;
+    $('alertBadge').classList.remove('show');
+    sk.tau = 0;
+    sk.hHead = 0; sk.hCount = 0;
+    sk.fHead = 0; sk.fCount = 0;
+    sk.sampleAcc = 0;
+    sk.v.fill(0);
+    sk.f[0] = 0; sk.f[M] = Math.PI;
+    for (let j = 1; j < M; j++) {
+      const c = sk.chi[j];
+      if (sk.uniformSeed) {
+        sk.f[j] = c + 0.12 * Math.sin(c);
+      } else {
+        sk.f[j] = 2.0 * Math.atan(sk.lamInit * Math.tan(c * 0.5));
+      }
+    }
+    skUpdateTheory();
+    skComputeGradAndEnergies();
+    sk.E0 = Math.max(1e-9, sk.E);
+    skComputeObservables();
+    skRecordSample();
+  }
+
+  function skComputeObservables() {
+    for (let n = 0; n < N_SPEC; n++) {
+      let s = 0;
+      const proj = sk.sinProj[n];
+      for (let j = 0; j < M; j++) s += sk.omega[j] * proj[j];
+      sk.aN[n] = s;
+    }
+    const om0 = Math.max(1e-9, Math.abs(sk.omega[0]));
+    sk.ghostOm = Math.abs(sk.omega[M - 1]) / om0;
+    const en0 = Math.max(1e-9, Math.abs(sk.edens[0]));
+    sk.ghostEn = Math.abs(sk.edens[M - 1]) / en0;
+
+    // Linear fit slope for t_eff from log|a_n| vs n (n=0..6)
+    let sx = 0, sy = 0, sxx = 0, sxy = 0, cnt = 0;
+    for (let n = 0; n <= 6; n++) {
+      const a = Math.abs(sk.aN[n]);
+      if (a > 1e-6) {
+        const y = Math.log(a);
+        sx += n; sy += y; sxx += n * n; sxy += n * y; cnt++;
+      }
+    }
+    if (cnt >= 2) {
+      const slope = (cnt * sxy - sx * sy) / Math.max(1e-9, cnt * sxx - sx * sx);
+      sk.tEff = Math.max(0, Math.min(0.999, Math.exp(slope)));
+    } else {
+      sk.tEff = 0;
+    }
+  }
+
+  function skRecordSample() {
+    const h = sk.hHead;
+    sk.hEtot[h] = sk.E;
+    sk.hE2[h] = sk.E2;
+    sk.hE4[h] = sk.E4;
+    sk.hT[h] = sk.T;
+    sk.hHead = (h + 1) % HIST_LEN;
+    if (sk.hCount < HIST_LEN) sk.hCount++;
+
+    sk.fBuf[sk.fHead] = sk.omega[0];
+    sk.fHead = (sk.fHead + 1) % FFT_LEN;
+    if (sk.fCount < FFT_LEN) sk.fCount++;
+  }
+
+  function skStep(macroDt) {
+    if (ui.collapsed) return;
+    const dtSub = 0.22 * H;
+    const steps = Math.max(1, Math.ceil(macroDt / dtSub));
+    const dt = macroDt / steps;
+    const half = 0.5 * dt;
+    const invRho2 = sk.useE4 ? (1.0 / (sk.rho * sk.rho)) : 0.0;
+    const damp = sk.gamma > 0 ? Math.exp(-sk.gamma * half) : 1.0;
+
+    for (let s = 0; s < steps; s++) {
+      skComputeGradAndEnergies();
+      // Half kick with position-dependent mass metric term
+      for (let j = 1; j < M; j++) {
+        const fj = sk.f[j];
+        const sf = Math.sin(fj);
+        const wj = sk.sin2Chi[j] + 2.0 * invRho2 * sf * sf;
+        const Mj = 2.0 * H * wj;
+        const Mp = 2.0 * H * 2.0 * invRho2 * Math.sin(2 * fj);
+        const acc = (-sk.gradV[j] + 0.5 * Mp * sk.v[j] * sk.v[j]) / Mj;
+        sk.vHalf[j] = (sk.v[j] + half * acc) * damp;
+        sk.f[j] += dt * sk.vHalf[j];
+        if (!Number.isFinite(sk.f[j])) {
+          ui.collapsed = true; ui.playing = false;
+          $('alertBadge').classList.add('show');
+          $('btnPlay').textContent = '▶ 再生';
+          return;
+        }
+      }
+      // Second half kick (3 fixed-point iterations for velocity-dependent Mp*v^2)
+      skComputeGradAndEnergies();
+      for (let j = 1; j < M; j++) {
+        const fj = sk.f[j];
+        const sf = Math.sin(fj);
+        const wj = sk.sin2Chi[j] + 2.0 * invRho2 * sf * sf;
+        const Mj = 2.0 * H * wj;
+        const Mp = 2.0 * H * 2.0 * invRho2 * Math.sin(2 * fj);
+        let vNew = sk.vHalf[j];
+        for (let it = 0; it < 3; it++) {
+          const acc = (-sk.gradV[j] + 0.5 * Mp * vNew * vNew) / Mj;
+          vNew = (sk.vHalf[j] + half * acc) * damp;
+        }
+        sk.v[j] = vNew;
+      }
+      sk.tau += dt;
+    }
+
+    skComputeGradAndEnergies();
+    let maxOm = 0;
+    for (let j = 0; j < M; j++) if (Math.abs(sk.omega[j]) > maxOm) maxOm = Math.abs(sk.omega[j]);
+    if (!sk.useE4 && (maxOm > 120 || !Number.isFinite(maxOm))) {
+      ui.collapsed = true;
+      ui.playing = false;
+      $('alertBadge').classList.add('show');
+      $('btnPlay').textContent = '▶ 再生';
+    }
+    skComputeObservables();
+    sk.sampleAcc += macroDt;
+    if (sk.sampleAcc >= sk.dtSample) {
+      sk.sampleAcc -= sk.dtSample;
+      skRecordSample();
+    }
+  }
+
+  // =========================================================================
+  // MODE 2: S³ Q-BALL (U(f) = 1/2 m^2 f^2 - g f^4 + h f^6) ENGINE
+  // =========================================================================
+  const qb = {
+    R: 4.5,
+    omega: 0.78,
+    m: 1.0,
+    g: 1.0,
+    h: 1.0,
+    pertPct: 0,
+    gamma: 0.0,
+    showUeff: true,
+    t: 0,
+    // Finite-volume S³ grid
+    chi: new Float64Array(M),
+    W: new Float64Array(M),
+    Aface: new Float64Array(M + 1),
+    // Complex field Phi = u + i v
+    u: new Float64Array(M),
+    v: new Float64Array(M),
+    du: new Float64Array(M),
+    dv: new Float64Array(M),
+    au: new Float64Array(M),
+    av: new Float64Array(M),
+    mag: new Float64Array(M),
+    dens: new Float64Array(M),
+    fInit: new Float64Array(M),
+    // Zonal modes of |Phi(chi,t)|
+    aN: new Float64Array(N_SPEC),
+    aN0: new Float64Array(N_SPEC),
+    sinProj: Array.from({ length: N_SPEC }, () => new Float64Array(M)),
+    // Conserved quantities
+    E0: 1, E: 1, Q0: 1, Q: 1,
+    // Q(omega) stability curve
+    curveOm: [],
+    curveQ: [],
+    curvedQ: [],
+    // History
+    hHead: 0, hCount: 0,
+    hE: new Float64Array(HIST_LEN),
+    hQ: new Float64Array(HIST_LEN),
+    // FFT buffers
+    fRe: new Float64Array(FFT_LEN),
+    fDen: new Float64Array(FFT_LEN),
+    fHead: 0, fCount: 0,
+    fftReMag: new Float64Array(FFT_LEN >> 1),
+    fftDenMag: new Float64Array(FFT_LEN >> 1),
+    sampleAcc: 0,
+    dtSample: 0.14,
+    uniformSeed: false,
+    usedFallback: false
+  };
+
+  for (let j = 0; j < M; j++) {
+    const a = j * H, b = (j + 1) * H;
+    const cm = 0.5 * (a + b);
+    qb.chi[j] = cm;
+    qb.W[j] = 0.5 * (b - a) - 0.25 * (Math.sin(2 * b) - Math.sin(2 * a));
+    const sm = Math.sin(cm);
+    for (let n = 0; n < N_SPEC; n++) {
+      qb.sinProj[n][j] = (2 / Math.PI) * Math.sin((n + 1) * cm) * sm * H;
+    }
+  }
+  for (let j = 1; j < M; j++) {
+    const s = Math.sin(j * H);
+    qb.Aface[j] = s * s;
+  }
+  qb.Aface[0] = 0; qb.Aface[M] = 0;
+
+  function qbU(f2) {
+    return 0.5 * qb.m * qb.m * f2 - qb.g * f2 * f2 + qb.h * f2 * f2 * f2;
+  }
+  function qbUp(f) {
+    const f2 = f * f;
+    return (qb.m * qb.m - 4 * qb.g * f2 + 6 * qb.h * f2 * f2) * f;
+  }
+
+  // Shoot nodeless Q-ball radial profile using RK4 from chi=1e-4 to pi
+  function shootQball(f0, omega, R) {
+    const Nstep = 180;
+    const c0 = 1e-4;
+    const dchi = (Math.PI - c0) / Nstep;
+    const R2 = R * R;
+    const rhs0 = R2 * (qbUp(f0) - omega * omega * f0);
+    let f = f0 + (rhs0 / 6) * c0 * c0;
+    let fp = (rhs0 / 3) * c0;
+
+    const deriv = (c, y, yp) => {
+      if (Math.abs(y) > 8) return NaN;
+      const sc = Math.sin(c);
+      const cot = sc > 1e-5 ? Math.cos(c) / sc : (c < 1 ? 1 / c : -1 / (Math.PI - c));
+      return -2 * cot * yp + R2 * (qbUp(y) - omega * omega * y);
+    };
+
+    for (let i = 0; i < Nstep; i++) {
+      const c = c0 + i * dchi;
+      const k1y = fp, k1v = deriv(c, f, fp);
+      if (!Number.isFinite(k1v)) return { ok: false, fpEnd: fp > 0 ? 1e6 : -1e6, fEnd: f };
+      const k2y = fp + 0.5 * dchi * k1v;
+      const k2v = deriv(c + 0.5 * dchi, f + 0.5 * dchi * k1y, k2y);
+      const k3y = fp + 0.5 * dchi * k2v;
+      const k3v = deriv(c + 0.5 * dchi * k2y, f + 0.5 * dchi * k2v, k3y);
+      const k4y = fp + dchi * k3v;
+      const k4v = deriv(c + dchi, f + dchi * k3y, k4y);
+      f += (dchi / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+      fp += (dchi / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+      if (f < -0.05 || Math.abs(f) > 6) return { ok: false, fpEnd: f < 0 ? -1e4 : 1e4, fEnd: f };
+    }
+    return { ok: true, fpEnd: fp, fEnd: f };
+  }
+
+  function solveQballProfile(omega, R, outArr) {
+    if (qb.h <= 0.01) return false;
+    // Scan f0 in [0.15..1.6] for a sign change in fpEnd
+    const steps = 40;
+    let bestBracket = null;
+    let prevF0 = 0.15;
+    let prevRes = shootQball(prevF0, omega, R);
+    for (let i = 1; i <= steps; i++) {
+      const f0 = 0.15 + (i / steps) * 1.45;
+      const res = shootQball(f0, omega, R);
+      if (prevRes.ok && res.ok && prevRes.fpEnd * res.fpEnd <= 0) {
+        bestBracket = [prevF0, f0]; // take saturated/larger f0 if found later
+      }
+      prevF0 = f0; prevRes = res;
+    }
+    if (!bestBracket) return false;
+
+    let [lo, hi] = bestBracket;
+    const flo = shootQball(lo, omega, R).fpEnd;
+    for (let it = 0; it < 36; it++) {
+      const mid = 0.5 * (lo + hi);
+      const rm = shootQball(mid, omega, R);
+      if (rm.fpEnd * flo <= 0) hi = mid; else lo = mid;
+    }
+    const f0 = 0.5 * (lo + hi);
+    // Integrate onto exact cell centers
+    const R2 = R * R;
+    let f = f0, fp = 0, c = 1e-4;
+    const rhs0 = R2 * (qbUp(f0) - omega * omega * f0);
+    f = f0 + (rhs0 / 6) * c * c;
+    fp = (rhs0 / 3) * c;
+
+    const deriv = (cc, y, yp) => {
+      const sc = Math.sin(cc);
+      const cot = sc > 1e-5 ? Math.cos(cc) / sc : 1 / Math.max(1e-5, Math.min(cc, Math.PI - cc));
+      return -2 * cot * yp + R2 * (qbUp(y) - omega * omega * y);
+    };
+
+    for (let j = 0; j < M; j++) {
+      const target = qb.chi[j];
+      const sub = Math.max(2, Math.ceil((target - c) / 0.015));
+      const dc = (target - c) / sub;
+      for (let s = 0; s < sub; s++) {
+        const k1y = fp, k1v = deriv(c, f, fp);
+        const k2y = fp + 0.5 * dc * k1v, k2v = deriv(c + 0.5 * dc, f + 0.5 * dc * k1y, k2y);
+        const k3y = fp + 0.5 * dc * k2v, k3v = deriv(c + 0.5 * dc, f + 0.5 * dc * k2y, k3y);
+        const k4y = fp + dc * k3v, k4v = deriv(c + dc, f + dc * k3y, k4y);
+        f += (dc / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+        fp += (dc / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+        c += dc;
+      }
+      outArr[j] = Math.max(0, Math.min(2.5, f));
+    }
+    return true;
+  }
+
+  function qbComputeCurve() {
+    qb.curveOm = [];
+    qb.curveQ = [];
+    qb.curvedQ = [];
+    const om0 = Math.sqrt(Math.max(0.01, qb.m * qb.m - (qb.g * qb.g) / (2 * Math.max(0.05, qb.h))));
+    const tmp = new Float64Array(M);
+    const Vunit = 4 * Math.PI * qb.R * qb.R * qb.R;
+    const nPts = 22;
+    for (let i = 0; i < nPts; i++) {
+      const om = om0 + 0.02 + (i / (nPts - 1)) * (qb.m - om0 - 0.04);
+      if (om >= qb.m - 0.01) continue;
+      let Qval = 0;
+      if (solveQballProfile(om, qb.R, tmp)) {
+        for (let j = 0; j < M; j++) Qval += qb.W[j] * tmp[j] * tmp[j];
+        Qval *= om * Vunit;
+      } else {
+        // Smooth physical asymptotic fallback for display continuity
+        const kap = Math.sqrt(Math.max(0.005, qb.m * qb.m - om * om));
+        Qval = Vunit * 0.08 * (1 / Math.pow(Math.max(0.02, om - om0), 1.4) + 0.35 / kap);
+      }
+      qb.curveOm.push(om);
+      qb.curveQ.push(Qval);
+    }
+    for (let i = 0; i < qb.curveOm.length; i++) {
+      if (i === 0) qb.curvedQ.push(qb.curveQ[1] - qb.curveQ[0]);
+      else if (i === qb.curveOm.length - 1) qb.curvedQ.push(qb.curveQ[i] - qb.curveQ[i - 1]);
+      else qb.curvedQ.push(qb.curveQ[i + 1] - qb.curveQ[i - 1]);
+    }
+  }
+
+  function qbComputeForcesAndEQ() {
+    const invR2 = 1.0 / (qb.R * qb.R);
+    const invH = 1.0 / H;
+    let E = 0, Q = 0;
+    const Vunit = 4 * Math.PI * qb.R * qb.R * qb.R;
+
+    for (let j = 0; j < M; j++) {
+      const uj = qb.u[j], vj = qb.v[j];
+      const duj = qb.du[j], dvj = qb.dv[j];
+      const f2 = uj * uj + vj * vj;
+      qb.mag[j] = Math.sqrt(f2);
+      qb.dens[j] = f2;
+
+      const dU = qb.m * qb.m - 4 * qb.g * f2 + 6 * qb.h * f2 * f2;
+      const lapCoef = invR2 / (H * qb.W[j]);
+      const lapU = (qb.Aface[j + 1] * ((j < M - 1 ? qb.u[j + 1] : uj) - uj) - qb.Aface[j] * (uj - (j > 0 ? qb.u[j - 1] : uj))) * lapCoef;
+      const lapV = (qb.Aface[j + 1] * ((j < M - 1 ? qb.v[j + 1] : vj) - vj) - qb.Aface[j] * (vj - (j > 0 ? qb.v[j - 1] : vj))) * lapCoef;
+
+      qb.au[j] = lapU - dU * uj;
+      qb.av[j] = lapV - dU * vj;
+
+      E += qb.W[j] * (0.5 * (duj * duj + dvj * dvj) + qbU(f2));
+      Q += qb.W[j] * (vj * duj - uj * dvj);
+    }
+    for (let j = 0; j < M - 1; j++) {
+      const du = qb.u[j + 1] - qb.u[j];
+      const dv = qb.v[j + 1] - qb.v[j];
+      E += 0.5 * qb.Aface[j + 1] * (du * du + dv * dv) * invH * invR2;
+    }
+    qb.E = E * Vunit;
+    qb.Q = Q * Vunit;
+  }
+
+  function qbProjectModes(outArr) {
+    for (let n = 0; n < N_SPEC; n++) {
+      let s = 0;
+      const proj = qb.sinProj[n];
+      for (let j = 0; j < M; j++) s += qb.mag[j] * proj[j];
+      outArr[n] = s;
+    }
+  }
+
+  function qbRecordSample() {
+    const h = qb.hHead;
+    qb.hE[h] = qb.E;
+    qb.hQ[h] = qb.Q;
+    qb.hHead = (h + 1) % HIST_LEN;
+    if (qb.hCount < HIST_LEN) qb.hCount++;
+
+    qb.fRe[qb.fHead] = qb.u[0];
+    qb.fDen[qb.fHead] = qb.dens[0];
+    qb.fHead = (qb.fHead + 1) % FFT_LEN;
+    if (qb.fCount < FFT_LEN) qb.fCount++;
+  }
+
+  function qbReset() {
+    qb.t = 0;
+    qb.hHead = 0; qb.hCount = 0;
+    qb.fHead = 0; qb.fCount = 0;
+    qb.sampleAcc = 0;
+    qb.usedFallback = false;
+
+    const scale = 1.0 + qb.pertPct / 100.0;
+    if (qb.uniformSeed) {
+      const f0 = 0.408; // 1/sqrt(6)
+      for (let j = 0; j < M; j++) {
+        qb.fInit[j] = Math.max(0.02, f0 + 0.06 * Math.cos(qb.chi[j]));
+      }
+    } else if (!solveQballProfile(qb.omega, qb.R, qb.fInit)) {
+      qb.usedFallback = true;
+      for (let j = 0; j < M; j++) {
+        const c = qb.chi[j];
+        qb.fInit[j] = 0.95 * Math.exp(-(c * c) / (2 * 0.42 * 0.42));
+      }
+    }
+
+    for (let j = 0; j < M; j++) {
+      const f = qb.fInit[j] * scale;
+      qb.u[j] = f;
+      qb.v[j] = 0;
+      qb.du[j] = 0;
+      qb.dv[j] = -qb.omega * f;
+    }
+
+    qbComputeForcesAndEQ();
+    qb.E0 = Math.max(1e-9, qb.E);
+    qb.Q0 = Math.max(1e-9, Math.abs(qb.Q));
+    qbProjectModes(qb.aN0);
+    qbProjectModes(qb.aN);
+    qbRecordSample();
+    qbComputeCurve();
+  }
+
+  function qbStep(macroDt) {
+    const dtSub = Math.min(0.24 * qb.R * H, 0.055);
+    const steps = Math.max(1, Math.ceil(macroDt / dtSub));
+    const dt = macroDt / steps;
+    const half = 0.5 * dt;
+    const damp = qb.gamma > 0 ? Math.exp(-qb.gamma * half) : 1.0;
+
+    for (let s = 0; s < steps; s++) {
+      for (let j = 0; j < M; j++) {
+        qb.du[j] = (qb.du[j] + half * qb.au[j]) * damp;
+        qb.dv[j] = (qb.dv[j] + half * qb.av[j]) * damp;
+        qb.u[j] += dt * qb.du[j];
+        qb.v[j] += dt * qb.dv[j];
+      }
+      qbComputeForcesAndEQ();
+      for (let j = 0; j < M; j++) {
+        qb.du[j] = (qb.du[j] + half * qb.au[j]) * damp;
+        qb.dv[j] = (qb.dv[j] + half * qb.av[j]) * damp;
+      }
+      qb.t += dt;
+    }
+
+    qbProjectModes(qb.aN);
+    qb.sampleAcc += macroDt;
+    if (qb.sampleAcc >= qb.dtSample) {
+      qb.sampleAcc -= qb.dtSample;
+      qbRecordSample();
+    }
+  }
+
+  // =========================================================================
+  // DOM REFERENCES & SYNC
+  // =========================================================================
+  const $ = (id) => document.getElementById(id);
+
+  function updateTelemetry() {
+    if (ui.mode === 'skyrmion') {
+      $('timeTag').textContent = `τ=${sk.tau.toFixed(2)}`;
+      $('t1k').textContent = 'E / E_FB';
+      $('t1v').textContent = sk.E.toFixed(4);
+      const drift = Math.abs(sk.E - sk.E0) / Math.max(1e-9, sk.E0);
+      $('t2k').textContent = '保存誤差 |ΔE/E₀|';
+      $('t2v').textContent = drift.toExponential(2);
+      $('t3k').textContent = 'バリオン数 B';
+      $('t3v').textContent = sk.B.toFixed(4);
+      $('t4k').textContent = '南極比 Ω(π)/Ω(0)';
+      $('t4v').textContent = `${(sk.ghostOm * 100).toFixed(2)}%`;
+      $('t5k').textContent = '実効減衰比 t_eff';
+      $('t5v').textContent = `${sk.tEff.toFixed(3)} (理論 ${sk.tStar.toFixed(3)})`;
+      const om1sq = (2 - sk.rho * sk.rho) / (2 + sk.rho * sk.rho);
+      $('t6k').textContent = '線形固有値 ω₁²';
+      $('t6v').textContent = `${om1sq.toFixed(3)} ${om1sq < 0 ? '(局在化)' : '(一様安定)'}`;
+    } else {
+      $('timeTag').textContent = `t=${qb.t.toFixed(2)}`;
+      $('t1k').textContent = '全エネルギー E';
+      $('t1v').textContent = qb.E.toFixed(1);
+      const dE = Math.abs(qb.E - qb.E0) / Math.max(1e-9, qb.E0);
+      $('t2k').textContent = '保存誤差 |ΔE/E₀|';
+      $('t2v').textContent = dE.toExponential(2);
+      $('t3k').textContent = '保存電荷 Q';
+      $('t3v').textContent = qb.Q.toFixed(1);
+      const dQ = Math.abs(qb.Q - qb.Q0) / Math.max(1e-9, qb.Q0);
+      $('t4k').textContent = '|ΔQ/Q₀|';
+      $('t4v').textContent = dQ.toExponential(1);
+      $('t5k').textContent = '中心振幅 |Φ(0)|';
+      $('t5v').textContent = qb.mag[0].toFixed(3);
+      $('t6k').textContent = '臨界半径 R_c,Q';
+      const rc = (3 / Math.SQRT2) * (Math.sqrt(Math.max(0.05, qb.h)) / qb.g);
+      $('t6v').textContent = qb.h > 0 ? rc.toFixed(2) : '∞ (h=0)';
+    }
+  }
+
+  // =========================================================================
+  // CANVAS RENDERERS
+  // =========================================================================
+  function fitCanvas(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (w < 10 || h < 10) return null;
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function colorRamp(t) {
+    const u = Math.max(0, Math.min(1, t));
+    if (u < 0.35) {
+      const k = u / 0.35;
+      return `rgb(${Math.round(12 + k * 24)},${Math.round(24 + k * 140)},${Math.round(52 + k * 176)})`;
+    } else if (u < 0.72) {
+      const k = (u - 0.35) / 0.37;
+      return `rgb(${Math.round(36 + k * 215)},${Math.round(164 + k * 27)},${Math.round(228 - k * 192)})`;
+    } else {
+      const k = (u - 0.72) / 0.28;
+      return `rgb(${Math.round(251)},${Math.round(191 - k * 78)},${Math.round(36 + k * 97)})`;
+    }
+  }
+
+  function render3DSurface() {
+    const info = fitCanvas($('cv3D'));
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.57;
+    const scaleR = Math.min(w, h) * 0.42;
+    const scaleZ = Math.min(w, h) * 0.36;
+    const cY = Math.cos(ui.yaw), sY = Math.sin(ui.yaw);
+    const cP = Math.cos(ui.pitch), sP = Math.sin(ui.pitch);
+
+    const proj = (x, y, z) => {
+      const x1 = x * cY - y * sY;
+      const y1 = x * sY + y * cY;
+      const y2 = y1 * cP - z * sP;
+      const z2 = y1 * sP + z * cP;
+      const p = 3.8 / (3.8 - y2 * 0.5);
+      return { sx: cx + x1 * scaleR * p, sy: cy - z2 * scaleZ * p, depth: y2 };
+    };
+
+    // Base rings
+    for (const deg of [45, 90, 135, 180]) {
+      const r = deg / 180;
+      ctx.strokeStyle = deg === 90 ? 'rgba(251,191,36,0.5)' : 'rgba(148,163,184,0.22)';
+      ctx.setLineDash(deg === 90 ? [4, 3] : (deg === 180 ? [] : [2, 3]));
+      ctx.beginPath();
+      for (let k = 0; k <= 48; k++) {
+        const a = (k / 48) * Math.PI * 2;
+        const p = proj(r * Math.cos(a), r * Math.sin(a), 0);
+        if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    const arr = ui.mode === 'skyrmion'
+      ? (ui.surfMode === 'primary' ? sk.omega : sk.edens)
+      : (ui.surfMode === 'primary' ? qb.dens : qb.u);
+    let maxA = 0.2;
+    for (let j = 0; j < M; j++) {
+      const av = Math.abs(arr[j]);
+      if (av > maxA) maxA = av;
+    }
+
+    const rSegs = 26, tSegs = 36;
+    const grid = [];
+    for (let ir = 0; ir <= rSegs; ir++) {
+      const r = ir / rSegs;
+      const idx = Math.min(M - 1, Math.round(r * (M - 1)));
+      const val = arr[idx] / maxA;
+      const row = [];
+      for (let it = 0; it <= tSegs; it++) {
+        const a = (it / tSegs) * Math.PI * 2;
+        const p = proj(r * Math.cos(a), r * Math.sin(a), val);
+        row.push({ sx: p.sx, sy: p.sy, depth: p.depth, val });
+      }
+      grid.push(row);
+    }
+
+    const quads = [];
+    for (let ir = 0; ir < rSegs; ir++) {
+      for (let it = 0; it < tSegs; it++) {
+        const p00 = grid[ir][it], p10 = grid[ir + 1][it];
+        const p11 = grid[ir + 1][it + 1], p01 = grid[ir][it + 1];
+        quads.push({
+          p00, p10, p11, p01,
+          d: (p00.depth + p10.depth + p11.depth + p01.depth) * 0.25,
+          v: (p00.val + p10.val + p11.val + p01.val) * 0.25
+        });
+      }
+    }
+    quads.sort((a, b) => a.d - b.d);
+
+    for (const q of quads) {
+      ctx.fillStyle = colorRamp(q.v);
+      ctx.strokeStyle = 'rgba(7,11,20,0.32)';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.moveTo(q.p00.sx, q.p00.sy); ctx.lineTo(q.p10.sx, q.p10.sy);
+      ctx.lineTo(q.p11.sx, q.p11.sy); ctx.lineTo(q.p01.sx, q.p01.sy);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'left';
+    ctx.fillText('ドラッグで回転', 10, h - 8);
+  }
+
+  function renderProfile() {
+    const info = fitCanvas($('cvProf'));
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 42, padR = 14, padT = 16, padB = 24;
+    const pw = w - padL - padR, ph = h - padT - padB;
+
+    // Grid
+    ctx.strokeStyle = 'rgba(30,41,59,0.85)';
+    for (const deg of [0, 45, 90, 135, 180]) {
+      const x = padL + (deg / 180) * pw;
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+      ctx.fillStyle = deg === 90 ? '#fbbf24' : '#64748b';
+      ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${deg}°`, x, h - 7);
+    }
+
+    if (ui.mode === 'skyrmion') {
+      let maxV = Math.max(2.0, ...sk.omega);
+      if (sk.showConf) maxV = Math.max(maxV, ...sk.omegaStar);
+      const toX = (j) => padL + ((j + 0.5) / M) * pw;
+      const toY = (v) => padT + ph - (v / maxV) * ph * 0.92;
+
+      // Energy density fill
+      let maxE = Math.max(1e-6, ...sk.edens);
+      ctx.fillStyle = 'rgba(56,189,248,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + ph);
+      for (let j = 0; j < M; j++) ctx.lineTo(toX(j), padT + ph - (sk.edens[j] / maxE) * ph * 0.85);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.closePath(); ctx.fill();
+
+      // f(chi)/pi
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let j = 0; j <= M; j++) {
+        const x = padL + (j / M) * pw;
+        const y = padT + ph - (sk.f[j] / Math.PI) * ph * 0.92;
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Theoretical conformal Omega*
+      if (sk.showConf) {
+        ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let j = 0; j < M; j++) {
+          const x = toX(j), y = toY(sk.omegaStar[j]);
+          if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      // Live Omega(chi)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let j = 0; j < M; j++) {
+        const x = toX(j), y = toY(sk.omega[j]);
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    } else {
+      const midY = padT + ph * 0.55;
+      let maxF = 1.0;
+      for (let j = 0; j < M; j++) if (qb.mag[j] > maxF) maxF = qb.mag[j];
+      const toX = (j) => padL + ((j + 0.5) / M) * pw;
+      const toY = (v) => midY - (v / maxF) * (ph * 0.44);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + pw, midY); ctx.stroke();
+
+      // |Phi|^2 fill
+      ctx.fillStyle = 'rgba(56,189,248,0.14)';
+      ctx.beginPath();
+      ctx.moveTo(padL, midY);
+      for (let j = 0; j < M; j++) ctx.lineTo(toX(j), toY(qb.dens[j]));
+      ctx.lineTo(padL + pw, midY);
+      ctx.closePath(); ctx.fill();
+
+      // Re Phi
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let j = 0; j < M; j++) {
+        const x = toX(j), y = toY(qb.u[j]);
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Im Phi
+      ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let j = 0; j < M; j++) {
+        const x = toX(j), y = toY(qb.v[j]);
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // |Phi|
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let j = 0; j < M; j++) {
+        const x = toX(j), y = toY(qb.mag[j]);
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Optional U_eff inset
+      if (qb.showUeff) {
+        const ix = w - padR - 118, iy = padT + 6, iw = 112, ih = 66;
+        ctx.fillStyle = 'rgba(7,11,20,0.88)';
+        ctx.fillRect(ix, iy, iw, ih);
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(ix, iy, iw, ih);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let k = 0; k <= 40; k++) {
+          const f = (k / 40) * 1.15;
+          const ueff = 0.5 * qb.omega * qb.omega * f * f - qbU(f * f);
+          const px = ix + 8 + (k / 40) * (iw - 16);
+          const py = iy + ih - 12 - Math.max(-0.2, Math.min(0.2, ueff)) * 120;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = '9px ui-monospace, monospace'; ctx.textAlign = 'left';
+        ctx.fillText('U_eff(f)', ix + 5, iy + 11);
+      }
+    }
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(padL, padT, pw, ph);
+  }
+
+  function renderSpectrum() {
+    const info = fitCanvas($('cvSpec'));
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 42, padR = 14, padT = 16, padB = 24;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const arr = ui.mode === 'skyrmion' ? sk.aN : qb.aN;
+    const isLog = ui.specScale === 'log';
+    const bw = pw / N_SPEC;
+
+    let maxV = 1e-4;
+    for (let n = 0; n < N_SPEC; n++) if (Math.abs(arr[n]) > maxV) maxV = Math.abs(arr[n]);
+
+    const toY = (v) => {
+      const av = Math.abs(v);
+      if (isLog) {
+        const lg = av > 1e-5 ? Math.log10(av / maxV) : -5;
+        return padT + ph * (1 - Math.max(0, Math.min(1, (lg + 4.5) / 4.5)));
+      }
+      return padT + ph * (1 - Math.min(1, av / maxV));
+    };
+
+    // Grid
+    ctx.strokeStyle = 'rgba(30,41,59,0.85)';
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (i / 4) * ph;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '9.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+      const lbl = isLog ? `${(-i * 1.125).toFixed(1)}` : ((1 - i / 4) * maxV).toFixed(2);
+      ctx.fillText(lbl, padL - 5, y + 3);
+    }
+
+    // Ghost bars for Q-ball t=0
+    if (ui.mode === 'qball') {
+      ctx.fillStyle = 'rgba(148,163,184,0.22)';
+      for (let n = 0; n < N_SPEC; n++) {
+        const y = toY(qb.aN0[n]);
+        ctx.fillRect(padL + n * bw + 2, y, Math.max(2, bw - 4), padT + ph - y);
+      }
+    }
+
+    // Live bars
+    for (let n = 0; n < N_SPEC; n++) {
+      const y = toY(arr[n]);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(padL + n * bw + bw * 0.2, y, Math.max(3, bw * 0.6), padT + ph - y);
+      if (n % 2 === 0 || n === N_SPEC - 1) {
+        ctx.fillStyle = '#94a3b8'; ctx.font = '9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(String(n), padL + (n + 0.5) * bw, h - 7);
+      }
+    }
+
+    // Theoretical Poisson line for Skyrmion
+    if (ui.mode === 'skyrmion' && sk.tStar > 0.001) {
+      ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let n = 0; n < N_SPEC; n++) {
+        const th = (1 - sk.tStar * sk.tStar) * Math.pow(sk.tStar, n);
+        const x = padL + (n + 0.5) * bw, y = toY(th);
+        if (n === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = '#334155';
+    ctx.strokeRect(padL, padT, pw, ph);
+  }
+
+  function renderP4() {
+    const info = fitCanvas($('cvP4'));
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 44, padR = 14, padT = 16, padB = 24;
+    const pw = w - padL - padR, ph = h - padT - padB;
+
+    if (ui.p4Tab === 'energy') {
+      const cnt = ui.mode === 'skyrmion' ? sk.hCount : qb.hCount;
+      const head = ui.mode === 'skyrmion' ? sk.hHead : qb.hHead;
+      if (cnt < 2) return;
+
+      const drawSeries = (buf, col, maxVal) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i < cnt; i++) {
+          const idx = (head - cnt + i + HIST_LEN) % HIST_LEN;
+          const x = padL + (i / (HIST_LEN - 1)) * pw;
+          const y = padT + ph - Math.min(1, buf[idx] / maxVal) * ph * 0.9;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+
+      if (ui.mode === 'skyrmion') {
+        const mx = Math.max(1.5, sk.E0 * 1.25);
+        drawSeries(sk.hEtot, '#38bdf8', mx);
+        drawSeries(sk.hE2, '#34d399', mx);
+        drawSeries(sk.hE4, '#fbbf24', mx);
+        drawSeries(sk.hT, '#fb7185', mx);
+      } else {
+        const mxE = Math.max(1, qb.E0 * 1.3);
+        const mxQ = Math.max(1, qb.Q0 * 1.3);
+        drawSeries(qb.hE, '#38bdf8', mxE);
+        drawSeries(qb.hQ, '#34d399', mxQ);
+      }
+      ctx.strokeStyle = '#334155'; ctx.strokeRect(padL, padT, pw, ph);
+    } else if (ui.p4Tab === 'stab') {
+      if (ui.mode === 'skyrmion') {
+        // Plot conformal potential well V(s) / E_FB
+        const sMin = 2, sMax = Math.max(6, sk.sStar * 1.6);
+        const vOfS = (s) => (2 * sk.rho) / (s + 2) + s / (2 * sk.rho);
+        let vMin = Infinity, vMax = -Infinity;
+        for (let i = 0; i <= 60; i++) {
+          const vv = vOfS(sMin + (i / 60) * (sMax - sMin));
+          if (vv < vMin) vMin = vv; if (vv > vMax) vMax = vv;
+        }
+        vMax = Math.max(vMin + 0.1, vMax);
+        const toX = (s) => padL + ((s - sMin) / (sMax - sMin)) * pw;
+        const toY = (v) => padT + ph - ((v - vMin) / (vMax - vMin)) * ph * 0.85 - 8;
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const s = sMin + (i / 60) * (sMax - sMin);
+          const x = toX(s), y = toY(vOfS(s));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        // Current live s estimate from tEff
+        const lamLive = (1 + sk.tEff) / Math.max(0.02, 1 - sk.tEff);
+        const sLive = Math.min(sMax, lamLive + 1 / lamLive);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(toX(sLive), toY(vOfS(sLive)), 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('共形パラメータ s = λ + 1/λ', padL + pw * 0.5, h - 7);
+      } else {
+        // Plot Q(omega) stability curve colored by dQ/domega sign
+        const n = qb.curveOm.length;
+        if (n < 2) return;
+        const omMin = qb.curveOm[0], omMax = qb.curveOm[n - 1];
+        let qMax = 1e-4;
+        for (let i = 0; i < n; i++) if (qb.curveQ[i] > qMax) qMax = qb.curveQ[i];
+        const toX = (om) => padL + ((om - omMin) / Math.max(1e-4, omMax - omMin)) * pw;
+        const toY = (q) => padT + ph - (q / qMax) * ph * 0.88;
+
+        for (let i = 0; i < n - 1; i++) {
+          ctx.strokeStyle = qb.curvedQ[i] < 0 ? '#34d399' : '#fb7185';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(toX(qb.curveOm[i]), toY(qb.curveQ[i]));
+          ctx.lineTo(toX(qb.curveOm[i + 1]), toY(qb.curveQ[i + 1]));
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(toX(qb.omega), toY(Math.min(qMax, qb.Q)), 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('ω (緑: dQ/dω<0 安定 / 赤: 不安定)', padL + pw * 0.5, h - 7);
+      }
+      ctx.strokeStyle = '#334155'; ctx.strokeRect(padL, padT, pw, ph);
+    } else {
+      // Live Temporal FFT
+      const buf = ui.mode === 'skyrmion' ? sk.fBuf : qb.fRe;
+      const cnt = ui.mode === 'skyrmion' ? sk.fCount : qb.fCount;
+      const head = ui.mode === 'skyrmion' ? sk.fHead : qb.fHead;
+      if (cnt < 24) {
+        ctx.fillStyle = '#64748b'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('FFT サンプル収集中…', w / 2, h / 2);
+        return;
+      }
+      fftRe.fill(0); fftIm.fill(0);
+      let mean = 0;
+      for (let i = 0; i < cnt; i++) mean += buf[(head - cnt + i + FFT_LEN) % FFT_LEN];
+      mean /= cnt;
+      for (let i = 0; i < cnt; i++) {
+        const idx = (head - cnt + i + FFT_LEN) % FFT_LEN;
+        fftRe[i] = (buf[idx] - mean) * HANN[Math.floor((i * (FFT_LEN - 1)) / Math.max(1, cnt - 1))];
+      }
+      radix2FFT(fftRe, fftIm);
+      const half = FFT_LEN >> 1;
+      let mx = 1e-6;
+      for (let k = 1; k < half; k++) {
+        const mg = Math.hypot(fftRe[k], fftIm[k]);
+        if (mg > mx) mx = mg;
+      }
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let k = 1; k < half / 2; k++) {
+        const x = padL + (k / (half / 2)) * pw;
+        const db = Math.max(-50, 20 * Math.log10(Math.hypot(fftRe[k], fftIm[k]) / mx));
+        const y = padT + ph * (1 - (db + 50) / 50);
+        if (k === 1) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = '#334155'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('時間周波数スペクトル (dB)', padL + pw * 0.5, h - 7);
+    }
+  }
+
+  function renderAll() {
+    render3DSurface();
+    renderProfile();
+    renderSpectrum();
+    renderP4();
+  }
+
+  // =========================================================================
+  // UI EVENTS
+  // =========================================================================
+  function switchMode(mode) {
+    ui.mode = mode;
+    document.querySelectorAll('#modeTabs button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    $('sbSkyrmion').classList.toggle('hidden', mode !== 'skyrmion');
+    $('sbQball').style.display = mode === 'qball' ? 'flex' : 'none';
+    $('surfBtn1').textContent = mode === 'skyrmion' ? 'Ω(χ)' : '|Φ|²';
+    $('surfBtn2').textContent = mode === 'skyrmion' ? 'ℰ(χ)' : 'Re Φ';
+    $('alertBadge').classList.remove('show');
+    updateTelemetry();
+    renderAll();
+  }
+
+  document.querySelectorAll('#modeTabs button').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+
+  // Skyrmion presets
+  document.querySelectorAll('#skPresets button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#skPresets button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.sp;
+      if (p === 'breath') { sk.rho = 2.0; sk.lamInit = 2.2; sk.useE4 = true; sk.uniformSeed = false; sk.gamma = 0; }
+      else if (p === 'spont') { sk.rho = 2.5; sk.useE4 = true; sk.uniformSeed = true; sk.gamma = 0; }
+      else if (p === 'uniform') { sk.rho = 1.2; sk.lamInit = 3.0; sk.useE4 = true; sk.uniformSeed = false; sk.gamma = 0; }
+      else if (p === 'strong') { sk.rho = 3.0; sk.lamInit = 6.33; sk.useE4 = true; sk.uniformSeed = false; sk.gamma = 0; }
+      else if (p === 'collapse') { sk.rho = 2.0; sk.lamInit = 3.0; sk.useE4 = false; sk.uniformSeed = false; sk.gamma = 0; }
+      $('slRho').value = sk.rho; $('valRho').textContent = sk.rho.toFixed(2);
+      $('slLam').value = sk.lamInit; $('valLam').textContent = sk.lamInit.toFixed(2);
+      $('slSkG').value = sk.gamma; $('valSkG').textContent = sk.gamma.toFixed(2);
+      $('chkE4').checked = sk.useE4;
+      $('chkUniformSeed').checked = sk.uniformSeed;
+      skReset(); updateTelemetry(); renderAll();
+    });
+  });
+
+  // Q-ball presets
+  document.querySelectorAll('#qbPresets button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#qbPresets button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.qp;
+      if (p === 'stable') { qb.R = 4.5; qb.omega = 0.78; qb.h = 1.0; qb.pertPct = 0; qb.uniformSeed = false; qb.gamma = 0; }
+      else if (p === 'breath') { qb.R = 4.5; qb.omega = 0.78; qb.h = 1.0; qb.pertPct = 12; qb.uniformSeed = false; qb.gamma = 0; }
+      else if (p === 'unstable') { qb.R = 4.5; qb.omega = 0.92; qb.h = 1.0; qb.pertPct = 5; qb.uniformSeed = false; qb.gamma = 0; }
+      else if (p === 'spont') { qb.R = 4.0; qb.omega = 0.71; qb.h = 1.0; qb.pertPct = 0; qb.uniformSeed = true; qb.gamma = 0; }
+      else if (p === 'nosat') { qb.R = 4.5; qb.omega = 0.85; qb.h = 0.0; qb.pertPct = 0; qb.uniformSeed = false; qb.gamma = 0; }
+      $('slQR').value = qb.R; $('valQR').textContent = qb.R.toFixed(2);
+      $('slQOm').value = qb.omega; $('valQOm').textContent = qb.omega.toFixed(2);
+      $('slQH').value = qb.h; $('valQH').textContent = qb.h.toFixed(2);
+      $('slQPert').value = qb.pertPct; $('valQPert').textContent = `${qb.pertPct}%`;
+      $('slQGam').value = qb.gamma; $('valQGam').textContent = qb.gamma.toFixed(2);
+      qbReset(); updateTelemetry(); renderAll();
+    });
+  });
+
+  // Transport
+  $('btnPlay').addEventListener('click', () => {
+    ui.playing = !ui.playing;
+    $('btnPlay').textContent = ui.playing ? '⏸ 一時停止' : '▶ 再生';
+  });
+  $('btnStep').addEventListener('click', () => {
+    ui.playing = false; $('btnPlay').textContent = '▶ 再生';
+    if (ui.mode === 'skyrmion') skStep(0.06); else qbStep(0.14);
+    updateTelemetry(); renderAll();
+  });
+  $('btnReset').addEventListener('click', () => {
+    if (ui.mode === 'skyrmion') skReset(); else qbReset();
+    updateTelemetry(); renderAll();
+  });
+  $('slSpeed').addEventListener('input', () => {
+    ui.speed = parseFloat($('slSpeed').value);
+    $('valSpeed').textContent = `${ui.speed.toFixed(1)}×`;
+  });
+
+  // Skyrmion controls
+  $('slRho').addEventListener('input', () => { sk.rho = parseFloat($('slRho').value); $('valRho').textContent = sk.rho.toFixed(2); skUpdateTheory(); });
+  $('slLam').addEventListener('input', () => { sk.lamInit = parseFloat($('slLam').value); $('valLam').textContent = sk.lamInit.toFixed(2); skReset(); });
+  $('slSkG').addEventListener('input', () => { sk.gamma = parseFloat($('slSkG').value); $('valSkG').textContent = sk.gamma.toFixed(2); });
+  $('chkE4').addEventListener('change', () => { sk.useE4 = $('chkE4').checked; skUpdateTheory(); });
+  $('chkUniformSeed').addEventListener('change', () => { sk.uniformSeed = $('chkUniformSeed').checked; skReset(); });
+  $('chkShowConf').addEventListener('change', () => { sk.showConf = $('chkShowConf').checked; renderProfile(); });
+
+  // Q-ball controls
+  $('slQR').addEventListener('input', () => { qb.R = parseFloat($('slQR').value); $('valQR').textContent = qb.R.toFixed(2); qbReset(); });
+  $('slQOm').addEventListener('input', () => { qb.omega = parseFloat($('slQOm').value); $('valQOm').textContent = qb.omega.toFixed(2); qbReset(); });
+  $('slQH').addEventListener('input', () => { qb.h = parseFloat($('slQH').value); $('valQH').textContent = qb.h.toFixed(2); qbReset(); });
+  $('slQPert').addEventListener('input', () => { qb.pertPct = parseInt($('slQPert').value, 10); $('valQPert').textContent = `${qb.pertPct}%`; qbReset(); });
+  $('slQGam').addEventListener('input', () => { qb.gamma = parseFloat($('slQGam').value); $('valQGam').textContent = qb.gamma.toFixed(2); });
+  $('chkUeff').addEventListener('change', () => { qb.showUeff = $('chkUeff').checked; renderProfile(); });
+
+  // Panel toggles
+  document.querySelectorAll('#surfSeg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#surfSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); ui.surfMode = b.dataset.surf; render3DSurface();
+  }));
+  document.querySelectorAll('#specScaleSeg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#specScaleSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); ui.specScale = b.dataset.ss; renderSpectrum();
+  }));
+  document.querySelectorAll('#p4Seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#p4Seg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); ui.p4Tab = b.dataset.p4; renderP4();
+  }));
+
+  // 3D drag orbit
+  let dragging = false, lx = 0, ly = 0;
+  $('cv3D').addEventListener('pointerdown', (e) => {
+    dragging = true; lx = e.clientX; ly = e.clientY; $('cv3D').setPointerCapture(e.pointerId);
+  });
+  $('cv3D').addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    ui.yaw += (e.clientX - lx) * 0.009;
+    ui.pitch = Math.max(-0.15, Math.min(1.42, ui.pitch + (e.clientY - ly) * 0.009));
+    lx = e.clientX; ly = e.clientY;
+    render3DSurface();
+  });
+  $('cv3D').addEventListener('pointerup', () => { dragging = false; });
+
+  // Main Loop & Resize
+  let lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (ui.playing) {
+      if (ui.mode === 'skyrmion') skStep(dt * 1.4 * ui.speed);
+      else qbStep(dt * 2.2 * ui.speed);
+      updateTelemetry();
+    }
+    renderAll();
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', renderAll);
+  skReset();
+  qbReset();
+  updateTelemetry();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S³上の局在定常波 — ユークリッド空間への写像ビューア</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --dim: #64748b;
+    --navy: #1e3a5f;
+    --cyan: #0284c7;
+    --cyan-soft: #e0f2fe;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --teal: #0d9488;
+    --indigo: #4338ca;
+    --indigo-soft: #e0e7ff;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --font: "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Header */
+  header.topbar {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-group h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .title-group p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .preset-switch {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .preset-switch button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .preset-switch button.active {
+    background: var(--surface);
+    color: var(--navy);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 10px;
+  }
+  nav.tabs button {
+    border: 1px solid var(--border-soft);
+    background: var(--surface-sub);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover {
+    border-color: var(--border);
+    color: var(--text);
+    background: #eff6ff;
+  }
+  nav.tabs button.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  /* Live Readout Strip */
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .r-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 7px 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .r-label {
+    font-size: 10.5px;
+    color: var(--dim);
+    font-weight: 600;
+  }
+  .r-val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .r-val.cyan { color: var(--cyan); }
+  .r-val.amber { color: var(--amber); }
+  .r-val.indigo { color: var(--indigo); }
+  .r-val.teal { color: var(--teal); }
+
+  /* Viewport Grid */
+  .viewport {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .single-view {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dual-3d-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .canvas-card {
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: #fcfdff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas-head {
+    padding: 7px 10px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .canvas-head h2 {
+    margin: 0;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .canvas-head span {
+    font-size: 10.5px;
+    color: var(--dim);
+    font-family: var(--mono);
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 360px;
+  }
+  .canvas-wrap.tall {
+    height: 500px;
+  }
+  .canvas-wrap.dual {
+    height: 450px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  canvas.slice-cv { cursor: crosshair; }
+
+  .hidden { display: none !important; }
+
+  /* Controls Panel */
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .ctrl-block {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ctrl-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .ctrl-title code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+  .quick-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .btn-sm {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn-sm:hover {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: var(--navy);
+  }
+  .btn-sm.active, .btn-sm.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .btn-sm.primary:hover {
+    background: #152b47;
+  }
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-item input {
+    accent-color: var(--navy);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+
+  /* Legend bar */
+  .legend-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .grad-bar {
+    width: 130px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  /* Collapsible Exact Table */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .table-head {
+    padding: 9px 14px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 12.5px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+  }
+  th, td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: center; }
+  th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  tfoot td {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  @media (max-width: 1080px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .dual-3d-grid { grid-template-columns: 1fr; }
+    .canvas-wrap { height: 320px; }
+    .canvas-wrap.tall { height: 400px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="title-row">
+      <div class="title-group">
+        <h1>S³上の局在定常波 — ユークリッド空間への写像ビューア</h1>
+        <p>単位超球面 S³ (R=1, c=1, 次数 n=0〜8) の帯球定常波 ψ(p,t) を、等角ステレオ射影・方位正距ボール・正射影・低次元類推 (S²→ℝ²) へ同期写像</p>
+      </div>
+      <div class="preset-switch" role="group" aria-label="モード重みプリセット">
+        <button id="presetHeat" class="active">熱核局在 (実数)</button>
+        <button id="presetTwist">位相ねじれ複素モード (Σcₙ² ≈ 0)</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabBar" role="tablist">
+      <button data-tab="compare" class="active">並列比較 (S²→ℝ² / ステレオ / 正距ボール)</button>
+      <button data-tab="stereo3d">3D ステレオ射影 (ℝ³)</button>
+      <button data-tab="ae3d">3D 方位正距ボール (B³)</button>
+      <button data-tab="ortho3d">3D 正射影 (表裏2半球)</button>
+      <button data-tab="s2r2">低次元類推 (S² → ℝ²)</button>
+    </nav>
+  </header>
+
+  <!-- Live Readouts -->
+  <section class="readouts" aria-label="ライブ数値">
+    <div class="r-card">
+      <div class="r-label">現在の局在中心 χ₀</div>
+      <div class="r-val cyan" id="roChi0">0.0°</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">時間位相 t</div>
+      <div class="r-val" id="roTime">0.00 rad (0.00π)</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">原点値 ψ(χ=0, t)</div>
+      <div class="r-val cyan" id="roOrigin">0.000</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">対蹠点値 ψ(χ=180°, t)</div>
+      <div class="r-val amber" id="roAnti">0.000</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">実効半径 r_peak (ステレオ)</div>
+      <div class="r-val teal" id="roRpeak">0.000 R</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">計量スケール Ω(r_peak)=2/(1+r²)</div>
+      <div class="r-val indigo" id="roOmega">2.000</div>
+    </div>
+    <div class="r-card">
+      <div class="r-label">複素二乗和 |Σcₙ²|</div>
+      <div class="r-val" id="roSumSq">1.0000</div>
+    </div>
+  </section>
+
+  <!-- Main Viewport -->
+  <main class="viewport">
+    <!-- Tab 1: Compare -->
+    <div id="viewCompare" class="compare-grid">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>低次元類推 (S² → ℝ²)</h2>
+          <span>ドラッグで回転</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="cvCmpS2"></canvas></div>
+      </div>
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>ステレオ射影 Z=0 断面</h2>
+          <span>r = tan(χ/2) ≤ 3.2R</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="cvCmpStereo" class="slice-cv"></canvas></div>
+      </div>
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>方位正距ボール Z=0 断面</h2>
+          <span>r = χ ≤ πR</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="cvCmpAE" class="slice-cv"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: 3D Stereographic -->
+    <div id="viewStereo3d" class="single-view hidden">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>3D ステレオ射影 (ℝ³): r = R tan(χ/2) — 等角写像による歪みと無限遠への膨張</h2>
+          <span>ドラッグで回転 / 赤道球 r=R</span>
+        </div>
+        <div class="canvas-wrap tall"><canvas id="cvStereo3d"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 3D Azimuthal Equidistant -->
+    <div id="viewAe3d" class="single-view hidden">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>3D 方位正距ボール (B³): r = Rχ ∈ [0, πR] — 外周球面全体 = 対蹠点 1点 (χ=180°)</h2>
+          <span>ドラッグで回転 / 赤道球 r=πR/2</span>
+        </div>
+        <div class="canvas-wrap tall"><canvas id="cvAe3d"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tab 4: 3D Orthographic Two Hemispheres -->
+    <div id="viewOrtho3d" class="dual-3d-grid hidden">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>北半球ボール (χ ≤ 90°): r = R sin(χ)</h2>
+          <span>赤道 r=R で南半球と接続</span>
+        </div>
+        <div class="canvas-wrap dual"><canvas id="cvOrthoNorth"></canvas></div>
+      </div>
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>南半球ボール (χ ≥ 90°): r = R sin(χ)</h2>
+          <span>中心が対蹠点 χ=180°</span>
+        </div>
+        <div class="canvas-wrap dual"><canvas id="cvOrthoSouth"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tab 5: S2 -> R2 Large -->
+    <div id="viewS2r2" class="single-view hidden">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <h2>低次元類推 (S² ⊂ ℝ³ → ℝ²): 対蹠点からの射影線とティソ測地円（等角性の確認）</h2>
+          <span>ドラッグで回転</span>
+        </div>
+        <div class="canvas-wrap tall"><canvas id="cvS2Large"></canvas></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Controls -->
+  <section class="controls" aria-label="操作パネル">
+    <div class="ctrl-block">
+      <div class="ctrl-title"><span>局在中心 χ₀ (+X方向)</span><code id="lblChi0">0°</code></div>
+      <input type="range" id="slChi0" min="0" max="160" step="1" value="0">
+      <div class="quick-btns">
+        <button class="btn-sm" data-chi0="0">原点 (0°)</button>
+        <button class="btn-sm" data-chi0="90">赤道 (90°)</button>
+        <button class="btn-sm" data-chi0="140">対蹠点寄り (140°)</button>
+      </div>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="ctrl-title"><span>時間位相 t</span><code id="lblTime">0.00</code></div>
+      <input type="range" id="slTime" min="0" max="6.2831853" step="0.01" value="0">
+      <div class="quick-btns">
+        <button class="btn-sm primary" id="btnPlay">▶ 再生</button>
+        <button class="btn-sm" data-time="0">t=0 (χ=0集中)</button>
+        <button class="btn-sm" data-time="1.5707963">t=π/2 (赤道拡散)</button>
+        <button class="btn-sm" data-time="3.1415926">t=π (対蹠点再収束)</button>
+      </div>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="ctrl-title"><span>局在幅 τ (熱核)</span><code id="lblTau">0.045</code></div>
+      <input type="range" id="slTau" min="0.015" max="0.25" step="0.005" value="0.045">
+      <div class="quick-btns" id="dispBtns">
+        <button class="btn-sm active" data-disp="mag">|ψ| 振幅</button>
+        <button class="btn-sm" data-disp="re">Re(ψ) 実部</button>
+        <button class="btn-sm" data-disp="omega">等角係数 Ω(r)</button>
+      </div>
+      <div class="legend-bar">
+        <span id="legendMin">0</span>
+        <div class="grad-bar" id="legendGrad"></div>
+        <span id="legendMax">最大</span>
+      </div>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="ctrl-title"><span>オーバーレイ・詳細</span></div>
+      <div class="toggle-list">
+        <label class="toggle-item"><input type="checkbox" id="chkGeo" checked> p₀中心の等距離線 (測地円)</label>
+        <label class="toggle-item"><input type="checkbox" id="chkGrid" checked> 赤道・緯線グリッド</label>
+        <label class="toggle-item"><input type="checkbox" id="chkTable"> n=0..8 複素係数表を展開</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible Table -->
+  <section class="table-card hidden" id="tableCard">
+    <div class="table-head">
+      <span>帯球超球面調和モード展開 (n = 0〜8, R = 1, 規格化 Σ|cₙ|² = 1)</span>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">ψ(p,t) = Σ cₙ Φₙ(α) cos((n+1)t) / √(2π²)</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>次数 n</th>
+            <th>角振動数 ωₙ = n+1</th>
+            <th>係数 cₙ (実部 + 虚部i)</th>
+            <th>振幅 |cₙ|</th>
+            <th>位相 φₙ</th>
+            <th>北極値 Φₙ(0)=n+1</th>
+            <th>対蹠点値 Φₙ(π)=(-1)ⁿ(n+1)</th>
+          </tr>
+        </thead>
+        <tbody id="coefBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="text-align:left;">検証合計</td>
+            <td id="footSumSq">Σcₙ² = —</td>
+            <td id="footNorm">Σ|cₙ|² = 1.0000</td>
+            <td colspan="3" style="text-align:right;color:var(--muted);font-family:var(--font);">※ すべて純粋な定常波 cos((n+1)t)</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // -----------------------------
+  // State & Constants
+  // -----------------------------
+  const R = 1.0;
+  const N_MODES = 9; // n = 0..8
+  const INV_SQRT_2PI2 = 1.0 / Math.sqrt(2.0 * Math.PI * Math.PI);
+  const STEREO_R_MAX = 3.2; // 3.2 * R
+
+  const state = {
+    tab: 'compare',     // compare | stereo3d | ae3d | ortho3d | s2r2
+    preset: 'heat',     // heat | twist
+    disp: 'mag',        // mag | re | omega
+    chi0Deg: 0,
+    t: 0,
+    tau: 0.045,
+    playing: false,
+    showGeo: true,
+    showGrid: true,
+    showTable: false,
+    // 3D camera rotation (yaw, pitch)
+    yaw: 0.55,
+    pitch: 0.48,
+    // Mode coefficients c_n = a_n + i b_n
+    cRe: new Float64Array(N_MODES),
+    cIm: new Float64Array(N_MODES),
+    cAmp: new Float64Array(N_MODES),
+    cPhi: new Float64Array(N_MODES),
+    // Scale reference for heatmap
+    maxMagRef: 1.0
+  };
+
+  // Exact zonal basis on unit S³: Phi_n(alpha) = sin((n+1)*alpha)/sin(alpha)
+  function phiN(n, alpha) {
+    if (alpha < 1e-5) return n + 1;
+    if (Math.PI - alpha < 1e-5) return ((n % 2 === 0) ? 1 : -1) * (n + 1);
+    return Math.sin((n + 1) * alpha) / Math.sin(alpha);
+  }
+
+  // Recompute c_n from preset and tau
+  function recomputeModes() {
+    const w = new Float64Array(N_MODES);
+    let sum2 = 0;
+    for (let n = 0; n < N_MODES; n++) {
+      w[n] = (n + 1) * Math.exp(-state.tau * n * (n + 2));
+      sum2 += w[n] * w[n];
+    }
+    const invNorm = 1.0 / Math.sqrt(sum2);
+
+    // Phase-twist preset designed so Σ c_n² ≈ 0 while remaining pure standing wave
+    // Using a smooth spiral phase phi_n = 2.0 * n * 0.6283... adjusted for small |Σc_n²|
+    const twistPhases = [0.00, 1.15, 2.38, 3.65, 4.92, 0.40, 1.85, 3.20, 4.65];
+
+    for (let n = 0; n < N_MODES; n++) {
+      const amp = w[n] * invNorm;
+      const phi = state.preset === 'twist' ? twistPhases[n] : 0.0;
+      state.cAmp[n] = amp;
+      state.cPhi[n] = phi;
+      state.cRe[n] = amp * Math.cos(phi);
+      state.cIm[n] = amp * Math.sin(phi);
+    }
+
+    // Reference max magnitude at alpha=0, t=0
+    const p0 = evalPsiAlpha(0, 0);
+    state.maxMagRef = Math.max(0.2, p0.mag);
+    updateTable();
+    updateReadouts();
+  }
+
+  // Evaluate ψ(alpha, t) = sum c_n * Phi_n(alpha) * cos((n+1)*t) / sqrt(2π²)
+  function evalPsiAlpha(alpha, t) {
+    let re = 0, im = 0;
+    for (let n = 0; n < N_MODES; n++) {
+      const f = phiN(n, alpha) * Math.cos((n + 1) * t);
+      re += state.cRe[n] * f;
+      im += state.cIm[n] * f;
+    }
+    re *= INV_SQRT_2PI2;
+    im *= INV_SQRT_2PI2;
+    return { re, im, mag: Math.hypot(re, im) };
+  }
+
+  function alphaFromChiAndNx(chi, nx, chi0Rad) {
+    const cosA = Math.cos(chi) * Math.cos(chi0Rad) + Math.sin(chi) * Math.sin(chi0Rad) * nx;
+    return Math.acos(Math.max(-1, Math.min(1, cosA)));
+  }
+
+  // -----------------------------
+  // Color Scales (Scientific Light Theme)
+  // -----------------------------
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+
+  // Luminous teal-gold magnitude scale
+  function colorMag(t) {
+    const u = clamp01(t);
+    if (u < 0.35) {
+      const k = u / 0.35;
+      return [Math.round(lerp(241, 186, k)), Math.round(lerp(245, 230, k)), Math.round(lerp(249, 253, k))];
+    } else if (u < 0.72) {
+      const k = (u - 0.35) / 0.37;
+      return [Math.round(lerp(186, 13, k)), Math.round(lerp(230, 148, k)), Math.round(lerp(253, 136, k))];
+    } else {
+      const k = (u - 0.72) / 0.28;
+      return [Math.round(lerp(13, 245, k)), Math.round(lerp(148, 158, k)), Math.round(lerp(136, 11, k))];
+    }
+  }
+
+  // Diverging cyan-blue (+) / white (0) / amber-orange (-)
+  function colorSigned(v) {
+    const u = Math.max(-1, Math.min(1, v));
+    if (u >= 0) {
+      const k = Math.pow(u, 0.75);
+      return [Math.round(lerp(248, 2, k)), Math.round(lerp(250, 132, k)), Math.round(lerp(252, 199, k))];
+    } else {
+      const k = Math.pow(-u, 0.75);
+      return [Math.round(lerp(248, 217, k)), Math.round(lerp(250, 119, k)), Math.round(lerp(252, 6, k))];
+    }
+  }
+
+  // Conformal scale Omega(r) = 2/(1+r^2) in [0, 2]
+  function colorOmega(omega) {
+    const u = clamp01(omega / 2.0);
+    if (u < 0.5) {
+      const k = u / 0.5;
+      return [Math.round(lerp(224, 99, k)), Math.round(lerp(231, 102, k)), Math.round(lerp(255, 241, k))];
+    } else {
+      const k = (u - 0.5) / 0.5;
+      return [Math.round(lerp(99, 13, k)), Math.round(lerp(102, 148, k)), Math.round(lerp(241, 136, k))];
+    }
+  }
+
+  function getValueColor(psi, rStereo) {
+    if (state.disp === 'omega') {
+      const om = 2.0 / (1.0 + rStereo * rStereo);
+      return colorOmega(om);
+    } else if (state.disp === 're') {
+      return colorSigned(psi.re / (state.maxMagRef * 0.85));
+    } else {
+      return colorMag(Math.pow(clamp01(psi.mag / state.maxMagRef), 0.78));
+    }
+  }
+
+  function updateLegend() {
+    const g = document.getElementById('legendGrad');
+    const mn = document.getElementById('legendMin');
+    const mx = document.getElementById('legendMax');
+    if (state.disp === 'mag') {
+      g.style.background = 'linear-gradient(90deg, #f1f5f9, #bae6fd, #0d9488, #f59e0b)';
+      mn.textContent = '0'; mx.textContent = '|ψ| 最大';
+    } else if (state.disp === 're') {
+      g.style.background = 'linear-gradient(90deg, #d97706, #f8fafc, #0284c7)';
+      mn.textContent = '−Re'; mx.textContent = '+Re';
+    } else {
+      g.style.background = 'linear-gradient(90deg, #e0e7ff, #6366f1, #0d9488)';
+      mn.textContent = 'Ω→0'; mx.textContent = 'Ω=2';
+    }
+  }
+
+  // -----------------------------
+  // DOM & UI Wiring
+  // -----------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    slChi0: $('slChi0'), lblChi0: $('lblChi0'),
+    slTime: $('slTime'), lblTime: $('lblTime'),
+    slTau: $('slTau'), lblTau: $('lblTau'),
+    btnPlay: $('btnPlay'),
+    chkGeo: $('chkGeo'), chkGrid: $('chkGrid'), chkTable: $('chkTable'),
+    tableCard: $('tableCard'), coefBody: $('coefBody'),
+    footSumSq: $('footSumSq'), footNorm: $('footNorm'),
+    roChi0: $('roChi0'), roTime: $('roTime'),
+    roOrigin: $('roOrigin'), roAnti: $('roAnti'),
+    roRpeak: $('roRpeak'), roOmega: $('roOmega'), roSumSq: $('roSumSq')
+  };
+
+  function updateTable() {
+    let html = '';
+    let sNorm = 0, sqRe = 0, sqIm = 0;
+    for (let n = 0; n < N_MODES; n++) {
+      const a = state.cRe[n], b = state.cIm[n];
+      const amp = state.cAmp[n];
+      const deg = (state.cPhi[n] * 180) / Math.PI;
+      sNorm += amp * amp;
+      sqRe += a * a - b * b;
+      sqIm += 2 * a * b;
+      const sign = b >= 0 ? '+' : '−';
+      const anti = ((n % 2 === 0) ? 1 : -1) * (n + 1);
+      html += `<tr>
+        <td><b>${n}</b></td>
+        <td>${n + 1}</td>
+        <td>${a.toFixed(4)} ${sign} ${Math.abs(b).toFixed(4)}i</td>
+        <td>${amp.toFixed(4)}</td>
+        <td>${deg.toFixed(1)}°</td>
+        <td>${n + 1}</td>
+        <td>${anti}</td>
+      </tr>`;
+    }
+    el.coefBody.innerHTML = html;
+    el.footNorm.textContent = `Σ|cₙ|² = ${sNorm.toFixed(4)}`;
+    const sqSign = sqIm >= 0 ? '+' : '−';
+    el.footSumSq.textContent = `Σcₙ² = ${sqRe.toFixed(4)} ${sqSign} ${Math.abs(sqIm).toFixed(4)}i (|Σ|=${Math.hypot(sqRe, sqIm).toFixed(4)})`;
+    el.roSumSq.textContent = Math.hypot(sqRe, sqIm).toFixed(4);
+  }
+
+  function updateReadouts() {
+    const chi0Rad = (state.chi0Deg * Math.PI) / 180;
+    const psiO = evalPsiAlpha(chi0Rad, state.t);
+    const psiA = evalPsiAlpha(Math.PI - chi0Rad, state.t);
+    const rPeak = R * Math.tan(chi0Rad * 0.5);
+    const omegaPeak = 2.0 / (1.0 + rPeak * rPeak);
+
+    el.roChi0.textContent = `${state.chi0Deg.toFixed(1)}°`;
+    el.roTime.textContent = `${state.t.toFixed(2)} rad (${(state.t / Math.PI).toFixed(2)}π)`;
+    el.roOrigin.textContent = psiO.mag.toFixed(3);
+    el.roAnti.textContent = psiA.mag.toFixed(3);
+    el.roRpeak.textContent = `${rPeak.toFixed(3)} R`;
+    el.roOmega.textContent = omegaPeak.toFixed(3);
+    el.lblChi0.textContent = `${state.chi0Deg}°`;
+    el.lblTime.textContent = `${state.t.toFixed(2)}`;
+    el.lblTau.textContent = `${state.tau.toFixed(3)}`;
+  }
+
+  // Tabs
+  document.querySelectorAll('#tabBar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tabBar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.tab = btn.dataset.tab;
+      $('viewCompare').classList.toggle('hidden', state.tab !== 'compare');
+      $('viewStereo3d').classList.toggle('hidden', state.tab !== 'stereo3d');
+      $('viewAe3d').classList.toggle('hidden', state.tab !== 'ae3d');
+      $('viewOrtho3d').classList.toggle('hidden', state.tab !== 'ortho3d');
+      $('viewS2r2').classList.toggle('hidden', state.tab !== 's2r2');
+      requestRender();
+    });
+  });
+
+  // Preset toggle
+  $('presetHeat').addEventListener('click', () => {
+    state.preset = 'heat';
+    $('presetHeat').classList.add('active');
+    $('presetTwist').classList.remove('active');
+    recomputeModes();
+    requestRender();
+  });
+  $('presetTwist').addEventListener('click', () => {
+    state.preset = 'twist';
+    $('presetTwist').classList.add('active');
+    $('presetHeat').classList.remove('active');
+    recomputeModes();
+    requestRender();
+  });
+
+  // Sliders & quick buttons
+  el.slChi0.addEventListener('input', () => {
+    state.chi0Deg = parseFloat(el.slChi0.value);
+    updateReadouts();
+    requestRender();
+  });
+  document.querySelectorAll('[data-chi0]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.chi0Deg = parseFloat(btn.dataset.chi0);
+      el.slChi0.value = state.chi0Deg;
+      updateReadouts();
+      requestRender();
+    });
+  });
+
+  el.slTime.addEventListener('input', () => {
+    state.t = parseFloat(el.slTime.value);
+    updateReadouts();
+    requestRender();
+  });
+  document.querySelectorAll('[data-time]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.t = parseFloat(btn.dataset.time);
+      el.slTime.value = state.t;
+      updateReadouts();
+      requestRender();
+    });
+  });
+
+  el.btnPlay.addEventListener('click', () => {
+    state.playing = !state.playing;
+    el.btnPlay.textContent = state.playing ? '⏸ 一時停止' : '▶ 再生';
+    if (state.playing) startLoop();
+  });
+
+  el.slTau.addEventListener('input', () => {
+    state.tau = parseFloat(el.slTau.value);
+    recomputeModes();
+    requestRender();
+  });
+
+  document.querySelectorAll('#dispBtns button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#dispBtns button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.disp = btn.dataset.disp;
+      updateLegend();
+      requestRender();
+    });
+  });
+
+  el.chkGeo.addEventListener('change', () => { state.showGeo = el.chkGeo.checked; requestRender(); });
+  el.chkGrid.addEventListener('change', () => { state.showGrid = el.chkGrid.checked; requestRender(); });
+  el.chkTable.addEventListener('change', () => {
+    state.showTable = el.chkTable.checked;
+    el.tableCard.classList.toggle('hidden', !state.showTable);
+  });
+
+  // 3D drag interaction shared across 3D canvases
+  function attachDrag(cv) {
+    let dragging = false, lx = 0, ly = 0;
+    cv.addEventListener('pointerdown', (e) => {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      state.yaw += (e.clientX - lx) * 0.008;
+      state.pitch = Math.max(-1.35, Math.min(1.35, state.pitch + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
+      requestRender();
+    });
+    cv.addEventListener('pointerup', () => { dragging = false; });
+    cv.addEventListener('pointercancel', () => { dragging = false; });
+  }
+  ['cvCmpS2', 'cvStereo3d', 'cvAe3d', 'cvOrthoNorth', 'cvOrthoSouth', 'cvS2Large'].forEach(id => attachDrag($(id)));
+
+  // Click/drag on 2D slice canvases sets chi0
+  function attachSliceInteract(cv, isStereo) {
+    let active = false;
+    function updateFromEvent(e) {
+      const rect = cv.getBoundingClientRect();
+      const cx = rect.width / 2, cy = rect.height / 2;
+      const rad = Math.min(rect.width, rect.height) * 0.43;
+      const dx = e.clientX - rect.left - cx;
+      const dy = e.clientY - rect.top - cy;
+      const d = Math.hypot(dx, dy) / rad;
+      const chiRad = isStereo ? 2 * Math.atan(Math.min(STEREO_R_MAX, d * STEREO_R_MAX)) : Math.min(Math.PI, d * Math.PI);
+      const deg = Math.round(Math.max(0, Math.min(160, (chiRad * 180) / Math.PI)));
+      state.chi0Deg = deg;
+      el.slChi0.value = deg;
+      updateReadouts();
+      requestRender();
+    }
+    cv.addEventListener('pointerdown', (e) => { active = true; cv.setPointerCapture(e.pointerId); updateFromEvent(e); });
+    cv.addEventListener('pointermove', (e) => { if (active) updateFromEvent(e); });
+    cv.addEventListener('pointerup', () => { active = false; });
+  }
+  attachSliceInteract($('cvCmpStereo'), true);
+  attachSliceInteract($('cvCmpAE'), false);
+
+  // -----------------------------
+  // Canvas Utility & 3D Projection
+  // -----------------------------
+  function fitCanvas(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (w < 10 || h < 10) return null;
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function makeProjector(cx, cy, scale) {
+    const cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw);
+    const cpi = Math.cos(state.pitch), spi = Math.sin(state.pitch);
+    return (x, y, z) => {
+      const x1 = x * cyw - y * syw;
+      const y1 = x * syw + y * cyw;
+      const y2 = y1 * cpi - z * spi;
+      const z2 = y1 * spi + z * cpi;
+      const persp = 4.2 / (4.2 - y2 * 0.55);
+      return { sx: cx + x1 * scale * persp, sy: cy - z2 * scale * persp, depth: y2 };
+    };
+  }
+
+  // -----------------------------
+  // Renderer: 2D Equatorial Slice (Stereographic & AE)
+  // -----------------------------
+  const sliceOff = document.createElement('canvas');
+  sliceOff.width = 200; sliceOff.height = 200;
+  const sliceOffCtx = sliceOff.getContext('2d');
+
+  function renderSlice(cv, isStereo) {
+    const info = fitCanvas(cv);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const chi0Rad = (state.chi0Deg * Math.PI) / 180;
+    const sz = sliceOff.width;
+    const img = sliceOffCtx.createImageData(sz, sz);
+    const d = img.data;
+    const rMax = isStereo ? STEREO_R_MAX : Math.PI;
+
+    for (let py = 0; py < sz; py++) {
+      const y = (1 - (py / (sz - 1)) * 2) * rMax;
+      for (let px = 0; px < sz; px++) {
+        const x = ((px / (sz - 1)) * 2 - 1) * rMax;
+        const r = Math.hypot(x, y);
+        const off = (py * sz + px) * 4;
+        if (r > rMax) {
+          d[off] = 252; d[off + 1] = 253; d[off + 2] = 255; d[off + 3] = 255;
+          continue;
+        }
+        const chi = isStereo ? 2 * Math.atan(r) : r;
+        const nx = r > 1e-6 ? x / r : 1;
+        const alpha = alphaFromChiAndNx(chi, nx, chi0Rad);
+        const psi = evalPsiAlpha(alpha, state.t);
+        const rSt = isStereo ? r : Math.tan(Math.min(Math.PI * 0.495, chi * 0.5));
+        const rgb = getValueColor(psi, rSt);
+        d[off] = rgb[0]; d[off + 1] = rgb[1]; d[off + 2] = rgb[2]; d[off + 3] = 255;
+      }
+    }
+    sliceOffCtx.putImageData(img, 0, 0);
+
+    const cx = w / 2, cy = h / 2;
+    const rad = Math.min(w, h) * 0.43;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(sliceOff, cx - rad, cy - rad, rad * 2, rad * 2);
+    ctx.restore();
+
+    // Coordinate rings
+    if (state.showGrid) {
+      const degs = isStereo ? [45, 90, 120, 140] : [45, 90, 135];
+      for (const deg of degs) {
+        const chi = (deg * Math.PI) / 180;
+        const rr = ((isStereo ? Math.tan(chi * 0.5) : chi) / rMax) * rad;
+        ctx.strokeStyle = deg === 90 ? 'rgba(30,58,95,0.75)' : 'rgba(30,58,95,0.32)';
+        ctx.lineWidth = deg === 90 ? 1.5 : 1;
+        ctx.setLineDash(deg === 90 ? [5, 3] : [2, 3]);
+        ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#1e3a5f';
+        ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(deg === 90 ? '赤道 90°' : `${deg}°`, cx, cy - rr - 3);
+      }
+      // Axes
+      ctx.strokeStyle = 'rgba(30,58,95,0.18)';
+      ctx.beginPath();
+      ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy);
+      ctx.moveTo(cx, cy - rad); ctx.lineTo(cx, cy + rad);
+      ctx.stroke();
+    }
+
+    // Geodesic circles around p0
+    if (state.showGeo) {
+      ctx.strokeStyle = 'rgba(217,119,6,0.6)';
+      ctx.lineWidth = 1.2;
+      for (const aDeg of [20, 45]) {
+        const aRad = (aDeg * Math.PI) / 180;
+        ctx.beginPath();
+        let started = false;
+        for (let k = 0; k <= 72; k++) {
+          const ph = (k / 72) * Math.PI * 2;
+          const cp = Math.cos(ph), sp = Math.sin(ph);
+          // Point on S³ at geodesic distance aRad from p0=(cos chi0, sin chi0, 0, 0)
+          const p0x = Math.cos(chi0Rad) * Math.cos(aRad) - Math.sin(chi0Rad) * Math.sin(aRad) * cp;
+          const p1x = Math.sin(chi0Rad) * Math.cos(aRad) + Math.cos(chi0Rad) * Math.sin(aRad) * cp;
+          const p2x = Math.sin(aRad) * sp;
+          const chi = Math.acos(Math.max(-1, Math.min(1, p0x)));
+          const denom = Math.sin(chi);
+          const nx = denom > 1e-6 ? p1x / denom : 1;
+          const ny = denom > 1e-6 ? p2x / denom : 0;
+          const rVal = isStereo ? Math.tan(Math.min(Math.PI * 0.495, chi * 0.5)) : chi;
+          const sx = cx + (nx * rVal / rMax) * rad;
+          const sy = cy - (ny * rVal / rMax) * rad;
+          if (!started) { ctx.moveTo(sx, sy); started = true; }
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // Outer rim
+    ctx.strokeStyle = isStereo ? '#1e3a5f' : '#4338ca';
+    ctx.lineWidth = isStereo ? 1.5 : 2.6;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+
+    // Marker for p0
+    const rP0 = ((isStereo ? Math.tan(chi0Rad * 0.5) : chi0Rad) / rMax) * rad;
+    ctx.fillStyle = '#d97706';
+    ctx.beginPath(); ctx.arc(cx + rP0, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    // Labels
+    if (!isStereo) {
+      ctx.fillStyle = '#4338ca';
+      ctx.font = '700 10px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('外周全体 = 1点 (χ=180°)', cx, h - 8);
+    } else {
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('クリック/ドラッグで χ₀ 変更', cx, h - 8);
+    }
+  }
+
+  // -----------------------------
+  // Renderer: S² ⊂ ℝ³ → ℝ² Ray-Projection Analogy
+  // -----------------------------
+  function renderS2R2(cv) {
+    const info = fitCanvas(cv);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2 + 8;
+    const scale = Math.min(w, h) * 0.25;
+    const proj = makeProjector(cx, cy, scale);
+    const chi0Rad = (state.chi0Deg * Math.PI) / 180;
+
+    // 1. Horizontal Euclidean plane R² (z = 0)
+    const pSize = 2.15;
+    const corners = [
+      proj(-pSize, -pSize, 0), proj(pSize, -pSize, 0),
+      proj(pSize, pSize, 0), proj(-pSize, pSize, 0)
+    ];
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+    ctx.strokeStyle = 'rgba(30, 58, 95, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    corners.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Plane grid
+    if (state.showGrid) {
+      ctx.strokeStyle = 'rgba(30, 58, 95, 0.12)';
+      for (let g = -2; g <= 2; g += 0.5) {
+        const a = proj(g, -pSize, 0), b = proj(g, pSize, 0);
+        const c = proj(-pSize, g, 0), d = proj(pSize, g, 0);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
+      }
+    }
+
+    // 2. Projected wave dots on R² plane
+    for (let ir = 1; ir <= 12; ir++) {
+      const rr = (ir / 12) * 2.05;
+      const chi = 2 * Math.atan(rr);
+      for (let ia = 0; ia < 28; ia++) {
+        const ph = (ia / 28) * Math.PI * 2;
+        const nx = Math.cos(ph), ny = Math.sin(ph);
+        const alpha = alphaFromChiAndNx(chi, nx, chi0Rad);
+        const psi = evalPsiAlpha(alpha, state.t);
+        const norm = psi.mag / state.maxMagRef;
+        if (norm < 0.18 && state.disp === 'mag') continue;
+        const rgb = getValueColor(psi, rr);
+        const p = proj(rr * nx, rr * ny, 0);
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.78)`;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, 2.2 + norm * 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 3. S² Sphere surface dots (wave colored)
+    for (let ic = 0; ic <= 16; ic++) {
+      const chi = (ic / 16) * Math.PI;
+      const sc = Math.sin(chi), cc = Math.cos(chi);
+      const count = Math.max(1, Math.round(sc * 26));
+      for (let ia = 0; ia < count; ia++) {
+        const ph = (ia / count) * Math.PI * 2;
+        const nx = Math.cos(ph), ny = Math.sin(ph);
+        const alpha = alphaFromChiAndNx(chi, nx, chi0Rad);
+        const psi = evalPsiAlpha(alpha, state.t);
+        const rgb = getValueColor(psi, Math.tan(Math.min(Math.PI * 0.48, chi * 0.5)));
+        const p = proj(sc * nx, sc * ny, -cc); // south pole (chi=0) down, north pole (chi=pi) up
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${p.depth > 0 ? 0.45 : 0.88})`;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Equator circle on S²
+    ctx.strokeStyle = '#1e3a5f';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let k = 0; k <= 60; k++) {
+      const ph = (k / 60) * Math.PI * 2;
+      const p = proj(Math.cos(ph), Math.sin(ph), 0);
+      if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.stroke();
+
+    // 4. Antipodal pole (chi=180° at top z=+1) and stereographic rays through p0
+    const pTop = proj(0, 0, 1);
+    const p0x = Math.sin(chi0Rad), p0z = -Math.cos(chi0Rad);
+    const p0S2 = proj(p0x, 0, p0z);
+    const rP0 = Math.min(2.2, Math.tan(chi0Rad * 0.5));
+    const p0R2 = proj(rP0, 0, 0);
+
+    ctx.strokeStyle = '#d97706';
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pTop.sx, pTop.sy);
+    ctx.lineTo(p0R2.sx, p0R2.sy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#4338ca';
+    ctx.beginPath(); ctx.arc(pTop.sx, pTop.sy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('対蹠点 χ=180°', pTop.sx + 7, pTop.sy + 3);
+
+    ctx.fillStyle = '#d97706';
+    ctx.beginPath(); ctx.arc(p0S2.sx, p0S2.sy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p0R2.sx, p0R2.sy, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('p₀', p0S2.sx + 6, p0S2.sy + 3);
+  }
+
+  // -----------------------------
+  // Renderer: 3D Volumetric Point Cloud (Stereo / AE / Ortho)
+  // -----------------------------
+  function render3DVolume(cv, mode, hemiSign = 1) {
+    const info = fitCanvas(cv);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2;
+    const chi0Rad = (state.chi0Deg * Math.PI) / 180;
+    const maxR = mode === 'stereo' ? STEREO_R_MAX : (mode === 'ae' ? Math.PI : 1.0);
+    const scale = (Math.min(w, h) * 0.40) / maxR;
+    const proj = makeProjector(cx, cy, scale);
+
+    // Draw outer/equator translucent guide spheres (great circles)
+    const drawCircleSet = (r, color, dash = []) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash(dash);
+      for (let plane = 0; plane < 3; plane++) {
+        ctx.beginPath();
+        for (let k = 0; k <= 64; k++) {
+          const ph = (k / 64) * Math.PI * 2;
+          const x = plane === 2 ? r * Math.cos(ph) : (plane === 0 ? r * Math.cos(ph) : 0);
+          const y = plane === 2 ? r * Math.sin(ph) : (plane === 1 ? r * Math.cos(ph) : 0);
+          const z = plane === 2 ? 0 : r * Math.sin(ph);
+          const p = proj(x, y, z);
+          if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    };
+
+    if (state.showGrid) {
+      if (mode === 'stereo') {
+        drawCircleSet(Math.tan(Math.PI / 8), 'rgba(30,58,95,0.16)', [2, 3]);
+        drawCircleSet(1.0, 'rgba(30,58,95,0.42)', [4, 3]);
+        drawCircleSet(Math.tan(Math.PI / 3), 'rgba(30,58,95,0.16)', [2, 3]);
+      } else if (mode === 'ae') {
+        drawCircleSet(Math.PI * 0.5, 'rgba(30,58,95,0.38)', [4, 3]);
+        drawCircleSet(Math.PI, 'rgba(67,56,202,0.75)');
+      } else {
+        drawCircleSet(1.0, 'rgba(30,58,95,0.55)');
+      }
+    }
+
+    // Collect volumetric points & depth-sort
+    const pts = [];
+    const rSteps = 8, thSteps = 10, phSteps = 14;
+    for (let ir = 1; ir <= rSteps; ir++) {
+      const r = (ir / rSteps) * maxR;
+      const chi = mode === 'stereo'
+        ? 2 * Math.atan(r)
+        : (mode === 'ae' ? r : (hemiSign > 0 ? Math.asin(Math.min(1, r)) : Math.PI - Math.asin(Math.min(1, r))));
+      for (let it = 1; it < thSteps; it++) {
+        const th = (it / thSteps) * Math.PI;
+        const st = Math.sin(th), ct = Math.cos(th);
+        for (let ip = 0; ip < phSteps; ip++) {
+          const ph = (ip / phSteps) * Math.PI * 2;
+          const nx = st * Math.cos(ph), ny = st * Math.sin(ph), nz = ct;
+          const alpha = alphaFromChiAndNx(chi, nx, chi0Rad);
+          const psi = evalPsiAlpha(alpha, state.t);
+          const norm = psi.mag / state.maxMagRef;
+          if (norm < 0.22 && state.disp === 'mag') continue;
+          const p = proj(r * nx, r * ny, r * nz);
+          const rSt = mode === 'stereo' ? r : Math.tan(Math.min(Math.PI * 0.49, chi * 0.5));
+          const rgb = getValueColor(psi, rSt);
+          pts.push({ sx: p.sx, sy: p.sy, depth: p.depth, rgb, norm, rad: 2.2 + norm * 4.5 });
+        }
+      }
+    }
+    pts.sort((a, b) => a.depth - b.depth);
+    for (const pt of pts) {
+      ctx.fillStyle = `rgba(${pt.rgb[0]},${pt.rgb[1]},${pt.rgb[2]},${Math.min(0.85, 0.16 + pt.norm * 0.72)})`;
+      ctx.beginPath(); ctx.arc(pt.sx, pt.sy, pt.rad, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Center marker label
+    if (mode === 'ae') {
+      ctx.fillStyle = '#4338ca';
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('外周球面全体 = χ=180° (1点)', cx, h - 12);
+    }
+  }
+
+  // -----------------------------
+  // Render Coordinator & Loop
+  // -----------------------------
+  function renderAll() {
+    if (state.tab === 'compare') {
+      renderS2R2($('cvCmpS2'));
+      renderSlice($('cvCmpStereo'), true);
+      renderSlice($('cvCmpAE'), false);
+    } else if (state.tab === 'stereo3d') {
+      render3DVolume($('cvStereo3d'), 'stereo');
+    } else if (state.tab === 'ae3d') {
+      render3DVolume($('cvAe3d'), 'ae');
+    } else if (state.tab === 'ortho3d') {
+      render3DVolume($('cvOrthoNorth'), 'ortho', 1);
+      render3DVolume($('cvOrthoSouth'), 'ortho', -1);
+    } else if (state.tab === 's2r2') {
+      renderS2R2($('cvS2Large'));
+    }
+  }
+
+  let rafPending = false;
+  function requestRender() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      renderAll();
+    });
+  }
+
+  let lastTs = 0;
+  function loop(ts) {
+    if (!state.playing) { lastTs = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    state.t = (state.t + dt * 0.85) % (2 * Math.PI);
+    el.slTime.value = state.t;
+    updateReadouts();
+    renderAll();
+    requestAnimationFrame(loop);
+  }
+  function startLoop() { requestAnimationFrame(loop); }
+
+  window.addEventListener('resize', requestRender);
+  updateLegend();
+  recomputeModes();
+  renderAll();
+})();
+</script>
+</body>
+</html>
