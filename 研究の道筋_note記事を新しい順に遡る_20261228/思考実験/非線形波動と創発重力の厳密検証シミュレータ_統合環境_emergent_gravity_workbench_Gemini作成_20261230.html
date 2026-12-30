@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非線形波動・創発重力 厳密検証シミュレータ（統合環境）</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #121a2b;
+    --panel-alt: #0f1625;
+    --border: #24324d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(180deg, #121a2b 0%, #0d1423 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+
+  .brand-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    background: #1b2740;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+  }
+
+  .btn:hover {
+    background: #243456;
+    border-color: var(--cyan);
+  }
+
+  .btn-primary {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: var(--cyan);
+  }
+
+  .btn-primary:hover {
+    background: rgba(56, 189, 248, 0.28);
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    border-radius: 6px;
+  }
+
+  .btn-active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+
+  /* タブバー */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 20px;
+    background: #0d1320;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--sans);
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+    background: rgba(36, 50, 77, 0.45);
+  }
+
+  .tab-btn.active {
+    background: var(--panel);
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+  }
+
+  /* メインコンテナ */
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 20px 40px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* 指標カード行 */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .metric-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .metric-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .metric-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* バッジ */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+  .badge-cyan    { background: rgba(56, 189, 248, 0.16); color: var(--cyan);    border: 1px solid rgba(56, 189, 248, 0.4); }
+  .badge-amber   { background: rgba(251, 191, 36, 0.16); color: var(--amber);   border: 1px solid rgba(251, 191, 36, 0.4); }
+  .badge-rose    { background: rgba(251, 113, 133, 0.16); color: var(--rose);   border: 1px solid rgba(251, 113, 133, 0.4); }
+  .badge-violet  { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.4); }
+
+  /* パネルレイアウト */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .grid-2-asym {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid rgba(36, 50, 77, 0.7);
+    padding-bottom: 8px;
+  }
+
+  .panel-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  .panel-note {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #080c15;
+    border: 1px solid #1d2942;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* コントロールバー */
+  .controls-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 170px;
+    flex: 1;
+  }
+
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .ctrl-label strong {
+    color: var(--cyan);
+    font-family: var(--mono);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* タブ5：総括マップ */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .summary-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .summary-card h3 {
+    font-size: 0.92rem;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+
+  .summary-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(15, 22, 37, 0.7);
+  }
+
+  .arch-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .arch-col {
+    background: #0d1423;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .arch-col ul {
+    padding-left: 18px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-top: 8px;
+  }
+
+  .arch-col li {
+    margin-bottom: 6px;
+  }
+
+  /* トースト通知 */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #162238;
+    color: #f8fafc;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    z-index: 100;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1024px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-2-asym, .summary-grid, .arch-box { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; }
+    .tab-bar { padding: 8px 12px; }
+    main { padding: 12px 12px 32px; }
+    .metrics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1>非線形波動・創発重力 厳密検証シミュレータ（統合環境）</h1>
+      <div class="brand-sub">Self-Consistent Wave &amp; Emergent Gravity Verification Workbench (Offline Standalone)</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-primary" id="btnExportPNG">図をPNG保存</button>
+  </div>
+</header>
+
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="tab1">1. 凝縮体軌道 &amp; GR監査</button>
+  <button class="tab-btn" data-tab="tab2">2. カンニングなし3波実測</button>
+  <button class="tab-btn" data-tab="tab3">3. 1枚場の限界 &amp; PPN反証</button>
+  <button class="tab-btn" data-tab="tab4">4. 強重力分岐 &amp; α₁反証</button>
+  <button class="tab-btn" data-tab="tab5">5. 検証総括マップ</button>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1 ==================== -->
+  <section class="tab-panel active" id="tab1">
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>結合係数 κ (A–R結合)</span><strong id="t1KappaVal">0.45</strong></div>
+        <input type="range" id="t1Kappa" min="0.05" max="0.70" step="0.01" value="0.45">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>空間曲率比 γ</span><strong id="t1GammaVal">1.00</strong></div>
+        <input type="range" id="t1Gamma" min="-1.00" max="1.50" step="0.05" value="1.00">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>位相巻き数 m</span><strong id="t1MVal">2.20</strong></div>
+        <input type="range" id="t1M" min="1.60" max="3.20" step="0.05" value="2.20">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="t1PresetGR">GR整合 (γ=1.0)</button>
+        <button class="btn btn-sm" id="t1PresetStepA">Step A誤り (γ=0.0)</button>
+        <button class="btn btn-sm" id="t1PresetScalar">スカラー型 (γ=-1.0)</button>
+        <button class="btn btn-sm btn-primary" id="t1PlayPause">一時停止</button>
+        <button class="btn btn-sm" id="t1Reset">リセット</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label"><span>近日点移動 実測 Δφ</span><span id="t1StatusBadge" class="badge badge-emerald">GR整合</span></div>
+        <div class="metric-value num" id="t1DphiMeas">計測中...</div>
+        <div class="metric-sub num" id="t1DphiTheory">1PN理論: -- °/周 (GR基準: --°)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>内部時計の進み率 B(r)/E₀</span></div>
+        <div class="metric-value num" id="t1ClockRate">1.0000</div>
+        <div class="metric-sub num" id="t1RadInfo">r = 14.00 / ホライゾン 2κ = 0.90</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>自己無撞着 保存誤差 |H - E₀|</span></div>
+        <div class="metric-value num" id="t1ErrH">0.00e+0</div>
+        <div class="metric-sub num" id="t1E0Val">E₀ = --</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>周回数 &amp; 近日点検出</span></div>
+        <div class="metric-value num" id="t1PeriCount">0 回</div>
+        <div class="metric-sub">シュバルツシルト座標 RK4 (dτ=0.04)</div>
+      </div>
+    </div>
+
+    <div class="grid-2-asym">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">凝縮体軌道・位相リング &amp; 180°対蹠影</span>
+          <span class="panel-note">赤点: 近日点 / 破線: 対蹠影軸</span>
+        </div>
+        <div class="canvas-wrap" style="height: 410px;">
+          <canvas id="c1Orbit"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">動径有効ポテンシャル V_eff(r) と遠心バリア</span>
+          <span class="panel-note">V_eff = √(B(r)(1 + m²/r²))</span>
+        </div>
+        <div class="canvas-wrap" style="height: 410px;">
+          <canvas id="c1Pot"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section class="tab-panel" id="tab2">
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>ADM曲率強度 κ</span><strong id="t2KappaVal">0.55</strong></div>
+        <input type="range" id="t2Kappa" min="0.00" max="0.65" step="0.05" value="0.55">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>周波数倍率（分解能）</span><strong id="t2FreqVal">1.00</strong></div>
+        <input type="range" id="t2Freq" min="0.70" max="2.40" step="0.10" value="1.00">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>等価原理のズレ δη</span><strong id="t2EtaVal">0.00</strong></div>
+        <input type="range" id="t2Eta" min="-0.25" max="0.25" step="0.05" value="0.00">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" id="t2PlayPause">一時停止</button>
+        <button class="btn btn-sm" id="t2Reset">リセット</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label"><span>コア中心 v_光（外測）</span></div>
+        <div class="metric-value num" id="t2VLight">--</div>
+        <div class="metric-sub">ω_L / k_L（生位相差のみ）</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>コア中心 v_物質上限（外測）</span></div>
+        <div class="metric-value num" id="t2VMatter">--</div>
+        <div class="metric-sub">√((ω₂²-ω₁²)/(k₂²-k₁²))</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>真の内部光速 c_内,真</span><span id="t2StatusBadge" class="badge badge-cyan">波面到達待ち</span></div>
+        <div class="metric-value num" id="t2CIn">--</div>
+        <div class="metric-sub">v_光 / v_物質上限（外場 f, h 非参照）</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>読み出し隔離監査</span></div>
+        <div class="metric-value num" style="color: var(--emerald); font-size: 0.95rem;">外場参照 = 0 bit</div>
+        <div class="metric-sub">N=240 リープフロッグ / EMA相関 α=0.06</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 14px;">
+      <div class="panel-header">
+        <span class="panel-title">3波の生波形（観測域 x = 30〜210、中央ADM曲率コアで波長が圧縮）</span>
+        <span class="panel-note">シアン: 光波 ψ_L / エメラルド: 物質波1 ψ_M1 / アンバー: 物質波2 ψ_M2</span>
+      </div>
+      <div class="canvas-wrap" style="height: 210px;">
+        <canvas id="c2Waves"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">カンニングなし生位相差実測：外側速度 v_光, v_物質上限 vs 真の内部光速 c_内,真(x)</span>
+        <span class="panel-note">δη=0・長波長では c_内,真 が 1.00 の水平線に張り付く</span>
+      </div>
+      <div class="canvas-wrap" style="height: 240px;">
+        <canvas id="c2Speed"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section class="tab-panel" id="tab3">
+    <div class="grid-2">
+      <!-- 左カラム：1枚スカラー場 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">1枚非線形スカラー場 生波形検証（1D RK4）</span>
+          <span id="t3ScalarBadge" class="badge badge-amber">反重力側</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-sm btn-active" id="t3ModePhi4">複素 φ⁴</button>
+          <button class="btn btn-sm" id="t3ModeDbiT">DBI 時間勾配</button>
+          <button class="btn btn-sm" id="t3ModeDbiS">DBI 空間勾配</button>
+          <button class="btn btn-sm btn-primary" id="t3Refire">再発射</button>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="ctrl-group" id="t3CtrlA0">
+            <div class="ctrl-label"><span>背景振幅 A₀</span><strong id="t3A0Val">1.0</strong></div>
+            <input type="range" id="t3A0" min="0.4" max="2.2" step="0.1" value="1.0">
+          </div>
+          <div class="ctrl-group" id="t3CtrlLam">
+            <div class="ctrl-label"><span>非線形係数 λ</span><strong id="t3LamVal">1.0</strong></div>
+            <input type="range" id="t3Lam" min="-0.4" max="1.6" step="0.1" value="1.0">
+          </div>
+          <div class="ctrl-group" id="t3CtrlV0" style="display:none;">
+            <div class="ctrl-label"><span>時間勾配 v₀ (= ∂_t φ₀)</span><strong id="t3V0Val">0.75</strong></div>
+            <input type="range" id="t3V0" min="0.00" max="0.92" step="0.02" value="0.75">
+          </div>
+          <div class="ctrl-group" id="t3CtrlS0" style="display:none;">
+            <div class="ctrl-label"><span>空間勾配 s₀ (= ∂_x φ₀)</span><strong id="t3S0Val">1.20</strong></div>
+            <input type="range" id="t3S0" min="0.00" max="2.50" step="0.05" value="1.20">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; font-size:0.8rem;" class="num">
+          <span>c_実測: <strong id="t3CMeas" style="color:var(--cyan);">--</strong></span>
+          <span>c_理論: <strong id="t3CTheo" style="color:var(--emerald);">--</strong></span>
+          <span>時刻 t: <strong id="t3Time">0.0</strong></span>
+        </div>
+
+        <div class="canvas-wrap" style="height: 175px;">
+          <canvas id="c3Wave"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 195px;">
+          <canvas id="c3Curve"></canvas>
+        </div>
+      </div>
+
+      <!-- 右カラム：4成分誘導計量 PPNマップ -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">4成分誘導計量 PPN (γ, β) 反証マップ</span>
+          <span id="t3PpnBadge" class="badge badge-rose">GR不一致 (β &lt; 0)</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-sm btn-active" id="t3PpnLin">線形誘導型 (1 - s·u²)</button>
+          <button class="btn btn-sm" id="t3PpnRec">逆数・双曲伸縮型 (1 / (1 + s·u²))</button>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>背景強度 s</span><strong id="t3SVal">0.30</strong></div>
+            <input type="range" id="t3S" min="0.05" max="0.95" step="0.01" value="0.30">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>波数比 r_k (= k₀²/ω₀²)</span><strong id="t3RkVal">1.00</strong></div>
+            <input type="range" id="t3Rk" min="0.20" max="3.50" step="0.05" value="1.00">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:14px; font-size:0.8rem; flex-wrap:wrap;" class="num">
+          <span>γ = <strong id="t3GamOut" style="color:var(--cyan);">--</strong></span>
+          <span>β = <strong id="t3BetOut" style="color:var(--amber);">--</strong></span>
+          <span>近日点GR比: <strong id="t3PrecOut">--</strong></span>
+          <span>光偏向GR比: <strong id="t3LightOut">--</strong></span>
+        </div>
+
+        <div class="canvas-wrap" style="height: 260px;">
+          <canvas id="c3PpnMap"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 110px;">
+          <canvas id="c3PpnBars"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section class="tab-panel" id="tab4">
+    <div class="grid-2">
+      <!-- 左カラム：強重力光線分岐 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">強重力・光線追跡 &amp; 光子球ポテンシャル (1PN縮退の破れ)</span>
+          <span class="panel-note">等方座標 M=1 / 厳密RK4</span>
+        </div>
+
+        <div class="ctrl-group" style="flex:none;">
+          <div class="ctrl-label"><span>衝撃パラメータ b / M</span><strong id="t4BVal">5.30</strong></div>
+          <input type="range" id="t4B" min="3.80" max="14.00" step="0.05" value="5.30">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-sm" id="t4Pre12">弱場縮退 (12.0)</button>
+          <button class="btn btn-sm btn-primary" id="t4Pre53">指数のみ捕獲 (5.30)</button>
+          <button class="btn btn-sm" id="t4Pre50">GRも捕獲 (5.00)</button>
+          <button class="btn btn-sm" id="t4Pre44">全捕獲 (4.40)</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; font-size:0.76rem;" class="num">
+          <div style="background:#0c1322; padding:6px 8px; border-radius:6px; border:1px solid #1e3a5f;">
+            <div style="color:var(--cyan); font-weight:700;">GR (ADM)</div>
+            <div id="t4ResGR">--</div>
+          </div>
+          <div style="background:#0c1322; padding:6px 8px; border-radius:6px; border:1px solid #4c2d5e;">
+            <div style="color:var(--violet); font-weight:700;">指数双曲</div>
+            <div id="t4ResExp">--</div>
+          </div>
+          <div style="background:#0c1322; padding:6px 8px; border-radius:6px; border:1px solid #4d3b1b;">
+            <div style="color:var(--amber); font-weight:700;">多項式逆数</div>
+            <div id="t4ResRec">--</div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" style="height: 230px;">
+          <canvas id="c4Rays"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 175px;">
+          <canvas id="c4Pot"></canvas>
+        </div>
+      </div>
+
+      <!-- 右カラム：優先フレーム α1 反証 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">優先フレーム効果 α₁ 反証テスト</span>
+          <span class="badge badge-rose">固定背景: 8万倍超過で棄却</span>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>背景に対する速度 w / c</span><strong id="t4WVal">0.00123</strong></div>
+            <input type="range" id="t4W" min="0.0002" max="0.0100" step="0.0001" value="0.00123">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>重力ポテンシャル log₁₀(Φ)</span><strong id="t4PhiVal">-6.0</strong></div>
+            <input type="range" id="t4Phi" min="-8.0" max="-5.0" step="0.1" value="-6.0">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.78rem;" class="num">
+          <div style="background:#1c1118; padding:8px 10px; border-radius:6px; border:1px solid rgba(251,113,133,0.4);">
+            <div style="color:var(--rose); font-weight:700;">固定背景 u_背景 (棄却)</div>
+            <div>|α₁| = 8.00 (上限 10⁻⁴)</div>
+            <div id="t4G0iFixed">|g'₀ᵢ| = --</div>
+          </div>
+          <div style="background:#0e1f1c; padding:8px 10px; border-radius:6px; border:1px solid rgba(52,211,153,0.4);">
+            <div style="color:var(--emerald); font-weight:700;">位相勾配 k_μ k_ν (合格)</div>
+            <div>|α₁| = 0.00 (完全不変)</div>
+            <div>|g'₀ᵢ| = 0.00e+0</div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" style="height: 205px;">
+          <canvas id="c4AlphaBar"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 200px;">
+          <canvas id="c4Shear"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5 ==================== -->
+  <section class="tab-panel" id="tab5">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-rose">誤り確定・修正済</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">Step A 監査</span>
+          </div>
+          <h3>1. 初期波動方程式の γ=0 誤り</h3>
+          <p>B=G_s と置いた 2D/3D PDE は等方計量で h=1 (γ=0, β=1/2) の平坦光学媒質であり、外場 B で割る循環論法だったことを特定。シュバルツシルト座標の軌道モデル (タブ1) との差を明確化。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab1')">この実験を開く →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-emerald">静的完全合格</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">ADM × 3波実測</span>
+          </div>
+          <h3>2. カンニングなし光速一定の創発</h3>
+          <p>ADM大域拘束 (f=N², h=χ⁴) 上で外場を1bitも参照せず、光波1本＋物質波2本の生位相差比だけから c_内,真 = 1.00 が創発し、等価原理ズレ δη や高周波限界で剥がれることを実証。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab2')">この実験を開く →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-rose">限界確定</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">1枚スカラー場</span>
+          </div>
+          <h3>3. 単一スカラー非線形場の限界</h3>
+          <p>複素φ⁴は反重力か変調不安定の二択、DBIは減速するが 1/r⁴ 尾と複屈折で詰まり、単一スカラー場だけでは「1/r・無複屈折・γ=1, β=1」の3条件を同時には満たせないと確定。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab3')">この実験を開く →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-rose">反証棄却</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">4成分線形誘導</span>
+          </div>
+          <h3>4. 線形誘導計量の β &lt; 0 破綻</h3>
+          <p>4成分定常波の単純な線形誘導計量では 0&lt;s&lt;1 の全領域で β = -(1-s)/(2s) &lt; 0 となり、GR の (1,1) に到達不可能。γ=1 を強制すると近日点前進が 1.5 倍以上へ暴走する。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab3')">この実験を開く →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-violet">突破口発見</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">逆数・双曲伸縮</span>
+          </div>
+          <h3>5. 時間・空間の逆数対 (−g₀₀·gₓₓ = 1)</h3>
+          <p>時間目盛りを逆数型（指数双曲伸縮 e⁻²Φ, e⁺²Φ 等）にすると、光円錐条件 r_k=1・平衡点 s=1 で一切の微調整なく (γ, β) = (1, 1) に命中。7月記事の交差項「双曲伸縮」と一致。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab3')">この実験を開く →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-amber">分岐・制約確定</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">α₁反証 &amp; 強重力</span>
+          </div>
+          <h3>6. 固定背景の即死と「2次の剥がれ」</h3>
+          <p>固定背景 u_背景 は優先フレーム効果 |α₁|≈8 で観測に5桁敗北。源自身の位相勾配テンソル k_μ k_ν のみが生存。さらにホライゾン形成には √(fh)=1−Φ²/4 の2次剥がれが必須と判明。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab4')">この実験を開く →</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">全検証モデルの比較一覧表</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>モデル / テスト</th>
+              <th>1/r 尾</th>
+              <th>無複屈折</th>
+              <th>PPN (γ, β)</th>
+              <th>優先フレーム α₁</th>
+              <th>強重力構造</th>
+              <th>判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Step A 初期波動PDE (B=G_s)</td>
+              <td>手書き</td>
+              <td>○</td>
+              <td class="num">(0, 1/2)</td>
+              <td>—</td>
+              <td>平坦空間光学媒質</td>
+              <td><span class="badge badge-rose">誤り特定</span></td>
+            </tr>
+            <tr>
+              <td>1枚スカラー (複素φ⁴ / DBI)</td>
+              <td>× (指数 / r⁻⁴)</td>
+              <td>× (DBI複屈折)</td>
+              <td>GR極限なし</td>
+              <td>○</td>
+              <td>崩壊 / 複屈折</td>
+              <td><span class="badge badge-rose">棄却</span></td>
+            </tr>
+            <tr>
+              <td>4成分 線形誘導計量</td>
+              <td>○ (交差項)</td>
+              <td>○</td>
+              <td class="num">β &lt; 0 固定</td>
+              <td>× (固定軸)</td>
+              <td>近日点1.5倍以上</td>
+              <td><span class="badge badge-rose">棄却</span></td>
+            </tr>
+            <tr>
+              <td>指数双曲伸縮 (固定背景 u_背景)</td>
+              <td>○</td>
+              <td>○</td>
+              <td class="num">(1, 1) 一致</td>
+              <td class="num">× (|α₁| ≈ 8)</td>
+              <td>喉 2.72M / b_c=+4.6%</td>
+              <td><span class="badge badge-rose">α₁で棄却</span></td>
+            </tr>
+            <tr>
+              <td>ADM大域拘束 × 3波位相差実測</td>
+              <td>○</td>
+              <td>○</td>
+              <td class="num">(1, 1) 一致</td>
+              <td class="num">○ (0)</td>
+              <td>ホライゾン 2M / 1-Φ²/4</td>
+              <td><span class="badge badge-emerald">静的合格</span></td>
+            </tr>
+            <tr>
+              <td><strong>本命仕様：位相勾配 k_μk_ν ＋ 2次剥がれ</strong></td>
+              <td>○</td>
+              <td>○</td>
+              <td class="num">(1, 1) 一致</td>
+              <td class="num">○ (0)</td>
+              <td>ホライゾン + 動的2.5PNへ</td>
+              <td><span class="badge badge-cyan">次の実装対象</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="arch-box">
+        <div class="arch-col" style="border-color: rgba(251,113,133,0.35);">
+          <strong style="color:var(--rose); font-size:0.88rem;">✕ 完全に棄却された枝（これ以上追わない）</strong>
+          <ul>
+            <li><strong>単一スカラー非線形場のみ：</strong>ポテンシャル型は反重力または変調不安定、運動項型(DBI)は r⁻⁴ 尾と複屈折で GR に届かない。</li>
+            <li><strong>線形な誘導計量 g = η + ∂Φ*∂Φ：</strong>符号構造上 β &lt; 0 の禁止帯から出られず、近日点前進が破綻。</li>
+            <li><strong>宇宙固定背景 u_背景 による双曲伸縮：</strong>1PNでは完全一致するが、太陽系の背景速度 w で |α₁|≈8 が露出し観測上限 10⁻⁴ に5桁敗北。</li>
+          </ul>
+        </div>
+        <div class="arch-col" style="border-color: rgba(52,211,153,0.35);">
+          <strong style="color:var(--emerald); font-size:0.88rem;">◎ 生き残った本命の設計仕様（次の実装ターゲット）</strong>
+          <ul>
+            <li><strong>1次構造（スピン2的駆動）：</strong>共有曲率の双曲伸縮軸を宇宙背景ではなく、<strong>凝縮体自身の4元位相勾配テンソル k_μ k_ν (∂_μψ* ∂_νψ)</strong> が決めることで α₁ = 0 とフレームドラッグを同時達成。</li>
+            <li><strong>2次構造（面積保存の剥がれ）：</strong>厳密な √(fh)=1 から 2次で √(fh)=1−Φ²/4 へ剥がれる構造（2つの調和対 1±Φ/2 の積）によりイベントホライゾンと GR シャドウを再現。</li>
+            <li><strong>読み出し構造（創発的光速一定）：</strong>外場を一切参照せず、同じ共有曲率面に乗る光波・物質波の生位相差比だけで c_内,真 = 1 が創発し、分解能限界で破れる。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast">保存しました</div>
+
+<script>
+// ============================================================
+// 共通ユーティリティ・タブ制御・高DPIキャンバス・PNG保存
+// ============================================================
+let activeTab = 'tab1';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function setupCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const w = Math.max(100, Math.floor(rect.width));
+  const h = Math.max(80, Math.floor(rect.height));
+  if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function switchTab(tabId) {
+  activeTab = tabId;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === tabId);
+  });
+  // 静的タブの即時再描画
+  if (tabId === 'tab1') { t1Draw(); }
+  if (tabId === 'tab2') { t2Draw(); }
+  if (tabId === 'tab3') { t3DrawWave(); t3DrawCurve(); t3DrawPPN(); }
+  if (tabId === 'tab4') { t4UpdateStrong(); t4UpdateFrame(); }
+}
+
+document.getElementById('tabBar').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+});
+
+// PNG保存（現在のタブ内の全キャンバスを1枚に合成して出力）
+document.getElementById('btnExportPNG').addEventListener('click', () => {
+  const panel = document.getElementById(activeTab);
+  const canvases = Array.from(panel.querySelectorAll('canvas'));
+  if (canvases.length === 0) {
+    showToast('図表のあるタブ（1〜4）でPNG保存してください');
+    return;
+  }
+  const pad = 20;
+  const headerH = 44;
+  let totalW = 0;
+  let totalH = headerH + pad;
+  canvases.forEach(c => {
+    totalW = Math.max(totalW, c.width + pad * 2);
+    totalH += c.height + pad;
+  });
+  const out = document.createElement('canvas');
+  out.width = totalW;
+  out.height = totalH;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#0b101b';
+  ctx.fillRect(0, 0, totalW, totalH);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = 'bold 18px sans-serif';
+  const tabTitle = document.querySelector(`.tab-btn[data-tab="${activeTab}"]`).textContent;
+  ctx.fillText(`非線形波動・創発重力 厳密検証シミュレータ — ${tabTitle}`, pad, 28);
+
+  let y = headerH;
+  canvases.forEach(c => {
+    const x = Math.floor((totalW - c.width) / 2);
+    ctx.drawImage(c, x, y);
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, c.width, c.height);
+    y += c.height + pad;
+  });
+
+  const link = document.createElement('a');
+  link.download = `emergent_gravity_${activeTab}.png`;
+  link.href = out.toDataURL('image/png');
+  link.click();
+  showToast(`PNG画像を保存しました (${activeTab})`);
+});
+
+window.addEventListener('resize', () => {
+  if (activeTab === 'tab1') t1Draw();
+  if (activeTab === 'tab2') t2Draw();
+  if (activeTab === 'tab3') { t3DrawWave(); t3DrawCurve(); t3DrawPPN(); }
+  if (activeTab === 'tab4') { t4UpdateStrong(); t4UpdateFrame(); }
+});
+
+// ============================================================
+// TAB 1: 凝縮体軌道 & GR監査
+// ============================================================
+const t1 = {
+  kappa: 0.45, gamma: 1.0, m: 2.2,
+  r: 14.0, kr: 0.0, theta: 0.0, tau: 0.0, tExt: 0.0, phaseIn: 0.0,
+  E0: 1.0, running: true, collapsed: false,
+  trail: [], perihelia: [], prevDr: 0.0, lastDphi: null
+};
+
+function t1B(r) {
+  const k = t1.kappa, g = t1.gamma;
+  return 1 - 2 * k / r + 2 * (1 - g) * k * k / (r * r);
+}
+function t1Gs(r) {
+  return 1 - 2 * t1.gamma * t1.kappa / r;
+}
+function t1Bp(r) {
+  const k = t1.kappa, g = t1.gamma;
+  return 2 * k / (r * r) - 4 * (1 - g) * k * k / (r * r * r);
+}
+function t1Gsp(r) {
+  return 2 * t1.gamma * t1.kappa / (r * r);
+}
+function t1H(r, kr) {
+  const B = t1B(r), Gs = t1Gs(r);
+  const inside = B * (1 + Gs * kr * kr + (t1.m * t1.m) / (r * r));
+  return inside > 0 ? Math.sqrt(inside) : NaN;
+}
+
+function t1Reset() {
+  t1.r = 14.0; t1.kr = 0.0; t1.theta = 0.0;
+  t1.tau = 0.0; t1.tExt = 0.0; t1.phaseIn = 0.0;
+  t1.E0 = t1H(t1.r, 0.0);
+  t1.collapsed = !isFinite(t1.E0) || t1B(t1.r) <= 0.04 || t1Gs(t1.r) <= 0.04;
+  t1.trail = [{ x: t1.r, y: 0 }];
+  t1.perihelia = [];
+  t1.prevDr = 0.0;
+  t1.lastDphi = null;
+  t1UpdateUI();
+  t1Draw();
+}
+
+function t1Derivs(r, kr) {
+  const B = t1B(r), Gs = t1Gs(r), Bp = t1Bp(r), Gsp = t1Gsp(r);
+  const m2 = t1.m * t1.m;
+  const dr = Gs * kr;
+  const dkr = -(1 / (2 * B)) * (Bp * (1 + Gs * kr * kr + m2 / (r * r)) + B * (Gsp * kr * kr - 2 * m2 / (r * r * r)));
+  const dth = t1.m / (r * r);
+  return { dr, dkr, dth };
+}
+
+function t1Step(dtau) {
+  if (t1.collapsed) return;
+  const r0 = t1.r, kr0 = t1.kr, th0 = t1.theta;
+  const k1 = t1Derivs(r0, kr0);
+  const k2 = t1Derivs(r0 + 0.5 * dtau * k1.dr, kr0 + 0.5 * dtau * k1.dkr);
+  const k3 = t1Derivs(r0 + 0.5 * dtau * k2.dr, kr0 + 0.5 * dtau * k2.dkr);
+  const k4 = t1Derivs(r0 + dtau * k3.dr, kr0 + dtau * k3.dkr);
+
+  const nr = r0 + (dtau / 6) * (k1.dr + 2 * k2.dr + 2 * k3.dr + k4.dr);
+  const nkr = kr0 + (dtau / 6) * (k1.dkr + 2 * k2.dkr + 2 * k3.dkr + k4.dkr);
+  const nth = th0 + (dtau / 6) * (k1.dth + 2 * k2.dth + 2 * k3.dth + k4.dth);
+
+  if (!isFinite(nr) || !isFinite(nkr) || nr <= 2.1 * t1.kappa || t1B(nr) <= 0.04 || t1Gs(nr) <= 0.04) {
+    t1.collapsed = true;
+    t1UpdateUI();
+    return;
+  }
+
+  const curDr = t1Gs(nr) * nkr;
+  // 近日点検出: dr/dtau が負から正へ反転
+  if (t1.prevDr < 0 && curDr >= 0) {
+    const frac = -t1.prevDr / (curDr - t1.prevDr + 1e-12);
+    const pTheta = th0 + frac * (nth - th0);
+    const pR = r0 + frac * (nr - r0);
+    t1.perihelia.push({ theta: pTheta, r: pR });
+    if (t1.perihelia.length >= 2) {
+      const n = t1.perihelia.length;
+      const dTheta = t1.perihelia[n - 1].theta - t1.perihelia[n - 2].theta;
+      t1.lastDphi = (dTheta - 2 * Math.PI) * (180 / Math.PI);
+    }
+  }
+  t1.prevDr = curDr;
+
+  t1.r = nr; t1.kr = nkr; t1.theta = nth;
+  t1.tau += dtau;
+  t1.tExt += dtau * (t1.E0 / t1B(nr));
+  t1.phaseIn += dtau;
+
+  if (t1.trail.length > 2600) t1.trail.shift();
+  t1.trail.push({ x: nr * Math.cos(nth), y: nr * Math.sin(nth) });
+}
+
+function t1UpdateUI() {
+  const k = t1.kappa, g = t1.gamma, m = t1.m;
+  const dphiTheory = (180 / Math.PI) * 2 * Math.PI * (1 + 2 * g) * (k * k) / (m * m);
+  const dphiGR = (180 / Math.PI) * 6 * Math.PI * (k * k) / (m * m);
+
+  document.getElementById('t1DphiMeas').textContent =
+    t1.lastDphi !== null ? `${t1.lastDphi >= 0 ? '+' : ''}${t1.lastDphi.toFixed(2)} °/周` : '計測中...';
+  document.getElementById('t1DphiTheory').textContent =
+    `1PN理論: ${dphiTheory >= 0 ? '+' : ''}${dphiTheory.toFixed(2)}° (GR基準: +${dphiGR.toFixed(2)}°)`;
+
+  const clockRate = t1B(t1.r) / t1.E0;
+  document.getElementById('t1ClockRate').textContent = isFinite(clockRate) ? clockRate.toFixed(4) : '--';
+  document.getElementById('t1RadInfo').textContent = `r = ${t1.r.toFixed(2)} / ホライゾン 2κ = ${(2 * k).toFixed(2)}`;
+
+  const Hcur = t1H(t1.r, t1.kr);
+  const errH = isFinite(Hcur) ? Math.abs(Hcur - t1.E0) : 0;
+  document.getElementById('t1ErrH').textContent = errH.toExponential(2);
+  document.getElementById('t1E0Val').textContent = `E₀ = ${t1.E0.toFixed(5)}`;
+  document.getElementById('t1PeriCount').textContent = `${t1.perihelia.length} 回`;
+
+  const badge = document.getElementById('t1StatusBadge');
+  if (t1.collapsed) {
+    badge.className = 'badge badge-rose';
+    badge.textContent = 'ホライゾン崩壊';
+  } else if (Math.abs(g - 1.0) < 0.08) {
+    badge.className = 'badge badge-emerald';
+    badge.textContent = 'GR整合 (前進)';
+  } else if (g < -0.45) {
+    badge.className = 'badge badge-rose';
+    badge.textContent = 'スカラー型 (後退)';
+  } else {
+    badge.className = 'badge badge-amber';
+    badge.textContent = '空間曲率ズレ';
+  }
+}
+
+function t1Draw() {
+  // 左キャンバス：軌道
+  const { ctx, w, h } = setupCanvas(document.getElementById('c1Orbit'));
+  ctx.fillStyle = '#080c15';
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = w / 2, cy = h / 2;
+  const scale = Math.min(w, h) / 34;
+
+  // グリッド円
+  ctx.strokeStyle = 'rgba(36, 50, 77, 0.5)';
+  ctx.lineWidth = 1;
+  [5, 10, 14].forEach(rad => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad * scale, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // ホライゾン円 2κ
+  const rHor = 2 * t1.kappa * scale;
+  ctx.fillStyle = 'rgba(251, 113, 133, 0.14)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, Math.max(4, rHor), 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fb7185';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // 中央コア
+  ctx.fillStyle = '#f8fafc';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 軌道軌跡
+  if (t1.trail.length > 1) {
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < t1.trail.length; i++) {
+      const px = cx + t1.trail[i].x * scale;
+      const py = cy - t1.trail[i].y * scale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  // 近日点マーカー
+  t1.perihelia.forEach((p, idx) => {
+    const px = cx + p.r * Math.cos(p.theta) * scale;
+    const py = cy - p.r * Math.sin(p.theta) * scale;
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath();
+    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    if (idx >= t1.perihelia.length - 5) {
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '10px monospace';
+      ctx.fillText(`P${idx + 1}`, px + 5, py - 4);
+    }
+  });
+
+  // 凝縮体現在位置 & 180度対蹠影ライン
+  const ox = cx + t1.r * Math.cos(t1.theta) * scale;
+  const oy = cy - t1.r * Math.sin(t1.theta) * scale;
+  const ax = cx - t1.r * Math.cos(t1.theta) * scale;
+  const ay = cy + t1.r * Math.sin(t1.theta) * scale;
+
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(ox, oy);
+  ctx.lineTo(ax, ay);
+  ctx.stroke();
+  ctx.restore();
+
+  // 対蹠影マーカー
+  ctx.strokeStyle = 'rgba(167, 139, 250, 0.7)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(ax, ay, 5.5, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 回転する位相リング付き凝縮体
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.rotate(-t1.phaseIn * 2.5);
+  ctx.strokeStyle = '#34d399';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 9, 0, Math.PI * 1.45);
+  ctx.stroke();
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  if (t1.collapsed) {
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.9)';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('ホライゾン崩壊により安全停止', 14, 26);
+  }
+
+  // 右キャンバス：有効ポテンシャル
+  const { ctx: pctx, w: pw, h: ph } = setupCanvas(document.getElementById('c1Pot'));
+  pctx.fillStyle = '#080c15';
+  pctx.fillRect(0, 0, pw, ph);
+
+  const padL = 48, padR = 16, padT = 22, padB = 34;
+  const gw = pw - padL - padR, gh = ph - padT - padB;
+  const rMin = Math.max(2.05 * t1.kappa, 0.6), rMax = 16.0;
+  const vMin = 0.86, vMax = 1.06;
+
+  const mapX = r => padL + ((r - rMin) / (rMax - rMin)) * gw;
+  const mapY = v => padT + gh - ((v - vMin) / (vMax - vMin)) * gh;
+
+  // グリッド
+  pctx.strokeStyle = 'rgba(36, 50, 77, 0.5)';
+  pctx.lineWidth = 1;
+  pctx.font = '10px monospace';
+  pctx.fillStyle = '#94a3b8';
+  [0.88, 0.92, 0.96, 1.00, 1.04].forEach(v => {
+    const yy = mapY(v);
+    pctx.beginPath(); pctx.moveTo(padL, yy); pctx.lineTo(pw - padR, yy); pctx.stroke();
+    pctx.fillText(v.toFixed(2), 8, yy + 3);
+  });
+  [2, 5, 8, 11, 14].forEach(r => {
+    if (r < rMin) return;
+    const xx = mapX(r);
+    pctx.beginPath(); pctx.moveTo(xx, padT); pctx.lineTo(xx, ph - padB); pctx.stroke();
+    pctx.fillText(`r=${r}`, xx - 10, ph - 12);
+  });
+
+  // ポテンシャル曲線
+  pctx.beginPath();
+  pctx.strokeStyle = '#38bdf8';
+  pctx.lineWidth = 2;
+  let started = false;
+  for (let i = 0; i <= 240; i++) {
+    const r = rMin + (i / 240) * (rMax - rMin);
+    const B = t1B(r);
+    if (B <= 0.01) continue;
+    const V = Math.sqrt(B * (1 + (t1.m * t1.m) / (r * r)));
+    const xx = mapX(r), yy = mapY(Math.max(vMin - 0.05, Math.min(vMax + 0.05, V)));
+    if (!started) { pctx.moveTo(xx, yy); started = true; }
+    else pctx.lineTo(xx, yy);
+  }
+  pctx.stroke();
+
+  // E0 水平線
+  const ey = mapY(t1.E0);
+  pctx.save();
+  pctx.setLineDash([5, 4]);
+  pctx.strokeStyle = '#fbbf24';
+  pctx.lineWidth = 1.5;
+  pctx.beginPath(); pctx.moveTo(padL, ey); pctx.lineTo(pw - padR, ey); pctx.stroke();
+  pctx.restore();
+  pctx.fillStyle = '#fbbf24';
+  pctx.fillText(`E₀=${t1.E0.toFixed(3)}`, padL + 6, ey - 6);
+
+  // 現在位置ドット
+  const curX = mapX(Math.max(rMin, Math.min(rMax, t1.r)));
+  pctx.fillStyle = '#34d399';
+  pctx.beginPath();
+  pctx.arc(curX, ey, 5.5, 0, Math.PI * 2);
+  pctx.fill();
+}
+
+// Tab 1 イベント
+['t1Kappa', 't1Gamma', 't1M'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    t1.kappa = parseFloat(document.getElementById('t1Kappa').value);
+    t1.gamma = parseFloat(document.getElementById('t1Gamma').value);
+    t1.m = parseFloat(document.getElementById('t1M').value);
+    document.getElementById('t1KappaVal').textContent = t1.kappa.toFixed(2);
+    document.getElementById('t1GammaVal').textContent = t1.gamma.toFixed(2);
+    document.getElementById('t1MVal').textContent = t1.m.toFixed(2);
+    t1Reset();
+  });
+});
+function t1SetGamma(val) {
+  t1.gamma = val;
+  document.getElementById('t1Gamma').value = val;
+  document.getElementById('t1GammaVal').textContent = val.toFixed(2);
+  t1Reset();
+}
+document.getElementById('t1PresetGR').addEventListener('click', () => t1SetGamma(1.0));
+document.getElementById('t1PresetStepA').addEventListener('click', () => t1SetGamma(0.0));
+document.getElementById('t1PresetScalar').addEventListener('click', () => t1SetGamma(-1.0));
+document.getElementById('t1PlayPause').addEventListener('click', (e) => {
+  t1.running = !t1.running;
+  e.target.textContent = t1.running ? '一時停止' : '再開';
+});
+document.getElementById('t1Reset').addEventListener('click', t1Reset);
+
+// ============================================================
+// TAB 2: カンニングなし3波実測 (ADM大域拘束)
+// ============================================================
+const T2N = 240;
+const t2 = {
+  kappa: 0.55, freq: 1.0, eta: 0.0,
+  dt: 0.24, t: 0, running: true,
+  f: new Float64Array(T2N),
+  h: new Float64Array(T2N),
+  cL: new Float64Array(T2N),
+  cM: new Float64Array(T2N),
+  damp: new Float64Array(T2N),
+  waves: []
+};
+
+function makeWaveState() {
+  return {
+    reCur: new Float64Array(T2N), imCur: new Float64Array(T2N),
+    rePrev: new Float64Array(T2N), imPrev: new Float64Array(T2N),
+    reNext: new Float64Array(T2N), imNext: new Float64Array(T2N),
+    ctRe: new Float64Array(T2N), ctIm: new Float64Array(T2N),
+    cxRe: new Float64Array(T2N), cxIm: new Float64Array(T2N),
+    amp2: new Float64Array(T2N)
+  };
+}
+
+function t2BuildMetric() {
+  const xc = 120, r0 = 24.0;
+  for (let i = 0; i < T2N; i++) {
+    const phi = t2.kappa / Math.sqrt(1 + Math.pow((i - xc) / r0, 2));
+    const chi = 1 + 0.5 * phi;
+    const N = (1 - 0.5 * phi) / chi;
+    const f = N * N;
+    const h = Math.pow(chi, 4);
+    const hL = Math.pow(h, 1 + t2.eta);
+    t2.f[i] = f;
+    t2.h[i] = h;
+    t2.cL[i] = Math.sqrt(Math.max(1e-4, f / hL));
+    t2.cM[i] = Math.sqrt(Math.max(1e-4, f / h));
+    // スポンジ層
+    let d = 0;
+    if (i < 12) d = 0.08 * Math.pow((12 - i) / 12, 2);
+    else if (i > 224) d = 0.08 * Math.pow((i - 224) / 16, 2);
+    t2.damp[i] = d;
+  }
+}
+
+function t2Reset() {
+  t2.t = 0;
+  t2BuildMetric();
+  t2.waves = [makeWaveState(), makeWaveState(), makeWaveState()];
+  t2Draw();
+}
+
+function t2StepWave(wObj, cArr, mVal, omega) {
+  const dt = t2.dt, dt2 = dt * dt, m2 = mVal * mVal;
+  const reC = wObj.reCur, imC = wObj.imCur;
+  const reP = wObj.rePrev, imP = wObj.imPrev;
+  const reN = wObj.reNext, imN = wObj.imNext;
+
+  for (let i = 1; i < T2N - 1; i++) {
+    const cR = 0.5 * (cArr[i] + cArr[i + 1]);
+    const cL = 0.5 * (cArr[i] + cArr[i - 1]);
+    const lapRe = cArr[i] * (cR * (reC[i + 1] - reC[i]) - cL * (reC[i] - reC[i - 1]));
+    const lapIm = cArr[i] * (cR * (imC[i + 1] - imC[i]) - cL * (imC[i] - imC[i - 1]));
+    const invD = 1 / (1 + t2.damp[i]);
+    reN[i] = (2 * reC[i] - reP[i] + dt2 * (lapRe - m2 * t2.f[i] * reC[i])) * invD;
+    imN[i] = (2 * imC[i] - imP[i] + dt2 * (lapIm - m2 * t2.f[i] * imC[i])) * invD;
+  }
+  // 注入点 x = 12
+  const ramp = Math.min(1, t2.t / 15.0);
+  reN[12] = ramp * Math.cos(-omega * (t2.t + dt));
+  imN[12] = ramp * Math.sin(-omega * (t2.t + dt));
+
+  // スワップ & EMA相関更新（外場 f, h は一切使わない）
+  const alpha = 0.06;
+  for (let i = 0; i < T2N; i++) {
+    reP[i] = reC[i]; imP[i] = imC[i];
+    reC[i] = reN[i]; imC[i] = imN[i];
+  }
+  for (let i = 28; i <= 212; i++) {
+    // 時間相関 psiCur * conj(psiPrev)
+    const tr = reC[i] * reP[i] + imC[i] * imP[i];
+    const ti = imC[i] * reP[i] - reC[i] * imP[i];
+    wObj.ctRe[i] += alpha * (tr - wObj.ctRe[i]);
+    wObj.ctIm[i] += alpha * (ti - wObj.ctIm[i]);
+    // 空間相関 psi[i+1] * conj(psi[i])
+    const xr = reC[i + 1] * reC[i] + imC[i + 1] * imC[i];
+    const xi = imC[i + 1] * reC[i] - reC[i + 1] * imC[i];
+    wObj.cxRe[i] += alpha * (xr - wObj.cxRe[i]);
+    wObj.cxIm[i] += alpha * (xi - wObj.cxIm[i]);
+    wObj.amp2[i] += alpha * ((reC[i] * reC[i] + imC[i] * imC[i]) - wObj.amp2[i]);
+  }
+}
+
+function t2Step() {
+  const m = 0.16 * t2.freq;
+  t2StepWave(t2.waves[0], t2.cL, 0.0, 0.26 * t2.freq);
+  t2StepWave(t2.waves[1], t2.cM, m,   0.22 * t2.freq);
+  t2StepWave(t2.waves[2], t2.cM, m,   0.36 * t2.freq);
+  t2.t += t2.dt;
+}
+
+function t2MeasureAt(i) {
+  const wL = t2.waves[0], w1 = t2.waves[1], w2 = t2.waves[2];
+  if (wL.amp2[i] < 0.05 || w1.amp2[i] < 0.05 || w2.amp2[i] < 0.05) return null;
+  const omL = Math.abs(Math.atan2(wL.ctIm[i], wL.ctRe[i])) / t2.dt;
+  const kL  = Math.abs(Math.atan2(wL.cxIm[i], wL.cxRe[i]));
+  const om1 = Math.abs(Math.atan2(w1.ctIm[i], w1.ctRe[i])) / t2.dt;
+  const k1  = Math.abs(Math.atan2(w1.cxIm[i], w1.cxRe[i]));
+  const om2 = Math.abs(Math.atan2(w2.ctIm[i], w2.ctRe[i])) / t2.dt;
+  const k2  = Math.abs(Math.atan2(w2.cxIm[i], w2.cxRe[i]));
+  if (kL < 0.02 || k2 <= k1 + 0.03) return null;
+  const vLight = omL / kL;
+  const num = Math.max(1e-6, om2 * om2 - om1 * om1);
+  const den = Math.max(1e-6, k2 * k2 - k1 * k1);
+  const vMatter = Math.sqrt(num / den);
+  const cIn = vLight / vMatter;
+  if (!isFinite(cIn) || cIn <= 0 || cIn > 2.5) return null;
+  return { vLight, vMatter, cIn };
+}
+
+function t2Draw() {
+  // 上キャンバス：3波の生波形
+  const { ctx, w, h } = setupCanvas(document.getElementById('c2Waves'));
+  ctx.fillStyle = '#080c15';
+  ctx.fillRect(0, 0, w, h);
+
+  const x0 = 30, x1 = 210;
+  const padL = 44, padR = 16;
+  const gw = w - padL - padR;
+  const mapX = i => padL + ((i - x0) / (x1 - x0)) * gw;
+
+  // コア帯ハイライト
+  const coreL = mapX(96), coreR = mapX(144);
+  const grad = ctx.createLinearGradient(coreL, 0, coreR, 0);
+  grad.addColorStop(0, 'rgba(56,189,248,0)');
+  grad.addColorStop(0.5, 'rgba(56,189,248,0.13)');
+  grad.addColorStop(1, 'rgba(56,189,248,0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(coreL, 0, coreR - coreL, h);
+
+  const lanes = [
+    { idx: 0, color: '#38bdf8', label: 'ψ_L',  cy: h * 0.20 },
+    { idx: 1, color: '#34d399', label: 'ψ_M1', cy: h * 0.50 },
+    { idx: 2, color: '#fbbf24', label: 'ψ_M2', cy: h * 0.80 }
+  ];
+  const ampScale = h * 0.12;
+  ctx.font = '11px monospace';
+  lanes.forEach(ln => {
+    ctx.strokeStyle = 'rgba(36,50,77,0.5)';
+    ctx.beginPath(); ctx.moveTo(padL, ln.cy); ctx.lineTo(w - padR, ln.cy); ctx.stroke();
+    ctx.fillStyle = ln.color;
+    ctx.fillText(ln.label, 8, ln.cy + 4);
+
+    const arr = t2.waves[ln.idx].reCur;
+    ctx.beginPath();
+    ctx.strokeStyle = ln.color;
+    ctx.lineWidth = 1.6;
+    for (let i = x0; i <= x1; i++) {
+      const px = mapX(i), py = ln.cy - arr[i] * ampScale;
+      if (i === x0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  });
+
+  // 下キャンバス：速度実測グラフ
+  const { ctx: sctx, w: sw, h: sh } = setupCanvas(document.getElementById('c2Speed'));
+  sctx.fillStyle = '#080c15';
+  sctx.fillRect(0, 0, sw, sh);
+
+  const padT = 18, padB = 28;
+  const sgw = sw - padL - padR, sgh = sh - padT - padB;
+  const sMapX = i => padL + ((i - x0) / (x1 - x0)) * sgw;
+  const sMapY = v => padT + sgh - (v / 1.35) * sgh;
+
+  sctx.strokeStyle = 'rgba(36,50,77,0.5)';
+  sctx.fillStyle = '#94a3b8';
+  sctx.font = '10px monospace';
+  [0.2, 0.5, 0.8, 1.0, 1.2].forEach(v => {
+    const yy = sMapY(v);
+    sctx.beginPath(); sctx.moveTo(padL, yy); sctx.lineTo(sw - padR, yy); sctx.stroke();
+    sctx.fillText(v.toFixed(1), 10, yy + 3);
+  });
+
+  // c = 1.0 基準線
+  sctx.save();
+  sctx.setLineDash([5, 4]);
+  sctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+  sctx.beginPath(); sctx.moveTo(padL, sMapY(1.0)); sctx.lineTo(sw - padR, sMapY(1.0)); sctx.stroke();
+  sctx.restore();
+
+  const pts = [];
+  for (let i = x0; i <= x1; i++) {
+    const m = t2MeasureAt(i);
+    if (m) pts.push({ i, ...m });
+  }
+
+  function plotSeries(key, color, lw) {
+    sctx.beginPath();
+    sctx.strokeStyle = color;
+    sctx.lineWidth = lw;
+    let prevI = -99;
+    pts.forEach(p => {
+      const px = sMapX(p.i), py = sMapY(Math.min(1.35, Math.max(0, p[key])));
+      if (p.i !== prevI + 1) sctx.moveTo(px, py);
+      else sctx.lineTo(px, py);
+      prevI = p.i;
+    });
+    sctx.stroke();
+  }
+
+  plotSeries('vLight', '#38bdf8', 1.8);
+  plotSeries('vMatter', '#fbbf24', 1.8);
+  plotSeries('cIn', '#34d399', 2.4);
+
+  // 凡例
+  sctx.font = '11px sans-serif';
+  sctx.fillStyle = '#34d399'; sctx.fillText('━ c_内,真 (外場非参照)', padL + 10, padT + 12);
+  sctx.fillStyle = '#38bdf8'; sctx.fillText('━ v_光 (外測)', padL + 165, padT + 12);
+  sctx.fillStyle = '#fbbf24'; sctx.fillText('━ v_物質上限 (外測)', padL + 265, padT + 12);
+
+  // コア中心 x=120 指標更新
+  const centerM = t2MeasureAt(120);
+  const badge = document.getElementById('t2StatusBadge');
+  if (centerM) {
+    document.getElementById('t2VLight').textContent = centerM.vLight.toFixed(4);
+    document.getElementById('t2VMatter').textContent = centerM.vMatter.toFixed(4);
+    document.getElementById('t2CIn').textContent = centerM.cIn.toFixed(4);
+    const dev = Math.abs(centerM.cIn - 1.0);
+    if (Math.abs(t2.eta) > 0.01 && dev > 0.025) {
+      badge.className = 'badge badge-rose'; badge.textContent = '等価原理の破れを検出';
+    } else if (dev > 0.04) {
+      badge.className = 'badge badge-amber'; badge.textContent = '分解能限界で崩れ';
+    } else {
+      badge.className = 'badge badge-emerald'; badge.textContent = '創発・光速一定 (合格)';
+    }
+  } else {
+    document.getElementById('t2VLight').textContent = '--';
+    document.getElementById('t2VMatter').textContent = '--';
+    document.getElementById('t2CIn').textContent = '--';
+    badge.className = 'badge badge-cyan'; badge.textContent = '波面到達待ち';
+  }
+}
+
+['t2Kappa', 't2Freq', 't2Eta'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    t2.kappa = parseFloat(document.getElementById('t2Kappa').value);
+    t2.freq = parseFloat(document.getElementById('t2Freq').value);
+    t2.eta = parseFloat(document.getElementById('t2Eta').value);
+    document.getElementById('t2KappaVal').textContent = t2.kappa.toFixed(2);
+    document.getElementById('t2FreqVal').textContent = t2.freq.toFixed(2);
+    document.getElementById('t2EtaVal').textContent = t2.eta.toFixed(2);
+    t2Reset();
+  });
+});
+document.getElementById('t2PlayPause').addEventListener('click', (e) => {
+  t2.running = !t2.running;
+  e.target.textContent = t2.running ? '一時停止' : '再開';
+});
+document.getElementById('t2Reset').addEventListener('click', t2Reset);
+
+// ============================================================
+// TAB 3: 1枚場の限界 & PPN反証
+// ============================================================
+const T3N = 240;
+const t3 = {
+  mode: 'phi4', A0: 1.0, lam: 1.0, v0: 0.75, s0: 1.20,
+  dt: 0.10, t: 0, unstable: false, done: false,
+  cMeas: null, xR: 120,
+  re: new Float64Array(T3N), im: new Float64Array(T3N),
+  vre: new Float64Array(T3N), vim: new Float64Array(T3N),
+  dphi: new Float64Array(T3N), dphit: new Float64Array(T3N),
+  // 右カラム PPN
+  ppnModel: 'linear', s: 0.30, rk: 1.00
+};
+
+function t3TheoryC() {
+  if (t3.mode === 'phi4') {
+    const num = t3.lam * t3.A0 * t3.A0;
+    const den = 2 + 3 * t3.lam * t3.A0 * t3.A0;
+    if (1 + t3.lam * t3.A0 * t3.A0 <= 0.1 || num < 0 || den <= 0) return NaN;
+    return Math.sqrt(num / den);
+  }
+  if (t3.mode === 'dbiT') return Math.sqrt(Math.max(0, 1 - t3.v0 * t3.v0));
+  return 1 / Math.sqrt(1 + t3.s0 * t3.s0);
+}
+
+function t3ResetWave() {
+  t3.t = 0; t3.unstable = false; t3.done = false;
+  t3.cMeas = null; t3.xR = 120;
+  if (t3.mode === 'phi4') {
+    const w2 = 1 + t3.lam * t3.A0 * t3.A0;
+    if (w2 <= 0.1) { t3.unstable = true; t3UpdateScalarUI(); t3DrawWave(); t3DrawCurve(); return; }
+    const om0 = Math.sqrt(w2);
+    for (let i = 0; i < T3N; i++) {
+      const th = 0.04 * Math.exp(-Math.pow((i - 120) / 7.0, 2));
+      t3.re[i] = t3.A0 * Math.cos(th);
+      t3.im[i] = t3.A0 * Math.sin(th);
+      t3.vre[i] = om0 * t3.im[i];
+      t3.vim[i] = -om0 * t3.re[i];
+    }
+  } else {
+    const amp = t3.mode === 'dbiT' ? 0.015 : 0.02;
+    for (let i = 0; i < T3N; i++) {
+      t3.dphi[i] = amp * Math.exp(-Math.pow((i - 120) / 5.0, 2));
+      t3.dphit[i] = 0;
+    }
+  }
+  t3UpdateScalarUI();
+  t3DrawWave();
+  t3DrawCurve();
+}
+
+function t3StepScalar() {
+  if (t3.unstable || t3.done) return;
+  const dt = t3.dt;
+  if (t3.mode === 'phi4') {
+    const accel = (re, im, aRe, aIm) => {
+      for (let i = 0; i < T3N; i++) {
+        const im1 = (i - 1 + T3N) % T3N, ip1 = (i + 1) % T3N;
+        const lapR = re[ip1] - 2 * re[i] + re[im1];
+        const lapI = im[ip1] - 2 * im[i] + im[im1];
+        const m2eff = 1 + t3.lam * (re[i] * re[i] + im[i] * im[i]);
+        aRe[i] = lapR - m2eff * re[i];
+        aIm[i] = lapI - m2eff * im[i];
+      }
+    };
+    const k1r = new Float64Array(T3N), k1i = new Float64Array(T3N);
+    const k2r = new Float64Array(T3N), k2i = new Float64Array(T3N);
+    const tr = new Float64Array(T3N), ti = new Float64Array(T3N);
+    // 2次ベレ/速度ベルレで高速安定積分
+    accel(t3.re, t3.im, k1r, k1i);
+    for (let i = 0; i < T3N; i++) {
+      tr[i] = t3.re[i] + dt * t3.vre[i] + 0.5 * dt * dt * k1r[i];
+      ti[i] = t3.im[i] + dt * t3.vim[i] + 0.5 * dt * dt * k1i[i];
+    }
+    accel(tr, ti, k2r, k2i);
+    let maxA = 0;
+    for (let i = 0; i < T3N; i++) {
+      t3.re[i] = tr[i]; t3.im[i] = ti[i];
+      t3.vre[i] += 0.5 * dt * (k1r[i] + k2r[i]);
+      t3.vim[i] += 0.5 * dt * (k1i[i] + k2i[i]);
+      const a = Math.hypot(t3.re[i], t3.im[i]);
+      if (!isFinite(a) || a > maxA) maxA = a;
+    }
+    if (!isFinite(maxA) || maxA > 4.0 * t3.A0) { t3.unstable = true; return; }
+  } else {
+    const vbg = t3.mode === 'dbiT' ? t3.v0 : 0.0;
+    const sbg = t3.mode === 'dbiS' ? t3.s0 : 0.0;
+    const dbiAcc = (dp, dpt, out) => {
+      for (let i = 0; i < T3N; i++) {
+        const im1 = (i - 1 + T3N) % T3N, ip1 = (i + 1) % T3N;
+        const phit = vbg + dpt[i];
+        const phix = sbg + 0.5 * (dp[ip1] - dp[im1]);
+        const phixx = dp[ip1] - 2 * dp[i] + dp[im1];
+        const phitx = 0.5 * (dpt[ip1] - dpt[im1]);
+        out[i] = ((1 - phit * phit) * phixx + 2 * phit * phix * phitx) / (1 + phix * phix);
+      }
+    };
+    const a1 = new Float64Array(T3N), a2 = new Float64Array(T3N);
+    const np = new Float64Array(T3N), npt = new Float64Array(T3N);
+    dbiAcc(t3.dphi, t3.dphit, a1);
+    for (let i = 0; i < T3N; i++) {
+      np[i] = t3.dphi[i] + dt * t3.dphit[i] + 0.5 * dt * dt * a1[i];
+      npt[i] = t3.dphit[i] + dt * a1[i];
+    }
+    dbiAcc(np, npt, a2);
+    for (let i = 0; i < T3N; i++) {
+      t3.dphi[i] = np[i];
+      t3.dphit[i] = t3.dphit[i] + 0.5 * dt * (a1[i] + a2[i]);
+      if (!isFinite(t3.dphi[i]) || Math.abs(t3.dphi[i]) > 2.0) { t3.unstable = true; return; }
+    }
+  }
+  t3.t += dt;
+
+  // 右進行ピーク抽出
+  if (t3.t > 12) {
+    const prof = t3GetProfile();
+    let bestI = 125, bestV = -1e9;
+    for (let i = 125; i <= 228; i++) {
+      if (prof[i] > bestV) { bestV = prof[i]; bestI = i; }
+    }
+    if (bestI > 125 && bestI < 228) {
+      const yL = prof[bestI - 1], yC = prof[bestI], yR = prof[bestI + 1];
+      const den = yL - 2 * yC + yR;
+      const shift = Math.abs(den) > 1e-12 ? 0.5 * (yL - yR) / den : 0;
+      t3.xR = bestI + Math.max(-0.5, Math.min(0.5, shift));
+      t3.cMeas = (t3.xR - 120) / t3.t;
+      if (t3.xR > 220) t3.done = true;
+    }
+  }
+}
+
+function t3GetProfile() {
+  const out = new Float64Array(T3N);
+  if (t3.mode === 'phi4') {
+    const om0 = Math.sqrt(Math.max(0.1, 1 + t3.lam * t3.A0 * t3.A0));
+    const c = Math.cos(om0 * t3.t), s = Math.sin(om0 * t3.t);
+    for (let i = 0; i < T3N; i++) {
+      const rr = t3.re[i] * c - t3.im[i] * s;
+      const ri = t3.im[i] * c + t3.re[i] * s;
+      out[i] = Math.atan2(ri, rr);
+    }
+  } else {
+    for (let i = 0; i < T3N; i++) out[i] = t3.dphi[i];
+  }
+  return out;
+}
+
+function t3UpdateScalarUI() {
+  const ct = t3TheoryC();
+  document.getElementById('t3CMeas').textContent = t3.cMeas !== null ? t3.cMeas.toFixed(3) : '--';
+  document.getElementById('t3CTheo').textContent = isFinite(ct) ? ct.toFixed(3) : '虚数(不安定)';
+  document.getElementById('t3Time').textContent = t3.t.toFixed(1);
+  const b = document.getElementById('t3ScalarBadge');
+  if (t3.unstable || !isFinite(ct)) {
+    b.className = 'badge badge-rose'; b.textContent = '変調不安定・崩壊';
+  } else if (t3.mode === 'phi4') {
+    b.className = 'badge badge-amber'; b.textContent = '反重力側 (濃いと加速)';
+  } else if (t3.mode === 'dbiT') {
+    b.className = 'badge badge-emerald'; b.textContent = '重力型減速 (等方)';
+  } else {
+    b.className = 'badge badge-rose'; b.textContent = '複屈折あり (c⊥=1.00)';
+  }
+}
+
+function t3DrawWave() {
+  const { ctx, w, h } = setupCanvas(document.getElementById('c3Wave'));
+  ctx.fillStyle = '#080c15';
+  ctx.fillRect(0, 0, w, h);
+
+  const prof = t3GetProfile();
+  const midY = h * 0.65;
+  const maxRef = t3.mode === 'phi4' ? 0.045 : 0.022;
+  const mapX = i => (i / (T3N - 1)) * w;
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.6)';
+  ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(mapX(120), 0); ctx.lineTo(mapX(120), h); ctx.stroke();
+
+  // 理論位置破線
+  const ct = t3TheoryC();
+  if (isFinite(ct) && t3.t > 0) {
+    const tx = mapX(Math.min(T3N - 1, 120 + ct * t3.t));
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#34d399';
+    ctx.beginPath(); ctx.moveTo(tx, 10); ctx.lineTo(tx, h - 10); ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.beginPath();
+  ctx.strokeStyle = t3.unstable ? '#fb7185' : '#38bdf8';
+  ctx.lineWidth = 1.8;
+  for (let i = 0; i < T3N; i++) {
+    const px = mapX(i);
+    const py = midY - Math.max(-1.8, Math.min(1.8, prof[i] / maxRef)) * (h * 0.48);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  if (t3.cMeas !== null) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(mapX(t3.xR), midY - 20, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  if (t3.unstable) {
+    ctx.fillStyle = '#fb7185'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('変調不安定により崩壊停止', 12, 22);
+  }
+}
+
+function t3DrawCurve() {
+  const { ctx, w, h } = setupCanvas(document.getElementById('c3Curve'));
+  ctx.fillStyle = '#080c15';
+  ctx.fillRect(0, 0, w, h);
+
+  const padL = 42, padR = 14, padT = 16, padB = 26;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const pMin = t3.mode === 'phi4' ? 0.4 : 0.0;
+  const pMax = t3.mode === 'phi4' ? 2.2 : (t3.mode === 'dbiT' ? 0.95 : 2.5);
+  const mapX = p => padL + ((p - pMin) / (pMax - pMin)) * gw;
+  const mapY = c => padT + gh - (c / 1.15) * gh;
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.5)';
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+  [0.0, 0.5, 1.0].forEach(c => {
+    const yy = mapY(c);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    ctx.fillText(c.toFixed(1), 8, yy + 3);
+  });
+
+  if (t3.mode === 'dbiS') {
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#fb7185';
+    ctx.beginPath(); ctx.moveTo(padL, mapY(1.0)); ctx.lineTo(w - padR, mapY(1.0)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#fb7185'; ctx.fillText('c⊥ = 1.00 (複屈折ギャップ)', padL + 8, mapY(1.0) - 5);
+  }
+
+  ctx.beginPath();
+  ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+  let started = false;
+  for (let i = 0; i <= 100; i++) {
+    const p = pMin + (i / 100) * (pMax - pMin);
+    let c = NaN;
+    if (t3.mode === 'phi4') {
+      const n = t3.lam * p * p, d = 2 + 3 * t3.lam * p * p;
+      if (n >= 0 && d > 0 && 1 + t3.lam * p * p > 0.1) c = Math.sqrt(n / d);
+    } else if (t3.mode === 'dbiT') {
+      c = Math.sqrt(Math.max(0, 1 - p * p));
+    } else {
+      c = 1 / Math.sqrt(1 + p * p);
+    }
+    if (!isFinite(c)) continue;
+    const xx = mapX(p), yy = mapY(c);
+    if (!started) { ctx.moveTo(xx, yy); started = true; } else ctx.lineTo(xx, yy);
+  }
+  ctx.stroke();
+
+  const curP = t3.mode === 'phi4' ? t3.A0 : (t3.mode === 'dbiT' ? t3.v0 : t3.s0);
+  if (t3.cMeas !== null && isFinite(t3.cMeas)) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(mapX(curP), mapY(Math.min(1.15, t3.cMeas)), 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// Tab 3 右カラム：PPN反証マップ
+function t3CalcPPN(s, rk, model) {
+  if (model === 'linear') {
+    return { gamma: rk * (1 - s) / (1 + rk * s), beta: -(1 - s) / (2 * s) };
+  }
+  return { gamma: rk * (1 + s) / (1 + rk * s), beta: 1.5 - 1 / (2 * s) };
+}
+
+function t3DrawPPN() {
+  const { gamma, beta } = t3CalcPPN(t3.s, t3.rk, t3.ppnModel);
+  const precRatio = (2 + 2 * gamma - beta) / 3;
+  const lightRatio = (1 + gamma) / 2;
+
+  document.getElementById('t3GamOut').textContent = gamma.toFixed(3);
+  document.getElementById('t3BetOut').textContent = beta.toFixed(3);
+  document.getElementById('t3PrecOut').textContent = `${(precRatio * 100).toFixed(1)}%`;
+  document.getElementById('t3LightOut').textContent = `${(lightRatio * 100).toFixed(1)}%`;
+
+  const badge = document.getElementById('t3PpnBadge');
+  if (Math.abs(gamma - 1) < 0.04 && Math.abs(beta - 1) < 0.04) {
+    badge.className = 'badge badge-emerald'; badge.textContent = 'GR完全一致 (1, 1)';
+  } else if (t3.ppnModel === 'linear') {
+    badge.className = 'badge badge-rose'; badge.textContent = 'GR不一致 (β < 0 禁止帯)';
+  } else {
+    badge.className = 'badge badge-amber'; badge.textContent = '調整中 (s=1, r_k=1で一致)';
+  }
+
+  const { ctx, w, h } = setupCanvas(document.getElementById('c3PpnMap'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+
+  const padL = 42, padR = 16, padT = 16, padB = 28;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const mapX = g => padL + (g / 1.8) * gw;
+  const mapY = b => padT + gh - ((b + 2.5) / 4.3) * gh;
+
+  // 線形型の到達可能域 (β < 0)
+  if (t3.ppnModel === 'linear') {
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.12)';
+    ctx.fillRect(padL, mapY(0), gw, mapY(-2.5) - mapY(0));
+    ctx.fillStyle = '#fb7185'; ctx.font = '11px sans-serif';
+    ctx.fillText('線形誘導型の到達域 (常に β < 0)', padL + 8, mapY(-0.35));
+  }
+
+  // 軸グリッド
+  ctx.strokeStyle = 'rgba(36,50,77,0.6)'; ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+  [0, 0.5, 1.0, 1.5].forEach(g => {
+    const xx = mapX(g);
+    ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, h - padB); ctx.stroke();
+    ctx.fillText(`γ=${g}`, xx - 10, h - 10);
+  });
+  [-2, -1, 0, 1].forEach(b => {
+    const yy = mapY(b);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    ctx.fillText(b.toFixed(0), 14, yy + 3);
+  });
+
+  // 固定 rk での s 軌跡
+  ctx.beginPath();
+  ctx.strokeStyle = t3.ppnModel === 'linear' ? '#fb7185' : '#a78bfa';
+  ctx.lineWidth = 2;
+  const sMin = t3.ppnModel === 'linear' ? 0.15 : 0.20;
+  const sMax = t3.ppnModel === 'linear' ? 0.96 : 2.50;
+  for (let i = 0; i <= 80; i++) {
+    const ss = sMin + (i / 80) * (sMax - sMin);
+    const pt = t3CalcPPN(ss, t3.rk, t3.ppnModel);
+    const xx = mapX(Math.min(1.8, Math.max(0, pt.gamma)));
+    const yy = mapY(Math.min(1.8, Math.max(-2.5, pt.beta)));
+    if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+  }
+  ctx.stroke();
+
+  // GR正解点 (1, 1)
+  ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(mapX(1), mapY(1), 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px monospace';
+  ctx.fillText('GR (1, 1)', mapX(1) + 10, mapY(1) + 4);
+
+  // 現在点
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(mapX(Math.min(1.8, Math.max(0, gamma))), mapY(Math.min(1.8, Math.max(-2.5, beta))), 5.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 下部バーグラフ
+  const { ctx: bctx, w: bw, h: bh } = setupCanvas(document.getElementById('c3PpnBars'));
+  bctx.fillStyle = '#080c15'; bctx.fillRect(0, 0, bw, bh);
+  const bars = [
+    { label: '近日点移動 (GR比)', val: precRatio, color: '#fbbf24', y: 28 },
+    { label: '光の曲がり (GR比)', val: lightRatio, color: '#38bdf8', y: 68 }
+  ];
+  const barL = 135, barW = bw - barL - 50;
+  const x100 = barL + barW * 0.5; // 200%スケールで中央が100%
+  bctx.save(); bctx.setLineDash([4, 3]); bctx.strokeStyle = '#34d399';
+  bctx.beginPath(); bctx.moveTo(x100, 10); bctx.lineTo(x100, bh - 10); bctx.stroke();
+  bctx.restore();
+  bctx.fillStyle = '#34d399'; bctx.font = '10px monospace'; bctx.fillText('GR 100%', x100 - 20, 14);
+
+  bars.forEach(b => {
+    bctx.fillStyle = '#cbd5e1'; bctx.font = '11px sans-serif';
+    bctx.fillText(b.label, 10, b.y + 13);
+    bctx.fillStyle = '#162033'; bctx.fillRect(barL, b.y, barW, 18);
+    const wVal = Math.max(0, Math.min(barW, (b.val / 2.0) * barW));
+    bctx.fillStyle = b.color; bctx.fillRect(barL, b.y, wVal, 18);
+    bctx.fillStyle = '#f8fafc'; bctx.font = '11px monospace';
+    bctx.fillText(`${(b.val * 100).toFixed(0)}%`, barL + barW + 6, b.y + 13);
+  });
+}
+
+// Tab 3 イベント
+function t3SetScalarMode(m) {
+  t3.mode = m;
+  ['t3ModePhi4', 't3ModeDbiT', 't3ModeDbiS'].forEach(id => document.getElementById(id).classList.remove('btn-active'));
+  document.getElementById(m === 'phi4' ? 't3ModePhi4' : (m === 'dbiT' ? 't3ModeDbiT' : 't3ModeDbiS')).classList.add('btn-active');
+  document.getElementById('t3CtrlA0').style.display = m === 'phi4' ? 'flex' : 'none';
+  document.getElementById('t3CtrlLam').style.display = m === 'phi4' ? 'flex' : 'none';
+  document.getElementById('t3CtrlV0').style.display = m === 'dbiT' ? 'flex' : 'none';
+  document.getElementById('t3CtrlS0').style.display = m === 'dbiS' ? 'flex' : 'none';
+  t3ResetWave();
+}
+document.getElementById('t3ModePhi4').addEventListener('click', () => t3SetScalarMode('phi4'));
+document.getElementById('t3ModeDbiT').addEventListener('click', () => t3SetScalarMode('dbiT'));
+document.getElementById('t3ModeDbiS').addEventListener('click', () => t3SetScalarMode('dbiS'));
+document.getElementById('t3Refire').addEventListener('click', t3ResetWave);
+
+['t3A0', 't3Lam', 't3V0', 't3S0'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    t3.A0 = parseFloat(document.getElementById('t3A0').value);
+    t3.lam = parseFloat(document.getElementById('t3Lam').value);
+    t3.v0 = parseFloat(document.getElementById('t3V0').value);
+    t3.s0 = parseFloat(document.getElementById('t3S0').value);
+    document.getElementById('t3A0Val').textContent = t3.A0.toFixed(1);
+    document.getElementById('t3LamVal').textContent = t3.lam.toFixed(1);
+    document.getElementById('t3V0Val').textContent = t3.v0.toFixed(2);
+    document.getElementById('t3S0Val').textContent = t3.s0.toFixed(2);
+    t3ResetWave();
+  });
+});
+
+function t3SetPpnModel(m) {
+  t3.ppnModel = m;
+  document.getElementById('t3PpnLin').classList.toggle('btn-active', m === 'linear');
+  document.getElementById('t3PpnRec').classList.toggle('btn-active', m === 'reciprocal');
+  const sEl = document.getElementById('t3S');
+  if (m === 'linear') {
+    sEl.min = 0.05; sEl.max = 0.95; sEl.step = 0.01; sEl.value = 0.30; t3.s = 0.30;
+  } else {
+    sEl.min = 0.20; sEl.max = 2.50; sEl.step = 0.02; sEl.value = 1.00; t3.s = 1.00;
+  }
+  document.getElementById('t3SVal').textContent = t3.s.toFixed(2);
+  t3DrawPPN();
+}
+document.getElementById('t3PpnLin').addEventListener('click', () => t3SetPpnModel('linear'));
+document.getElementById('t3PpnRec').addEventListener('click', () => t3SetPpnModel('reciprocal'));
+['t3S', 't3Rk'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    t3.s = parseFloat(document.getElementById('t3S').value);
+    t3.rk = parseFloat(document.getElementById('t3Rk').value);
+    document.getElementById('t3SVal').textContent = t3.s.toFixed(2);
+    document.getElementById('t3RkVal').textContent = t3.rk.toFixed(2);
+    t3DrawPPN();
+  });
+});
+
+// ============================================================
+// TAB 4: 強重力分岐 & α1反証
+// ============================================================
+const t4 = { b: 5.30, w: 0.00123, logPhi: -6.0 };
+
+function t4Index(model, r) {
+  if (model === 'gr') {
+    const u = 0.5 / r;
+    const n = Math.pow(1 + u, 3) / (1 - u);
+    const dn = -(0.5 / (r * r)) * Math.pow(1 + u, 2) * (4 - 2 * u) / Math.pow(1 - u, 2);
+    return { n, dn };
+  }
+  if (model === 'exp') {
+    const n = Math.exp(2 / r);
+    return { n, dn: -(2 / (r * r)) * n };
+  }
+  const n = 1 + 2 / r + 2 / (r * r);
+  return { n, dn: -2 / (r * r) - 4 / (r * r * r) };
+}
+
+function t4TraceRay(model, bParam) {
+  const x0 = -24.0;
+  let y0 = bParam;
+  for (let k = 0; k < 6; k++) {
+    const r = Math.hypot(x0, y0);
+    y0 = bParam / t4Index(model, r).n;
+  }
+  let x = x0, y = y0;
+  const rInit = Math.hypot(x, y);
+  let px = t4Index(model, rInit).n, py = 0;
+  const pts = [{ x, y }];
+  const rCap = model === 'gr' ? 0.53 : (model === 'exp' ? 1.02 : 0.35);
+  let captured = false;
+
+  const deriv = (xx, yy, pxx, pyy) => {
+    const r = Math.hypot(xx, yy);
+    const { n, dn } = t4Index(model, r);
+    const fac = n * dn / r;
+    return { dx: pxx, dy: pyy, dpx: fac * xx, dpy: fac * yy };
+  };
+
+  for (let step = 0; step < 2200; step++) {
+    const r = Math.hypot(x, y);
+    if (r <= rCap) { captured = true; break; }
+    if (r > 26 && (x * px + y * py) > 0) break;
+    const { n } = t4Index(model, r);
+    const ds = 0.08 / Math.max(1, n * n);
+
+    const k1 = deriv(x, y, px, py);
+    const k2 = deriv(x + 0.5 * ds * k1.dx, y + 0.5 * ds * k1.dy, px + 0.5 * ds * k1.dpx, py + 0.5 * ds * k1.dpy);
+    const k3 = deriv(x + 0.5 * ds * k2.dx, y + 0.5 * ds * k2.dy, px + 0.5 * ds * k2.dpx, py + 0.5 * ds * k2.dpy);
+    const k4 = deriv(x + ds * k3.dx, y + ds * k3.dy, px + ds * k3.dpx, py + ds * k3.dpy);
+
+    x += (ds / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
+    y += (ds / 6) * (k1.dy + 2 * k2.dy + 2 * k3.dy + k4.dy);
+    px += (ds / 6) * (k1.dpx + 2 * k2.dpx + 2 * k3.dpx + k4.dpx);
+    py += (ds / 6) * (k1.dpy + 2 * k2.dpy + 2 * k3.dpy + k4.dpy);
+    if (step % 3 === 0) pts.push({ x, y });
+  }
+  const defl = captured ? null : Math.atan2(-py, px) * (180 / Math.PI);
+  return { pts, captured, defl };
+}
+
+function t4UpdateStrong() {
+  const rGR = t4TraceRay('gr', t4.b);
+  const rExp = t4TraceRay('exp', t4.b);
+  const rRec = t4TraceRay('rec', t4.b);
+
+  document.getElementById('t4ResGR').textContent = rGR.captured ? 'ホライゾン捕獲' : `偏向 ${rGR.defl.toFixed(1)}°`;
+  document.getElementById('t4ResExp').textContent = rExp.captured ? 'ワームホール捕獲' : `偏向 ${rExp.defl.toFixed(1)}°`;
+  document.getElementById('t4ResRec').textContent = rRec.captured ? '中心捕獲' : `偏向 ${rRec.defl.toFixed(1)}°`;
+
+  // 光線キャンバス
+  const { ctx, w, h } = setupCanvas(document.getElementById('c4Rays'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+  const cx = w * 0.52, cy = h * 0.54;
+  const sc = Math.min(w / 46, h / 22);
+
+  // 参照円
+  ctx.strokeStyle = 'rgba(167,139,250,0.5)'; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.arc(cx, cy, 1.0 * sc, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#020617'; ctx.strokeStyle = '#38bdf8';
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, 0.5 * sc), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  const drawRay = (res, color) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+    res.pts.forEach((p, i) => {
+      const px = cx + p.x * sc, py = cy - p.y * sc;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  };
+  drawRay(rRec, '#fbbf24');
+  drawRay(rExp, '#a78bfa');
+  drawRay(rGR, '#38bdf8');
+
+  // ポテンシャルキャンバス
+  const { ctx: pctx, w: pw, h: ph } = setupCanvas(document.getElementById('c4Pot'));
+  pctx.fillStyle = '#080c15'; pctx.fillRect(0, 0, pw, ph);
+  const padL = 42, padR = 14, padT = 16, padB = 26;
+  const gw = pw - padL - padR, gh = ph - padT - padB;
+  const mapX = r => padL + ((r - 0.5) / 8.5) * gw;
+  const mapY = b => padT + gh - ((b - 3.5) / 8.5) * gh;
+
+  pctx.strokeStyle = 'rgba(36,50,77,0.5)'; pctx.fillStyle = '#94a3b8'; pctx.font = '10px monospace';
+  [4, 6, 8, 10].forEach(b => {
+    const yy = mapY(b);
+    pctx.beginPath(); pctx.moveTo(padL, yy); pctx.lineTo(pw - padR, yy); pctx.stroke();
+    pctx.fillText(b, 14, yy + 3);
+  });
+
+  [['gr', '#38bdf8', 0.62], ['exp', '#a78bfa', 0.55], ['rec', '#fbbf24', 0.55]].forEach(([m, col, rStart]) => {
+    pctx.beginPath(); pctx.strokeStyle = col; pctx.lineWidth = 1.8;
+    let started = false;
+    for (let i = 0; i <= 160; i++) {
+      const r = rStart + (i / 160) * (9.0 - rStart);
+      const bc = r * t4Index(m, r).n;
+      if (bc > 12.2) continue;
+      const xx = mapX(r), yy = mapY(bc);
+      if (!started) { pctx.moveTo(xx, yy); started = true; } else pctx.lineTo(xx, yy);
+    }
+    pctx.stroke();
+  });
+
+  // 現在 b 水平線
+  const by = mapY(Math.min(12, Math.max(3.5, t4.b)));
+  pctx.save(); pctx.setLineDash([5, 4]); pctx.strokeStyle = '#34d399';
+  pctx.beginPath(); pctx.moveTo(padL, by); pctx.lineTo(pw - padR, by); pctx.stroke();
+  pctx.restore();
+  pctx.fillStyle = '#34d399'; pctx.fillText(`b/M = ${t4.b.toFixed(2)}`, padL + 8, by - 5);
+}
+
+function t4UpdateFrame() {
+  const phi = Math.pow(10, t4.logPhi);
+  const g0i = 4 * phi * t4.w;
+  document.getElementById('t4G0iFixed').textContent = `|g'₀ᵢ| = ${g0i.toExponential(2)}`;
+
+  // 対数反証バー
+  const { ctx, w, h } = setupCanvas(document.getElementById('c4AlphaBar'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+  const padL = 50, padR = 20, padT = 24, padB = 34;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  // log10(|α1|) を -6 〜 +2 で表示
+  const mapX = lg => padL + ((lg + 6) / 8) * gw;
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.5)'; ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+  [-6, -4, -2, 0, 2].forEach(lg => {
+    const xx = mapX(lg);
+    ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, h - padB); ctx.stroke();
+    ctx.fillText(`10^${lg}`, xx - 12, h - 12);
+  });
+
+  // 観測上限 10^-4
+  const xLim = mapX(-4);
+  ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xLim, padT - 6); ctx.lineTo(xLim, h - padB); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('観測上限 10⁻⁴', xLim + 6, padT + 6);
+
+  // 固定背景バー (|α1| = 8 -> log10 = 0.903)
+  ctx.fillStyle = '#fb7185';
+  ctx.fillRect(padL, padT + 30, mapX(Math.log10(8)) - padL, 28);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace';
+  ctx.fillText('固定背景 u_背景: |α₁| = 8.0 (約5桁超過・棄却)', padL + 8, padT + 48);
+
+  // 位相勾配テンソルバー (α1 = 0)
+  ctx.fillStyle = '#34d399';
+  ctx.fillRect(padL, padT + 80, 10, 28);
+  ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px monospace';
+  ctx.fillText('凝縮体位相勾配 k_μ k_ν: α₁ = 0 (合格)', padL + 18, padT + 98);
+
+  // 右下：剪断比較ダイアグラム
+  const { ctx: sctx, w: sw, h: sh } = setupCanvas(document.getElementById('c4Shear'));
+  sctx.fillStyle = '#080c15'; sctx.fillRect(0, 0, sw, sh);
+
+  const half = sw / 2;
+  sctx.strokeStyle = '#24324d';
+  sctx.beginPath(); sctx.moveTo(half, 10); sctx.lineTo(half, sh - 10); sctx.stroke();
+
+  // 左：固定背景
+  const lcx = half * 0.5, lcy = sh * 0.58;
+  sctx.fillStyle = '#fb7185'; sctx.font = 'bold 11px sans-serif';
+  sctx.fillText('固定背景 u_背景 (剪断あり)', 14, 22);
+  // 垂直背景軸
+  sctx.strokeStyle = '#fb7185'; sctx.lineWidth = 2;
+  sctx.beginPath(); sctx.moveTo(lcx, lcy + 40); sctx.lineTo(lcx, lcy - 50); sctx.stroke();
+  // 移動する太陽の世界線 (斜め)
+  sctx.strokeStyle = '#38bdf8'; sctx.lineWidth = 2;
+  sctx.beginPath(); sctx.moveTo(lcx - 20, lcy + 40); sctx.lineTo(lcx + 30, lcy - 50); sctx.stroke();
+  sctx.fillStyle = '#fda4af'; sctx.font = '10px monospace';
+  sctx.fillText(`ズレ角 w → g'₀ᵢ = 4Φw ≠ 0`, 14, sh - 14);
+
+  // 右：共移動 k_μ k_ν
+  const rcx = half + half * 0.5, rcy = sh * 0.58;
+  sctx.fillStyle = '#34d399'; sctx.font = 'bold 11px sans-serif';
+  sctx.fillText('位相勾配 k_μ k_ν (共移動)', half + 14, 22);
+  // 太陽の世界線と k_μ が完全に一致
+  sctx.strokeStyle = '#34d399'; sctx.lineWidth = 3;
+  sctx.beginPath(); sctx.moveTo(rcx - 20, rcy + 40); sctx.lineTo(rcx + 30, rcy - 50); sctx.stroke();
+  sctx.fillStyle = '#6ee7b7'; sctx.font = '10px monospace';
+  sctx.fillText(`軸が共移動 → g'₀ᵢ = 0`, half + 14, sh - 14);
+}
+
+document.getElementById('t4B').addEventListener('input', () => {
+  t4.b = parseFloat(document.getElementById('t4B').value);
+  document.getElementById('t4BVal').textContent = t4.b.toFixed(2);
+  t4UpdateStrong();
+});
+function t4SetB(v) {
+  t4.b = v; document.getElementById('t4B').value = v;
+  document.getElementById('t4BVal').textContent = v.toFixed(2);
+  t4UpdateStrong();
+}
+document.getElementById('t4Pre12').addEventListener('click', () => t4SetB(12.0));
+document.getElementById('t4Pre53').addEventListener('click', () => t4SetB(5.30));
+document.getElementById('t4Pre50').addEventListener('click', () => t4SetB(5.00));
+document.getElementById('t4Pre44').addEventListener('click', () => t4SetB(4.40));
+
+['t4W', 't4Phi'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    t4.w = parseFloat(document.getElementById('t4W').value);
+    t4.logPhi = parseFloat(document.getElementById('t4Phi').value);
+    document.getElementById('t4WVal').textContent = t4.w.toFixed(5);
+    document.getElementById('t4PhiVal').textContent = t4.logPhi.toFixed(1);
+    t4UpdateFrame();
+  });
+});
+
+// ============================================================
+// 統合アニメーションループ（アクティブなタブのみ計算）
+// ============================================================
+function mainLoop() {
+  if (activeTab === 'tab1' && t1.running && !t1.collapsed) {
+    for (let s = 0; s < 6; s++) t1Step(0.04);
+    t1UpdateUI();
+    t1Draw();
+  } else if (activeTab === 'tab2' && t2.running) {
+    for (let s = 0; s < 8; s++) t2Step();
+    t2Draw();
+  } else if (activeTab === 'tab3' && !t3.unstable && !t3.done) {
+    for (let s = 0; s < 8; s++) t3StepScalar();
+    t3UpdateScalarUI();
+    t3DrawWave();
+    t3DrawCurve();
+  }
+  requestAnimationFrame(mainLoop);
+}
+
+window.onload = function() {
+  t1Reset();
+  t2Reset();
+  t3ResetWave();
+  t3DrawPPN();
+  t4UpdateStrong();
+  t4UpdateFrame();
+  requestAnimationFrame(mainLoop);
+};
+</script>
+</body>
+</html>

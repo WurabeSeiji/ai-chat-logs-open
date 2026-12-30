@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非線形光子 &amp; 2成分ジグザグ電子 検証ワークベンチ</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #121a2b;
+    --panel-alt: #0f1625;
+    --border: #24324d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --magenta: #f472b6;
+    --violet: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(180deg, #121a2b 0%, #0d1423 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    background: #1b2740;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+  }
+
+  .btn:hover {
+    background: #243456;
+    border-color: var(--cyan);
+  }
+
+  .btn-primary {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: var(--cyan);
+  }
+
+  .btn-primary:hover {
+    background: rgba(56, 189, 248, 0.28);
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    border-radius: 6px;
+  }
+
+  .btn-active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+
+  /* タブバー */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 20px;
+    background: #0d1320;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--sans);
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+    background: rgba(36, 50, 77, 0.45);
+  }
+
+  .tab-btn.active {
+    background: var(--panel);
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+  }
+
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 20px 40px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* 指標カード */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .metric-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .metric-value {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .metric-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* バッジ */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .badge-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+  .badge-cyan    { background: rgba(56, 189, 248, 0.16); color: var(--cyan);    border: 1px solid rgba(56, 189, 248, 0.4); }
+  .badge-amber   { background: rgba(251, 191, 36, 0.16); color: var(--amber);   border: 1px solid rgba(251, 191, 36, 0.4); }
+  .badge-rose    { background: rgba(251, 113, 133, 0.16); color: var(--rose);   border: 1px solid rgba(251, 113, 133, 0.4); }
+  .badge-violet  { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.4); }
+
+  /* パネル・グリッド */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .grid-2-asym {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 14px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid rgba(36, 50, 77, 0.7);
+    padding-bottom: 8px;
+  }
+
+  .panel-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  .panel-note {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #080c15;
+    border: 1px solid #1d2942;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* コントロールバー */
+  .controls-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 155px;
+    flex: 1;
+  }
+
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .ctrl-label strong {
+    color: var(--cyan);
+    font-family: var(--mono);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* タブ4 総括 */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .summary-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .summary-card h3 {
+    font-size: 0.94rem;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+
+  .summary-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(15, 22, 37, 0.7);
+  }
+
+  /* トースト */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #162238;
+    color: #f8fafc;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    z-index: 100;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1024px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-2-asym, .summary-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; }
+    .tab-bar { padding: 8px 12px; }
+    main { padding: 12px 12px 32px; }
+    .metrics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <h1>非線形光子 &amp; 2成分ジグザグ電子 検証ワークベンチ</h1>
+      <div class="brand-sub">Σz²=0 (F·F=0) の破れ・真空複屈折 (1:1 vs 4:7)・2状態往復からの質量創発とローレンツ収縮</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-primary" id="btnExportPNG">図をPNG保存</button>
+  </div>
+</header>
+
+<nav class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="tab1">1. 非線形光子・正面衝突ラボ</button>
+  <button class="tab-btn" data-tab="tab2">2. 2成分ジグザグ電子 (質量 &amp; 収縮)</button>
+  <button class="tab-btn" data-tab="tab3">3. 2体衝突・束縛 (1D簡易原子)</button>
+  <button class="tab-btn" data-tab="tab4">4. 階層比較 &amp; 反証総括マップ</button>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: 非線形光子 ==================== -->
+  <section class="tab-panel active" id="tab1">
+    <div class="controls-bar">
+      <div class="btn-row" id="t1ModelBtns">
+        <button class="btn btn-sm btn-active" data-model="qed">QED (スピン1/2: 4:7)</button>
+        <button class="btn btn-sm" data-model="bi">Born-Infeld (1:1)</button>
+        <button class="btn btn-sm" data-model="sqed">スカラーQED (7:1)</button>
+        <button class="btn btn-sm" data-model="maxwell">線形マックスウェル</button>
+      </div>
+      <div class="btn-row" id="t1GeomBtns">
+        <button class="btn btn-sm btn-active" data-geom="headon">正面衝突 (F·F ≠ 0)</button>
+        <button class="btn btn-sm" data-geom="coprop">同方向並走 (F·F = 0)</button>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>非線形強度 κ_nl</span><strong id="t1KappaVal">0.0060</strong></div>
+        <input type="range" id="t1Kappa" min="0.0000" max="0.0120" step="0.0005" value="0.0060">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>ポンプ振幅 A_p</span><strong id="t1ApVal">1.00</strong></div>
+        <input type="range" id="t1Ap" min="0.40" max="1.40" step="0.05" value="1.00">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" id="t1PlayPause">一時停止</button>
+        <button class="btn btn-sm" id="t1Reset">リセット (再発射)</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label"><span>max |F·F| (Σz²の破れ)</span><span id="t1GeomBadge" class="badge badge-amber">正面衝突</span></div>
+        <div class="metric-value num" id="t1MaxFF">0.0000</div>
+        <div class="metric-sub">Re(F·F)=E²−B², Im(F·F)=2E·B</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>平行偏光 位相遅れ Δφ∥</span></div>
+        <div class="metric-value num" id="t1DphiPar" style="color:var(--cyan);">0.00°</div>
+        <div class="metric-sub num" id="t1DphiParRad">0.000 rad (理論: --)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>直交偏光 位相遅れ Δφ⊥</span></div>
+        <div class="metric-value num" id="t1DphiPerp" style="color:var(--magenta);">0.00°</div>
+        <div class="metric-sub num" id="t1DphiPerpRad">0.000 rad (理論: --)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>実測比 Δφ⊥ / Δφ∥</span><span id="t1RatioBadge" class="badge badge-cyan">計測中</span></div>
+        <div class="metric-value num" id="t1Ratio">--</div>
+        <div class="metric-sub num" id="t1RatioTheo">理論比: 1.750 (4:7)</div>
+      </div>
+    </div>
+
+    <div class="grid-2-asym">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">1+1D 非線形マックスウェル波形 &amp; ローレンツ不変量 F·F</span>
+          <span class="panel-note">橙: ポンプ / シアン: 平行プローブ R_y / 桃: 直交プローブ R_z</span>
+        </div>
+        <div class="canvas-wrap" style="height: 230px;">
+          <canvas id="c1Field"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 175px;">
+          <canvas id="c1Inv"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">真空複屈折リサジュー (R_y, R_z) &amp; 位相遅れ比較</span>
+          <span class="panel-note">直線=無複屈折 / 楕円化=真空複屈折</span>
+        </div>
+        <div class="canvas-wrap" style="height: 225px;">
+          <canvas id="c1Liss"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 180px;">
+          <canvas id="c1Bars"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 2成分ジグザグ電子 ==================== -->
+  <section class="tab-panel" id="tab2">
+    <div class="controls-bar">
+      <div class="btn-row" id="t2RegimeBtns">
+        <button class="btn btn-sm btn-active" data-regime="soliton">非線形凝縮体 (質量創発)</button>
+        <button class="btn btn-sm" data-regime="photon">光子極限 (m₀=0, g=0)</button>
+        <button class="btn btn-sm" data-regime="linear">線形ディラック (g=0, 拡散)</button>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>移動速度 v</span><strong id="t2VVal">0.50</strong></div>
+        <input type="range" id="t2V" min="0.00" max="0.80" step="0.05" value="0.50">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>内部振動数 ω₀</span><strong id="t2OmVal">0.72</strong></div>
+        <input type="range" id="t2Om" min="0.45" max="0.88" step="0.01" value="0.72">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" id="t2PlayPause">一時停止</button>
+        <button class="btn btn-sm" id="t2Reset">リセット</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label"><span>実測幅比 W / W₀</span><span id="t2ContBadge" class="badge badge-emerald">ローレンツ収縮</span></div>
+        <div class="metric-value num" id="t2WidthRatio">--</div>
+        <div class="metric-sub num" id="t2GammaInv">理論 1/γ = 0.8660</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>内部時計比 ω_実測 / ω₀</span></div>
+        <div class="metric-value num" id="t2ClockRatio" style="color:var(--amber);">--</div>
+        <div class="metric-sub num" id="t2ClockTheo">理論 1/γ = 0.8660 (時間の遅れ)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>左右成分非対称 (|ψ_R|²−|ψ_L|²)/Q</span></div>
+        <div class="metric-value num" id="t2Asym" style="color:var(--cyan);">--</div>
+        <div class="metric-sub num" id="t2AsymTheo">理論速度 v = 0.5000</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>総ノルム保存誤差 |ΔQ|</span></div>
+        <div class="metric-value num" id="t2NormErr" style="color:var(--emerald);">0.00e+0</div>
+        <div class="metric-sub">厳密ユニタリ Strang-Split FFT</div>
+      </div>
+    </div>
+
+    <div class="grid-2-asym">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">2成分ジグザグ波形：右進 |ψ_R|²・左進 |ψ_L|²・総密度 ρ・交差項 σ</span>
+          <span class="panel-note">シアン: |ψ_R|² / 珊瑚: |ψ_L|² / 白: ρ / 橙破線: σ</span>
+        </div>
+        <div class="canvas-wrap" style="height: 410px;">
+          <canvas id="c2Wave"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">創発する特殊相対論 (1/γ 照合) &amp; 内部ジグザグ時計</span>
+          <span class="panel-note">外付けローレンツ変換なしの実測</span>
+        </div>
+        <div class="canvas-wrap" style="height: 215px;">
+          <canvas id="c2Rel"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 185px;">
+          <canvas id="c2Clock"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 2体衝突・束縛 ==================== -->
+  <section class="tab-panel" id="tab3">
+    <div class="controls-bar">
+      <div class="btn-row" id="t3PresetBtns">
+        <button class="btn btn-sm btn-active" data-preset="bound">束縛・ブリーザー (低速・同位相)</button>
+        <button class="btn btn-sm" data-preset="bounce">反発・跳ね返り (逆位相 π)</button>
+        <button class="btn btn-sm" data-preset="pass">高速すり抜け (透過)</button>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>衝突速度 v</span><strong id="t3VVal">0.12</strong></div>
+        <input type="range" id="t3V" min="0.05" max="0.65" step="0.01" value="0.12">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>相対位相差 Δφ₀</span><strong id="t3PhiVal">0°</strong></div>
+        <input type="range" id="t3Phi" min="0" max="180" step="15" value="0">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>内部振動数 ω₀</span><strong id="t3OmVal">0.72</strong></div>
+        <input type="range" id="t3Om" min="0.55" max="0.85" step="0.01" value="0.72">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-primary" id="t3PlayPause">一時停止</button>
+        <button class="btn btn-sm" id="t3Reset">リセット</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label"><span>衝突レジーム判定</span><span id="t3StateBadge" class="badge badge-cyan">接近中</span></div>
+        <div class="metric-value" id="t3StateText" style="font-size:1.0rem;">接近中...</div>
+        <div class="metric-sub num" id="t3TimeVal">経過時間 t = 0.0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>2ピーク間距離 d(t)</span></div>
+        <div class="metric-value num" id="t3Dist" style="color:var(--cyan);">12.00</div>
+        <div class="metric-sub">初期距離 d₀ = 12.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>中央交差項 σ(L/2)</span></div>
+        <div class="metric-value num" id="t3SigmaMid" style="color:var(--amber);">0.000</div>
+        <div class="metric-sub">正=引力結合 / 負・ゼロ=反発</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>総ノルム保存誤差 |ΔQ|</span></div>
+        <div class="metric-value num" id="t3NormErr" style="color:var(--emerald);">0.00e+0</div>
+        <div class="metric-sub">1+1D 非線形ディラック (L=36)</div>
+      </div>
+    </div>
+
+    <div class="grid-2-asym">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">2体密度プロファイル &amp; 時空世界線マップ (x vs t)</span>
+          <span class="panel-note">上: 現在密度 ρ &amp; 交差項 σ / 下: 時空ヒートマップ</span>
+        </div>
+        <div class="canvas-wrap" style="height: 185px;">
+          <canvas id="c3Wave"></canvas>
+        </div>
+        <div class="canvas-wrap" style="height: 225px;">
+          <canvas id="c3SpaceTime"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">2ピーク間距離 d(t) &amp; 中央交差項 σ(中心, t) 時系列</span>
+          <span class="panel-note">シアン: 距離 d(t) / 橙: 中央 σ(t)</span>
+        </div>
+        <div class="canvas-wrap" style="height: 420px;">
+          <canvas id="c3Series"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 階層比較 & 総括 ==================== -->
+  <section class="tab-panel" id="tab4">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-cyan">光子層 (Tab 1)</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">F·F = 0 の破れ</span>
+          </div>
+          <h3>1. 非線形光子 &amp; 真空複屈折</h3>
+          <p>複素電磁場 F = E + icB は同方向並走で厳密に F·F = 0（Σz² = 0）を保ち完全素通りする。正面衝突でのみ交差項 4E₁E₂ が立ち、Born-Infeld (1:1 無複屈折) と QED (4:7 真空複屈折) がリサジュー楕円化として鮮明に分岐する。</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('tab1')">この検証へ移動 →</button>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-emerald">2成分ジグザグ層 (Tab 2–3)</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">ψ_R ↔ ψ_L 往復</span>
+          </div>
+          <h3>2. 質量創発・自動収縮・1D束縛</h3>
+          <p>光速 ±c で走る2状態の交差項 σ = 2Re(ψ_R*ψ_L) が自己結合すると、外付けポテンシャルやローレンツ変換なしで静止質量・幅収縮 1/γ・時計遅延 1/γ が創発。さらに2体衝突では位相差 Δφ₀ だけで束縛・反発・透過が切り替わる。</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="switchTab('tab2')">Tab 2 (1体) →</button>
+          <button class="btn btn-sm" onclick="switchTab('tab3')">Tab 3 (2体) →</button>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-violet">重力・宇宙層 (前作接続)</span>
+            <span class="num" style="font-size:0.74rem; color:var(--muted);">k_μk_ν &amp; 2次剥がれ</span>
+          </div>
+          <h3>3. 共有曲率 &amp; スピン2の必然性</h3>
+          <p>単一スカラー場は γ≠1 や優先フレーム α₁≈8 で即死。凝縮体自身の位相勾配テンソル k_μk_ν が共有曲率の双曲伸縮軸を決め、さらに2次で √(fh)=1−Φ²/4 へ剥がれることで GR (γ=1, β=1, α₁=0) とホライゾンへ接続する。</p>
+        </div>
+        <span class="panel-note">※ 前作「emergent_gravity_workbench.html」と完全対応</span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 14px;">
+      <div class="panel-header">
+        <span class="panel-title">階層アーキテクチャ比較図（光子 → 2成分ジグザグ電子 → 重力・宇宙）</span>
+        <span class="panel-note">各階層で「単一成分が破綻し、2状態・多成分の交差項が必須になる」共通構造</span>
+      </div>
+      <div class="canvas-wrap" style="height: 220px;">
+        <canvas id="c4Diagram"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">階層別 反証・合格ベンチマーク一覧</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>階層</th>
+              <th>状態変数（最小構成）</th>
+              <th>相互作用のスイッチ</th>
+              <th>即死した単純モデル</th>
+              <th>生き残った構造と定量ベンチマーク</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>光子層 (Tab 1)</strong></td>
+              <td class="num">F = E + icB, F*</td>
+              <td>正面衝突による F·F ≠ 0 (4E₁E₂)</td>
+              <td>線形マックスウェル (相互作用ゼロ)</td>
+              <td>QED 4:7 真空複屈折 (Δφ⊥/Δφ∥ = 1.750) vs Born-Infeld 1:1 (1.000)</td>
+            </tr>
+            <tr>
+              <td><strong>電子・物質層 (Tab 2–3)</strong></td>
+              <td class="num">ψ_R (+c), ψ_L (−c)</td>
+              <td>左右交差項 σ = 2Re(ψ_R*ψ_L)</td>
+              <td>線形ディラック (g=0 拡散) / 1成分スカラー (KG 8/3倍誤差)</td>
+              <td>質量創発、W/W₀ = ω/ω₀ = 1/γ 自動成立、位相差 Δφ₀ による束縛・反発</td>
+            </tr>
+            <tr>
+              <td><strong>重力・宇宙層 (前作)</strong></td>
+              <td class="num">位相勾配 k_μk_ν + 共有曲率</td>
+              <td>2体凝縮体の曲率重なりと2次剥がれ</td>
+              <td>単一スカラー (γ≠1) / 固定背景 (α₁≈8 で棄却)</td>
+              <td>PPN (γ=1, β=1, α₁=0)、外場非参照 3波実測 c_内,真 = 1.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast">保存しました</div>
+
+<script>
+// ============================================================
+// 0. 共通ユーティリティ・高速 1D Radix-2 FFT・高DPIキャンバス・PNG保存
+// ============================================================
+let activeTab = 'tab1';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function setupCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const w = Math.max(100, Math.floor(rect.width));
+  const h = Math.max(80, Math.floor(rect.height));
+  if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+// ゼロ依存インプレース Radix-2 FFT (N = 2^m)
+function fft(re, im, inverse) {
+  const n = re.length;
+  // ビット反転並べ替え
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+      tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+    }
+  }
+  // バタフライ演算
+  const sign = inverse ? 1 : -1;
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (2 * Math.PI / len) * sign;
+    const wlenRe = Math.cos(ang);
+    const wlenIm = Math.sin(ang);
+    const half = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let wRe = 1.0, wIm = 0.0;
+      for (let j = 0; j < half; j++) {
+        const uRe = re[i + j], uIm = im[i + j];
+        const vRe = re[i + j + half] * wRe - im[i + j + half] * wIm;
+        const vIm = re[i + j + half] * wIm + im[i + j + half] * wRe;
+        re[i + j] = uRe + vRe;
+        im[i + j] = uIm + vIm;
+        re[i + j + half] = uRe - vRe;
+        im[i + j + half] = uIm - vIm;
+        const nwRe = wRe * wlenRe - wIm * wlenIm;
+        wIm = wRe * wlenIm + wIm * wlenRe;
+        wRe = nwRe;
+      }
+    }
+  }
+  if (inverse) {
+    const invN = 1.0 / n;
+    for (let i = 0; i < n; i++) {
+      re[i] *= invN;
+      im[i] *= invN;
+    }
+  }
+}
+
+function clamp(v, lo, hi) {
+  return v < lo ? lo : (v > hi ? hi : v);
+}
+
+function wrapDiff(a, b, L) {
+  let d = a - b;
+  const half = 0.5 * L;
+  while (d > half) d -= L;
+  while (d < -half) d += L;
+  return d;
+}
+
+function switchTab(tabId) {
+  activeTab = tabId;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === tabId);
+  });
+  if (tabId === 'tab1') t1Draw();
+  if (tabId === 'tab2') t2Draw();
+  if (tabId === 'tab3') t3Draw();
+  if (tabId === 'tab4') t4DrawDiagram();
+}
+
+document.getElementById('tabBar').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+});
+
+// PNG保存（アクティブタブの全キャンバス＋現在パラメータを1枚に合成）
+document.getElementById('btnExportPNG').addEventListener('click', () => {
+  const panel = document.getElementById(activeTab);
+  const canvases = Array.from(panel.querySelectorAll('canvas'));
+  if (canvases.length === 0) {
+    showToast('図表が見つかりません');
+    return;
+  }
+  const pad = 20;
+  const headerH = 58;
+  let totalW = 0;
+  let totalH = headerH + pad;
+  canvases.forEach(c => {
+    totalW = Math.max(totalW, c.width + pad * 2);
+    totalH += c.height + pad;
+  });
+  const out = document.createElement('canvas');
+  out.width = totalW;
+  out.height = totalH;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#0b101b';
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  const tabTitle = document.querySelector(`.tab-btn[data-tab="${activeTab}"]`).textContent;
+  let paramLine = '';
+  if (activeTab === 'tab1') {
+    paramLine = `Model=${t1.model.toUpperCase()} | Geom=${t1.geom} | κ_nl=${t1.kappa.toFixed(4)} | Ap=${t1.Ap.toFixed(2)} | Δφ∥=${(t1.dPhiPar*180/Math.PI).toFixed(2)}° | Δφ⊥=${(t1.dPhiPerp*180/Math.PI).toFixed(2)}°`;
+  } else if (activeTab === 'tab2') {
+    paramLine = `Regime=${t2.regime} | v=${t2.v.toFixed(2)} | ω₀=${t2.omega0.toFixed(2)} | 1/γ=${Math.sqrt(1-t2.v*t2.v).toFixed(4)}`;
+  } else if (activeTab === 'tab3') {
+    paramLine = `v=${t3.v.toFixed(2)} | Δφ₀=${t3.dPhiDeg}° | ω₀=${t3.omega0.toFixed(2)} | t=${t3.t.toFixed(1)}`;
+  } else {
+    paramLine = '階層比較 & 反証総括マップ';
+  }
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText(`非線形光子 & 2成分ジグザグ電子 検証ワークベンチ — ${tabTitle}`, pad, 26);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '13px monospace';
+  ctx.fillText(paramLine, pad, 46);
+
+  let y = headerH;
+  canvases.forEach(c => {
+    const x = Math.floor((totalW - c.width) / 2);
+    ctx.drawImage(c, x, y);
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, c.width, c.height);
+    y += c.height + pad;
+  });
+
+  const link = document.createElement('a');
+  link.download = `photon_zigzag_${activeTab}.png`;
+  link.href = out.toDataURL('image/png');
+  link.click();
+  showToast(`PNG画像を保存しました (photon_zigzag_${activeTab}.png)`);
+});
+
+window.addEventListener('resize', () => {
+  if (activeTab === 'tab1') t1Draw();
+  if (activeTab === 'tab2') t2Draw();
+  if (activeTab === 'tab3') t3Draw();
+  if (activeTab === 'tab4') t4DrawDiagram();
+});
+
+// ============================================================
+// TAB 1: 非線形光子・正面衝突ラボ (1+1D Pseudospectral RK4)
+// ============================================================
+const T1N = 256;
+const t1 = {
+  model: 'qed', geom: 'headon',
+  kappa: 0.0060, Ap: 1.00,
+  k0: 0.55, sigmaP: 14.0, sigmaPr: 12.0,
+  dt: 0.22, t: 0.0, running: true,
+  Dy: new Float64Array(T1N), Dz: new Float64Array(T1N),
+  By: new Float64Array(T1N), Bz: new Float64Array(T1N),
+  Ey: new Float64Array(T1N), Ez: new Float64Array(T1N),
+  Hy: new Float64Array(T1N), Hz: new Float64Array(T1N),
+  ReFF: new Float64Array(T1N), ImFF: new Float64Array(T1N),
+  // 作業用バッファ
+  fftRe: new Float64Array(T1N), fftIm: new Float64Array(T1N),
+  kx: new Float64Array(T1N),
+  // 位相アンラップ状態
+  dPhiPar: 0.0, dPhiPerp: 0.0,
+  prevRawPar: 0.0, prevRawPerp: 0.0,
+  maxFF: 0.0, peakFFHistory: 0.0
+};
+
+// 波数配列と 2/3 デエイリアシングマスク初期化
+(function initT1K() {
+  const cut = Math.floor(T1N / 3);
+  for (let i = 0; i < T1N; i++) {
+    const m = i <= T1N / 2 ? i : i - T1N;
+    t1.kx[i] = Math.abs(m) <= cut ? (2 * Math.PI * m / T1N) : 0.0;
+  }
+})();
+
+function t1Coeffs() {
+  if (t1.model === 'qed')  return { c1: 4.0 * t1.kappa, c2: 7.0 * t1.kappa, ratio: 1.750, label: '1.750 (4:7)' };
+  if (t1.model === 'bi')   return { c1: 5.5 * t1.kappa, c2: 5.5 * t1.kappa, ratio: 1.000, label: '1.000 (1:1)' };
+  if (t1.model === 'sqed') return { c1: 7.0 * t1.kappa, c2: 1.0 * t1.kappa, ratio: 1/7,   label: '0.143 (7:1)' };
+  return { c1: 0.0, c2: 0.0, ratio: NaN, label: '— (線形)' };
+}
+
+function t1SolveConstitutive(Dy, Dz, By, Bz, Ey, Ez, Hy, Hz) {
+  const { c1, c2 } = t1Coeffs();
+  for (let i = 0; i < T1N; i++) {
+    const dy = Dy[i], dz = Dz[i], by = By[i], bz = Bz[i];
+    let ey = dy, ez = dz;
+    let a = 0, b = 0;
+    if (c1 !== 0 || c2 !== 0) {
+      for (let it = 0; it < 5; it++) {
+        const F = 0.5 * (by * by + bz * bz - ey * ey - ez * ez);
+        const G = ey * by + ez * bz;
+        a = clamp(2 * c1 * F, -0.45, 0.45);
+        b = clamp(2 * c2 * G, -0.45, 0.45);
+        ey = dy + a * ey - b * by;
+        ez = dz + a * ez - b * bz;
+      }
+      const F = 0.5 * (by * by + bz * bz - ey * ey - ez * ez);
+      const G = ey * by + ez * bz;
+      a = clamp(2 * c1 * F, -0.45, 0.45);
+      b = clamp(2 * c2 * G, -0.45, 0.45);
+    }
+    Ey[i] = ey; Ez[i] = ez;
+    Hy[i] = by - a * by - b * ey;
+    Hz[i] = bz - a * bz - b * ez;
+  }
+}
+
+function t1DerivX(arr, out) {
+  const re = t1.fftRe, im = t1.fftIm;
+  for (let i = 0; i < T1N; i++) { re[i] = arr[i]; im[i] = 0.0; }
+  fft(re, im, false);
+  for (let i = 0; i < T1N; i++) {
+    const k = t1.kx[i];
+    const r = re[i], m = im[i];
+    re[i] = -k * m;
+    im[i] =  k * r;
+  }
+  fft(re, im, true);
+  for (let i = 0; i < T1N; i++) out[i] = re[i];
+}
+
+// RK4用バッファ
+const t1RK = {
+  Ey: new Float64Array(T1N), Ez: new Float64Array(T1N),
+  Hy: new Float64Array(T1N), Hz: new Float64Array(T1N),
+  tmpDy: new Float64Array(T1N), tmpDz: new Float64Array(T1N),
+  tmpBy: new Float64Array(T1N), tmpBz: new Float64Array(T1N),
+  k1Dy: new Float64Array(T1N), k1Dz: new Float64Array(T1N), k1By: new Float64Array(T1N), k1Bz: new Float64Array(T1N),
+  k2Dy: new Float64Array(T1N), k2Dz: new Float64Array(T1N), k2By: new Float64Array(T1N), k2Bz: new Float64Array(T1N),
+  k3Dy: new Float64Array(T1N), k3Dz: new Float64Array(T1N), k3By: new Float64Array(T1N), k3Bz: new Float64Array(T1N),
+  k4Dy: new Float64Array(T1N), k4Dz: new Float64Array(T1N), k4By: new Float64Array(T1N), k4Bz: new Float64Array(T1N)
+};
+
+function t1RHS(Dy, Dz, By, Bz, dDy, dDz, dBy, dBz) {
+  t1SolveConstitutive(Dy, Dz, By, Bz, t1RK.Ey, t1RK.Ez, t1RK.Hy, t1RK.Hz);
+  t1DerivX(t1RK.Hz, dDy);
+  t1DerivX(t1RK.Ey, dBz);
+  t1DerivX(t1RK.Hy, dDz);
+  t1DerivX(t1RK.Ez, dBy);
+  for (let i = 0; i < T1N; i++) {
+    dDy[i] = -dDy[i];
+    dBz[i] = -dBz[i];
+  }
+}
+
+function t1Step() {
+  const dt = t1.dt;
+  const { Dy, Dz, By, Bz } = t1;
+  const rk = t1RK;
+
+  t1RHS(Dy, Dz, By, Bz, rk.k1Dy, rk.k1Dz, rk.k1By, rk.k1Bz);
+  for (let i = 0; i < T1N; i++) {
+    rk.tmpDy[i] = Dy[i] + 0.5 * dt * rk.k1Dy[i];
+    rk.tmpDz[i] = Dz[i] + 0.5 * dt * rk.k1Dz[i];
+    rk.tmpBy[i] = By[i] + 0.5 * dt * rk.k1By[i];
+    rk.tmpBz[i] = Bz[i] + 0.5 * dt * rk.k1Bz[i];
+  }
+  t1RHS(rk.tmpDy, rk.tmpDz, rk.tmpBy, rk.tmpBz, rk.k2Dy, rk.k2Dz, rk.k2By, rk.k2Bz);
+  for (let i = 0; i < T1N; i++) {
+    rk.tmpDy[i] = Dy[i] + 0.5 * dt * rk.k2Dy[i];
+    rk.tmpDz[i] = Dz[i] + 0.5 * dt * rk.k2Dz[i];
+    rk.tmpBy[i] = By[i] + 0.5 * dt * rk.k2By[i];
+    rk.tmpBz[i] = Bz[i] + 0.5 * dt * rk.k2Bz[i];
+  }
+  t1RHS(rk.tmpDy, rk.tmpDz, rk.tmpBy, rk.tmpBz, rk.k3Dy, rk.k3Dz, rk.k3By, rk.k3Bz);
+  for (let i = 0; i < T1N; i++) {
+    rk.tmpDy[i] = Dy[i] + dt * rk.k3Dy[i];
+    rk.tmpDz[i] = Dz[i] + dt * rk.k3Dz[i];
+    rk.tmpBy[i] = By[i] + dt * rk.k3By[i];
+    rk.tmpBz[i] = Bz[i] + dt * rk.k3Bz[i];
+  }
+  t1RHS(rk.tmpDy, rk.tmpDz, rk.tmpBy, rk.tmpBz, rk.k4Dy, rk.k4Dz, rk.k4By, rk.k4Bz);
+  const c6 = dt / 6.0;
+  for (let i = 0; i < T1N; i++) {
+    Dy[i] += c6 * (rk.k1Dy[i] + 2 * rk.k2Dy[i] + 2 * rk.k3Dy[i] + rk.k4Dy[i]);
+    Dz[i] += c6 * (rk.k1Dz[i] + 2 * rk.k2Dz[i] + 2 * rk.k3Dz[i] + rk.k4Dz[i]);
+    By[i] += c6 * (rk.k1By[i] + 2 * rk.k2By[i] + 2 * rk.k3By[i] + rk.k4By[i]);
+    Bz[i] += c6 * (rk.k1Bz[i] + 2 * rk.k2Bz[i] + 2 * rk.k3Bz[i] + rk.k4Bz[i]);
+  }
+  t1.t += dt;
+}
+
+function t1Measure() {
+  t1SolveConstitutive(t1.Dy, t1.Dz, t1.By, t1.Bz, t1.Ey, t1.Ez, t1.Hy, t1.Hz);
+  let curMaxFF = 0;
+  const xRef = (64.0 + t1.t) % T1N;
+  let dotYC = 0, dotYS = 0, dotZC = 0, dotZS = 0;
+
+  for (let i = 0; i < T1N; i++) {
+    const ey = t1.Ey[i], ez = t1.Ez[i], by = t1.By[i], bz = t1.Bz[i];
+    const reFF = ey * ey + ez * ez - by * by - bz * bz;
+    const imFF = 2 * (ey * by + ez * bz);
+    t1.ReFF[i] = reFF;
+    t1.ImFF[i] = imFF;
+    const mag = Math.hypot(reFF, imFF);
+    if (mag > curMaxFF) curMaxFF = mag;
+
+    // リーマン不変量 (右進プローブ)
+    const Ry = 0.5 * (ey + bz);
+    const Rz = 0.5 * (ez - by);
+    const dx = wrapDiff(i, xRef, T1N);
+    const env = Math.exp(-(dx * dx) / (t1.sigmaPr * t1.sigmaPr));
+    const rc = env * Math.cos(t1.k0 * dx);
+    const rs = env * Math.sin(t1.k0 * dx);
+    dotYC += Ry * rc;
+    dotYS += Ry * rs;
+    dotZC += Rz * rc;
+    dotZS += Rz * rs;
+  }
+  t1.maxFF = curMaxFF;
+  if (curMaxFF > t1.peakFFHistory) t1.peakFFHistory = curMaxFF;
+
+  const rawPar = -Math.atan2(dotYS, dotYC);
+  const rawPerp = -Math.atan2(dotZS, dotZC);
+  let dPar = rawPar - t1.prevRawPar;
+  if (dPar > Math.PI) dPar -= 2 * Math.PI;
+  if (dPar < -Math.PI) dPar += 2 * Math.PI;
+  t1.dPhiPar += dPar;
+  t1.prevRawPar = rawPar;
+
+  let dPerp = rawPerp - t1.prevRawPerp;
+  if (dPerp > Math.PI) dPerp -= 2 * Math.PI;
+  if (dPerp < -Math.PI) dPerp += 2 * Math.PI;
+  t1.dPhiPerp += dPerp;
+  t1.prevRawPerp = rawPerp;
+}
+
+function t1Reset() {
+  t1.t = 0.0;
+  t1.dPhiPar = 0.0; t1.dPhiPerp = 0.0;
+  t1.prevRawPar = 0.0; t1.prevRawPerp = 0.0;
+  t1.maxFF = 0.0; t1.peakFFHistory = 0.0;
+
+  const xPump = t1.geom === 'headon' ? 176.0 : 74.0;
+  const dirPump = t1.geom === 'headon' ? -1.0 : +1.0;
+
+  for (let i = 0; i < T1N; i++) {
+    const dxP = wrapDiff(i, xPump, T1N);
+    const Ep = t1.Ap * Math.exp(-(dxP * dxP) / (t1.sigmaP * t1.sigmaP));
+    const dxPr = wrapDiff(i, 64.0, T1N);
+    const env = 0.08 * Math.exp(-(dxPr * dxPr) / (t1.sigmaPr * t1.sigmaPr));
+    const pr = env * Math.cos(t1.k0 * dxPr);
+
+    const ey = Ep + pr;
+    const ez = pr;
+    const bz = dirPump * Ep + pr;
+    const by = -pr;
+
+    t1.Dy[i] = ey;
+    t1.Dz[i] = ez;
+    t1.By[i] = by;
+    t1.Bz[i] = bz;
+  }
+  t1Measure();
+  t1UpdateUI();
+  t1Draw();
+}
+
+function t1AnalyticalPhis() {
+  if (t1.geom === 'coprop') return { par: 0.0, perp: 0.0 };
+  const { c1, c2 } = t1Coeffs();
+  const fac = 2.0 * Math.sqrt(2.0 * Math.PI) * t1.k0 * t1.Ap * t1.Ap * t1.sigmaP;
+  return { par: fac * c1, perp: fac * c2 };
+}
+
+function t1UpdateUI() {
+  const { label, ratio: thRatio } = t1Coeffs();
+  const th = t1AnalyticalPhis();
+  document.getElementById('t1MaxFF').textContent = t1.maxFF.toFixed(4);
+  document.getElementById('t1DphiPar').textContent = `${(t1.dPhiPar * 180 / Math.PI).toFixed(2)}°`;
+  document.getElementById('t1DphiParRad').textContent = `${t1.dPhiPar.toFixed(3)} rad (理論: ${th.par.toFixed(3)})`;
+  document.getElementById('t1DphiPerp').textContent = `${(t1.dPhiPerp * 180 / Math.PI).toFixed(2)}°`;
+  document.getElementById('t1DphiPerpRad').textContent = `${t1.dPhiPerp.toFixed(3)} rad (理論: ${th.perp.toFixed(3)})`;
+  document.getElementById('t1RatioTheo').textContent = `理論比: ${label}`;
+
+  const gBadge = document.getElementById('t1GeomBadge');
+  if (t1.geom === 'headon') {
+    gBadge.className = 'badge badge-amber'; gBadge.textContent = '正面衝突 (F·F≠0)';
+  } else {
+    gBadge.className = 'badge badge-emerald'; gBadge.textContent = '同方向並走 (F·F=0)';
+  }
+
+  const rBadge = document.getElementById('t1RatioBadge');
+  if (Math.abs(t1.dPhiPar) > 0.008) {
+    const r = t1.dPhiPerp / t1.dPhiPar;
+    document.getElementById('t1Ratio').textContent = r.toFixed(3);
+    if (isFinite(thRatio) && Math.abs(r - thRatio) < 0.12) {
+      rBadge.className = 'badge badge-emerald'; rBadge.textContent = '理論と一致';
+    } else {
+      rBadge.className = 'badge badge-cyan'; rBadge.textContent = '計測中';
+    }
+  } else {
+    document.getElementById('t1Ratio').textContent = t1.geom === 'coprop' || t1.model === 'maxwell' ? '0.000 (ズレ無)' : '衝突待ち...';
+    rBadge.className = 'badge badge-cyan'; rBadge.textContent = t1.geom === 'coprop' ? '完全素通り' : '待機中';
+  }
+}
+
+function t1Draw() {
+  // 1. 波形キャンバス
+  const { ctx, w, h } = setupCanvas(document.getElementById('c1Field'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+  const padL = 36, padR = 12, padT = 18, padB = 22;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const midY = padT + gh * 0.5;
+  const mapX = i => padL + (i / (T1N - 1)) * gw;
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.5)';
+  ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(w - padR, midY); ctx.stroke();
+
+  // ポンプ波形 (塗りつぶし)
+  ctx.beginPath();
+  ctx.moveTo(mapX(0), midY);
+  for (let i = 0; i < T1N; i++) {
+    const pump = t1.geom === 'headon' ? 0.5 * (t1.Ey[i] - t1.Bz[i]) : 0.5 * (t1.Ey[i] + t1.Bz[i]);
+    const py = midY - (pump / 1.55) * (gh * 0.45);
+    ctx.lineTo(mapX(i), py);
+  }
+  ctx.lineTo(mapX(T1N - 1), midY);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // プローブ Ry (平行) と Rz (直交) を拡大描画
+  const drawProbe = (isZ, color) => {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.8;
+    for (let i = 0; i < T1N; i++) {
+      const val = isZ ? 0.5 * (t1.Ez[i] - t1.By[i]) : 0.5 * (t1.Ey[i] + t1.Bz[i]);
+      const py = midY - clamp(val * 5.0, -1.0, 1.0) * (gh * 0.44);
+      if (i === 0) ctx.moveTo(mapX(i), py); else ctx.lineTo(mapX(i), py);
+    }
+    ctx.stroke();
+  };
+  if (t1.geom === 'headon') {
+    drawProbe(false, '#38bdf8');
+    drawProbe(true, '#f472b6');
+  } else {
+    // 同方向並走時は Rz のみプローブ分離して表示（Ry はポンプと重なるため）
+    drawProbe(true, '#f472b6');
+  }
+
+  ctx.font = '10px monospace'; ctx.fillStyle = '#94a3b8';
+  ctx.fillText(`t = ${t1.t.toFixed(1)}`, padL + 6, 13);
+
+  // 2. ローレンツ不変量 F·F キャンバス
+  const { ctx: ictx, w: iw, h: ih } = setupCanvas(document.getElementById('c1Inv'));
+  ictx.fillStyle = '#080c15'; ictx.fillRect(0, 0, iw, ih);
+  const igw = iw - padL - padR, igh = ih - padT - padB;
+  const imidY = padT + igh * 0.5;
+  const imapX = i => padL + (i / (T1N - 1)) * igw;
+
+  ictx.strokeStyle = 'rgba(36,50,77,0.5)';
+  ictx.beginPath(); ictx.moveTo(padL, imidY); ictx.lineTo(iw - padR, imidY); ictx.stroke();
+
+  const scaleFF = Math.max(0.25, t1.peakFFHistory * 1.15);
+  const drawInv = (arr, color) => {
+    ictx.beginPath(); ictx.strokeStyle = color; ictx.lineWidth = 1.7;
+    for (let i = 0; i < T1N; i++) {
+      const py = imidY - clamp(arr[i] / scaleFF, -1.0, 1.0) * (igh * 0.44);
+      if (i === 0) ictx.moveTo(imapX(i), py); else ictx.lineTo(imapX(i), py);
+    }
+    ictx.stroke();
+  };
+  drawInv(t1.ReFF, '#38bdf8');
+  drawInv(t1.ImFF, '#f472b6');
+  ictx.font = '10px sans-serif';
+  ictx.fillStyle = '#38bdf8'; ictx.fillText('━ Re(F·F) = E²−B²', padL + 6, 13);
+  ictx.fillStyle = '#f472b6'; ictx.fillText('━ Im(F·F) = 2E·B', padL + 135, 13);
+
+  // 3. リサジュー図 (Ry, Rz)
+  const { ctx: lctx, w: lw, h: lh } = setupCanvas(document.getElementById('c1Liss'));
+  lctx.fillStyle = '#080c15'; lctx.fillRect(0, 0, lw, lh);
+  const lcx = lw * 0.5, lcy = lh * 0.5;
+  const lrad = Math.min(lw, lh) * 0.38;
+
+  lctx.strokeStyle = 'rgba(36,50,77,0.6)';
+  lctx.beginPath(); lctx.moveTo(lcx - lrad - 10, lcy); lctx.lineTo(lcx + lrad + 10, lcy); lctx.stroke();
+  lctx.beginPath(); lctx.moveTo(lcx, lcy - lrad - 10); lctx.lineTo(lcx, lcy + lrad + 10); lctx.stroke();
+  // 45度基準線
+  lctx.save(); lctx.setLineDash([4, 4]); lctx.strokeStyle = 'rgba(148,163,184,0.4)';
+  lctx.beginPath(); lctx.moveTo(lcx - lrad, lcy + lrad); lctx.lineTo(lcx + lrad, lcy - lrad); lctx.stroke();
+  lctx.restore();
+
+  // プローブ中心付近の (Ry, Rz) をプロット
+  const xRef = Math.round((64.0 + t1.t) % T1N);
+  lctx.beginPath();
+  lctx.strokeStyle = '#34d399';
+  lctx.lineWidth = 2.0;
+  for (let d = -20; d <= 20; d++) {
+    const idx = (xRef + d + T1N) % T1N;
+    let ry = 0.5 * (t1.Ey[idx] + t1.Bz[idx]);
+    if (t1.geom === 'coprop') {
+      // 同方向並走ではポンプ分を引いたプローブ成分で偏光状態を表示
+      const dxP = wrapDiff(idx, (74.0 + t1.t) % T1N, T1N);
+      ry -= t1.Ap * Math.exp(-(dxP * dxP) / (t1.sigmaP * t1.sigmaP));
+    }
+    const rz = 0.5 * (t1.Ez[idx] - t1.By[idx]);
+    const px = lcx + clamp(ry / 0.09, -1.1, 1.1) * lrad;
+    const py = lcy - clamp(rz / 0.09, -1.1, 1.1) * lrad;
+    if (d === -20) lctx.moveTo(px, py); else lctx.lineTo(px, py);
+  }
+  lctx.stroke();
+  lctx.fillStyle = '#94a3b8'; lctx.font = '10px monospace';
+  lctx.fillText('R_y (平行)', lw - 68, lcy + 14);
+  lctx.fillText('R_z (直交)', lcx + 6, 14);
+
+  // 4. 位相遅れ比較バー
+  const { ctx: bctx, w: bw, h: bh } = setupCanvas(document.getElementById('c1Bars'));
+  bctx.fillStyle = '#080c15'; bctx.fillRect(0, 0, bw, bh);
+  const th = t1AnalyticalPhis();
+  const maxBar = Math.max(0.2, Math.abs(th.par), Math.abs(th.perp), Math.abs(t1.dPhiPar), Math.abs(t1.dPhiPerp)) * 1.25;
+  const barL = 82, barW = bw - barL - 56;
+
+  const rows = [
+    { name: 'Δφ∥ 実測', val: Math.max(0, t1.dPhiPar), color: '#38bdf8', y: 24 },
+    { name: 'Δφ∥ 理論', val: th.par, color: 'rgba(56,189,248,0.4)', y: 52 },
+    { name: 'Δφ⊥ 実測', val: Math.max(0, t1.dPhiPerp), color: '#f472b6', y: 96 },
+    { name: 'Δφ⊥ 理論', val: th.perp, color: 'rgba(244,114,182,0.4)', y: 124 }
+  ];
+  rows.forEach(r => {
+    bctx.fillStyle = '#cbd5e1'; bctx.font = '11px sans-serif';
+    bctx.fillText(r.name, 10, r.y + 13);
+    bctx.fillStyle = '#162033'; bctx.fillRect(barL, r.y, barW, 16);
+    const ww = clamp((r.val / maxBar) * barW, 0, barW);
+    bctx.fillStyle = r.color; bctx.fillRect(barL, r.y, ww, 16);
+    bctx.fillStyle = '#f8fafc'; bctx.font = '10px monospace';
+    bctx.fillText(`${(r.val * 180 / Math.PI).toFixed(1)}°`, barL + barW + 6, r.y + 12);
+  });
+}
+
+// Tab 1 イベント
+document.getElementById('t1ModelBtns').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !btn.dataset.model) return;
+  t1.model = btn.dataset.model;
+  document.querySelectorAll('#t1ModelBtns button').forEach(b => b.classList.toggle('btn-active', b === btn));
+  t1Reset();
+});
+document.getElementById('t1GeomBtns').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !btn.dataset.geom) return;
+  t1.geom = btn.dataset.geom;
+  document.querySelectorAll('#t1GeomBtns button').forEach(b => b.classList.toggle('btn-active', b === btn));
+  t1Reset();
+});
+document.getElementById('t1Kappa').addEventListener('input', (e) => {
+  t1.kappa = parseFloat(e.target.value);
+  document.getElementById('t1KappaVal').textContent = t1.kappa.toFixed(4);
+  t1Reset();
+});
+document.getElementById('t1Ap').addEventListener('input', (e) => {
+  t1.Ap = parseFloat(e.target.value);
+  document.getElementById('t1ApVal').textContent = t1.Ap.toFixed(2);
+  t1Reset();
+});
+document.getElementById('t1PlayPause').addEventListener('click', (e) => {
+  t1.running = !t1.running;
+  e.target.textContent = t1.running ? '一時停止' : '再開';
+});
+document.getElementById('t1Reset').addEventListener('click', t1Reset);
+
+// ============================================================
+// 共通 1+1D 非線形ディラック・ソリトン生成 & Strang-Split FFT
+// ============================================================
+function solerProfile(xp, m0, omega0, g) {
+  const kap = Math.sqrt(Math.max(1e-6, m0 * m0 - omega0 * omega0));
+  const sq = Math.sqrt((m0 - omega0) / (m0 + omega0));
+  const th = sq * Math.tanh(kap * xp);
+  const t2 = th * th;
+  const cos2th = (1 - t2) / (1 + t2);
+  const num = 2 * (m0 * cos2th - omega0);
+  const R = num > 0 ? Math.sqrt(num / (g * cos2th * cos2th)) : 0.0;
+  const inv = 1 / Math.sqrt(1 + t2);
+  return { A: R * inv, B: R * th * inv };
+}
+
+function addSolerSoliton(rRe, rIm, lRe, lIm, N, L, x0, v, m0, omega0, g, phaseOff) {
+  const dx = L / N;
+  const gam = 1.0 / Math.sqrt(1.0 - v * v);
+  const eta = Math.atanh(v);
+  const ePlus = Math.exp(0.5 * eta) / Math.SQRT2;
+  const eMinus = Math.exp(-0.5 * eta) / Math.SQRT2;
+  for (let i = 0; i < N; i++) {
+    const x = i * dx;
+    const d = wrapDiff(x, x0, L);
+    const xp = gam * d;
+    const { A, B } = solerProfile(xp, m0, omega0, g);
+    const ph = omega0 * gam * v * xp + phaseOff;
+    const c = Math.cos(ph), s = Math.sin(ph);
+    // psiR = ePlus * (A + iB) * exp(i*ph)
+    rRe[i] += ePlus * (A * c - B * s);
+    rIm[i] += ePlus * (A * s + B * c);
+    // psiL = eMinus * (A - iB) * exp(i*ph)
+    lRe[i] += eMinus * (A * c + B * s);
+    lIm[i] += eMinus * (A * s - B * c);
+  }
+}
+
+function diracStrangStep(rRe, rIm, lRe, lIm, N, L, dt, m0, g, advCos, advSin) {
+  const halfDt = 0.5 * dt;
+  // 1. 半ステップ非線形回転
+  for (let i = 0; i < N; i++) {
+    const sigma = 2.0 * (rRe[i] * lRe[i] + rIm[i] * lIm[i]);
+    const th = (m0 - g * sigma) * halfDt;
+    const c = Math.cos(th), s = Math.sin(th);
+    const rr = rRe[i], ri = rIm[i], lr = lRe[i], li = lIm[i];
+    rRe[i] = c * rr + s * li;
+    rIm[i] = c * ri - s * lr;
+    lRe[i] = c * lr + s * ri;
+    lIm[i] = c * li - s * rr;
+  }
+  // 2. フーリエ空間で厳密移流
+  fft(rRe, rIm, false);
+  fft(lRe, lIm, false);
+  for (let i = 0; i < N; i++) {
+    const c = advCos[i], s = advSin[i]; // exp(-i*k*dt) = c - i*s
+    const rr = rRe[i], ri = rIm[i];
+    rRe[i] = rr * c + ri * s;
+    rIm[i] = ri * c - rr * s;
+    const lr = lRe[i], li = lIm[i];     // exp(+i*k*dt) = c + i*s
+    lRe[i] = lr * c - li * s;
+    lIm[i] = li * c + lr * s;
+  }
+  fft(rRe, rIm, true);
+  fft(lRe, lIm, true);
+  // 3. 半ステップ非線形回転
+  for (let i = 0; i < N; i++) {
+    const sigma = 2.0 * (rRe[i] * lRe[i] + rIm[i] * lIm[i]);
+    const th = (m0 - g * sigma) * halfDt;
+    const c = Math.cos(th), s = Math.sin(th);
+    const rr = rRe[i], ri = rIm[i], lr = lRe[i], li = lIm[i];
+    rRe[i] = c * rr + s * li;
+    rIm[i] = c * ri - s * lr;
+    lRe[i] = c * lr + s * ri;
+    lIm[i] = c * li - s * rr;
+  }
+}
+
+function makeAdvTables(N, L, dt) {
+  const advCos = new Float64Array(N), advSin = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const m = i <= N / 2 ? i : i - N;
+    const k = 2 * Math.PI * m / L;
+    advCos[i] = Math.cos(k * dt);
+    advSin[i] = Math.sin(k * dt);
+  }
+  return { advCos, advSin };
+}
+
+// ============================================================
+// TAB 2: 2成分ジグザグ電子
+// ============================================================
+const T2N = 256, T2L = 32.0, T2DT = 0.025;
+const t2Adv = makeAdvTables(T2N, T2L, T2DT);
+const t2 = {
+  regime: 'soliton', v: 0.50, omega0: 0.72,
+  m0: 1.0, g: 1.0, t: 0.0, running: true,
+  rRe: new Float64Array(T2N), rIm: new Float64Array(T2N),
+  lRe: new Float64Array(T2N), lIm: new Float64Array(T2N),
+  Q0: 1.0, W0: 1.0,
+  widthRatio: 1.0, clockRatio: 1.0, asym: 0.0, normErr: 0.0,
+  peakPhase: 0.0, prevPeakPhase: 0.0, omegaMeas: 0.72, phaseAccum: 0.0
+};
+
+function t2ComputeStats(rRe, rIm, lRe, lIm) {
+  const dx = T2L / T2N;
+  let Q = 0, QR = 0, QL = 0;
+  let sumC = 0, sumS = 0;
+  for (let i = 0; i < T2N; i++) {
+    const r2 = rRe[i] * rRe[i] + rIm[i] * rIm[i];
+    const l2 = lRe[i] * lRe[i] + lIm[i] * lIm[i];
+    const rho = r2 + l2;
+    QR += r2 * dx; QL += l2 * dx; Q += rho * dx;
+    const ang = (2 * Math.PI * i) / T2N;
+    sumC += rho * Math.cos(ang);
+    sumS += rho * Math.sin(ang);
+  }
+  let meanAng = Math.atan2(sumS, sumC);
+  if (meanAng < 0) meanAng += 2 * Math.PI;
+  const xPeak = (meanAng / (2 * Math.PI)) * T2L;
+
+  let varSum = 0;
+  for (let i = 0; i < T2N; i++) {
+    const rho = rRe[i] * rRe[i] + rIm[i] * rIm[i] + lRe[i] * lRe[i] + lIm[i] * lIm[i];
+    const d = wrapDiff(i * dx, xPeak, T2L);
+    varSum += rho * d * d * dx;
+  }
+  const W = Math.sqrt(varSum / Math.max(1e-12, Q));
+
+  // ピーク位置での psiR 位相を線形補間抽出
+  const idxF = (xPeak / dx) % T2N;
+  const i0 = Math.floor(idxF);
+  const i1 = (i0 + 1) % T2N;
+  const frac = idxF - i0;
+  const pr = rRe[i0] * (1 - frac) + rRe[i1] * frac;
+  const pi = rIm[i0] * (1 - frac) + rIm[i1] * frac;
+  const ph = Math.atan2(pi, pr);
+
+  return { Q, QR, QL, xPeak, W, ph };
+}
+
+function t2Reset() {
+  t2.t = 0.0;
+  t2.rRe.fill(0); t2.rIm.fill(0); t2.lRe.fill(0); t2.lIm.fill(0);
+  if (t2.regime === 'soliton') {
+    t2.m0 = 1.0; t2.g = 1.0;
+  } else if (t2.regime === 'photon') {
+    t2.m0 = 0.0; t2.g = 0.0;
+  } else {
+    t2.m0 = 1.0; t2.g = 0.0;
+  }
+
+  // 静止幅 W0 の基準計測
+  const tmpRR = new Float64Array(T2N), tmpRI = new Float64Array(T2N);
+  const tmpLR = new Float64Array(T2N), tmpLI = new Float64Array(T2N);
+  addSolerSoliton(tmpRR, tmpRI, tmpLR, tmpLI, T2N, T2L, T2L * 0.5, 0.0, 1.0, t2.omega0, 1.0, 0.0);
+  t2.W0 = t2ComputeStats(tmpRR, tmpRI, tmpLR, tmpLI).W;
+
+  // 実際の初期場
+  const initV = t2.regime === 'photon' ? 0.0 : t2.v;
+  addSolerSoliton(t2.rRe, t2.rIm, t2.lRe, t2.lIm, T2N, T2L, T2L * 0.5, initV, 1.0, t2.omega0, 1.0, 0.0);
+  const st = t2ComputeStats(t2.rRe, t2.rIm, t2.lRe, t2.lIm);
+  t2.Q0 = st.Q;
+  t2.prevPeakPhase = st.ph;
+  t2.peakPhase = st.ph;
+  t2.phaseAccum = 0.0;
+  t2.omegaMeas = t2.omega0 * Math.sqrt(1 - initV * initV);
+  t2.widthRatio = st.W / t2.W0;
+  t2.clockRatio = t2.omegaMeas / t2.omega0;
+  t2.asym = (st.QR - st.QL) / st.Q;
+  t2.normErr = 0.0;
+  t2UpdateUI();
+  t2Draw();
+}
+
+function t2StepFrame() {
+  const sub = 4;
+  for (let s = 0; s < sub; s++) {
+    diracStrangStep(t2.rRe, t2.rIm, t2.lRe, t2.lIm, T2N, T2L, T2DT, t2.m0, t2.g, t2Adv.advCos, t2Adv.advSin);
+    t2.t += T2DT;
+  }
+  const st = t2ComputeStats(t2.rRe, t2.rIm, t2.lRe, t2.lIm);
+  let dph = st.ph - t2.prevPeakPhase;
+  if (dph > Math.PI) dph -= 2 * Math.PI;
+  if (dph < -Math.PI) dph += 2 * Math.PI;
+  t2.prevPeakPhase = st.ph;
+  t2.phaseAccum += dph;
+  const instOm = Math.abs(dph) / (sub * T2DT);
+  t2.omegaMeas += 0.12 * (instOm - t2.omegaMeas);
+
+  t2.widthRatio = st.W / t2.W0;
+  t2.clockRatio = t2.omegaMeas / t2.omega0;
+  t2.asym = (st.QR - st.QL) / Math.max(1e-12, st.Q);
+  t2.normErr = Math.abs(st.Q - t2.Q0);
+}
+
+function t2UpdateUI() {
+  const invGam = Math.sqrt(1 - t2.v * t2.v);
+  document.getElementById('t2WidthRatio').textContent = t2.widthRatio.toFixed(4);
+  document.getElementById('t2GammaInv').textContent = `理論 1/γ = ${invGam.toFixed(4)}`;
+  document.getElementById('t2ClockRatio').textContent = t2.regime === 'soliton' ? t2.clockRatio.toFixed(4) : '--';
+  document.getElementById('t2ClockTheo').textContent = `理論 1/γ = ${invGam.toFixed(4)} (時間の遅れ)`;
+  document.getElementById('t2Asym').textContent = t2.asym.toFixed(4);
+  document.getElementById('t2AsymTheo').textContent = `理論速度 v = ${(t2.regime === 'photon' ? 0 : t2.v).toFixed(4)}`;
+  document.getElementById('t2NormErr').textContent = t2.normErr.toExponential(2);
+
+  const badge = document.getElementById('t2ContBadge');
+  if (t2.regime === 'soliton') {
+    badge.className = 'badge badge-emerald'; badge.textContent = 'ローレンツ収縮・時計遅延';
+  } else if (t2.regime === 'photon') {
+    badge.className = 'badge badge-cyan'; badge.textContent = '無質量 ±c 分裂';
+  } else {
+    badge.className = 'badge badge-rose'; badge.textContent = '非線形なし (拡散)';
+  }
+}
+
+function t2Draw() {
+  // 左キャンバス：波形
+  const { ctx, w, h } = setupCanvas(document.getElementById('c2Wave'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+  const padL = 42, padR = 14, padT = 22, padB = 28;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const mapX = i => padL + (i / (T2N - 1)) * gw;
+
+  let maxRho = 0.5;
+  for (let i = 0; i < T2N; i++) {
+    const r = t2.rRe[i] * t2.rRe[i] + t2.rIm[i] * t2.rIm[i] + t2.lRe[i] * t2.lRe[i] + t2.lIm[i] * t2.lIm[i];
+    if (r > maxRho) maxRho = r;
+  }
+  const yMax = Math.max(1.2, maxRho * 1.15);
+  const baseY = padT + gh * 0.85;
+  const mapY = val => baseY - (val / yMax) * (gh * 0.80);
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.6)';
+  ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+
+  const plot = (fn, color, lw, dash) => {
+    ctx.save();
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = lw;
+    for (let i = 0; i < T2N; i++) {
+      const px = mapX(i), py = mapY(fn(i));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  plot(i => t2.rRe[i] * t2.rRe[i] + t2.rIm[i] * t2.rIm[i], '#38bdf8', 2.0, null);
+  plot(i => t2.lRe[i] * t2.lRe[i] + t2.lIm[i] * t2.lIm[i], '#fb7185', 2.0, null);
+  plot(i => 2 * (t2.rRe[i] * t2.lRe[i] + t2.rIm[i] * t2.lIm[i]), '#fbbf24', 1.7, [5, 4]);
+  plot(i => t2.rRe[i] * t2.rRe[i] + t2.rIm[i] * t2.rIm[i] + t2.lRe[i] * t2.lRe[i] + t2.lIm[i] * t2.lIm[i], '#f8fafc', 2.2, null);
+
+  ctx.font = '11px monospace'; ctx.fillStyle = '#94a3b8';
+  ctx.fillText(`t = ${t2.t.toFixed(1)}`, padL + 8, 15);
+
+  // 右上：1/γ 照合グラフ
+  const { ctx: rctx, w: rw, h: rh } = setupCanvas(document.getElementById('c2Rel'));
+  rctx.fillStyle = '#080c15'; rctx.fillRect(0, 0, rw, rh);
+  const rPadL = 42, rPadR = 14, rPadT = 18, rPadB = 26;
+  const rgw = rw - rPadL - rPadR, rgh = rh - rPadT - rPadB;
+  const rMapX = v => rPadL + (v / 0.90) * rgw;
+  const rMapY = y => rPadT + rgh - (y / 1.15) * rgh;
+
+  rctx.strokeStyle = 'rgba(36,50,77,0.5)'; rctx.fillStyle = '#94a3b8'; rctx.font = '10px monospace';
+  [0.2, 0.6, 1.0].forEach(y => {
+    const yy = rMapY(y);
+    rctx.beginPath(); rctx.moveTo(rPadL, yy); rctx.lineTo(rw - rPadR, yy); rctx.stroke();
+    rctx.fillText(y.toFixed(1), 8, yy + 3);
+  });
+  [0.0, 0.3, 0.6, 0.9].forEach(v => {
+    const xx = rMapX(v);
+    rctx.beginPath(); rctx.moveTo(xx, rPadT); rctx.lineTo(xx, rh - rPadB); rctx.stroke();
+    rctx.fillText(`v=${v.toFixed(1)}`, xx - 12, rh - 8);
+  });
+
+  // 理論曲線 1/γ = sqrt(1 - v^2)
+  rctx.beginPath(); rctx.strokeStyle = '#34d399'; rctx.lineWidth = 2;
+  for (let i = 0; i <= 90; i++) {
+    const v = (i / 90) * 0.90;
+    const xx = rMapX(v), yy = rMapY(Math.sqrt(1 - v * v));
+    if (i === 0) rctx.moveTo(xx, yy); else rctx.lineTo(xx, yy);
+  }
+  rctx.stroke();
+
+  if (t2.regime === 'soliton') {
+    rctx.fillStyle = '#38bdf8';
+    rctx.beginPath(); rctx.arc(rMapX(t2.v), rMapY(clamp(t2.widthRatio, 0, 1.15)), 5.5, 0, Math.PI * 2); rctx.fill();
+    rctx.fillStyle = '#fbbf24';
+    rctx.beginPath(); rctx.arc(rMapX(t2.v), rMapY(clamp(t2.clockRatio, 0, 1.15)), 4.5, 0, Math.PI * 2); rctx.fill();
+  }
+  rctx.font = '10px sans-serif';
+  rctx.fillStyle = '#34d399'; rctx.fillText('━ 1/γ 理論', rPadL + 8, rPadT + 10);
+  rctx.fillStyle = '#38bdf8'; rctx.fillText('● 幅比 W/W₀', rPadL + 75, rPadT + 10);
+  rctx.fillStyle = '#fbbf24'; rctx.fillText('● 時計比 ω/ω₀', rPadL + 150, rPadT + 10);
+
+  // 右下：静止時計 vs 移動凝縮体の内部位相時計
+  const { ctx: cctx, w: cw, h: ch } = setupCanvas(document.getElementById('c2Clock'));
+  cctx.fillStyle = '#080c15'; cctx.fillRect(0, 0, cw, ch);
+  const rad = Math.min(cw * 0.18, ch * 0.34);
+  const drawDial = (cx, cy, ang, color, title, sub) => {
+    cctx.strokeStyle = '#24324d'; cctx.lineWidth = 2;
+    cctx.beginPath(); cctx.arc(cx, cy, rad, 0, Math.PI * 2); cctx.stroke();
+    cctx.strokeStyle = color; cctx.lineWidth = 2.5;
+    cctx.beginPath(); cctx.moveTo(cx, cy);
+    cctx.lineTo(cx + rad * 0.85 * Math.cos(ang), cy - rad * 0.85 * Math.sin(ang));
+    cctx.stroke();
+    cctx.fillStyle = color; cctx.beginPath(); cctx.arc(cx, cy, 3.5, 0, Math.PI * 2); cctx.fill();
+    cctx.fillStyle = '#e2e8f0'; cctx.font = 'bold 11px sans-serif'; cctx.textAlign = 'center';
+    cctx.fillText(title, cx, cy - rad - 10);
+    cctx.fillStyle = '#94a3b8'; cctx.font = '10px monospace';
+    cctx.fillText(sub, cx, cy + rad + 15);
+    cctx.textAlign = 'left';
+  };
+  drawDial(cw * 0.28, ch * 0.52, -t2.omega0 * t2.t, '#94a3b8', '静止基準時計', `ω₀t = ${(t2.omega0 * t2.t).toFixed(1)}`);
+  drawDial(cw * 0.72, ch * 0.52, t2.phaseAccum, '#fbbf24', '移動凝縮体 内部時計', `Δθ = ${Math.abs(t2.phaseAccum).toFixed(1)}`);
+}
+
+document.getElementById('t2RegimeBtns').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !btn.dataset.regime) return;
+  t2.regime = btn.dataset.regime;
+  document.querySelectorAll('#t2RegimeBtns button').forEach(b => b.classList.toggle('btn-active', b === btn));
+  t2Reset();
+});
+document.getElementById('t2V').addEventListener('input', (e) => {
+  t2.v = parseFloat(e.target.value);
+  document.getElementById('t2VVal').textContent = t2.v.toFixed(2);
+  t2Reset();
+});
+document.getElementById('t2Om').addEventListener('input', (e) => {
+  t2.omega0 = parseFloat(e.target.value);
+  document.getElementById('t2OmVal').textContent = t2.omega0.toFixed(2);
+  t2Reset();
+});
+document.getElementById('t2PlayPause').addEventListener('click', (e) => {
+  t2.running = !t2.running;
+  e.target.textContent = t2.running ? '一時停止' : '再開';
+});
+document.getElementById('t2Reset').addEventListener('click', t2Reset);
+
+// ============================================================
+// TAB 3: 2体衝突・束縛 (1D簡易原子 / ブリーザー)
+// ============================================================
+const T3N = 256, T3L = 36.0, T3DT = 0.025;
+const t3Adv = makeAdvTables(T3N, T3L, T3DT);
+const t3 = {
+  v: 0.12, dPhiDeg: 0, omega0: 0.72,
+  t: 0.0, running: true,
+  rRe: new Float64Array(T3N), rIm: new Float64Array(T3N),
+  lRe: new Float64Array(T3N), lIm: new Float64Array(T3N),
+  Q0: 1.0, normErr: 0.0, dist: 12.0, sigmaMid: 0.0,
+  distHist: [], sigHist: [],
+  stRows: [], // 時空ヒートマップ行 (最大 180 行)
+  stepCount: 0, minDistSeen: 12.0, crossed: false
+};
+
+function t3Measure() {
+  const dx = T3L / T3N;
+  let Q = 0;
+  let bestL = 0, bestLV = -1, bestR = T3N - 1, bestRV = -1;
+  const half = T3N >> 1;
+  for (let i = 0; i < T3N; i++) {
+    const rho = t3.rRe[i] * t3.rRe[i] + t3.rIm[i] * t3.rIm[i] + t3.lRe[i] * t3.lRe[i] + t3.lIm[i] * t3.lIm[i];
+    Q += rho * dx;
+    if (i < half) { if (rho > bestLV) { bestLV = rho; bestL = i; } }
+    else          { if (rho > bestRV) { bestRV = rho; bestR = i; } }
+  }
+  t3.dist = (bestR - bestL) * dx;
+  if (t3.dist < t3.minDistSeen) t3.minDistSeen = t3.dist;
+  const mid = half;
+  t3.sigmaMid = 2 * (t3.rRe[mid] * t3.lRe[mid] + t3.rIm[mid] * t3.lIm[mid]);
+  t3.normErr = Math.abs(Q - t3.Q0);
+  return Q;
+}
+
+function t3Reset() {
+  t3.t = 0.0; t3.stepCount = 0; t3.minDistSeen = 12.0; t3.crossed = false;
+  t3.distHist = []; t3.sigHist = []; t3.stRows = [];
+  t3.rRe.fill(0); t3.rIm.fill(0); t3.lRe.fill(0); t3.lIm.fill(0);
+
+  const ph = t3.dPhiDeg * Math.PI / 180;
+  addSolerSoliton(t3.rRe, t3.rIm, t3.lRe, t3.lIm, T3N, T3L, T3L * 0.5 - 6.0, +t3.v, 1.0, t3.omega0, 1.0, 0.0);
+  addSolerSoliton(t3.rRe, t3.rIm, t3.lRe, t3.lIm, T3N, T3L, T3L * 0.5 + 6.0, -t3.v, 1.0, t3.omega0, 1.0, ph);
+  t3.Q0 = t3Measure();
+  t3.normErr = 0.0;
+  t3UpdateUI();
+  t3Draw();
+}
+
+function t3StepFrame() {
+  for (let s = 0; s < 5; s++) {
+    diracStrangStep(t3.rRe, t3.rIm, t3.lRe, t3.lIm, T3N, T3L, T3DT, 1.0, 1.0, t3Adv.advCos, t3Adv.advSin);
+    t3.t += T3DT;
+  }
+  t3Measure();
+  t3.stepCount++;
+  if (t3.stepCount % 2 === 0) {
+    t3.distHist.push(t3.dist);
+    t3.sigHist.push(t3.sigmaMid);
+    if (t3.distHist.length > 260) { t3.distHist.shift(); t3.sigHist.shift(); }
+
+    const row = new Float32Array(T3N);
+    for (let i = 0; i < T3N; i++) {
+      row[i] = t3.rRe[i] * t3.rRe[i] + t3.rIm[i] * t3.rIm[i] + t3.lRe[i] * t3.lRe[i] + t3.lIm[i] * t3.lIm[i];
+    }
+    t3.stRows.push(row);
+    if (t3.stRows.length > 160) t3.stRows.shift();
+  }
+}
+
+function t3UpdateUI() {
+  document.getElementById('t3TimeVal').textContent = `経過時間 t = ${t3.t.toFixed(1)}`;
+  document.getElementById('t3Dist').textContent = t3.dist.toFixed(2);
+  document.getElementById('t3SigmaMid').textContent = t3.sigmaMid.toFixed(3);
+  document.getElementById('t3NormErr').textContent = t3.normErr.toExponential(2);
+
+  const badge = document.getElementById('t3StateBadge');
+  const txt = document.getElementById('t3StateText');
+  if (t3.t < 8.0) {
+    badge.className = 'badge badge-cyan'; badge.textContent = '接近中';
+    txt.textContent = '2凝縮体が接近中';
+  } else if (t3.dPhiDeg >= 135 && t3.dist > 5.0) {
+    badge.className = 'badge badge-rose'; badge.textContent = '位相反発';
+    txt.textContent = '逆位相による跳ね返り';
+  } else if (t3.v >= 0.42 && t3.minDistSeen < 2.5 && t3.dist > 7.0) {
+    badge.className = 'badge badge-amber'; badge.textContent = '高速すり抜け';
+    txt.textContent = '衝突後に透過分離';
+  } else if (t3.minDistSeen < 3.0 && t3.dist < 8.0) {
+    badge.className = 'badge badge-emerald'; badge.textContent = '束縛・ブリーザー';
+    txt.textContent = '交差項結合による束縛振動';
+  } else {
+    badge.className = 'badge badge-cyan'; badge.textContent = '相互作用中';
+    txt.textContent = '非線形干渉フェーズ';
+  }
+}
+
+function t3Draw() {
+  // 1. 現在密度プロファイル
+  const { ctx, w, h } = setupCanvas(document.getElementById('c3Wave'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+  const padL = 36, padR = 12, padT = 16, padB = 18;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const mapX = i => padL + (i / (T3N - 1)) * gw;
+  const baseY = padT + gh * 0.88;
+  const mapY = val => baseY - clamp(val / 3.2, -0.25, 1.0) * (gh * 0.84);
+
+  ctx.strokeStyle = 'rgba(36,50,77,0.5)';
+  ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+
+  // 交差項 σ
+  ctx.save(); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
+  for (let i = 0; i < T3N; i++) {
+    const sig = 2 * (t3.rRe[i] * t3.lRe[i] + t3.rIm[i] * t3.lIm[i]);
+    if (i === 0) ctx.moveTo(mapX(i), mapY(sig)); else ctx.lineTo(mapX(i), mapY(sig));
+  }
+  ctx.stroke(); ctx.restore();
+
+  // 総密度 ρ
+  ctx.beginPath(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.0;
+  for (let i = 0; i < T3N; i++) {
+    const rho = t3.rRe[i] * t3.rRe[i] + t3.rIm[i] * t3.rIm[i] + t3.lRe[i] * t3.lRe[i] + t3.lIm[i] * t3.lIm[i];
+    if (i === 0) ctx.moveTo(mapX(i), mapY(rho)); else ctx.lineTo(mapX(i), mapY(rho));
+  }
+  ctx.stroke();
+
+  // 2. 時空ヒートマップ (x vs t)
+  const { ctx: stCtx, w: sw, h: sh } = setupCanvas(document.getElementById('c3SpaceTime'));
+  stCtx.fillStyle = '#080c15'; stCtx.fillRect(0, 0, sw, sh);
+  const rows = t3.stRows.length;
+  if (rows > 0) {
+    const cellW = (sw - padL - padR) / T3N;
+    const cellH = Math.max(1.2, (sh - 16) / 160);
+    for (let r = 0; r < rows; r++) {
+      const arr = t3.stRows[r];
+      const y = 8 + r * cellH;
+      for (let i = 0; i < T3N; i += 2) {
+        const v = clamp(arr[i] / 2.2, 0, 1);
+        if (v < 0.03) continue;
+        const cr = Math.floor(20 + 235 * Math.pow(v, 1.4));
+        const cg = Math.floor(50 + 180 * v);
+        const cb = Math.floor(110 + 145 * Math.sqrt(v));
+        stCtx.fillStyle = `rgb(${cr},${cg},${cb})`;
+        stCtx.fillRect(padL + i * cellW, y, cellW * 2.2, cellH + 0.5);
+      }
+    }
+  }
+  stCtx.fillStyle = '#94a3b8'; stCtx.font = '10px monospace';
+  stCtx.fillText('t ↓', 8, 20);
+
+  // 3. 右パネル：距離 d(t) と中央 σ(t) 時系列
+  const { ctx: dctx, w: dw, h: dh } = setupCanvas(document.getElementById('c3Series'));
+  dctx.fillStyle = '#080c15'; dctx.fillRect(0, 0, dw, dh);
+  const dPadL = 42, dPadR = 14, dPadT = 24, dPadB = 26;
+  const dgw = dw - dPadL - dPadR, dgh = dh - dPadT - dPadB;
+  const halfH = dgh * 0.46;
+
+  // 上段：d(t)
+  const mapDY = d => dPadT + halfH - clamp(d / 20.0, 0, 1) * halfH;
+  dctx.strokeStyle = 'rgba(36,50,77,0.5)'; dctx.fillStyle = '#94a3b8'; dctx.font = '10px monospace';
+  [0, 6, 12, 18].forEach(d => {
+    const yy = mapDY(d);
+    dctx.beginPath(); dctx.moveTo(dPadL, yy); dctx.lineTo(dw - dPadR, yy); dctx.stroke();
+    dctx.fillText(d, 14, yy + 3);
+  });
+  dctx.fillStyle = '#38bdf8'; dctx.fillText('2ピーク間距離 d(t)', dPadL + 6, dPadT - 6);
+
+  if (t3.distHist.length > 1) {
+    dctx.beginPath(); dctx.strokeStyle = '#38bdf8'; dctx.lineWidth = 2;
+    t3.distHist.forEach((d, idx) => {
+      const px = dPadL + (idx / 260) * dgw;
+      const py = mapDY(d);
+      if (idx === 0) dctx.moveTo(px, py); else dctx.lineTo(px, py);
+    });
+    dctx.stroke();
+  }
+
+  // 下段：σ(L/2, t)
+  const sTop = dPadT + halfH + 28;
+  const sMid = sTop + halfH * 0.65;
+  const mapSY = s => sMid - clamp(s / 2.8, -0.5, 1.0) * (halfH * 0.60);
+  dctx.strokeStyle = 'rgba(36,50,77,0.6)';
+  dctx.beginPath(); dctx.moveTo(dPadL, sMid); dctx.lineTo(dw - dPadR, sMid); dctx.stroke();
+  dctx.fillStyle = '#fbbf24'; dctx.fillText('中央交差項 σ(L/2, t)', dPadL + 6, sTop - 4);
+
+  if (t3.sigHist.length > 1) {
+    dctx.beginPath(); dctx.strokeStyle = '#fbbf24'; dctx.lineWidth = 2;
+    t3.sigHist.forEach((s, idx) => {
+      const px = dPadL + (idx / 260) * dgw;
+      const py = mapSY(s);
+      if (idx === 0) dctx.moveTo(px, py); else dctx.lineTo(px, py);
+    });
+    dctx.stroke();
+  }
+}
+
+document.getElementById('t3PresetBtns').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !btn.dataset.preset) return;
+  document.querySelectorAll('#t3PresetBtns button').forEach(b => b.classList.toggle('btn-active', b === btn));
+  const p = btn.dataset.preset;
+  if (p === 'bound')  { t3.v = 0.12; t3.dPhiDeg = 0;   t3.omega0 = 0.72; }
+  if (p === 'bounce') { t3.v = 0.22; t3.dPhiDeg = 180; t3.omega0 = 0.72; }
+  if (p === 'pass')   { t3.v = 0.55; t3.dPhiDeg = 0;   t3.omega0 = 0.72; }
+  document.getElementById('t3V').value = t3.v;
+  document.getElementById('t3Phi').value = t3.dPhiDeg;
+  document.getElementById('t3Om').value = t3.omega0;
+  document.getElementById('t3VVal').textContent = t3.v.toFixed(2);
+  document.getElementById('t3PhiVal').textContent = `${t3.dPhiDeg}°`;
+  document.getElementById('t3OmVal').textContent = t3.omega0.toFixed(2);
+  t3Reset();
+});
+document.getElementById('t3V').addEventListener('input', (e) => {
+  t3.v = parseFloat(e.target.value);
+  document.getElementById('t3VVal').textContent = t3.v.toFixed(2);
+  t3Reset();
+});
+document.getElementById('t3Phi').addEventListener('input', (e) => {
+  t3.dPhiDeg = parseInt(e.target.value, 10);
+  document.getElementById('t3PhiVal').textContent = `${t3.dPhiDeg}°`;
+  t3Reset();
+});
+document.getElementById('t3Om').addEventListener('input', (e) => {
+  t3.omega0 = parseFloat(e.target.value);
+  document.getElementById('t3OmVal').textContent = t3.omega0.toFixed(2);
+  t3Reset();
+});
+document.getElementById('t3PlayPause').addEventListener('click', (e) => {
+  t3.running = !t3.running;
+  e.target.textContent = t3.running ? '一時停止' : '再開';
+});
+document.getElementById('t3Reset').addEventListener('click', t3Reset);
+
+// ============================================================
+// TAB 4: 階層比較ダイアグラム描画
+// ============================================================
+function t4DrawDiagram() {
+  const { ctx, w, h } = setupCanvas(document.getElementById('c4Diagram'));
+  ctx.fillStyle = '#080c15'; ctx.fillRect(0, 0, w, h);
+
+  const boxes = [
+    { x: 0.04, col: '#38bdf8', title: '1. 光子層 (Tab 1)', l1: '状態: F = E + icB と共役 F*', l2: 'スイッチ: F·F ≠ 0 (交差項 4E₁E₂)', l3: '結果: QED 4:7 複屈折 vs BI 1:1' },
+    { x: 0.36, col: '#34d399', title: '2. ジグザグ電子層 (Tab 2–3)', l1: '状態: ψ_R (+c) ↔ ψ_L (−c)', l2: 'スイッチ: 交差項 σ = 2Re(ψ_R*ψ_L)', l3: '結果: 質量・1/γ収縮・1D束縛' },
+    { x: 0.68, col: '#a78bfa', title: '3. 重力・宇宙層 (前作接続)', l1: '状態: 位相勾配 k_μk_ν + 共有曲率', l2: 'スイッチ: 2次剥がれ (1 − Φ²/4)', l3: '結果: GR (γ=1,β=1,α₁=0) & 地平線' }
+  ];
+  const bw = w * 0.28, bh = h * 0.72, by = h * 0.14;
+
+  boxes.forEach((b, idx) => {
+    const bx = w * b.x;
+    ctx.fillStyle = '#11192a';
+    ctx.strokeStyle = b.col;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = b.col; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(b.title, bx + 12, by + 24);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '11px monospace';
+    ctx.fillText(b.l1, bx + 12, by + 54);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText(b.l2, bx + 12, by + 82);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(b.l3, bx + 12, by + 110);
+
+    if (idx < 2) {
+      const ax1 = bx + bw + 4, ax2 = w * boxes[idx + 1].x - 4, ay = by + bh * 0.5;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ax1, ay); ctx.lineTo(ax2 - 6, ay); ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath(); ctx.moveTo(ax2, ay); ctx.lineTo(ax2 - 8, ay - 5); ctx.lineTo(ax2 - 8, ay + 5); ctx.closePath(); ctx.fill();
+    }
+  });
+}
+
+// ============================================================
+// メインアニメーションループ（非アクティブタブは完全停止）
+// ============================================================
+function mainLoop() {
+  if (activeTab === 'tab1' && t1.running) {
+    for (let s = 0; s < 4; s++) t1Step();
+    t1Measure();
+    t1UpdateUI();
+    t1Draw();
+  } else if (activeTab === 'tab2' && t2.running) {
+    t2StepFrame();
+    t2UpdateUI();
+    t2Draw();
+  } else if (activeTab === 'tab3' && t3.running) {
+    t3StepFrame();
+    t3UpdateUI();
+    t3Draw();
+  }
+  requestAnimationFrame(mainLoop);
+}
+
+window.onload = function() {
+  t1Reset();
+  t2Reset();
+  t3Reset();
+  t4DrawDiagram();
+  requestAnimationFrame(mainLoop);
+};
+</script>
+</body>
+</html>
