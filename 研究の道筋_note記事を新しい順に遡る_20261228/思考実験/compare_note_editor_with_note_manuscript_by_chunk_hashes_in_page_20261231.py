@@ -10,11 +10,14 @@
 使い方:
   python3 この.py js <原稿の md> <書き出す js>          … 画面で実行する JavaScript を作る
   python3 この.py show <原稿の md> <塊の番号> [...]      … 見つからなかった塊の、原稿の文字を表示する
+  末尾に --chunk=1000 を付けると、塊の長さを変えられる（js と show で同じ値にする）。
 """
 import json, re, sys
 from pathlib import Path
 
 N = 200
+if len(sys.argv) > 2 and sys.argv[-1].startswith("--chunk="):   # 長い記事では塊を大きくして、ハッシュの数を減らす
+    N = int(sys.argv.pop().split("=")[1])
 
 
 def normalized(md_path):
