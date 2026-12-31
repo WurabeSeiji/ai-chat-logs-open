@@ -160,6 +160,40 @@ def keep_numbers(lines):
     return out
 
 
+def paste_safe(body):
+    """note の編集画面に貼ると起きる崩れを避ける処理をまとめたもの（その 1・その 2 の変換プログラムから呼ぶ）。
+
+    1. 1 行だけの番号つきの行は、番号が「1.」に振り直されるので逃がす（keep_numbers）。
+    2. 箇条書きの項目の続きの段落（空行のあとの字下げの行）は、字下げを外す（リストの先頭の項目が消えるのを避ける）。
+    3. 1 個だけの星は星の演算子（∗、U+2217）に直す。文中のバッククォートは外す。
+    4. 助詞と読点だけの太字、「」の外に残ったつなぎの言葉だけの太字は、太字を外す。
+    5. 文字のすぐあとで（…）から始まる太字は、（…）を太字の外に出す。
+    """
+    def loose(m):
+        s, a, b = m.group(1), m.string[m.start() - 1:m.start()], m.string[m.end():m.end() + 1]
+        if re.fullmatch(r"[とやかがもこ、]{1,4}", s) or a == "」" or (b == "「" and re.match(r"[ぁ-ん]", s)):
+            return s
+        return m.group(0)
+    body = [l if l.strip() == "```" else re.sub(r"\*\*(.+?)\*\*", loose, l) for l in body]
+    body = keep_numbers(body)
+    # 5. 文字のすぐあとで（…）から始まる太字は、開きの記号が太字として読まれず、記号のまま残る。（…）を太字の外に出す。
+    def paren(m):
+        before = m.string[m.start() - 1:m.start()]
+        mm = re.match(r"（([^（）]*)）(.+)", m.group(1))
+        if mm and before.strip():
+            return "（" + mm.group(1) + "）**" + mm.group(2) + "**"
+        return m.group(0)
+    body = [l if l.strip() == "```" else re.sub(r"\*\*(.+?)\*\*", paren, l) for l in body]
+    code = False
+    for k, l in enumerate(body):
+        if l.strip() == "```":
+            code = not code
+        elif not code and k and body[k - 1].strip() == "" and l.startswith(" ") and l.strip() and not re.match(r"\s*(- |\d+\\?\. )", l):
+            body[k] = l.lstrip(" ")
+    body = [re.sub(r"(?<!\*)\*(?!\*)", "∗", l) for l in body]
+    return [l if l.strip() == "```" else l.replace("`", "") for l in body]
+
+
 def main():
     src = SRC.read_text(encoding="utf-8").split("\n")
     assert src[0].startswith("# "), src[0]

@@ -156,7 +156,7 @@ def unquote(lines):
         if l.startswith(">"):
             body = l[2:] if l.startswith("> ") else l[1:]
             if not inside:
-                assert body.startswith("【精査】"), body[:30]
+                assert body.startswith(("【精査】", "【誤り】")), body[:30]   # 【誤り】はその 1 の注釈（2026-12-31）
                 out.append("```")
                 inside = True
             assert "```" not in body
@@ -190,6 +190,13 @@ def main():
     body = [base.convert_bold(l) for l in body]
     body = [heading(l) for l in body]
     body = unquote(body)
+    # 2026-12-31 追加。note の編集画面に貼ると起きる崩れを避ける（その 4 の変換プログラムの paste_safe）。
+    import importlib.util as _iu
+    _f = next(Path(__file__).resolve().parent.glob("convert_thought_experiment_log_part4_*_20261231.py"))
+    _spec = _iu.spec_from_file_location("p4", _f)
+    _p4 = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(_p4)
+    body = _p4.paste_safe(body)
     text = "\n".join(body).strip("\n")
     # 読み違えやすい形を直す：√LC → √(LC)、√ε₀μ₀ → √(ε₀μ₀)、| z₁| → |z₁|
     text = re.sub(r"√(LC|mk)", r"√(\1)", text)

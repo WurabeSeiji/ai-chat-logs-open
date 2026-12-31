@@ -352,6 +352,20 @@ def main():
     body = [convert_math(l) for l in body]
     body = [convert_bold(l) for l in body]
     body = [convert_heading(l) for l in body]
+    import importlib.util as _iu
+    # 2026-12-31 追加。注釈の引用枠（> の行）をコードブロックに直す（その 2 の変換プログラムの unquote）。
+    # note に貼ると、空行や箇条書きを含む引用枠は中身が落ちる（公開記事で 49 個のうち 37 個が空になっていた）。
+    _f2 = next(Path(__file__).resolve().parent.glob("convert_thought_experiment_log_part2_*_20261230.py"))
+    _spec2 = _iu.spec_from_file_location("p2", _f2)
+    _p2 = _iu.module_from_spec(_spec2)
+    _spec2.loader.exec_module(_p2)
+    body = _p2.unquote(body)
+    # 2026-12-31 追加。note の編集画面に貼ると起きる崩れを避ける（その 4 の変換プログラムの paste_safe）。
+    _f = next(Path(__file__).resolve().parent.glob("convert_thought_experiment_log_part4_*_20261231.py"))
+    _spec = _iu.spec_from_file_location("p4", _f)
+    _p4 = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(_p4)
+    body = _p4.paste_safe(body)
     text = "\n".join(body).strip("\n")
     frame = FRAME.read_text(encoding="utf-8")
     assert frame.count("<<<BODY>>>") == 1
