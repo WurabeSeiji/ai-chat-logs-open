@@ -197,6 +197,25 @@ def main():
     body = [base.convert_bold(l) for l in body]
     body = [p2.heading(l) for l in body]
     body = p2.unquote(body)
+    # 2026-12-31 追加。note の編集画面に貼ると起きる崩れを避ける（その 4 の下書きで見つけ、公開済みのこの記事にも起きていた）。
+    #   1. 1 行だけの番号つきの行は、番号が「1.」に振り直される（29 か所）。その 4 の変換プログラムの keep_numbers で逃がす。
+    #   2. 1 行に 2 個ある星（λ_* … λ_*）は斜体の記号と読まれて消える（約 22 か所）。星の演算子（∗、U+2217）に直す。
+    #   3. 箇条書きの項目の続きの段落（空行のあとの字下げの行）は、字下げを外す。
+    #   4. 文中のバッククォートは記号のまま見えるので外す。
+    import importlib.util
+    p4file = next(HERE.glob("convert_thought_experiment_log_part4_*_20261231.py"))
+    spec = importlib.util.spec_from_file_location("p4", p4file)
+    p4 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(p4)
+    body = p4.keep_numbers(body)
+    code = False
+    for k, l in enumerate(body):
+        if l.strip() == "```":
+            code = not code
+        elif not code and k and body[k - 1].strip() == "" and l.startswith(" ") and l.strip() and not re.match(r"\s*(- |\d+\\?\. )", l):
+            body[k] = l.lstrip(" ")
+    body = [re.sub(r"(?<!\*)\*(?!\*)", "∗", l) for l in body]
+    body = [l if l.strip() == "```" else l.replace("`", "") for l in body]
     text = "\n".join(body).strip("\n")
     frame = FRAME.read_text(encoding="utf-8")
     keys = [("<<<URL_MD>>>", url(SRC.name))] + [("<<<URL_SIM%d>>>" % (k + 1), PAGES + page) for k, (_, page) in enumerate(SIMS)]
