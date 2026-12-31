@@ -168,6 +168,14 @@ def main():
     body = base.convert_tables(body)
     body = [base.convert_math(l) for l in body]
     body = [base.convert_bold(l) for l in body]
+    # 「」の外に残った、つなぎの言葉だけの太字（」**と**「 や 」**という見立ては…が、**「 など）は太字を外す。
+    # 「」入りの太字を分けた残りで、そこだけ太いと読みにくい。助詞と読点だけの太字も外す。
+    def loose(m):
+        s, a, b = m.group(1), m.string[m.start() - 1:m.start()], m.string[m.end():m.end() + 1]
+        if re.fullmatch(r"[とやかがもこ、]{1,4}", s) or a == "」" or (b == "「" and re.match(r"[ぁ-ん]", s)):
+            return s
+        return m.group(0)
+    body = [l if l.strip() == "```" else re.sub(r"\*\*(.+?)\*\*", loose, l) for l in body]
     body = [p2.heading(l) for l in body]
     body = p2.unquote(body)
     body = keep_numbers(body)
